@@ -9,15 +9,20 @@ canonical request, buffers tool-call candidates, validates them against the clie
 JSON Schema, and only then commits them to the client. Text can stream; unvalidated
 calls cannot.
 
-Status: **Phase 2/3**. Phase 1 is live-verified on vLLM 0.34.0 with Qwen2.5-7B-AWQ and
-on CPU with llama.cpp. Phase 1.5 closed the causal question: the 40/50 -> 47/50 difference
-is bounded R4 recovery, not parser or generation. Phase 2 adds Anthropic Messages and
-OpenAI Responses boundaries over the same execution engine, an SGLang adapter profile,
-and a native-only Llama profile. Only OpenAI Chat/OpenCode/vLLM have live task evidence;
-SGLang, Claude Code, Codex, a second family, and sealed tasks remain blocked. See
+Status: **Phase 2–6 implemented locally; live qualification pending**. Phase 1 is
+live-verified on vLLM 0.34.0 with Qwen2.5-7B-AWQ and on CPU with llama.cpp. Phase 1.5
+closed the causal question: the 40/50 -> 47/50 difference is bounded R4 recovery, not
+parser or generation. Phase 2 added Anthropic Messages and OpenAI Responses boundaries
+over the same execution engine, SGLang adapter profile, and native-only Llama profile.
+Phases 3–6 add bounded session budgets, failure taxonomy, server/request timeouts,
+bounded pre-header retries, terminal-stream detection, startup config validation,
+TLS 1.2 minimum, readiness draining, inflight/upstream/failure metrics, and an
+independent BatonBench qualification kit.
 
-eports/phase2/FINAL_VERDICT.md and 
-eports/phase3/FINAL_VERDICT.md.
+Only OpenAI Chat/OpenCode/vLLM have live task evidence. SGLang, Claude Code, Codex, a
+second family, GPU recovery, and sealed tasks remain blocked; see
+`reports/phase2/FINAL_VERDICT.md`, `reports/phase3/FINAL_VERDICT.md`, and
+`reports/LOCAL_VALIDATION_REPORT.md`.
 
 ## Why
 
@@ -110,6 +115,22 @@ recovery), at ~5–6% more GPU-seconds per success. SGLang and second-model vali
 remain blocked. See 
 eports/phase15/FINAL_VERDICT.md.
 
+## Phase 4–6 local validation (CPU, mock backend)
+
+| Measurement | Result |
+|---|---|
+| Gateway pre+post-backend work (in-process mock) | 0.07–0.16 ms mean; 5,000 requests |
+| End-to-end mock p50 (Linux/WSL, client + httptest included) | 0.34 ms; p95 0.80 ms; p99 1.98 ms |
+| Concurrency sweep, Linux/WSL | 0 errors through 1,000 concurrent; ~8.6k RPS at 1,000 |
+| 20 s soak, Linux/WSL | 133k requests, 0 errors, heap +0.26 MB, goroutines stable |
+| BatonBench local, OpenAI Chat | protocol 7/7, agent 3/3, recovery 6/6, reliability 6/6, security 4/4 per Baton condition |
+| Recovery controls | Baton recovery 2/2 recovered; recovery disabled 0/2; negative control unchanged |
+| BatonBench p50 overhead (Python mock) | +0.37–0.40 ms; local RPS informational (0.73 ratio, Python GIL / extra hop) |
+
+The Python-mock RPS ratio is a harness limitation, not an inference result. Raw local
+evidence is in `reports/phase4/`, `reports/phase5/`, and
+`reports/batonbench/local/REPORT.md`.
+
 ## What is not claimed
 
 - No broad GPU superiority claim: on a clean native vLLM 7B workload, Baton native
@@ -131,6 +152,7 @@ internal/*                    protocol, parser, schema, reliability, backend, ga
                               storage, security, telemetry, controlplane
 profiles/                     pinned model, backend, agent, policy manifests
 tests/fixtures                parser corpus + template equivalence cases
+benchmarks/batonbench/        independent comparative qualification kit
 benchmarks/                   differential, agent, live scripts
 reports/                      raw results and engineering reports
 docs/                         architecture, specs, threat model, ADRs

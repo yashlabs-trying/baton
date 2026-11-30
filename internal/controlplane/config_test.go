@@ -106,3 +106,59 @@ func TestTokenEnv(t *testing.T) {
 		t.Fatalf("%+v", toks)
 	}
 }
+
+func TestConfigValidationHardening(t *testing.T) {
+	base := `server:
+  addr: ":1"
+  max_body_bytes: 1000
+model:
+  id: m
+backend:
+  base_url: "http://127.0.0.1:1"
+`
+	cases := []struct {
+		name  string
+		extra string
+	}{
+		{"unpaired tls", "server: {addr: \":1\", max_body_bytes: 1000, tls_cert_file: a.pem}\nmodel: {id: m}\nbackend: {base_url: \"http://127.0.0.1:1\"}\n"},
+		{"bad log level", base + "telemetry: {log_level: loud}\n"},
+		{"bad otlp", base + "telemetry: {otlp_endpoint: \"ftp://x\"}\n"},
+		{"bad backend type", base + "backend: {type: grpc, base_url: \"http://127.0.0.1:1\", timeout: 5s}\n"},
+		{"native without cap", base + "model: {id: m, execution: native}\nbackend: {base_url: \"http://127.0.0.1:1\", timeout: 5s, capabilities: {native_tool_parsing: false}}\n"},
+		{"raw without cap", base + "model: {id: m, execution: raw}\nbackend: {base_url: \"http://127.0.0.1:1\", timeout: 5s, capabilities: {raw_completion: false}}\n"},
+		{"tenant over global", base + "security: {max_concurrent: 2, max_concurrent_per_tenant: 3}\n"},
+		{"bad retries", base + "backend: {base_url: \"http://127.0.0.1:1\", timeout: 5s, max_retries: 9}\n"},
+		{"duplicate tokens", base + "auth: {required: true, tokens: [{token: same}, {token: same}]}\n"},
+		{"budgets no limits", base + "reliability: {budgets: {enabled: true}}\n"},
+		{"budgets negative", base + "reliability: {budgets: {enabled: true, max_turns: -1}}\n"},
+	}
+	for _, c := range cases {
+		if _, err := Load(writeTemp(t, c.extra)); err == nil {
+			t.Errorf("%s: accepted invalid config", c.name)
+		}
+	}
+}
+
+func TestConfigBudgetsValid(t *testing.T) {
+	cfg := minimalConfig("reliability:\n  budgets:\n    enabled: true\n    max_turns: 10\n    max_total_tokens: 10000\n    max_duration: 1h\n    max_tracked_sessions: 128\n    idle_ttl: 30m\n")
+	loaded, err := Load(writeTemp(t, cfg))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !loaded.Reliability.Budgets.Enabled || loaded.Reliability.Budgets.MaxTurns != 10 {
+		t.Fatalf("%+v", loaded.Reliability.Budgets)
+	}
+}
+
+func TestConfigRetryDefaults(t *testing.T) {
+	loaded, err := Load(writeTemp(t, minimalConfig("")))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if loaded.Backend.MaxResponseBytes != 32<<20 || loaded.Backend.MaxRetries != 0 || loaded.Backend.RetryBackoff <= 0 {
+		t.Fatalf("%+v", loaded.Backend)
+	}
+	if loaded.Server.MaxHeaderBytes <= 0 || loaded.Server.ReadTimeout <= 0 {
+		t.Fatalf("%+v", loaded.Server)
+	}
+}

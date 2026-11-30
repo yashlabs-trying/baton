@@ -42,11 +42,11 @@ func openAIAdapter(model string) *protocolAdapter {
 func (g *Gateway) adapterFor(p protocol.Protocol) (*protocolAdapter, error) {
 	switch p {
 	case protocol.ProtocolOpenAIChat, "":
-		return openAIAdapter(g.profile.ID), nil
+		return g.adapters.openai, nil
 	case protocol.ProtocolAnthropic:
-		return anthropicAdapter(g.profile.ID), nil
+		return g.adapters.anthropic, nil
 	case protocol.ProtocolOpenAIResponses:
-		return responsesAdapter(g.profile.ID), nil
+		return g.adapters.responses, nil
 	default:
 		return nil, fmt.Errorf("unsupported protocol %q", p)
 	}

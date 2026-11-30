@@ -159,3 +159,66 @@ python3 benchmarks/differential/causal_replay.py
 
 Paired task outcomes are derived from the Phase 1 condition JSONs; the committed
 `reports/phase15/task_pairs.json` and `TASK_LEVEL_ANALYSIS.md` are the source of record.
+
+## 11. Phase 4 performance and Phase 5 soak (local mock)
+
+```bash
+# Hot path with in-process mock (writes reports/phase4/HOTPATH.json)
+BATON_BENCH=1 go test ./internal/gateway -run TestHotPathPhase4 -count=1
+
+# Concurrency sweep (writes reports/phase4/CONCURRENCY_SWEEP.json)
+BATON_LOAD=1 BATON_LOAD_FULL=1 go test ./internal/gateway -run TestConcurrencySweep -count=1
+
+# Shortened soak (writes reports/phase5/SOAK.json)
+BATON_SOAK=1 BATON_SOAK_SECONDS=20 go test ./internal/gateway -run TestSoakStability -count=1
+```
+
+On Windows, if Application Control blocks the test executable, build it once and run it
+from the package directory:
+
+```powershell
+go test -c -o bin\gwtest.exe ./internal/gateway
+Push-Location internal\gateway
+$env:BATON_LOAD='1'; $env:BATON_LOAD_FULL='1'
+..\..\bin\gwtest.exe -test.run TestConcurrencySweep -test.timeout 900s
+Pop-Location
+```
+
+## 12. BatonBench local qualification
+
+```bash
+go build -o bin/baton ./cmd/gateway
+python -m benchmarks.batonbench.selftest
+python -m benchmarks.batonbench --profile local --conditions direct,baton,baton_recovery
+```
+
+Outputs land in `reports/batonbench/local/`. LiteLLM is only tested when a live proxy is
+provided:
+
+```bash
+python -m benchmarks.batonbench --profile local \
+  --conditions direct,litellm,baton,baton_recovery --litellm-url http://127.0.0.1:4000
+```
+
+## 13. Static release binaries
+
+```bash
+bash scripts/build_release.sh
+# Linux amd64/arm64 + stripped gatewayctl binaries in dist/
+```
+
+## 14. Qualification and championship
+
+Qualification requires a shared real backend and all competitors; it is not run by the
+local profile. Frozen gates and time budgets are in
+`benchmarks/batonbench/profiles.py`, and the runbook is
+`reports/QUALIFICATION_BENCHMARK_PLAN.md`.
+
+```bash
+# Only on a scheduled qualification host with a live backend:
+python -m benchmarks.batonbench --profile qualification --allow-qualification \
+  --conditions direct,litellm,baton,baton_recovery --litellm-url "$LITELLM_BASE_URL"
+
+# Championship is intentionally not executed here:
+python -m benchmarks.batonbench --profile championship --allow-championship
+```

@@ -31,7 +31,10 @@ type pendingCall struct {
 }
 
 type callBuffer struct {
-	m        map[int]*pendingCall
+	// slots is indexed by the backend's tool-call index, which is a small
+	// integer. A slice avoids the per-call map hash and allocation on the hot
+	// path; unused slots stay nil.
+	slots    []*pendingCall
 	order    []int
 	maxCalls int
 	maxBytes int
@@ -39,17 +42,30 @@ type callBuffer struct {
 }
 
 func newCallBuffer(maxCalls, maxBytes int) *callBuffer {
-	return &callBuffer{m: map[int]*pendingCall{}, maxCalls: maxCalls, maxBytes: maxBytes}
+	return &callBuffer{maxCalls: maxCalls, maxBytes: maxBytes}
+}
+
+func (b *callBuffer) slot(index int) (*pendingCall, error) {
+	if index < 0 || index >= b.maxCalls {
+		return nil, fmt.Errorf("tool call index %d exceeds limit %d", index, b.maxCalls)
+	}
+	for len(b.slots) <= index {
+		b.slots = append(b.slots, nil)
+	}
+	return b.slots[index], nil
 }
 
 func (b *callBuffer) start(index int, id, name string) error {
-	p := b.m[index]
+	p, err := b.slot(index)
+	if err != nil {
+		return err
+	}
 	if p == nil {
 		if len(b.order) >= b.maxCalls {
 			return fmt.Errorf("tool call count exceeds %d", b.maxCalls)
 		}
 		p = &pendingCall{index: index}
-		b.m[index] = p
+		b.slots[index] = p
 		b.order = append(b.order, index)
 	}
 	if id != "" {
@@ -63,12 +79,15 @@ func (b *callBuffer) start(index int, id, name string) error {
 }
 
 func (b *callBuffer) delta(index int, frag string) error {
-	p := b.m[index]
+	p, err := b.slot(index)
+	if err != nil {
+		return err
+	}
 	if p == nil {
 		if err := b.start(index, "", ""); err != nil {
 			return err
 		}
-		p = b.m[index]
+		p = b.slots[index]
 	}
 	if len(p.args)+len(frag) > b.maxBytes || b.bytes+len(frag) > b.maxBytes {
 		return fmt.Errorf("tool call arguments exceed %d bytes", b.maxBytes)
@@ -81,7 +100,7 @@ func (b *callBuffer) delta(index int, frag string) error {
 func (b *callBuffer) candidates() []reliability.Candidate {
 	out := make([]reliability.Candidate, 0, len(b.order))
 	for i, idx := range b.order {
-		p := b.m[idx]
+		p := b.slots[idx]
 		out = append(out, reliability.Candidate{
 			Index: i, ID: p.id, Name: p.name, Arguments: p.args, Source: "native",
 		})
@@ -435,6 +454,7 @@ func (g *Gateway) handleStreaming(w http.ResponseWriter, cc *chatContext, sessio
 			err = g.runRaw(cc.ctx, cc, ir, s)
 		}
 		backendEnd := time.Now()
+		g.metrics.Observe("baton_upstream_ms", float64(backendEnd.Sub(backendStart).Microseconds())/1000.0, telemetry.Labels{"path": path})
 		cc.span.SetAttr("execution_path", path)
 		cc.span.SetAttr("attempt", attempt)
 		if s.writer != nil {
@@ -452,7 +472,7 @@ func (g *Gateway) handleStreaming(w http.ResponseWriter, cc *chatContext, sessio
 				g.finishTurn(cc, sessionID, inferred, tx, asm, lastOutcome, path, err)
 				return
 			}
-			if attempt < maxAttempts-1 && tx.MayRegenerate() && cc.ctx.Err() == nil {
+			if attempt < maxAttempts-1 && tx.MayRegenerate() && cc.ctx.Err() == nil && retryableTransport(err) {
 				g.metrics.Inc("baton_recovery_total", telemetry.Labels{"level": "R3_transport", "outcome": "retry"})
 				continue
 			}
@@ -534,6 +554,17 @@ func (g *Gateway) handleStreaming(w http.ResponseWriter, cc *chatContext, sessio
 		asmCopy = lastSink.asm
 	}
 	g.finishTurn(cc, sessionID, inferred, tx, asmCopy, lastOutcome, path, lastErr)
+}
+
+// retryableTransport reports whether a backend failure before any client
+// delivery may be retried. Protocol corruption (bad chunk/JSON) is not retried;
+// it is deterministic for the same request and retrying only wastes a turn.
+func retryableTransport(err error) bool {
+	var be *backend.Error
+	if errors.As(err, &be) {
+		return be.Retryable
+	}
+	return errors.Is(err, context.DeadlineExceeded)
 }
 
 func regenLevel(attempt int, path string) string {
@@ -681,6 +712,12 @@ func (g *Gateway) recordOverhead(cc *chatContext, backendStart, backendEnd time.
 }
 
 func mapBackendError(err error) *protocol.StreamError {
+	if errors.Is(err, context.DeadlineExceeded) {
+		return &protocol.StreamError{Code: "timeout", Message: "request deadline exceeded", Retryable: true}
+	}
+	if errors.Is(err, context.Canceled) {
+		return &protocol.StreamError{Code: "canceled", Message: "request canceled"}
+	}
 	var be *backend.Error
 	if errors.As(err, &be) {
 		code := be.Code
@@ -735,6 +772,13 @@ func (g *Gateway) finishTurn(cc *chatContext, sessionID string, inferred bool, t
 		finish = "error"
 	}
 	g.metrics.Add("baton_tool_calls_validated_total", float64(len(outcome.Calls)), nil)
+	if runErr != nil {
+		code := mapBackendError(runErr).Code
+		g.metrics.Inc("baton_failures_total", telemetry.Labels{"class": string(reliability.ClassifyCode(code))})
+	} else if !outcome.AllValid {
+		g.metrics.Inc("baton_failures_total", telemetry.Labels{"class": string(reliability.ClassifyCode(outcome.Code))})
+	}
+	maxRepeated := 0
 	if sessionID != "" && g.store != nil {
 		ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
 		defer cancel()
@@ -752,7 +796,18 @@ func (g *Gateway) finishTurn(cc *chatContext, sessionID string, inferred bool, t
 		for _, sig := range signals {
 			g.metrics.Inc("baton_session_signals_total", telemetry.Labels{"kind": sig.Kind})
 			g.log.Info("session signal", "session", sessionID, "kind", sig.Kind, "count", sig.Count)
+			if sig.Kind == "repeated_tool_call" && sig.Count > maxRepeated {
+				maxRepeated = sig.Count
+			}
 		}
+	}
+	if g.budgets != nil && sessionID != "" {
+		tokens := 0
+		if asm != nil {
+			tokens = asm.usage.PromptTokens + asm.usage.CompletionTokens
+		}
+		g.budgets.Record(sessionID, tokens, maxRepeated)
+		g.metrics.SetGauge("baton_tracked_sessions", float64(g.budgets.Tracked()), nil)
 	}
 	cc.span.SetAttr("transaction_state", string(snap.State))
 	cc.span.SetAttr("tool_calls", calls)

@@ -100,6 +100,10 @@ func NewOpenAISSEWriter(w http.ResponseWriter, id, model string, includeUsage bo
 func (s *OpenAISSEWriter) WriteHeader() {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	s.writeHeaderLocked()
+}
+
+func (s *OpenAISSEWriter) writeHeaderLocked() {
 	if s.started {
 		return
 	}
@@ -150,7 +154,7 @@ func (s *OpenAISSEWriter) Emit(ctx context.Context, ev StreamEvent) error {
 		return errors.New("SSE writer already finished")
 	}
 	if !s.started {
-		s.WriteHeader()
+		s.writeHeaderLocked()
 		role := "assistant"
 		if err := s.writeChunk(OpenAIChatChunk{
 			ID: s.id, Object: "chat.completion.chunk", Created: s.created, Model: s.model,

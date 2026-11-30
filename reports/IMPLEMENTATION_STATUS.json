@@ -1,0 +1,110 @@
+{
+  "repository": {
+    "name": "baton",
+    "module": "github.com/yashlabs-opensource/baton",
+    "absolute_path": "C:\\Users\\yashs\\baton-phase2-6",
+    "worktree_of": "C:\\Users\\yashs\\baton",
+    "branch": "feature/phase2-6-completion",
+    "remote_status": "GitHub remote not reachable from this host; local snapshot has no prior VCS metadata",
+    "baseline_commit_message": "baseline: preserve Phase 1.5 + Phase 2/3 snapshot",
+    "gpu_experiment_touched": false
+  },
+  "generated_at": "2026-11-30",
+  "environment": {
+    "os": "Windows 11 + WSL2 Ubuntu",
+    "go": "1.27.0",
+    "python": ["3.13.15 (Windows)", "3.14.4 (WSL)"],
+    "gpu": "none used"
+  },
+  "dependencies": {
+    "direct": ["gopkg.in/yaml.v3 v3.0.1", "modernc.org/sqlite v1.34.4"],
+    "added": []
+  },
+  "phases": {
+    "phase1": {
+      "status": "preserved",
+      "evidence": "reports/phase1/",
+      "notes": "Live vLLM/llama.cpp evidence retained unmodified."
+    },
+    "phase1_5": {
+      "status": "preserved",
+      "evidence": "reports/phase15/",
+      "notes": "Causal attribution and optimizations retained."
+    },
+    "phase2": {
+      "status": "implemented_local",
+      "locally_verified": ["OpenAI Chat stream/non-stream", "Anthropic Messages stream/non-stream", "OpenAI Responses stateless", "tools/parallel/fragmented", "usage", "cancellation", "error mapping"],
+      "live_verified": ["OpenAI Chat (vLLM/OpenCode historical)"],
+      "blocked": ["SGLang live", "Claude Code", "Codex", "second model family"],
+      "evidence": ["reports/PHASE_2_COMPATIBILITY.md", "reports/batonbench/local/"]
+    },
+    "phase3": {
+      "status": "implemented_local",
+      "locally_verified": ["bounded session budgets", "failure taxonomy", "terminal-stream detection", "bounded pre-header retries", "recovery positive/negative controls"],
+      "blocked": ["live GPU recovery cost", "long-horizon real agent sessions"],
+      "evidence": ["reports/PHASE_3_AGENT_INTELLIGENCE.md", "internal/reliability/budget.go", "reports/batonbench/local/"]
+    },
+    "phase4": {
+      "status": "implemented_local",
+      "gateway_overhead_mean_ms": 0.155,
+      "end_to_end_p50_ms_linux_mock": 0.343,
+      "allocations_per_request": {"bytes": 17643, "objects": 223},
+      "concurrency": {"levels": [1, 10, 50, 100, 250, 500, 1000], "errors": 0, "max_rps": 12143},
+      "verdict": "GO for gateway processing; CONDITIONAL for Python-mock end-to-end throughput",
+      "evidence": ["reports/PHASE_4_PERFORMANCE.md", "reports/phase4/"]
+    },
+    "phase5": {
+      "status": "implemented_local",
+      "soak": {"seconds": 20, "linux_requests": 133083, "errors": 0, "heap_delta_mb": 0.263},
+      "chaos_tests": "pass",
+      "blocked": ["12-15h soak", "live TLS/network faults"],
+      "evidence": ["reports/PHASE_5_RELIABILITY.md", "reports/phase5/"]
+    },
+    "phase6": {
+      "status": "implemented_local",
+      "config_validation": "hardened",
+      "security": ["TLS 1.2 minimum", "redaction test", "auth/oversize/malformed tests"],
+      "binaries": {
+        "linux_amd64_bytes": 12419232,
+        "linux_arm64_bytes": 11600032,
+        "windows_amd64_bytes": 12683776
+      },
+      "blocked": ["Docker build/run", "live TLS", "HA/RBAC/distributed limits"],
+      "evidence": ["reports/PHASE_6_PRODUCTION_READINESS.md", "docs/OPERATIONS.md"]
+    },
+    "batonbench": {
+      "status": "local_ready",
+      "local_verdict": {
+        "correctness": "GO",
+        "recovery": "GO",
+        "performance": "GO",
+        "performance_note": "local overhead gate only; RPS gate applies with a real backend",
+        "reliability": "GO",
+        "security": "GO",
+        "compatibility": "CONDITIONAL GO",
+        "resource_efficiency": "NOT TESTED",
+        "overall": "CONDITIONAL GO"
+      },
+      "conditions": ["direct", "baton", "baton_recovery"],
+      "litellm": "NOT TESTED (no endpoint)",
+      "qualification_ready": false,
+      "qualification_blockers": ["real shared backend", "LiteLLM endpoint", "frozen qualification task partition"],
+      "evidence": ["reports/batonbench/local/", "reports/QUALIFICATION_BENCHMARK_PLAN.md"]
+    }
+  },
+  "tests": {
+    "go_build": "pass",
+    "go_vet": "pass",
+    "go_test": "pass (WSL authoritative)",
+    "go_race": "pass (gateway, parser, reliability, schema, backend, controlplane, telemetry)",
+    "batonbench_selftest": "pass",
+    "windows_note": "Application Control intermittently blocks newly built test binaries; retried successfully"
+  },
+  "remaining_gpu_dependent_validation": [
+    "vLLM/SGLang live compatibility and model families",
+    "GPU overhead and TTFT re-measurement",
+    "Recovery success and GPU-seconds per success",
+    "Claude Code and Codex real-client captures",
+    "Sealed task qualification and 12-15h championship"
+  ]
+}

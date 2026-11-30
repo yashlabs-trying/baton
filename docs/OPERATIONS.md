@@ -1,0 +1,115 @@
+# Operations guide
+
+Single-process gateway in front of one OpenAI-compatible inference backend. No
+Kubernetes, Redis, or external queue is required.
+
+## 1. Five-minute install
+
+```bash
+# Build (Go 1.24+; CGO not required)
+CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o baton ./cmd/gateway
+
+export BATON_TOKEN=replace-with-a-long-random-token
+export VLLM_API_KEY=local
+./baton -config configs/baton.yaml
+```
+
+Point an OpenAI-compatible client at `http://127.0.0.1:8080/v1` with
+`Authorization: Bearer $BATON_TOKEN`.
+
+Health and readiness:
+
+```bash
+curl -s http://127.0.0.1:8080/healthz   # liveness, always 200 while the process runs
+curl -s http://127.0.0.1:8080/readyz    # backend health; 503 while draining/unhealthy
+curl -s http://127.0.0.1:8080/metrics   # Prometheus text
+```
+
+## 2. Configuration
+
+Validated at startup; unknown fields and unsafe combinations are rejected.
+
+| Section | Key | Meaning |
+|---|---|---|
+| `server` | `read_header_timeout` | slowloris guard (required positive) |
+| | `read_timeout` | request-read deadline |
+| | `write_timeout` | whole-response deadline; keep `0` for long streams |
+| | `request_timeout` | end-to-end client deadline; `0` disables |
+| | `max_header_bytes` | header size cap |
+| | `tls_cert_file` / `tls_key_file` | both or neither; TLS 1.2 minimum |
+| `backend` | `timeout` | upstream response-header wait |
+| | `max_response_bytes` | non-streaming body cap |
+| | `max_retries` | 0–5, only before response headers; never after delivery |
+| | `retry_backoff` | base backoff; `Retry-After` honored and capped |
+| | `capabilities.*` | declared, not guessed |
+| `reliability` | `mode` | `strict` (text streams) or `strict_full` (whole turn buffered) |
+| | `regeneration` | bounded model retry; `max_attempts` 0–3 |
+| | `budgets` | opt-in session limits (turns/duration/tokens/repeats) |
+| `security` | auth, rate limit, concurrency, tool allowlist, host allowlist |
+| `sessions` | SQLite metadata, inferred-session opt-in |
+| `telemetry` | log level, Prometheus, OTLP/HTTP JSON endpoint |
+
+Execution/capability consistency is enforced: `execution=native` requires
+`native_tool_parsing`; `execution=raw` requires `raw_completion`.
+
+## 3. Retry and delivery rules
+
+- A retry is allowed only before any byte reaches the client.
+- Pre-header transport failures (connection refused/reset, 429, 5xx) may be
+  retried up to `backend.max_retries`; protocol corruption (bad JSON/SSE) is not.
+- After text or tool-call bytes are delivered, a failure marks the turn
+  `uncertain_delivery`; no retry or regeneration follows.
+- Side-effectful tool execution is outside Baton; exactly-once is not claimed.
+
+## 4. Metrics that matter
+
+- `baton_inflight_requests`, `baton_requests_total`, `baton_errors_total`
+- `baton_gateway_prebackend_ms`, `baton_gateway_postbackend_ms`, `baton_upstream_ms`
+- `baton_ttft_ms`, `baton_request_duration_ms`
+- `baton_tool_calls_total`, `baton_schema_violations_total`, `baton_repairs_total`
+- `baton_recovery_total`, `baton_failures_total{class}`
+- `baton_budget_rejections_total`, `baton_tracked_sessions`
+
+TTFT and request duration include backend latency; pre/post-backend histograms
+isolate gateway work.
+
+## 5. Security assumptions
+
+- Bearer tokens map to tenants; comparison is constant time.
+- Backend URL is operator configuration; optionally allowlist hosts.
+- Prompt text and tool arguments are not persisted or logged by default.
+- Errors are redacted; do not enable prompt persistence (rejected).
+- Baton is not a sandbox and does not guarantee exactly-once tool execution.
+- TLS terminates at Baton or a trusted local proxy; no mTLS is added.
+
+## 6. Deployment
+
+- Static Linux binaries: `scripts/build_release.sh` (amd64/arm64).
+- Minimal container: `Dockerfile` (distroless nonroot). Docker was not run on
+  this Windows host; the image is syntax-reviewed only.
+- `/readyz` returns 503 while draining; SIGTERM triggers `SetDraining` then
+  bounded `http.Server.Shutdown`.
+- SQLite is local state; keep it on a private volume.
+
+## 7. Troubleshooting
+
+| Symptom | Check |
+|---|---|
+| 401 | `Authorization: Bearer $BATON_TOKEN`; token env resolved |
+| 413 | `server.max_body_bytes` vs request size |
+| 429/503 | rate limit or concurrency gate; see `baton_overloaded_total` |
+| 502 `backend_unreachable` | backend URL, allowlist, health endpoint |
+| 502 `backend_stream_incomplete` | upstream omitted finish reason and `[DONE]` |
+| 502 `invalid_tool_call` | model output failed schema; inspect evidence, not prompts |
+| `readyz` 503 | backend unhealthy or process draining |
+| Slow streams | `write_timeout` may cut them; keep it 0 unless required |
+
+## 8. BatonBench
+
+```bash
+go build -o bin/baton ./cmd/gateway
+python -m benchmarks.batonbench --profile local --conditions direct,baton,baton_recovery
+```
+
+See `benchmarks/batonbench/README.md` for profiles, LiteLLM wiring, gates, and
+evidence files.

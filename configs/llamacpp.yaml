@@ -2,6 +2,10 @@ server:
   addr: ":8080"
   max_body_bytes: 8388608
   read_header_timeout: 10s
+  read_timeout: 30s
+  write_timeout: 0s
+  request_timeout: 0s
+  max_header_bytes: 32768
   idle_timeout: 120s
   shutdown_timeout: 15s
   profiles_dir: "profiles/models"
@@ -25,6 +29,9 @@ backend:
   api_key_env: ""
   model: qwen2.5-0.5b-instruct
   timeout: 900s
+  max_response_bytes: 33554432
+  max_retries: 0
+  retry_backoff: 200ms
   capabilities:
     native_tool_parsing: false
     structured_output: false
@@ -41,6 +48,8 @@ reliability:
   regeneration:
     enabled: false
     max_attempts: 0
+  budgets:
+    enabled: false
   repair:
     escape_control_chars: true
     remove_trailing_comma: true
@@ -69,3 +78,4 @@ telemetry:
   metrics: true
   otlp_endpoint: ""
   service_name: "baton-cpu"
+

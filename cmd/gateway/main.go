@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"crypto/rand"
+	"crypto/tls"
 	"errors"
 	"flag"
 	"fmt"
@@ -11,7 +12,6 @@ import (
 	"os"
 	"os/signal"
 	"syscall"
-	"time"
 
 	"github.com/yashlabs-opensource/baton/internal/backend"
 	"github.com/yashlabs-opensource/baton/internal/controlplane"
@@ -76,7 +76,8 @@ func run() error {
 	bk, err := backend.NewOpenAIBackend(backend.OpenAIOptions{
 		Name: cfg.Backend.Name, BaseURL: cfg.Backend.BaseURL, APIKey: cfg.Backend.APIKey,
 		Timeout: cfg.Backend.Timeout, Caps: cfg.BackendCaps(), Model: cfg.Backend.Model,
-		ModelOverride: profile.BackendModel,
+		ModelOverride: profile.BackendModel, MaxResponseBytes: cfg.Backend.MaxResponseBytes,
+		Retries: cfg.Backend.MaxRetries, RetryBackoff: cfg.Backend.RetryBackoff,
 	})
 	if err != nil {
 		return err
@@ -101,6 +102,11 @@ func run() error {
 	metrics.Describe("baton_schema_violations_total", "JSON Schema violations by code.")
 	metrics.Describe("baton_repairs_total", "Deterministic repairs by level and kind.")
 	metrics.Describe("baton_recovery_total", "Recovery ladder outcomes.")
+	metrics.Describe("baton_upstream_ms", "Upstream backend call duration.")
+	metrics.Describe("baton_inflight_requests", "Requests currently admitted and executing.")
+	metrics.Describe("baton_failures_total", "Failures by observable class.")
+	metrics.Describe("baton_budget_rejections_total", "Session budget rejections by limit.")
+	metrics.Describe("baton_tracked_sessions", "Agent sessions currently tracked by budgets.")
 	tracer := telemetry.NewTracer(cfg.Telemetry.ServiceName, cfg.Telemetry.OTLPEndpoint)
 
 	var hashKey [32]byte
@@ -125,8 +131,11 @@ func run() error {
 		Addr:              cfg.Server.Addr,
 		Handler:           gw.Routes(),
 		ReadHeaderTimeout: cfg.Server.ReadHeaderTimeout,
+		ReadTimeout:       cfg.Server.ReadTimeout,
+		WriteTimeout:      cfg.Server.WriteTimeout,
 		IdleTimeout:       cfg.Server.IdleTimeout,
-		MaxHeaderBytes:    32 << 10,
+		MaxHeaderBytes:    cfg.Server.MaxHeaderBytes,
+		TLSConfig:         &tls.Config{MinVersion: tls.VersionTLS12},
 	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
@@ -151,6 +160,7 @@ func run() error {
 	case <-ctx.Done():
 	}
 	log.Info("shutting down")
+	gw.SetDraining(true)
 	shutdownCtx, cancel := context.WithTimeout(context.Background(), cfg.Server.ShutdownTimeout)
 	defer cancel()
 	_ = srv.Shutdown(shutdownCtx)
@@ -172,5 +182,3 @@ func newLogger(level string) *slog.Logger {
 	}
 	return slog.New(slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{Level: lvl}))
 }
-
-var _ = time.Second

@@ -31,3 +31,7 @@ Thumbs.db
 .env
 *.pem
 *.key
+
+# Python bytecode (BatonBench)
+__pycache__/
+*.pyc

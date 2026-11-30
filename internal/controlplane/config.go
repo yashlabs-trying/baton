@@ -4,6 +4,7 @@ package controlplane
 
 import (
 	"fmt"
+	"net/url"
 	"os"
 	"strings"
 	"time"
@@ -29,11 +30,20 @@ type ServerConfig struct {
 	Addr              string        `yaml:"addr"`
 	MaxBodyBytes      int64         `yaml:"max_body_bytes"`
 	ReadHeaderTimeout time.Duration `yaml:"read_header_timeout"`
-	IdleTimeout       time.Duration `yaml:"idle_timeout"`
-	ShutdownTimeout   time.Duration `yaml:"shutdown_timeout"`
-	ProfilesDir       string        `yaml:"profiles_dir"`
-	TLSCertFile       string        `yaml:"tls_cert_file"`
-	TLSKeyFile        string        `yaml:"tls_key_file"`
+	ReadTimeout       time.Duration `yaml:"read_timeout"`
+	// WriteTimeout bounds the whole response including streamed bodies. It is
+	// disabled by default because agent turns can legitimately stream for
+	// minutes; set it only for non-streaming deployments.
+	WriteTimeout    time.Duration `yaml:"write_timeout"`
+	IdleTimeout     time.Duration `yaml:"idle_timeout"`
+	ShutdownTimeout time.Duration `yaml:"shutdown_timeout"`
+	// RequestTimeout bounds one client request end to end. Zero disables it;
+	// backend.timeout still bounds the upstream header wait.
+	RequestTimeout time.Duration `yaml:"request_timeout"`
+	MaxHeaderBytes int           `yaml:"max_header_bytes"`
+	ProfilesDir    string        `yaml:"profiles_dir"`
+	TLSCertFile    string        `yaml:"tls_cert_file"`
+	TLSKeyFile     string        `yaml:"tls_key_file"`
 }
 
 type AuthConfig struct {
@@ -56,13 +66,18 @@ type ModelConfig struct {
 }
 
 type BackendConfig struct {
-	Name         string                    `yaml:"name"`
-	Type         string                    `yaml:"type"`
-	BaseURL      string                    `yaml:"base_url"`
-	APIKey       string                    `yaml:"api_key"`
-	APIKeyEnv    string                    `yaml:"api_key_env"`
-	Model        string                    `yaml:"model"`
-	Timeout      time.Duration             `yaml:"timeout"`
+	Name             string        `yaml:"name"`
+	Type             string        `yaml:"type"`
+	BaseURL          string        `yaml:"base_url"`
+	APIKey           string        `yaml:"api_key"`
+	APIKeyEnv        string        `yaml:"api_key_env"`
+	Model            string        `yaml:"model"`
+	Timeout          time.Duration `yaml:"timeout"`
+	MaxResponseBytes int64         `yaml:"max_response_bytes"`
+	// MaxRetries applies only to failures before upstream response headers are
+	// received. It never retries after any byte has been streamed to the client.
+	MaxRetries   int                       `yaml:"max_retries"`
+	RetryBackoff time.Duration             `yaml:"retry_backoff"`
 	Capabilities BackendCapabilitiesConfig `yaml:"capabilities"`
 }
 
@@ -82,6 +97,20 @@ type ReliabilityConfig struct {
 	MaxTools       int                `yaml:"max_tools"`
 	Regeneration   RegenerationConfig `yaml:"regeneration"`
 	Repair         RepairConfig       `yaml:"repair"`
+	Budgets        BudgetsConfig      `yaml:"budgets"`
+}
+
+// BudgetsConfig bounds agent-session resource use. It is disabled by default
+// so the transparent gateway path stays unchanged. Limits are explicit and are
+// enforced before a turn starts, never by rewriting a model response.
+type BudgetsConfig struct {
+	Enabled            bool          `yaml:"enabled"`
+	MaxTurns           int           `yaml:"max_turns"`
+	MaxDuration        time.Duration `yaml:"max_duration"`
+	MaxTotalTokens     int           `yaml:"max_total_tokens"`
+	MaxRepeatedCalls   int           `yaml:"max_repeated_calls"`
+	MaxTrackedSessions int           `yaml:"max_tracked_sessions"`
+	IdleTTL            time.Duration `yaml:"idle_ttl"`
 }
 
 type RegenerationConfig struct {
@@ -125,12 +154,15 @@ func Default() *Config {
 	return &Config{
 		Server: ServerConfig{
 			Addr: ":8080", MaxBodyBytes: 8 << 20,
-			ReadHeaderTimeout: 10 * time.Second, IdleTimeout: 120 * time.Second,
-			ShutdownTimeout: 15 * time.Second, ProfilesDir: "profiles/models",
+			ReadHeaderTimeout: 10 * time.Second, ReadTimeout: 30 * time.Second,
+			IdleTimeout: 120 * time.Second, ShutdownTimeout: 15 * time.Second,
+			MaxHeaderBytes: 32 << 10,
+			ProfilesDir:    "profiles/models",
 		},
 		Model: ModelConfig{Execution: "auto"},
 		Backend: BackendConfig{
 			Name: "vllm", Type: "openai", Timeout: 10 * time.Minute,
+			MaxResponseBytes: 32 << 20, RetryBackoff: 200 * time.Millisecond,
 			Capabilities: BackendCapabilitiesConfig{
 				NativeToolParsing: true, StructuredOutput: true, RawCompletion: true,
 				Usage: true, Cancellation: true,
@@ -141,6 +173,7 @@ func Default() *Config {
 			MaxJSONDepth: 64, MaxTools: 128,
 			Regeneration: RegenerationConfig{Enabled: true, MaxAttempts: 1},
 			Repair:       RepairConfig{EscapeControlChars: true, RemoveTrailingComma: true, CloseContainers: true, MaxClosers: 8},
+			Budgets:      BudgetsConfig{MaxTrackedSessions: 4096, IdleTTL: time.Hour},
 		},
 		Security:  SecurityConfig{MaxConcurrent: 64, MaxConcurrentPerTenant: 16, RateLimitRPS: 50, RateLimitBurst: 100, MaxToolSchemaBytes: 512 << 10},
 		Sessions:  SessionConfig{Enabled: true, SQLitePath: "baton.db", InferSessions: false},
@@ -208,6 +241,27 @@ func (c *Config) Validate() error {
 	if c.Server.MaxBodyBytes <= 0 {
 		return fmt.Errorf("server.max_body_bytes must be positive")
 	}
+	if c.Server.MaxHeaderBytes <= 0 {
+		return fmt.Errorf("server.max_header_bytes must be positive")
+	}
+	if c.Server.ReadHeaderTimeout <= 0 {
+		return fmt.Errorf("server.read_header_timeout must be positive")
+	}
+	if c.Server.ReadTimeout < 0 || c.Server.WriteTimeout < 0 || c.Server.RequestTimeout < 0 || c.Server.IdleTimeout < 0 || c.Server.ShutdownTimeout < 0 {
+		return fmt.Errorf("server timeouts must not be negative")
+	}
+	if (c.Server.TLSCertFile == "") != (c.Server.TLSKeyFile == "") {
+		return fmt.Errorf("server.tls_cert_file and server.tls_key_file must be set together")
+	}
+	if err := validateLogLevel(c.Telemetry.LogLevel); err != nil {
+		return err
+	}
+	if c.Telemetry.OTLPEndpoint != "" {
+		u, err := url.Parse(c.Telemetry.OTLPEndpoint)
+		if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
+			return fmt.Errorf("telemetry.otlp_endpoint must be an absolute http(s) URL")
+		}
+	}
 	if c.Model.ID == "" {
 		return fmt.Errorf("model.id is required")
 	}
@@ -219,25 +273,122 @@ func (c *Config) Validate() error {
 	if c.Backend.BaseURL == "" {
 		return fmt.Errorf("backend.base_url is required")
 	}
+	switch c.Backend.Type {
+	case "openai", "":
+	default:
+		return fmt.Errorf("backend.type %q is not supported; only openai-compatible servers are implemented", c.Backend.Type)
+	}
+	if c.Backend.Timeout <= 0 {
+		return fmt.Errorf("backend.timeout must be positive")
+	}
+	if c.Backend.MaxResponseBytes <= 0 {
+		return fmt.Errorf("backend.max_response_bytes must be positive")
+	}
+	if c.Backend.MaxRetries < 0 || c.Backend.MaxRetries > 5 {
+		return fmt.Errorf("backend.max_retries must be between 0 and 5")
+	}
+	if c.Backend.RetryBackoff < 0 {
+		return fmt.Errorf("backend.retry_backoff must not be negative")
+	}
+	if c.Model.Execution == "native" && !c.Backend.Capabilities.NativeToolParsing {
+		return fmt.Errorf("model.execution=native requires backend.capabilities.native_tool_parsing")
+	}
+	if c.Model.Execution == "raw" && !c.Backend.Capabilities.RawCompletion {
+		return fmt.Errorf("model.execution=raw requires backend.capabilities.raw_completion")
+	}
 	if err := security.ValidateBackendURL(c.Backend.BaseURL, c.Security.AllowedBackendHosts); err != nil {
 		return err
+	}
+	for i, h := range c.Security.AllowedBackendHosts {
+		if strings.TrimSpace(h) == "" {
+			return fmt.Errorf("security.allowed_backend_hosts[%d] is empty", i)
+		}
 	}
 	switch c.Reliability.Mode {
 	case "strict", "strict_full":
 	default:
-		return fmt.Errorf("reliability.mode must be strict, strict_full, or fast")
+		return fmt.Errorf("reliability.mode must be strict or strict_full")
 	}
 	if c.Reliability.MaxBufferBytes <= 0 || c.Reliability.MaxToolCalls <= 0 || c.Reliability.MaxJSONDepth <= 0 {
 		return fmt.Errorf("reliability limits must be positive")
 	}
+	if c.Reliability.MaxToolCalls > 1024 || c.Reliability.MaxTools > 1024 {
+		return fmt.Errorf("reliability tool limits must not exceed 1024")
+	}
+	if c.Reliability.Regeneration.MaxAttempts < 0 {
+		return fmt.Errorf("reliability.regeneration.max_attempts must not be negative")
+	}
+	if c.Reliability.Regeneration.MaxAttempts > 3 {
+		return fmt.Errorf("reliability.regeneration.max_attempts must not exceed 3")
+	}
+	if c.Reliability.Repair.MaxClosers < 0 {
+		return fmt.Errorf("reliability.repair.max_closers must not be negative")
+	}
+	if err := c.Reliability.Budgets.validate(); err != nil {
+		return err
+	}
 	if c.Auth.Required && len(c.Auth.Tokens) == 0 {
 		return fmt.Errorf("auth.required is true but no tokens are configured")
+	}
+	seen := map[string]bool{}
+	for i, t := range c.Auth.Tokens {
+		if t.Token == "" && t.TokenEnv == "" {
+			return fmt.Errorf("auth.tokens[%d] needs token or token_env", i)
+		}
+		if t.Token != "" {
+			if seen[t.Token] {
+				return fmt.Errorf("auth.tokens[%d] duplicates another token", i)
+			}
+			seen[t.Token] = true
+		}
+		if t.Tenant != "" && len(t.Tenant) > 128 {
+			return fmt.Errorf("auth.tokens[%d].tenant is too long", i)
+		}
 	}
 	if c.Sessions.Enabled && c.Sessions.SQLitePath == "" {
 		return fmt.Errorf("sessions.sqlite_path is required when sessions are enabled")
 	}
 	if c.Security.AllowPromptPersistence {
-		return fmt.Errorf("prompt persistence is not implemented in Phase 1; refusing unsafe configuration")
+		return fmt.Errorf("prompt persistence is not implemented; refusing unsafe configuration")
+	}
+	if c.Security.MaxConcurrent <= 0 || c.Security.MaxConcurrentPerTenant <= 0 {
+		return fmt.Errorf("security concurrency limits must be positive")
+	}
+	if c.Security.MaxConcurrentPerTenant > c.Security.MaxConcurrent {
+		return fmt.Errorf("security.max_concurrent_per_tenant must not exceed security.max_concurrent")
+	}
+	if c.Security.RateLimitRPS < 0 || c.Security.RateLimitBurst < 0 {
+		return fmt.Errorf("security rate limits must not be negative")
+	}
+	if c.Security.MaxToolSchemaBytes <= 0 {
+		return fmt.Errorf("security.max_tool_schema_bytes must be positive")
+	}
+	return nil
+}
+
+func validateLogLevel(level string) error {
+	switch strings.ToLower(level) {
+	case "", "debug", "info", "warn", "error":
+		return nil
+	}
+	return fmt.Errorf("telemetry.log_level must be debug, info, warn, or error")
+}
+
+func (b BudgetsConfig) validate() error {
+	if !b.Enabled {
+		return nil
+	}
+	if b.MaxTurns < 0 || b.MaxTotalTokens < 0 || b.MaxRepeatedCalls < 0 || b.MaxDuration < 0 {
+		return fmt.Errorf("reliability.budgets limits must not be negative")
+	}
+	if b.MaxTurns == 0 && b.MaxTotalTokens == 0 && b.MaxRepeatedCalls == 0 && b.MaxDuration == 0 {
+		return fmt.Errorf("reliability.budgets is enabled but no limit is set")
+	}
+	if b.MaxTrackedSessions <= 0 {
+		return fmt.Errorf("reliability.budgets.max_tracked_sessions must be positive")
+	}
+	if b.IdleTTL <= 0 {
+		return fmt.Errorf("reliability.budgets.idle_ttl must be positive")
 	}
 	return nil
 }

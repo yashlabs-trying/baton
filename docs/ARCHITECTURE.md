@@ -1,8 +1,9 @@
-# Baton Architecture (Phase 1)
+# Baton Architecture (Phase 2–6)
 
-Status: Phase 1 implementation. Single-process modular monolith in Go.
-Scope: OpenAI Chat Completions, one pinned Qwen2.5 profile, native vLLM and
-gateway-owned raw generation, strict transactional tool-call delivery.
+Status: Phase 2–6 implemented and locally validated. Single-process modular monolith in Go.
+Scope: OpenAI Chat Completions, OpenAI Responses (stateless subset), Anthropic Messages,
+SGLang/OpenAI-compatible backends, pinned Qwen2.5 profiles plus native-only Llama,
+native vLLM and gateway-owned raw generation, strict transactional tool-call delivery.
 
 ## 1. Why this shape
 
@@ -29,7 +30,8 @@ internal/protocol        AgentIR, OpenAI chat, Anthropic Messages, Responses wir
 internal/model           profile registry, pinned template, Python-compatible JSON writer
 internal/parser          incremental JSON scanner, Hermes block parser, repair, strict decoder
 internal/schema          JSON Schema subset compiler and validator
-internal/reliability     schema validation, R0-R2, transaction lifecycle
+internal/reliability     schema validation, R0-R2, transaction lifecycle,
+                         bounded session budgets, failure taxonomy
 internal/backend         capability-aware interface, OpenAI-compatible HTTP/SSE client
 internal/gateway         HTTP surfaces (Chat/Anthropic/Responses), stream encoders,
                          assembly, recovery ladder, sessions
@@ -37,7 +39,8 @@ internal/session         (implemented in storage) session/turn/tool-call persist
 internal/storage         SQLite store, hashed prompts, observational signals
 internal/security        auth, rate limit, concurrency gate, allowlists, redaction
 internal/telemetry       Prometheus text, W3C trace context, OTLP/HTTP JSON spans
-internal/controlplane    YAML config load/validation
+internal/controlplane    YAML config load/startup validation
+benchmarks/batonbench    independent comparative qualification kit (stdlib Python)
 profiles/*               pinned model/backend/agent/policy manifests
 ```
 
@@ -180,11 +183,13 @@ are metric/log outputs only; Baton never suppresses a call because it looks repe
 Baton is not a sandbox for tool execution. It cannot make an external executor
 idempotent, and it does not claim exactly-once side effects.
 
-## 9. Explicit non-goals in Phase 1
+## 9. Explicit non-goals
 
-- Anthropic Messages and OpenAI Responses translation.
+- Stateful Responses objects, hosted tools, Anthropic thinking signatures, token counting.
 - Multi-replica scheduling, KV-cache-aware routing, admission queues.
 - Adaptive policy search or self-modifying configuration.
 - Token exact context accounting (no tokenizer integration on the raw path).
 - Multimodal rendering on the raw path.
 - Claiming semantic correctness of a schema-valid tool call.
+
+

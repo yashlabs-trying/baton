@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/yashlabs-opensource/baton/internal/protocol"
+	"github.com/yashlabs-opensource/baton/internal/reliability"
 	"github.com/yashlabs-opensource/baton/internal/security"
 	"github.com/yashlabs-opensource/baton/internal/telemetry"
 )
@@ -22,54 +23,80 @@ type admission struct {
 	body     []byte
 	start    time.Time
 	release  func()
+	cancel   context.CancelFunc
 }
 
 func (g *Gateway) admit(w http.ResponseWriter, r *http.Request, a *protocolAdapter) (*admission, bool) {
 	start := time.Now()
 	reqID := g.requestID(r)
 	w.Header().Set("X-Request-ID", reqID)
-	g.inflight.Add(1)
+	g.metrics.SetGauge("baton_inflight_requests", float64(g.inflight.Add(1)), nil)
 	ctx := r.Context()
 	if tp := r.Header.Get("Traceparent"); tp != "" {
 		if tc, ok := telemetry.ParseTraceparent(tp); ok {
 			ctx = telemetry.WithTraceContext(ctx, tc)
 		}
 	}
+	var cancel context.CancelFunc
+	if d := g.cfg.Server.RequestTimeout; d > 0 {
+		ctx, cancel = context.WithTimeout(ctx, d)
+	}
 	ctx, span := g.tracer.Start(ctx, "gateway."+a.name)
+	release := func() {
+		g.metrics.SetGauge("baton_inflight_requests", float64(g.inflight.Add(-1)), nil)
+	}
 	if ct := r.Header.Get("Content-Type"); ct != "" && !strings.HasPrefix(ct, "application/json") {
+		if cancel != nil {
+			cancel()
+		}
 		span.Finish(nil)
-		g.inflight.Add(-1)
+		release()
 		a.writeError(w, http.StatusUnsupportedMediaType, protocol.StreamError{Code: "unsupported_media_type", Message: "Content-Type must be application/json"})
 		return nil, false
 	}
 	identity, err := g.auth.Authenticate(r.Header)
 	if err != nil {
+		if cancel != nil {
+			cancel()
+		}
 		g.metrics.Inc("baton_auth_failures_total", nil)
 		span.Finish(err)
-		g.inflight.Add(-1)
+		release()
 		a.writeError(w, http.StatusUnauthorized, protocol.StreamError{Code: "invalid_api_key", Message: "invalid or missing bearer token"})
 		return nil, false
 	}
 	if !g.limiter.Allow(identity.Tenant) {
+		if cancel != nil {
+			cancel()
+		}
 		g.metrics.Inc("baton_rate_limited_total", telemetry.Labels{"tenant": identity.Tenant})
 		w.Header().Set("Retry-After", "1")
 		span.Finish(nil)
-		g.inflight.Add(-1)
+		release()
 		a.writeError(w, http.StatusTooManyRequests, protocol.StreamError{Code: "rate_limit_exceeded", Message: "request rate limit exceeded"})
 		return nil, false
 	}
-	release, err := g.gate.Acquire(ctx, identity.Tenant)
+	gateRelease, err := g.gate.Acquire(ctx, identity.Tenant)
 	if err != nil {
+		if cancel != nil {
+			cancel()
+		}
 		g.metrics.Inc("baton_overload_total", telemetry.Labels{"tenant": identity.Tenant})
 		span.Finish(err)
-		g.inflight.Add(-1)
+		release()
 		a.writeError(w, http.StatusServiceUnavailable, protocol.StreamError{Code: "overloaded", Message: "too many concurrent requests", Retryable: true})
 		return nil, false
 	}
-	fail := func(status int, e protocol.StreamError) {
+	done := func() {
+		gateRelease()
 		release()
+	}
+	fail := func(status int, e protocol.StreamError) {
+		if cancel != nil {
+			cancel()
+		}
+		done()
 		span.Finish(nil)
-		g.inflight.Add(-1)
 		a.writeError(w, status, e)
 	}
 	limited := http.MaxBytesReader(w, r.Body, g.cfg.Server.MaxBodyBytes)
@@ -87,10 +114,13 @@ func (g *Gateway) admit(w http.ResponseWriter, r *http.Request, a *protocolAdapt
 		fail(http.StatusBadRequest, protocol.StreamError{Code: "invalid_request", Message: "empty request body"})
 		return nil, false
 	}
-	return &admission{ctx: ctx, span: span, reqID: reqID, identity: identity, body: body, start: start, release: release}, true
+	return &admission{ctx: ctx, span: span, reqID: reqID, identity: identity, body: body, start: start, release: done, cancel: cancel}, true
 }
 
 func (a *admission) close() {
+	if a.cancel != nil {
+		a.cancel()
+	}
 	if a.release != nil {
 		a.release()
 	}
@@ -130,13 +160,24 @@ func (g *Gateway) prepare(w http.ResponseWriter, r *http.Request, ad *admission,
 	if sessionID != "" {
 		w.Header().Set("X-Baton-Session-Id", sessionID)
 	}
+	if g.budgets != nil {
+		if err := g.budgets.Admit(sessionID); err != nil {
+			code := "session_budget_exhausted"
+			var be *reliability.BudgetError
+			if errors.As(err, &be) {
+				code = be.Code
+			}
+			g.metrics.Inc("baton_budget_rejections_total", telemetry.Labels{"code": code})
+			return fail(http.StatusTooManyRequests, protocol.StreamError{Code: code, Message: err.Error()})
+		}
+	}
 	cc := &chatContext{ctx: ad.ctx, span: ad.span, reqID: ad.reqID, identity: ad.identity, ir: ir, start: ad.start, adapter: a}
 	g.metrics.Inc("baton_requests_total", telemetry.Labels{"tenant": ad.identity.Tenant, "model": g.profile.ID, "stream": strconv.FormatBool(ir.Stream), "execution": g.executionMode() + ":" + a.name})
 	return cc, sessionID, inferred, true
 }
 
 func (g *Gateway) handleAnthropic(w http.ResponseWriter, r *http.Request) {
-	a := anthropicAdapter(g.profile.ID)
+	a := g.adapters.anthropic
 	ad, ok := g.admit(w, r, a)
 	if !ok {
 		return
@@ -166,7 +207,7 @@ func (g *Gateway) handleAnthropic(w http.ResponseWriter, r *http.Request) {
 }
 
 func (g *Gateway) handleResponses(w http.ResponseWriter, r *http.Request) {
-	a := responsesAdapter(g.profile.ID)
+	a := g.adapters.responses
 	ad, ok := g.admit(w, r, a)
 	if !ok {
 		return

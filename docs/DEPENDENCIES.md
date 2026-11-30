@@ -9,9 +9,12 @@
 
 Everything else is the Go standard library (HTTP, TLS, JSON, crypto, regexp, log/slog).
 
-Toolchain used for verification: Go 1.24.6 linux/amd64 (WSL2). `go.mod` declares 1.24.
-The Windows host also has Go 1.27, but Application Control blocks locally built test
-binaries, so WSL was used for all builds/tests.
+Toolchain used for authoritative verification: Go 1.27.0 linux/amd64 (WSL2); `go.mod`
+declares 1.24. The Windows host has Go 1.27.0; Application Control intermittently
+blocks freshly built test binaries, so WSL is authoritative for tests/race.
+
+BatonBench uses only the Python standard library (verified on Python 3.13 Windows and
+Python 3.14 WSL).
 
 ## Reference sources (research, not runtime dependencies)
 
@@ -48,3 +51,4 @@ Full manifest: `profiles/models/qwen2.5-0.5b-instruct/MANIFEST.json`.
 
 Baton does not import vLLM, SGLang, xgrammar, outlines, tokenizers, NumPy, or PyTorch.
 Competitor parsers are executed only by the offline differential harness.
+

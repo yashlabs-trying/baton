@@ -105,6 +105,13 @@ func (m *Metrics) SetGauge(name string, v float64, l Labels) {
 
 var defaultBuckets = []float64{0.5, 1, 2, 5, 10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 30000, 60000, 120000}
 
+// Gauge returns the current gauge value for assertions and admin views.
+func (m *Metrics) Gauge(name string, l Labels) float64 {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	return m.gauges[l.key(name)]
+}
+
 // Histogram returns (count, sum) for a histogram series.
 func (m *Metrics) Histogram(name string, l Labels) (uint64, float64) {
 	m.mu.Lock()

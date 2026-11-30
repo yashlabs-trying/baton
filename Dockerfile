@@ -5,7 +5,7 @@ RUN apk add --no-cache ca-certificates git
 COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
-ARG VERSION=0.1.0-phase1
+ARG VERSION=0.1.0-phase2-6
 ARG COMMIT=unknown
 RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags "-s -w \
       -X github.com/yashlabs-opensource/baton/internal/version.Version=${VERSION} \
@@ -24,3 +24,4 @@ COPY --chown=nonroot:nonroot deploy/data /app/data
 USER nonroot:nonroot
 EXPOSE 8080
 ENTRYPOINT ["/usr/local/bin/baton", "-config", "/app/configs/baton.docker.yaml"]
+

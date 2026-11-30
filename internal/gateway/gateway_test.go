@@ -24,8 +24,9 @@ import (
 )
 
 type mockBackend struct {
-	name string
-	caps backend.Capabilities
+	name     string
+	caps     backend.Capabilities
+	noRecord bool
 
 	mu          sync.Mutex
 	streamReqs  []*protocol.Request
@@ -43,9 +44,11 @@ func (m *mockBackend) Capabilities() backend.Capabilities { return m.caps }
 func (m *mockBackend) Health(ctx context.Context) error   { return nil }
 
 func (m *mockBackend) ChatStream(ctx context.Context, req *protocol.Request, emit func(protocol.StreamEvent) error) (*protocol.Usage, protocol.FinishReason, error) {
-	m.mu.Lock()
-	m.streamReqs = append(m.streamReqs, req)
-	m.mu.Unlock()
+	if !m.noRecord {
+		m.mu.Lock()
+		m.streamReqs = append(m.streamReqs, req)
+		m.mu.Unlock()
+	}
 	if m.streamFn == nil {
 		return &protocol.Usage{}, protocol.FinishStop, nil
 	}
@@ -53,9 +56,11 @@ func (m *mockBackend) ChatStream(ctx context.Context, req *protocol.Request, emi
 }
 
 func (m *mockBackend) Chat(ctx context.Context, req *protocol.Request) (*protocol.Response, error) {
-	m.mu.Lock()
-	m.chatReqs = append(m.chatReqs, req)
-	m.mu.Unlock()
+	if !m.noRecord {
+		m.mu.Lock()
+		m.chatReqs = append(m.chatReqs, req)
+		m.mu.Unlock()
+	}
 	if m.chatFn == nil {
 		return &protocol.Response{ID: req.ID, Model: req.Model, Message: protocol.Message{Role: protocol.RoleAssistant}, Finish: protocol.FinishStop}, nil
 	}
@@ -63,10 +68,12 @@ func (m *mockBackend) Chat(ctx context.Context, req *protocol.Request) (*protoco
 }
 
 func (m *mockBackend) RawCompletionStream(ctx context.Context, prompt string, s protocol.Sampling, emit func(string) error) (*protocol.Usage, protocol.FinishReason, error) {
-	m.mu.Lock()
-	m.rawPrompts = append(m.rawPrompts, prompt)
-	m.rawSampling = append(m.rawSampling, s)
-	m.mu.Unlock()
+	if !m.noRecord {
+		m.mu.Lock()
+		m.rawPrompts = append(m.rawPrompts, prompt)
+		m.rawSampling = append(m.rawSampling, s)
+		m.mu.Unlock()
+	}
 	if m.rawFn == nil {
 		return &protocol.Usage{}, protocol.FinishStop, nil
 	}

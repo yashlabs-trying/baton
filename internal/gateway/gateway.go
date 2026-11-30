@@ -15,7 +15,7 @@ import (
 	"log/slog"
 	"net/http"
 	"regexp"
-	"strconv"
+
 	"strings"
 	"sync/atomic"
 	"time"
@@ -24,6 +24,7 @@ import (
 	"github.com/yashlabs-opensource/baton/internal/controlplane"
 	"github.com/yashlabs-opensource/baton/internal/model"
 	"github.com/yashlabs-opensource/baton/internal/protocol"
+	"github.com/yashlabs-opensource/baton/internal/reliability"
 	"github.com/yashlabs-opensource/baton/internal/security"
 	"github.com/yashlabs-opensource/baton/internal/storage"
 	"github.com/yashlabs-opensource/baton/internal/telemetry"
@@ -42,7 +43,18 @@ type Gateway struct {
 	gate     *security.Gate
 	log      *slog.Logger
 	hashKey  []byte
+	budgets  *reliability.BudgetTracker
+	draining atomic.Bool
 	inflight atomic.Int64
+	adapters adapterSet
+}
+
+// adapterSet holds stateless protocol adapters. Reusing them avoids per-request
+// closure allocations on the hot path.
+type adapterSet struct {
+	openai    *protocolAdapter
+	anthropic *protocolAdapter
+	responses *protocolAdapter
 }
 
 type Options struct {
@@ -82,8 +94,25 @@ func New(opt Options) (*Gateway, error) {
 		g.hashKey = make([]byte, 32)
 		_, _ = rand.Read(g.hashKey)
 	}
+	if b := opt.Config.Reliability.Budgets; b.Enabled {
+		g.budgets = reliability.NewBudgetTracker(reliability.BudgetPolicy{
+			MaxTurns: b.MaxTurns, MaxDuration: b.MaxDuration, MaxTotalTokens: b.MaxTotalTokens,
+			MaxRepeatedCalls: b.MaxRepeatedCalls, MaxTracked: b.MaxTrackedSessions, IdleTTL: b.IdleTTL,
+		})
+	}
+	if g.profile != nil {
+		g.adapters = adapterSet{
+			openai:    openAIAdapter(g.profile.ID),
+			anthropic: anthropicAdapter(g.profile.ID),
+			responses: responsesAdapter(g.profile.ID),
+		}
+	}
 	return g, nil
 }
+
+// SetDraining switches readiness to false while in-flight requests finish. It
+// does not reject new requests; the HTTP server stops accepting after Shutdown.
+func (g *Gateway) SetDraining(v bool) { g.draining.Store(v) }
 
 func (g *Gateway) Routes() http.Handler {
 	mux := http.NewServeMux()
@@ -121,6 +150,12 @@ func (g *Gateway) handleModels(w http.ResponseWriter, r *http.Request) {
 }
 
 func (g *Gateway) handleReady(w http.ResponseWriter, r *http.Request) {
+	if g.draining.Load() {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusServiceUnavailable)
+		_ = json.NewEncoder(w).Encode(map[string]string{"status": "draining"})
+		return
+	}
 	ctx, cancel := context.WithTimeout(r.Context(), 3*time.Second)
 	defer cancel()
 	if err := g.backend.Health(ctx); err != nil {
@@ -185,84 +220,22 @@ func (cc *chatContext) writeErr(w http.ResponseWriter, status int, e protocol.St
 }
 
 func (g *Gateway) handleChat(w http.ResponseWriter, r *http.Request) {
-	start := time.Now()
-	reqID := g.requestID(r)
-	w.Header().Set("X-Request-ID", reqID)
-	g.inflight.Add(1)
-	defer g.inflight.Add(-1)
+	a := g.adapters.openai
+	ad, ok := g.admit(w, r, a)
+	if !ok {
+		return
+	}
+	defer ad.close()
 
-	ctx := r.Context()
-	if tp := r.Header.Get("Traceparent"); tp != "" {
-		if tc, ok := telemetry.ParseTraceparent(tp); ok {
-			ctx = telemetry.WithTraceContext(ctx, tc)
-		}
-	}
-	ctx, span := g.tracer.Start(ctx, "gateway.chat")
-	defer span.Finish(nil)
-
-	if ct := r.Header.Get("Content-Type"); ct != "" && !strings.HasPrefix(ct, "application/json") {
-		g.writeError(w, http.StatusUnsupportedMediaType, protocol.StreamError{Code: "unsupported_media_type", Message: "Content-Type must be application/json"})
-		return
-	}
-
-	identity, err := g.auth.Authenticate(r.Header)
-	if err != nil {
-		g.metrics.Inc("baton_auth_failures_total", nil)
-		g.writeError(w, http.StatusUnauthorized, protocol.StreamError{Code: "invalid_api_key", Message: "invalid or missing bearer token"})
-		return
-	}
-	if !g.limiter.Allow(identity.Tenant) {
-		g.metrics.Inc("baton_rate_limited_total", telemetry.Labels{"tenant": identity.Tenant})
-		w.Header().Set("Retry-After", "1")
-		g.writeError(w, http.StatusTooManyRequests, protocol.StreamError{Code: "rate_limit_exceeded", Message: "request rate limit exceeded"})
-		return
-	}
-	release, err := g.gate.Acquire(ctx, identity.Tenant)
-	if err != nil {
-		g.metrics.Inc("baton_overload_total", telemetry.Labels{"tenant": identity.Tenant})
-		g.writeError(w, http.StatusServiceUnavailable, protocol.StreamError{Code: "overloaded", Message: "too many concurrent requests", Retryable: true})
-		return
-	}
-	defer release()
-
-	limited := http.MaxBytesReader(w, r.Body, g.cfg.Server.MaxBodyBytes)
-	body, err := io.ReadAll(limited)
-	if err != nil {
-		var maxErr *http.MaxBytesError
-		if errors.As(err, &maxErr) {
-			g.writeError(w, http.StatusRequestEntityTooLarge, protocol.StreamError{Code: "request_too_large", Message: "request body exceeds limit"})
-			return
-		}
-		g.writeError(w, http.StatusBadRequest, protocol.StreamError{Code: "invalid_request", Message: "could not read request body"})
-		return
-	}
-	if len(body) == 0 {
-		g.writeError(w, http.StatusBadRequest, protocol.StreamError{Code: "invalid_request", Message: "empty request body"})
-		return
-	}
-
-	wire, err := protocol.DecodeOpenAIChatRequest(body)
+	wire, err := protocol.DecodeOpenAIChatRequest(ad.body)
 	if err != nil {
 		g.metrics.Inc("baton_request_decode_errors_total", nil)
-		g.writeError(w, http.StatusBadRequest, protocol.StreamError{Code: "invalid_request", Message: security.Redact(err.Error())})
+		a.writeError(w, http.StatusBadRequest, protocol.StreamError{Code: "invalid_request", Message: security.Redact(err.Error())})
 		return
-	}
-	if err := g.resolveModel(wire.Model); err != nil {
-		g.writeError(w, http.StatusBadRequest, protocol.StreamError{Code: "model_not_found", Message: err.Error()})
-		return
-	}
-	if len(wire.Tools) > g.cfg.Reliability.MaxTools {
-		g.writeError(w, http.StatusBadRequest, protocol.StreamError{Code: "too_many_tools", Message: "tool count exceeds limit"})
-		return
-	}
-	for _, t := range wire.Tools {
-		if int64(len(t.Function.Parameters)) > int64(g.cfg.Security.MaxToolSchemaBytes) {
-			g.writeError(w, http.StatusBadRequest, protocol.StreamError{Code: "tool_schema_too_large", Message: "tool schema exceeds limit", Param: t.Function.Name})
-			return
-		}
 	}
 	ir, err := wire.ToAgentIR()
 	if err != nil {
+		g.metrics.Inc("baton_request_decode_errors_total", nil)
 		var capErr *protocol.CapabilityError
 		status := http.StatusBadRequest
 		code := "invalid_request"
@@ -270,31 +243,14 @@ func (g *Gateway) handleChat(w http.ResponseWriter, r *http.Request) {
 			status = http.StatusUnprocessableEntity
 			code = "unsupported_capability"
 		}
-		g.writeError(w, status, protocol.StreamError{Code: code, Message: security.Redact(err.Error())})
+		a.writeError(w, status, protocol.StreamError{Code: code, Message: security.Redact(err.Error())})
 		return
 	}
-	ir.ID = reqID
-	names := make([]string, 0, len(ir.Tools))
-	for _, t := range ir.Tools {
-		names = append(names, t.Name)
-	}
-	if err := security.CheckToolAllowlist(identity, g.cfg.Security.ToolAllowlist, names); err != nil {
-		g.metrics.Inc("baton_tool_allowlist_denied_total", telemetry.Labels{"tenant": identity.Tenant})
-		g.writeError(w, http.StatusForbidden, protocol.StreamError{Code: "tool_not_allowed", Message: err.Error()})
+	ir.ID = ad.reqID
+	cc, sessionID, inferred, ok := g.prepare(w, r, ad, ir, a)
+	if !ok {
 		return
 	}
-	if ir.Sampling.MaxTokens != nil && *ir.Sampling.MaxTokens <= 0 {
-		g.writeError(w, http.StatusBadRequest, protocol.StreamError{Code: "invalid_request", Message: "max_tokens must be positive"})
-		return
-	}
-
-	sessionID, inferred := g.resolveSession(r, ir, identity)
-	if sessionID != "" {
-		w.Header().Set("X-Baton-Session-Id", sessionID)
-	}
-	cc := &chatContext{ctx: ctx, span: span, reqID: reqID, identity: identity, ir: ir, start: start, adapter: openAIAdapter(g.profile.ID)}
-	g.metrics.Inc("baton_requests_total", telemetry.Labels{"tenant": identity.Tenant, "model": g.profile.ID, "stream": strconv.FormatBool(ir.Stream), "execution": g.executionMode()})
-
 	if ir.Stream {
 		g.handleStreaming(w, cc, sessionID, inferred)
 		return

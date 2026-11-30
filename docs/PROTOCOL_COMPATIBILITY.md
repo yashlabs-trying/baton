@@ -1,4 +1,4 @@
-# Protocol Compatibility (Phase 1)
+# Protocol Compatibility (Phase 2-6)
 
 ## Supported
 
@@ -6,8 +6,8 @@
 |---|---|---|
 | OpenAI Chat Completions | Implemented | Streaming and non-streaming, tools, tool_choice, parallel calls, usage, `response_format` (native path), stop/seed/sampling |
 | OpenAI Completions (`/v1/completions`) | Backend-only | Used by the gateway-owned raw path; not exposed as a client endpoint |
-| OpenAI Responses API | Implemented (stateless subset) | /v1/responses; stateful references/hosted tools rejected |
-| Anthropic Messages | Implemented (minimum subset) | /v1/messages; thinking/signature and token-count unsupported |
+| OpenAI Responses API | Implemented (stateless subset) | /v1/responses; stateful references/hosted tools rejected; fixtures tested, no real Codex |
+| Anthropic Messages | Implemented (minimum subset) | /v1/messages; streaming/non-streaming/tools; thinking/signature and token-count unsupported; no real Claude Code |
 
 ## OpenAI field handling
 
@@ -33,7 +33,7 @@ rejected by a scanner pass before decoding, rather than resolved last-wins.
 |---|---|
 | OpenCode | Live CPU run: created and verified hello.py via Baton; one trivial task only |
 | Custom HTTP agents | Exercised by the live harness and mock integration tests |
-| Claude Code / Codex | Require Anthropic/Responses surfaces; Phase 2 |
+| Claude Code / Codex | Surfaces implemented and fixture-tested; real clients remain BLOCKED |
 
 ## Backend compatibility
 
@@ -52,3 +52,4 @@ rejected by a scanner pass before decoding, rather than resolved last-wins.
 - No mid-stream resumption or exactly-once delivery.
 - Cache/token usage is reported only when the backend reports it; zeros are labeled
   unobserved internally (`cache_observed`).
+

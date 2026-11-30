@@ -1,4 +1,4 @@
-# Known Limitations (Phase 1)
+# Known Limitations (Phase 2-6)
 
 These are deliberate, verified limitations, not roadmap promises.
 
@@ -15,14 +15,14 @@ These are deliberate, verified limitations, not roadmap promises.
 
 ## Protocol
 
-- Anthropic Messages and OpenAI Responses are not implemented.
+- Anthropic Messages and OpenAI Responses are implemented as documented subsets; Claude Code
+  and Codex have not been tested with real traffic.
 - No tokenizer integration: `context_limit` is not enforced; raw-path token counts are
   zero when the backend does not report usage.
 - `n>1` is rejected.
 - Reasoning field translation is not implemented; backend fields are passed through.
-- `fast` mode still buffers tool calls (deliberate).
 - No shared KV-cache awareness or multi-replica scheduling.
-- No cache-salt/tenant isolation of a shared KV cache (Phase 4).
+- No cache-salt/tenant isolation of a shared KV cache.
 
 ## Parser / validation
 
@@ -52,9 +52,15 @@ These are deliberate, verified limitations, not roadmap promises.
 - No RBAC beyond token→tenant mapping and tool allowlists.
 - No HA, leader election, or graceful drain across replicas.
 - OTLP export is best-effort JSON over HTTP with a bounded in-memory queue.
-- Docker image was syntax-reviewed but not built/run because the Windows environment
-  lacks a Docker daemon and WSL GPU passthrough.
+- Local performance and soak numbers use a mock backend and are not inference throughput.
+  BatonBench's Python mock adds a full hop and GIL contention, so its sequential RPS ratio
+  must not be used to optimize Baton without a real-backend requalification.
+- Session budgets are opt-in and bounded in memory; they are not a distributed quota.
+- TLS termination is supported but certificate management and mTLS are out of scope.
+- Windows Application Control intermittently blocks freshly built test binaries; WSL was
+  used for authoritative test and race runs.
 - OpenCode live integration was completed for one trivial task on the CPU 0.5B
   model; multi-step coding tasks need a GPU-backed model.
 - Context length is not enforced by Baton before generation; an oversized prompt is
   rejected by the backend (observed with a 4096-token llama.cpp context).
+

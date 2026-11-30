@@ -55,9 +55,10 @@ func (g *Gateway) handleNonStreaming(w http.ResponseWriter, cc *chatContext, ses
 			resp, err = g.rawChat(cc.ctx, ir, asm)
 		}
 		backendEnd := time.Now()
+		g.metrics.Observe("baton_upstream_ms", float64(backendEnd.Sub(backendStart).Microseconds())/1000.0, telemetry.Labels{"path": path})
 		if err != nil {
 			lastErr = err
-			if attempt < maxAttempts-1 && tx.MayRegenerate() {
+			if attempt < maxAttempts-1 && tx.MayRegenerate() && cc.ctx.Err() == nil && retryableTransport(err) {
 				g.metrics.Inc("baton_recovery_total", telemetry.Labels{"level": "R3_transport", "outcome": "retry"})
 				continue
 			}
