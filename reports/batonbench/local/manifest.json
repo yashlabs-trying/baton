@@ -28,7 +28,7 @@
     {
       "name": "direct",
       "kind": "direct",
-      "base_url": "http://127.0.0.1:65519",
+      "base_url": "http://127.0.0.1:50460",
       "enabled": true,
       "reason": "",
       "recovery": false,
@@ -37,20 +37,20 @@
     {
       "name": "baton",
       "kind": "baton",
-      "base_url": "http://127.0.0.1:65520",
+      "base_url": "http://127.0.0.1:50461",
       "enabled": true,
       "reason": "",
       "recovery": false,
-      "log": "C:\\Users\\yashs\\AppData\\Local\\Temp\\batonbench-dvbbr3p1\\baton.log"
+      "log": "C:\\Users\\yashs\\AppData\\Local\\Temp\\batonbench-g4o6kx3q\\baton.log"
     },
     {
       "name": "baton_recovery",
       "kind": "baton",
-      "base_url": "http://127.0.0.1:59800",
+      "base_url": "http://127.0.0.1:50463",
       "enabled": true,
       "reason": "",
       "recovery": true,
-      "log": "C:\\Users\\yashs\\AppData\\Local\\Temp\\batonbench-cshvh1tl\\baton_recovery.log"
+      "log": "C:\\Users\\yashs\\AppData\\Local\\Temp\\batonbench-klhnhjx0\\baton_recovery.log"
     }
   ],
   "tasks": [
@@ -624,7 +624,7 @@
     }
   ],
   "backend_url": "mock",
-  "started_at": "2026-11-30T13:55:46Z",
+  "started_at": "2026-11-30T17:13:35Z",
   "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
   "platform": "win32"
 }

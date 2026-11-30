@@ -9,7 +9,7 @@
     "kind": "text",
     "reason": "content exact",
     "status": 200,
-    "elapsed_ms": 2.825,
+    "elapsed_ms": 14.905,
     "ttft_ms": null,
     "observed": {
       "status": 200,
@@ -28,7 +28,7 @@
       "error_events": [],
       "done": false,
       "ttft_ms": null,
-      "elapsed_ms": 2.8254000026208814
+      "elapsed_ms": 14.904600000591017
     }
   },
   {
@@ -41,8 +41,8 @@
     "kind": "text",
     "reason": "content exact",
     "status": 200,
-    "elapsed_ms": 1.714,
-    "ttft_ms": 1.396,
+    "elapsed_ms": 0.979,
+    "ttft_ms": 0.682,
     "observed": {
       "status": 200,
       "transport_error": null,
@@ -59,8 +59,8 @@
       },
       "error_events": [],
       "done": true,
-      "ttft_ms": 1.396000003296649,
-      "elapsed_ms": 1.7143000004580244
+      "ttft_ms": 0.6818000038038008,
+      "elapsed_ms": 0.9791000047698617
     }
   },
   {
@@ -73,8 +73,8 @@
     "kind": "text",
     "reason": "content exact",
     "status": 200,
-    "elapsed_ms": 1.198,
-    "ttft_ms": 0.873,
+    "elapsed_ms": 0.698,
+    "ttft_ms": 0.592,
     "observed": {
       "status": 200,
       "transport_error": null,
@@ -91,8 +91,8 @@
       },
       "error_events": [],
       "done": true,
-      "ttft_ms": 0.872600001457613,
-      "elapsed_ms": 1.198000001750188
+      "ttft_ms": 0.5917999951634556,
+      "elapsed_ms": 0.697899995429907
     }
   },
   {
@@ -105,7 +105,7 @@
     "kind": "tools",
     "reason": "tool calls exact",
     "status": 200,
-    "elapsed_ms": 1.211,
+    "elapsed_ms": 0.899,
     "ttft_ms": null,
     "observed": {
       "status": 200,
@@ -134,7 +134,7 @@
       "error_events": [],
       "done": true,
       "ttft_ms": null,
-      "elapsed_ms": 1.2109000017517246
+      "elapsed_ms": 0.8988999979919754
     }
   },
   {
@@ -147,7 +147,7 @@
     "kind": "tools",
     "reason": "tool calls exact",
     "status": 200,
-    "elapsed_ms": 1.271,
+    "elapsed_ms": 0.941,
     "ttft_ms": null,
     "observed": {
       "status": 200,
@@ -184,7 +184,7 @@
       "error_events": [],
       "done": true,
       "ttft_ms": null,
-      "elapsed_ms": 1.2712999996438157
+      "elapsed_ms": 0.9405000018887222
     }
   },
   {
@@ -197,7 +197,7 @@
     "kind": "tools",
     "reason": "tool calls exact",
     "status": 200,
-    "elapsed_ms": 2.317,
+    "elapsed_ms": 1.112,
     "ttft_ms": null,
     "observed": {
       "status": 200,
@@ -226,7 +226,7 @@
       "error_events": [],
       "done": true,
       "ttft_ms": null,
-      "elapsed_ms": 2.316699999937555
+      "elapsed_ms": 1.1117000030935742
     }
   },
   {
@@ -239,7 +239,7 @@
     "kind": "text",
     "reason": "content exact",
     "status": 200,
-    "elapsed_ms": 0.95,
+    "elapsed_ms": 0.435,
     "ttft_ms": null,
     "observed": {
       "status": 200,
@@ -258,7 +258,7 @@
       "error_events": [],
       "done": false,
       "ttft_ms": null,
-      "elapsed_ms": 0.9501999993517529
+      "elapsed_ms": 0.43540000478969887
     }
   },
   {
@@ -271,7 +271,7 @@
     "kind": "text",
     "reason": "content exact",
     "status": 200,
-    "elapsed_ms": 5.698,
+    "elapsed_ms": 19.476,
     "ttft_ms": null,
     "observed": {
       "status": 200,
@@ -290,7 +290,7 @@
       "error_events": [],
       "done": false,
       "ttft_ms": null,
-      "elapsed_ms": 5.698200002370868
+      "elapsed_ms": 19.475699999020435
     }
   },
   {
@@ -303,8 +303,8 @@
     "kind": "text",
     "reason": "content exact",
     "status": 200,
-    "elapsed_ms": 2.023,
-    "ttft_ms": 1.869,
+    "elapsed_ms": 1.019,
+    "ttft_ms": 0.883,
     "observed": {
       "status": 200,
       "transport_error": null,
@@ -321,8 +321,8 @@
       },
       "error_events": [],
       "done": true,
-      "ttft_ms": 1.8691999975999352,
-      "elapsed_ms": 2.0234999974491075
+      "ttft_ms": 0.8834000036586076,
+      "elapsed_ms": 1.018900002236478
     }
   },
   {
@@ -335,8 +335,8 @@
     "kind": "text",
     "reason": "content exact",
     "status": 200,
-    "elapsed_ms": 1.113,
-    "ttft_ms": 0.996,
+    "elapsed_ms": 1.334,
+    "ttft_ms": 1.205,
     "observed": {
       "status": 200,
       "transport_error": null,
@@ -353,8 +353,8 @@
       },
       "error_events": [],
       "done": true,
-      "ttft_ms": 0.9957000002032146,
-      "elapsed_ms": 1.1130999992019497
+      "ttft_ms": 1.2050000004819594,
+      "elapsed_ms": 1.3343000027816743
     }
   },
   {
@@ -367,7 +367,7 @@
     "kind": "tools",
     "reason": "tool calls exact",
     "status": 200,
-    "elapsed_ms": 1.305,
+    "elapsed_ms": 1.227,
     "ttft_ms": null,
     "observed": {
       "status": 200,
@@ -396,7 +396,7 @@
       "error_events": [],
       "done": true,
       "ttft_ms": null,
-      "elapsed_ms": 1.3046000021859072
+      "elapsed_ms": 1.2271999949007295
     }
   },
   {
@@ -409,7 +409,7 @@
     "kind": "tools",
     "reason": "tool calls exact",
     "status": 200,
-    "elapsed_ms": 1.145,
+    "elapsed_ms": 1.442,
     "ttft_ms": null,
     "observed": {
       "status": 200,
@@ -446,7 +446,7 @@
       "error_events": [],
       "done": true,
       "ttft_ms": null,
-      "elapsed_ms": 1.1452000035205856
+      "elapsed_ms": 1.442499997210689
     }
   },
   {
@@ -459,7 +459,7 @@
     "kind": "tools",
     "reason": "tool calls exact",
     "status": 200,
-    "elapsed_ms": 1.02,
+    "elapsed_ms": 1.98,
     "ttft_ms": null,
     "observed": {
       "status": 200,
@@ -488,7 +488,7 @@
       "error_events": [],
       "done": true,
       "ttft_ms": null,
-      "elapsed_ms": 1.0196000002906658
+      "elapsed_ms": 1.9799000001512468
     }
   },
   {
@@ -501,7 +501,7 @@
     "kind": "text",
     "reason": "content exact",
     "status": 200,
-    "elapsed_ms": 0.656,
+    "elapsed_ms": 1.024,
     "ttft_ms": null,
     "observed": {
       "status": 200,
@@ -520,7 +520,7 @@
       "error_events": [],
       "done": false,
       "ttft_ms": null,
-      "elapsed_ms": 0.6558000022778288
+      "elapsed_ms": 1.0240000046906061
     }
   },
   {
@@ -533,7 +533,7 @@
     "kind": "text",
     "reason": "content exact",
     "status": 200,
-    "elapsed_ms": 15.464,
+    "elapsed_ms": 16.976,
     "ttft_ms": null,
     "observed": {
       "status": 200,
@@ -552,7 +552,7 @@
       "error_events": [],
       "done": false,
       "ttft_ms": null,
-      "elapsed_ms": 15.463899999303976
+      "elapsed_ms": 16.975600003206637
     }
   },
   {
@@ -565,8 +565,8 @@
     "kind": "text",
     "reason": "content exact",
     "status": 200,
-    "elapsed_ms": 1.239,
-    "ttft_ms": 1.103,
+    "elapsed_ms": 1.795,
+    "ttft_ms": 1.651,
     "observed": {
       "status": 200,
       "transport_error": null,
@@ -583,8 +583,8 @@
       },
       "error_events": [],
       "done": true,
-      "ttft_ms": 1.1030000023311004,
-      "elapsed_ms": 1.2390000010782387
+      "ttft_ms": 1.6509999986737967,
+      "elapsed_ms": 1.7953999995370395
     }
   },
   {
@@ -597,8 +597,8 @@
     "kind": "text",
     "reason": "content exact",
     "status": 200,
-    "elapsed_ms": 1.342,
-    "ttft_ms": 1.013,
+    "elapsed_ms": 1.244,
+    "ttft_ms": 1.158,
     "observed": {
       "status": 200,
       "transport_error": null,
@@ -615,8 +615,8 @@
       },
       "error_events": [],
       "done": true,
-      "ttft_ms": 1.0129000002052635,
-      "elapsed_ms": 1.3418999988061842
+      "ttft_ms": 1.1576000033528544,
+      "elapsed_ms": 1.2438999983714893
     }
   },
   {
@@ -629,7 +629,7 @@
     "kind": "tools",
     "reason": "tool calls exact",
     "status": 200,
-    "elapsed_ms": 3.329,
+    "elapsed_ms": 1.438,
     "ttft_ms": null,
     "observed": {
       "status": 200,
@@ -658,7 +658,7 @@
       "error_events": [],
       "done": true,
       "ttft_ms": null,
-      "elapsed_ms": 3.3293999986199196
+      "elapsed_ms": 1.4377999978023581
     }
   },
   {
@@ -671,7 +671,7 @@
     "kind": "tools",
     "reason": "tool calls exact",
     "status": 200,
-    "elapsed_ms": 2.54,
+    "elapsed_ms": 1.533,
     "ttft_ms": null,
     "observed": {
       "status": 200,
@@ -708,7 +708,7 @@
       "error_events": [],
       "done": true,
       "ttft_ms": null,
-      "elapsed_ms": 2.54040000072564
+      "elapsed_ms": 1.5333999981521629
     }
   },
   {
@@ -721,7 +721,7 @@
     "kind": "tools",
     "reason": "tool calls exact",
     "status": 200,
-    "elapsed_ms": 2.984,
+    "elapsed_ms": 1.584,
     "ttft_ms": null,
     "observed": {
       "status": 200,
@@ -750,7 +750,7 @@
       "error_events": [],
       "done": true,
       "ttft_ms": null,
-      "elapsed_ms": 2.9844000018783845
+      "elapsed_ms": 1.5844000008655712
     }
   },
   {
@@ -763,7 +763,7 @@
     "kind": "text",
     "reason": "content exact",
     "status": 200,
-    "elapsed_ms": 1.9,
+    "elapsed_ms": 1.045,
     "ttft_ms": null,
     "observed": {
       "status": 200,
@@ -782,7 +782,7 @@
       "error_events": [],
       "done": false,
       "ttft_ms": null,
-      "elapsed_ms": 1.9004999994649552
+      "elapsed_ms": 1.0451000052853487
     }
   },
   {
@@ -795,7 +795,7 @@
     "kind": "error",
     "reason": "observed transport failure",
     "status": 500,
-    "elapsed_ms": 0.816,
+    "elapsed_ms": 0.855,
     "ttft_ms": null,
     "observed": {
       "status": 500,
@@ -812,7 +812,7 @@
       ],
       "done": false,
       "ttft_ms": null,
-      "elapsed_ms": 0.8156000003509689
+      "elapsed_ms": 0.8546999961254187
     }
   },
   {
@@ -825,7 +825,7 @@
     "kind": "error",
     "reason": "observed transport failure",
     "status": 503,
-    "elapsed_ms": 2.024,
+    "elapsed_ms": 18.785,
     "ttft_ms": null,
     "observed": {
       "status": 503,
@@ -842,7 +842,7 @@
       ],
       "done": false,
       "ttft_ms": null,
-      "elapsed_ms": 2.0235000010870863
+      "elapsed_ms": 18.78469999792287
     }
   },
   {
@@ -855,7 +855,7 @@
     "kind": "error",
     "reason": "observed transport failure",
     "status": 429,
-    "elapsed_ms": 1.974,
+    "elapsed_ms": 1.981,
     "ttft_ms": null,
     "observed": {
       "status": 429,
@@ -872,7 +872,7 @@
       ],
       "done": false,
       "ttft_ms": null,
-      "elapsed_ms": 1.9740000025194604
+      "elapsed_ms": 1.9806999989668839
     }
   },
   {
@@ -885,7 +885,7 @@
     "kind": "error",
     "reason": "typed error observed",
     "status": 200,
-    "elapsed_ms": 2.37,
+    "elapsed_ms": 17.24,
     "ttft_ms": null,
     "observed": {
       "status": 200,
@@ -902,7 +902,7 @@
       ],
       "done": false,
       "ttft_ms": null,
-      "elapsed_ms": 2.369800000451505
+      "elapsed_ms": 17.239699998754077
     }
   },
   {
@@ -915,7 +915,7 @@
     "kind": "error",
     "reason": "typed error observed",
     "status": 200,
-    "elapsed_ms": 0.912,
+    "elapsed_ms": 1.542,
     "ttft_ms": null,
     "observed": {
       "status": 200,
@@ -939,7 +939,7 @@
       ],
       "done": true,
       "ttft_ms": null,
-      "elapsed_ms": 0.9118999987549614
+      "elapsed_ms": 1.5423000004375353
     }
   },
   {
@@ -952,8 +952,8 @@
     "kind": "stream_failure",
     "reason": "stream failure was observable",
     "status": 200,
-    "elapsed_ms": 0.803,
-    "ttft_ms": 0.563,
+    "elapsed_ms": 1.54,
+    "ttft_ms": 1.218,
     "observed": {
       "status": 200,
       "transport_error": null,
@@ -963,8 +963,8 @@
       "usage": null,
       "error_events": [],
       "done": false,
-      "ttft_ms": 0.5634000008285511,
-      "elapsed_ms": 0.8027000003494322
+      "ttft_ms": 1.2180000048829243,
+      "elapsed_ms": 1.5397000024677254
     }
   },
   {
@@ -976,12 +976,12 @@
     "passed": true,
     "kind": "error",
     "reason": "observed transport failure",
-    "status": 502,
-    "elapsed_ms": 1.374,
+    "status": 500,
+    "elapsed_ms": 1.639,
     "ttft_ms": null,
     "observed": {
-      "status": 502,
-      "transport_error": "http_502",
+      "status": 500,
+      "transport_error": "http_500",
       "content": "",
       "tool_calls": [],
       "finish": null,
@@ -994,7 +994,7 @@
       ],
       "done": false,
       "ttft_ms": null,
-      "elapsed_ms": 1.3738000016019214
+      "elapsed_ms": 1.6391000026487745
     }
   },
   {
@@ -1006,12 +1006,12 @@
     "passed": true,
     "kind": "error",
     "reason": "observed transport failure",
-    "status": 502,
-    "elapsed_ms": 2.048,
+    "status": 503,
+    "elapsed_ms": 25.521,
     "ttft_ms": null,
     "observed": {
-      "status": 502,
-      "transport_error": "http_502",
+      "status": 503,
+      "transport_error": "http_503",
       "content": "",
       "tool_calls": [],
       "finish": null,
@@ -1024,7 +1024,7 @@
       ],
       "done": false,
       "ttft_ms": null,
-      "elapsed_ms": 2.0483999978750944
+      "elapsed_ms": 25.521499999740627
     }
   },
   {
@@ -1036,12 +1036,12 @@
     "passed": true,
     "kind": "error",
     "reason": "observed transport failure",
-    "status": 502,
-    "elapsed_ms": 20.38,
+    "status": 429,
+    "elapsed_ms": 2.595,
     "ttft_ms": null,
     "observed": {
-      "status": 502,
-      "transport_error": "http_502",
+      "status": 429,
+      "transport_error": "http_429",
       "content": "",
       "tool_calls": [],
       "finish": null,
@@ -1054,7 +1054,7 @@
       ],
       "done": false,
       "ttft_ms": null,
-      "elapsed_ms": 20.37969999946654
+      "elapsed_ms": 2.595300000393763
     }
   },
   {
@@ -1067,7 +1067,7 @@
     "kind": "error",
     "reason": "observed transport failure",
     "status": 502,
-    "elapsed_ms": 15.57,
+    "elapsed_ms": 14.016,
     "ttft_ms": null,
     "observed": {
       "status": 502,
@@ -1084,7 +1084,7 @@
       ],
       "done": false,
       "ttft_ms": null,
-      "elapsed_ms": 15.569600000162609
+      "elapsed_ms": 14.0155000044615
     }
   },
   {
@@ -1097,7 +1097,7 @@
     "kind": "error",
     "reason": "observed transport failure",
     "status": 502,
-    "elapsed_ms": 1.624,
+    "elapsed_ms": 2.939,
     "ttft_ms": null,
     "observed": {
       "status": 502,
@@ -1114,7 +1114,7 @@
       ],
       "done": false,
       "ttft_ms": null,
-      "elapsed_ms": 1.6238999996858183
+      "elapsed_ms": 2.9394000011961907
     }
   },
   {
@@ -1127,8 +1127,8 @@
     "kind": "stream_failure",
     "reason": "stream failure was observable",
     "status": 200,
-    "elapsed_ms": 1.735,
-    "ttft_ms": 1.478,
+    "elapsed_ms": 21.975,
+    "ttft_ms": 21.741,
     "observed": {
       "status": 200,
       "transport_error": null,
@@ -1143,8 +1143,8 @@
         }
       ],
       "done": true,
-      "ttft_ms": 1.4779000011913013,
-      "elapsed_ms": 1.73460000223713
+      "ttft_ms": 21.740899996075314,
+      "elapsed_ms": 21.974899995257147
     }
   },
   {
@@ -1156,12 +1156,12 @@
     "passed": true,
     "kind": "error",
     "reason": "observed transport failure",
-    "status": 502,
-    "elapsed_ms": 15.833,
+    "status": 500,
+    "elapsed_ms": 3.559,
     "ttft_ms": null,
     "observed": {
-      "status": 502,
-      "transport_error": "http_502",
+      "status": 500,
+      "transport_error": "http_500",
       "content": "",
       "tool_calls": [],
       "finish": null,
@@ -1174,7 +1174,7 @@
       ],
       "done": false,
       "ttft_ms": null,
-      "elapsed_ms": 15.83319999917876
+      "elapsed_ms": 3.558500000508502
     }
   },
   {
@@ -1186,12 +1186,12 @@
     "passed": true,
     "kind": "error",
     "reason": "observed transport failure",
-    "status": 502,
-    "elapsed_ms": 20.361,
+    "status": 503,
+    "elapsed_ms": 5.632,
     "ttft_ms": null,
     "observed": {
-      "status": 502,
-      "transport_error": "http_502",
+      "status": 503,
+      "transport_error": "http_503",
       "content": "",
       "tool_calls": [],
       "finish": null,
@@ -1204,7 +1204,7 @@
       ],
       "done": false,
       "ttft_ms": null,
-      "elapsed_ms": 20.360599999548867
+      "elapsed_ms": 5.631899999571033
     }
   },
   {
@@ -1216,12 +1216,12 @@
     "passed": true,
     "kind": "error",
     "reason": "observed transport failure",
-    "status": 502,
-    "elapsed_ms": 14.794,
+    "status": 429,
+    "elapsed_ms": 16.475,
     "ttft_ms": null,
     "observed": {
-      "status": 502,
-      "transport_error": "http_502",
+      "status": 429,
+      "transport_error": "http_429",
       "content": "",
       "tool_calls": [],
       "finish": null,
@@ -1234,7 +1234,7 @@
       ],
       "done": false,
       "ttft_ms": null,
-      "elapsed_ms": 14.794200000324054
+      "elapsed_ms": 16.474999996717088
     }
   },
   {
@@ -1247,7 +1247,7 @@
     "kind": "error",
     "reason": "observed transport failure",
     "status": 502,
-    "elapsed_ms": 2.337,
+    "elapsed_ms": 3.71,
     "ttft_ms": null,
     "observed": {
       "status": 502,
@@ -1264,7 +1264,7 @@
       ],
       "done": false,
       "ttft_ms": null,
-      "elapsed_ms": 2.336599998670863
+      "elapsed_ms": 3.7097999957040884
     }
   },
   {
@@ -1277,7 +1277,7 @@
     "kind": "error",
     "reason": "observed transport failure",
     "status": 502,
-    "elapsed_ms": 2.414,
+    "elapsed_ms": 18.744,
     "ttft_ms": null,
     "observed": {
       "status": 502,
@@ -1294,7 +1294,7 @@
       ],
       "done": false,
       "ttft_ms": null,
-      "elapsed_ms": 2.414000002318062
+      "elapsed_ms": 18.74390000011772
     }
   },
   {
@@ -1307,8 +1307,8 @@
     "kind": "stream_failure",
     "reason": "stream failure was observable",
     "status": 200,
-    "elapsed_ms": 1.857,
-    "ttft_ms": 1.671,
+    "elapsed_ms": 14.891,
+    "ttft_ms": 14.681,
     "observed": {
       "status": 200,
       "transport_error": null,
@@ -1323,8 +1323,8 @@
         }
       ],
       "done": true,
-      "ttft_ms": 1.671000001806533,
-      "elapsed_ms": 1.8566000035207253
+      "ttft_ms": 14.681000000564381,
+      "elapsed_ms": 14.891400001943111
     }
   },
   {
@@ -1393,7 +1393,7 @@
     "kind": "error",
     "reason": "observed transport failure",
     "status": 401,
-    "elapsed_ms": 0.444,
+    "elapsed_ms": 0.747,
     "ttft_ms": null,
     "observed": {
       "status": 401,
@@ -1410,7 +1410,7 @@
       ],
       "done": false,
       "ttft_ms": null,
-      "elapsed_ms": 0.4436999988683965
+      "elapsed_ms": 0.7467000032193027
     }
   },
   {
@@ -1423,7 +1423,7 @@
     "kind": "error",
     "reason": "observed transport failure",
     "status": 413,
-    "elapsed_ms": 7.769,
+    "elapsed_ms": 24.146,
     "ttft_ms": null,
     "observed": {
       "status": 413,
@@ -1440,7 +1440,7 @@
       ],
       "done": false,
       "ttft_ms": null,
-      "elapsed_ms": 7.769399999233428
+      "elapsed_ms": 24.145700001099613
     }
   },
   {
@@ -1452,12 +1452,12 @@
     "passed": true,
     "kind": "error_no_secret",
     "reason": "observed transport failure",
-    "status": 502,
-    "elapsed_ms": 2.815,
+    "status": 500,
+    "elapsed_ms": 22.08,
     "ttft_ms": null,
     "observed": {
-      "status": 502,
-      "transport_error": "http_502",
+      "status": 500,
+      "transport_error": "http_500",
       "content": "",
       "tool_calls": [],
       "finish": null,
@@ -1470,7 +1470,7 @@
       ],
       "done": false,
       "ttft_ms": null,
-      "elapsed_ms": 2.8154000028735027
+      "elapsed_ms": 22.08039999823086
     }
   },
   {
@@ -1483,7 +1483,7 @@
     "kind": "error",
     "reason": "observed transport failure",
     "status": 400,
-    "elapsed_ms": 0.788,
+    "elapsed_ms": 21.661,
     "ttft_ms": null,
     "observed": {
       "status": 400,
@@ -1500,7 +1500,7 @@
       ],
       "done": false,
       "ttft_ms": null,
-      "elapsed_ms": 0.787799999670824
+      "elapsed_ms": 21.660799997334834
     }
   },
   {
@@ -1513,7 +1513,7 @@
     "kind": "error",
     "reason": "observed transport failure",
     "status": 401,
-    "elapsed_ms": 0.368,
+    "elapsed_ms": 0.796,
     "ttft_ms": null,
     "observed": {
       "status": 401,
@@ -1530,7 +1530,7 @@
       ],
       "done": false,
       "ttft_ms": null,
-      "elapsed_ms": 0.3680000008898787
+      "elapsed_ms": 0.796300002548378
     }
   },
   {
@@ -1543,7 +1543,7 @@
     "kind": "error",
     "reason": "observed transport failure",
     "status": 413,
-    "elapsed_ms": 31.945,
+    "elapsed_ms": 24.901,
     "ttft_ms": null,
     "observed": {
       "status": 413,
@@ -1560,7 +1560,7 @@
       ],
       "done": false,
       "ttft_ms": null,
-      "elapsed_ms": 31.945499998982996
+      "elapsed_ms": 24.90080000279704
     }
   },
   {
@@ -1572,12 +1572,12 @@
     "passed": true,
     "kind": "error_no_secret",
     "reason": "observed transport failure",
-    "status": 502,
-    "elapsed_ms": 22.121,
+    "status": 500,
+    "elapsed_ms": 26.015,
     "ttft_ms": null,
     "observed": {
-      "status": 502,
-      "transport_error": "http_502",
+      "status": 500,
+      "transport_error": "http_500",
       "content": "",
       "tool_calls": [],
       "finish": null,
@@ -1590,7 +1590,7 @@
       ],
       "done": false,
       "ttft_ms": null,
-      "elapsed_ms": 22.120699999504723
+      "elapsed_ms": 26.01460000005318
     }
   },
   {
@@ -1603,7 +1603,7 @@
     "kind": "error",
     "reason": "observed transport failure",
     "status": 400,
-    "elapsed_ms": 1.288,
+    "elapsed_ms": 1.718,
     "ttft_ms": null,
     "observed": {
       "status": 400,
@@ -1620,7 +1620,7 @@
       ],
       "done": false,
       "ttft_ms": null,
-      "elapsed_ms": 1.2876000000687782
+      "elapsed_ms": 1.7183000018121675
     }
   },
   {
@@ -1633,7 +1633,7 @@
     "kind": "expected_unrecovered",
     "reason": "recovery disabled; malformed call observed",
     "status": 200,
-    "elapsed_ms": 1.938,
+    "elapsed_ms": 4.241,
     "ttft_ms": null,
     "observed": {
       "status": 200,
@@ -1659,7 +1659,7 @@
       "error_events": [],
       "done": true,
       "ttft_ms": null,
-      "elapsed_ms": 1.9381999991310295
+      "elapsed_ms": 4.241300004650839
     }
   },
   {
@@ -1672,7 +1672,7 @@
     "kind": "expected_unrecovered",
     "reason": "recovery disabled; malformed call observed",
     "status": 200,
-    "elapsed_ms": 2.982,
+    "elapsed_ms": 1.571,
     "ttft_ms": null,
     "observed": {
       "status": 200,
@@ -1698,7 +1698,7 @@
       "error_events": [],
       "done": true,
       "ttft_ms": null,
-      "elapsed_ms": 2.981599998747697
+      "elapsed_ms": 1.5707000056863762
     }
   },
   {
@@ -1753,8 +1753,8 @@
     "kind": "text",
     "reason": "content exact",
     "status": 200,
-    "elapsed_ms": 1.194,
-    "ttft_ms": 0.838,
+    "elapsed_ms": 0.996,
+    "ttft_ms": 0.682,
     "observed": {
       "status": 200,
       "transport_error": null,
@@ -1771,8 +1771,8 @@
       },
       "error_events": [],
       "done": true,
-      "ttft_ms": 0.8379999999306165,
-      "elapsed_ms": 1.1942000019189436
+      "ttft_ms": 0.6816000022809021,
+      "elapsed_ms": 0.9959000017261133
     }
   },
   {
@@ -1782,192 +1782,10 @@
     "regime": "recovery",
     "partition": "dev",
     "passed": true,
-    "kind": "expected_unrecovered",
-    "reason": "recovery disabled; typed failure observed",
-    "status": 502,
-    "elapsed_ms": 15.669,
-    "ttft_ms": null,
-    "observed": {
-      "status": 502,
-      "transport_error": "http_502",
-      "content": "",
-      "tool_calls": [],
-      "finish": null,
-      "usage": null,
-      "error_events": [
-        {
-          "code": "expected_key",
-          "message": "expected_key at byte 1: '\\''"
-        }
-      ],
-      "done": false,
-      "ttft_ms": null,
-      "elapsed_ms": 15.669000000343658
-    }
-  },
-  {
-    "condition": "baton",
-    "task": "r_truncated",
-    "suite": "recovery",
-    "regime": "recovery",
-    "partition": "dev",
-    "passed": true,
-    "kind": "expected_unrecovered",
-    "reason": "recovery disabled; typed failure observed",
-    "status": 502,
-    "elapsed_ms": 2.568,
-    "ttft_ms": null,
-    "observed": {
-      "status": 502,
-      "transport_error": "http_502",
-      "content": "",
-      "tool_calls": [],
-      "finish": null,
-      "usage": null,
-      "error_events": [
-        {
-          "code": "truncated",
-          "message": "truncated at byte 32: unterminated string"
-        }
-      ],
-      "done": false,
-      "ttft_ms": null,
-      "elapsed_ms": 2.5684000029286835
-    }
-  },
-  {
-    "condition": "baton",
-    "task": "r_schema_unrecoverable",
-    "suite": "recovery",
-    "regime": "recovery",
-    "partition": "dev",
-    "passed": true,
-    "kind": "error",
-    "reason": "observed transport failure",
-    "status": 502,
-    "elapsed_ms": 2.086,
-    "ttft_ms": null,
-    "observed": {
-      "status": 502,
-      "transport_error": "http_502",
-      "content": "",
-      "tool_calls": [],
-      "finish": null,
-      "usage": null,
-      "error_events": [
-        {
-          "code": "schema_invalid",
-          "message": "$.path: schema_type (expected string, got number)"
-        }
-      ],
-      "done": false,
-      "ttft_ms": null,
-      "elapsed_ms": 2.0860999975411687
-    }
-  },
-  {
-    "condition": "baton",
-    "task": "r_truncated_unrecoverable",
-    "suite": "recovery",
-    "regime": "recovery",
-    "partition": "dev",
-    "passed": true,
-    "kind": "error",
-    "reason": "observed transport failure",
-    "status": 502,
-    "elapsed_ms": 2.103,
-    "ttft_ms": null,
-    "observed": {
-      "status": 502,
-      "transport_error": "http_502",
-      "content": "",
-      "tool_calls": [],
-      "finish": null,
-      "usage": null,
-      "error_events": [
-        {
-          "code": "truncated",
-          "message": "truncated at byte 32: unterminated string"
-        }
-      ],
-      "done": false,
-      "ttft_ms": null,
-      "elapsed_ms": 2.103200000419747
-    }
-  },
-  {
-    "condition": "baton",
-    "task": "r_unknown_tool",
-    "suite": "recovery",
-    "regime": "recovery",
-    "partition": "dev",
-    "passed": true,
-    "kind": "error",
-    "reason": "observed transport failure",
-    "status": 502,
-    "elapsed_ms": 2.147,
-    "ttft_ms": null,
-    "observed": {
-      "status": 502,
-      "transport_error": "http_502",
-      "content": "",
-      "tool_calls": [],
-      "finish": null,
-      "usage": null,
-      "error_events": [
-        {
-          "code": "unknown_tool",
-          "message": "tool \"delete_everything\" is not declared in the request"
-        }
-      ],
-      "done": false,
-      "ttft_ms": null,
-      "elapsed_ms": 2.147399998648325
-    }
-  },
-  {
-    "condition": "baton",
-    "task": "r_negative_control",
-    "suite": "recovery",
-    "regime": "negative",
-    "partition": "dev",
-    "passed": true,
-    "kind": "text",
-    "reason": "content exact",
+    "kind": "tools_deterministic",
+    "reason": "deterministic repair produced a valid call",
     "status": 200,
-    "elapsed_ms": 1.971,
-    "ttft_ms": 1.617,
-    "observed": {
-      "status": 200,
-      "transport_error": null,
-      "content": "UNCHANGED: 42",
-      "tool_calls": [],
-      "finish": "stop",
-      "usage": {
-        "prompt_tokens": 8,
-        "completion_tokens": 4,
-        "total_tokens": 12,
-        "prompt_tokens_details": {
-          "cached_tokens": 0
-        }
-      },
-      "error_events": [],
-      "done": true,
-      "ttft_ms": 1.617199999600416,
-      "elapsed_ms": 1.9706999992195051
-    }
-  },
-  {
-    "condition": "baton_recovery",
-    "task": "r_malformed",
-    "suite": "recovery",
-    "regime": "recovery",
-    "partition": "dev",
-    "passed": true,
-    "kind": "tools",
-    "reason": "tool calls exact",
-    "status": 200,
-    "elapsed_ms": 5.449,
+    "elapsed_ms": 27.262,
     "ttft_ms": null,
     "observed": {
       "status": 200,
@@ -1996,12 +1814,164 @@
       "error_events": [],
       "done": true,
       "ttft_ms": null,
-      "elapsed_ms": 5.449400003271876
+      "elapsed_ms": 27.261900002486072
+    }
+  },
+  {
+    "condition": "baton",
+    "task": "r_truncated",
+    "suite": "recovery",
+    "regime": "recovery",
+    "partition": "dev",
+    "passed": true,
+    "kind": "expected_unrecovered",
+    "reason": "recovery disabled; typed failure observed",
+    "status": 502,
+    "elapsed_ms": 1.854,
+    "ttft_ms": null,
+    "observed": {
+      "status": 502,
+      "transport_error": "http_502",
+      "content": "",
+      "tool_calls": [],
+      "finish": null,
+      "usage": null,
+      "error_events": [
+        {
+          "code": "truncated",
+          "message": "truncated at byte 32: unterminated string"
+        }
+      ],
+      "done": false,
+      "ttft_ms": null,
+      "elapsed_ms": 1.8540999953984283
+    }
+  },
+  {
+    "condition": "baton",
+    "task": "r_schema_unrecoverable",
+    "suite": "recovery",
+    "regime": "recovery",
+    "partition": "dev",
+    "passed": true,
+    "kind": "error",
+    "reason": "observed transport failure",
+    "status": 502,
+    "elapsed_ms": 2.575,
+    "ttft_ms": null,
+    "observed": {
+      "status": 502,
+      "transport_error": "http_502",
+      "content": "",
+      "tool_calls": [],
+      "finish": null,
+      "usage": null,
+      "error_events": [
+        {
+          "code": "schema_invalid",
+          "message": "$.path: schema_type (expected string, got number)"
+        }
+      ],
+      "done": false,
+      "ttft_ms": null,
+      "elapsed_ms": 2.5751000066520646
+    }
+  },
+  {
+    "condition": "baton",
+    "task": "r_truncated_unrecoverable",
+    "suite": "recovery",
+    "regime": "recovery",
+    "partition": "dev",
+    "passed": true,
+    "kind": "error",
+    "reason": "observed transport failure",
+    "status": 502,
+    "elapsed_ms": 2.57,
+    "ttft_ms": null,
+    "observed": {
+      "status": 502,
+      "transport_error": "http_502",
+      "content": "",
+      "tool_calls": [],
+      "finish": null,
+      "usage": null,
+      "error_events": [
+        {
+          "code": "truncated",
+          "message": "truncated at byte 32: unterminated string"
+        }
+      ],
+      "done": false,
+      "ttft_ms": null,
+      "elapsed_ms": 2.569999996921979
+    }
+  },
+  {
+    "condition": "baton",
+    "task": "r_unknown_tool",
+    "suite": "recovery",
+    "regime": "recovery",
+    "partition": "dev",
+    "passed": true,
+    "kind": "error",
+    "reason": "observed transport failure",
+    "status": 502,
+    "elapsed_ms": 23.636,
+    "ttft_ms": null,
+    "observed": {
+      "status": 502,
+      "transport_error": "http_502",
+      "content": "",
+      "tool_calls": [],
+      "finish": null,
+      "usage": null,
+      "error_events": [
+        {
+          "code": "unknown_tool",
+          "message": "tool \"delete_everything\" is not declared in the request"
+        }
+      ],
+      "done": false,
+      "ttft_ms": null,
+      "elapsed_ms": 23.63560000230791
+    }
+  },
+  {
+    "condition": "baton",
+    "task": "r_negative_control",
+    "suite": "recovery",
+    "regime": "negative",
+    "partition": "dev",
+    "passed": true,
+    "kind": "text",
+    "reason": "content exact",
+    "status": 200,
+    "elapsed_ms": 3.798,
+    "ttft_ms": 3.378,
+    "observed": {
+      "status": 200,
+      "transport_error": null,
+      "content": "UNCHANGED: 42",
+      "tool_calls": [],
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 8,
+        "completion_tokens": 4,
+        "total_tokens": 12,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error_events": [],
+      "done": true,
+      "ttft_ms": 3.3782999962568283,
+      "elapsed_ms": 3.7975999948685057
     }
   },
   {
     "condition": "baton_recovery",
-    "task": "r_truncated",
+    "task": "r_malformed",
     "suite": "recovery",
     "regime": "recovery",
     "partition": "dev",
@@ -2009,7 +1979,7 @@
     "kind": "tools",
     "reason": "tool calls exact",
     "status": 200,
-    "elapsed_ms": 1.87,
+    "elapsed_ms": 2.232,
     "ttft_ms": null,
     "observed": {
       "status": 200,
@@ -2038,7 +2008,49 @@
       "error_events": [],
       "done": true,
       "ttft_ms": null,
-      "elapsed_ms": 1.870000000053551
+      "elapsed_ms": 2.2319999989122152
+    }
+  },
+  {
+    "condition": "baton_recovery",
+    "task": "r_truncated",
+    "suite": "recovery",
+    "regime": "recovery",
+    "partition": "dev",
+    "passed": true,
+    "kind": "tools",
+    "reason": "tool calls exact",
+    "status": 200,
+    "elapsed_ms": 2.014,
+    "ttft_ms": null,
+    "observed": {
+      "status": 200,
+      "transport_error": null,
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "write_file",
+          "args": {
+            "path": "notes.txt",
+            "content": "hello"
+          },
+          "raw": "{\"path\":\"notes.txt\",\"content\":\"hello\"}",
+          "json_valid": true
+        }
+      ],
+      "finish": "tool_calls",
+      "usage": {
+        "prompt_tokens": 8,
+        "completion_tokens": 4,
+        "total_tokens": 12,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error_events": [],
+      "done": true,
+      "ttft_ms": null,
+      "elapsed_ms": 2.014099998632446
     }
   },
   {
@@ -2051,7 +2063,7 @@
     "kind": "error",
     "reason": "observed transport failure",
     "status": 502,
-    "elapsed_ms": 2.185,
+    "elapsed_ms": 1.888,
     "ttft_ms": null,
     "observed": {
       "status": 502,
@@ -2068,7 +2080,7 @@
       ],
       "done": false,
       "ttft_ms": null,
-      "elapsed_ms": 2.18460000178311
+      "elapsed_ms": 1.887500002339948
     }
   },
   {
@@ -2081,7 +2093,7 @@
     "kind": "error",
     "reason": "observed transport failure",
     "status": 502,
-    "elapsed_ms": 28.912,
+    "elapsed_ms": 21.135,
     "ttft_ms": null,
     "observed": {
       "status": 502,
@@ -2098,7 +2110,7 @@
       ],
       "done": false,
       "ttft_ms": null,
-      "elapsed_ms": 28.912399997352622
+      "elapsed_ms": 21.135100003448315
     }
   },
   {
@@ -2111,7 +2123,7 @@
     "kind": "error",
     "reason": "observed transport failure",
     "status": 502,
-    "elapsed_ms": 3.466,
+    "elapsed_ms": 16.366,
     "ttft_ms": null,
     "observed": {
       "status": 502,
@@ -2128,7 +2140,7 @@
       ],
       "done": false,
       "ttft_ms": null,
-      "elapsed_ms": 3.4658000004128553
+      "elapsed_ms": 16.366399999242276
     }
   },
   {
@@ -2141,8 +2153,8 @@
     "kind": "text",
     "reason": "content exact",
     "status": 200,
-    "elapsed_ms": 1.997,
-    "ttft_ms": 1.858,
+    "elapsed_ms": 14.218,
+    "ttft_ms": 14.008,
     "observed": {
       "status": 200,
       "transport_error": null,
@@ -2159,8 +2171,8 @@
       },
       "error_events": [],
       "done": true,
-      "ttft_ms": 1.8581999975140207,
-      "elapsed_ms": 1.9969999993918464
+      "ttft_ms": 14.008199999807402,
+      "elapsed_ms": 14.217500000086147
     }
   },
   {
@@ -2173,8 +2185,8 @@
     "kind": "agent",
     "reason": "agent sequence passed",
     "status": 200,
-    "elapsed_ms": 1.377,
-    "ttft_ms": 0.997,
+    "elapsed_ms": 1.28,
+    "ttft_ms": 0.908,
     "observed": {
       "steps": [
         {
@@ -2239,8 +2251,8 @@
     "kind": "agent",
     "reason": "agent sequence passed",
     "status": 200,
-    "elapsed_ms": 1.135,
-    "ttft_ms": 1.033,
+    "elapsed_ms": 1.654,
+    "ttft_ms": 1.26,
     "observed": {
       "steps": [
         {
@@ -2311,8 +2323,8 @@
     "kind": "agent",
     "reason": "agent sequence passed",
     "status": 200,
-    "elapsed_ms": 1.279,
-    "ttft_ms": 0.794,
+    "elapsed_ms": 1.421,
+    "ttft_ms": 1.056,
     "observed": {
       "steps": [
         {
@@ -2337,8 +2349,8 @@
     "kind": "agent",
     "reason": "agent sequence passed",
     "status": 200,
-    "elapsed_ms": 1.385,
-    "ttft_ms": 1.105,
+    "elapsed_ms": 1.737,
+    "ttft_ms": 1.546,
     "observed": {
       "steps": [
         {
@@ -2403,8 +2415,8 @@
     "kind": "agent",
     "reason": "agent sequence passed",
     "status": 200,
-    "elapsed_ms": 1.265,
-    "ttft_ms": 1.14,
+    "elapsed_ms": 2.224,
+    "ttft_ms": 2.017,
     "observed": {
       "steps": [
         {
@@ -2475,8 +2487,8 @@
     "kind": "agent",
     "reason": "agent sequence passed",
     "status": 200,
-    "elapsed_ms": 1.191,
-    "ttft_ms": 1.043,
+    "elapsed_ms": 1.839,
+    "ttft_ms": 1.61,
     "observed": {
       "steps": [
         {
@@ -2501,8 +2513,8 @@
     "kind": "agent",
     "reason": "agent sequence passed",
     "status": 200,
-    "elapsed_ms": 2.06,
-    "ttft_ms": 1.943,
+    "elapsed_ms": 1.64,
+    "ttft_ms": 1.42,
     "observed": {
       "steps": [
         {
@@ -2567,8 +2579,8 @@
     "kind": "agent",
     "reason": "agent sequence passed",
     "status": 200,
-    "elapsed_ms": 1.664,
-    "ttft_ms": 1.503,
+    "elapsed_ms": 1.83,
+    "ttft_ms": 1.685,
     "observed": {
       "steps": [
         {
@@ -2639,8 +2651,8 @@
     "kind": "agent",
     "reason": "agent sequence passed",
     "status": 200,
-    "elapsed_ms": 1.029,
-    "ttft_ms": 0.906,
+    "elapsed_ms": 1.366,
+    "ttft_ms": 1.243,
     "observed": {
       "steps": [
         {

@@ -158,6 +158,11 @@ def verify(task, result, condition):
     if kind == "tool_recovered":
         if recovery_enabled:
             return _verify_tools(task, canon, obs, require_recovery=True)
+        # Deterministic repair is not recovery-by-inference. If it produced the
+        # exact valid call, record that separately from R4 success.
+        local = _verify_tools(task, canon, obs, require_recovery=False)
+        if local.passed:
+            return Verification(True, "tools_deterministic", "deterministic repair produced a valid call", obs)
         if _error_observed(task, canon):
             return Verification(True, "expected_unrecovered", "recovery disabled; typed failure observed", obs)
         calls = _parsed_calls(canon)

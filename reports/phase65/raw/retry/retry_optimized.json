@@ -1,0 +1,99 @@
+[
+ {
+  "tag": "optimized",
+  "arm": "baton",
+  "mode": "dead",
+  "sdk_max_retries": 0,
+  "logical_requests": 4,
+  "upstream_attempts": 4,
+  "attempts_per_logical": 1.0,
+  "wall_s_per_logical": 0.015445470809936523,
+  "outcomes": {
+   "InternalServerError": 4
+  },
+  "attempts_by_mode": {
+   "e503": 4
+  }
+ },
+ {
+  "tag": "optimized",
+  "arm": "baton",
+  "mode": "dead429",
+  "sdk_max_retries": 0,
+  "logical_requests": 4,
+  "upstream_attempts": 4,
+  "attempts_per_logical": 1.0,
+  "wall_s_per_logical": 0.0019088983535766602,
+  "outcomes": {
+   "RateLimitError": 4
+  },
+  "attempts_by_mode": {
+   "e429": 4
+  }
+ },
+ {
+  "tag": "optimized",
+  "arm": "baton",
+  "mode": "flaky2",
+  "sdk_max_retries": 0,
+  "logical_requests": 4,
+  "upstream_attempts": 4,
+  "attempts_per_logical": 1.0,
+  "wall_s_per_logical": 0.0031641721725463867,
+  "outcomes": {
+   "InternalServerError": 2,
+   "ok": 2
+  },
+  "attempts_by_mode": {
+   "flaky": 4
+  }
+ },
+ {
+  "tag": "optimized",
+  "arm": "baton",
+  "mode": "dead",
+  "sdk_max_retries": 2,
+  "logical_requests": 4,
+  "upstream_attempts": 12,
+  "attempts_per_logical": 3.0,
+  "wall_s_per_logical": 1.2706664204597473,
+  "outcomes": {
+   "InternalServerError": 4
+  },
+  "attempts_by_mode": {
+   "e503": 12
+  }
+ },
+ {
+  "tag": "optimized",
+  "arm": "baton",
+  "mode": "dead429",
+  "sdk_max_retries": 2,
+  "logical_requests": 4,
+  "upstream_attempts": 12,
+  "attempts_per_logical": 3.0,
+  "wall_s_per_logical": 2.0092310309410095,
+  "outcomes": {
+   "RateLimitError": 4
+  },
+  "attempts_by_mode": {
+   "e429": 12
+  }
+ },
+ {
+  "tag": "optimized",
+  "arm": "baton",
+  "mode": "flaky2",
+  "sdk_max_retries": 2,
+  "logical_requests": 4,
+  "upstream_attempts": 6,
+  "attempts_per_logical": 1.5,
+  "wall_s_per_logical": 0.3087133765220642,
+  "outcomes": {
+   "ok": 4
+  },
+  "attempts_by_mode": {
+   "flaky": 6
+  }
+ }
+]

@@ -1,0 +1,357 @@
+[
+ {
+  "tag": "baseline",
+  "arm": "goref",
+  "mode": "dead",
+  "sdk_max_retries": 0,
+  "logical_requests": 4,
+  "upstream_attempts": 4,
+  "attempts_per_logical": 1.0,
+  "wall_s_per_logical": 0.0405195951461792,
+  "outcomes": {
+   "InternalServerError": 4
+  },
+  "attempts_by_mode": {
+   "e503": 4
+  }
+ },
+ {
+  "tag": "baseline",
+  "arm": "goref",
+  "mode": "dead429",
+  "sdk_max_retries": 0,
+  "logical_requests": 4,
+  "upstream_attempts": 4,
+  "attempts_per_logical": 1.0,
+  "wall_s_per_logical": 0.004697680473327637,
+  "outcomes": {
+   "RateLimitError": 4
+  },
+  "attempts_by_mode": {
+   "e429": 4
+  }
+ },
+ {
+  "tag": "baseline",
+  "arm": "goref",
+  "mode": "flaky2",
+  "sdk_max_retries": 0,
+  "logical_requests": 4,
+  "upstream_attempts": 4,
+  "attempts_per_logical": 1.0,
+  "wall_s_per_logical": 0.043732285499572754,
+  "outcomes": {
+   "InternalServerError": 2,
+   "ok": 2
+  },
+  "attempts_by_mode": {
+   "flaky": 4
+  }
+ },
+ {
+  "tag": "baseline",
+  "arm": "goref",
+  "mode": "dead",
+  "sdk_max_retries": 2,
+  "logical_requests": 4,
+  "upstream_attempts": 12,
+  "attempts_per_logical": 3.0,
+  "wall_s_per_logical": 1.3662916421890259,
+  "outcomes": {
+   "InternalServerError": 4
+  },
+  "attempts_by_mode": {
+   "e503": 12
+  }
+ },
+ {
+  "tag": "baseline",
+  "arm": "goref",
+  "mode": "dead429",
+  "sdk_max_retries": 2,
+  "logical_requests": 4,
+  "upstream_attempts": 12,
+  "attempts_per_logical": 3.0,
+  "wall_s_per_logical": 2.0089210867881775,
+  "outcomes": {
+   "RateLimitError": 4
+  },
+  "attempts_by_mode": {
+   "e429": 12
+  }
+ },
+ {
+  "tag": "baseline",
+  "arm": "goref",
+  "mode": "flaky2",
+  "sdk_max_retries": 2,
+  "logical_requests": 4,
+  "upstream_attempts": 6,
+  "attempts_per_logical": 1.5,
+  "wall_s_per_logical": 0.3261450529098511,
+  "outcomes": {
+   "ok": 4
+  },
+  "attempts_by_mode": {
+   "flaky": 6
+  }
+ },
+ {
+  "tag": "baseline",
+  "arm": "baton",
+  "mode": "dead",
+  "sdk_max_retries": 0,
+  "logical_requests": 4,
+  "upstream_attempts": 4,
+  "attempts_per_logical": 1.0,
+  "wall_s_per_logical": 0.002833545207977295,
+  "outcomes": {
+   "InternalServerError": 4
+  },
+  "attempts_by_mode": {
+   "e503": 4
+  }
+ },
+ {
+  "tag": "baseline",
+  "arm": "baton",
+  "mode": "dead429",
+  "sdk_max_retries": 0,
+  "logical_requests": 4,
+  "upstream_attempts": 4,
+  "attempts_per_logical": 1.0,
+  "wall_s_per_logical": 0.0032101869583129883,
+  "outcomes": {
+   "RateLimitError": 4
+  },
+  "attempts_by_mode": {
+   "e429": 4
+  }
+ },
+ {
+  "tag": "baseline",
+  "arm": "baton",
+  "mode": "flaky2",
+  "sdk_max_retries": 0,
+  "logical_requests": 4,
+  "upstream_attempts": 4,
+  "attempts_per_logical": 1.0,
+  "wall_s_per_logical": 0.002413153648376465,
+  "outcomes": {
+   "InternalServerError": 2,
+   "ok": 2
+  },
+  "attempts_by_mode": {
+   "flaky": 4
+  }
+ },
+ {
+  "tag": "baseline",
+  "arm": "baton",
+  "mode": "dead",
+  "sdk_max_retries": 2,
+  "logical_requests": 4,
+  "upstream_attempts": 12,
+  "attempts_per_logical": 3.0,
+  "wall_s_per_logical": 1.3531083464622498,
+  "outcomes": {
+   "InternalServerError": 4
+  },
+  "attempts_by_mode": {
+   "e503": 12
+  }
+ },
+ {
+  "tag": "baseline",
+  "arm": "baton",
+  "mode": "dead429",
+  "sdk_max_retries": 2,
+  "logical_requests": 4,
+  "upstream_attempts": 12,
+  "attempts_per_logical": 3.0,
+  "wall_s_per_logical": 2.0082659125328064,
+  "outcomes": {
+   "RateLimitError": 4
+  },
+  "attempts_by_mode": {
+   "e429": 12
+  }
+ },
+ {
+  "tag": "baseline",
+  "arm": "baton",
+  "mode": "flaky2",
+  "sdk_max_retries": 2,
+  "logical_requests": 4,
+  "upstream_attempts": 6,
+  "attempts_per_logical": 1.5,
+  "wall_s_per_logical": 0.36573630571365356,
+  "outcomes": {
+   "ok": 4
+  },
+  "attempts_by_mode": {
+   "flaky": 6
+  }
+ },
+ {
+  "tag": "baseline",
+  "arm": "litellm_B",
+  "mode": "dead",
+  "sdk_max_retries": 0,
+  "logical_requests": 4,
+  "upstream_attempts": 4,
+  "attempts_per_logical": 1.0,
+  "wall_s_per_logical": 0.11538881063461304,
+  "outcomes": {
+   "InternalServerError": 4
+  },
+  "attempts_by_mode": {
+   "e503": 4
+  }
+ },
+ {
+  "tag": "baseline",
+  "arm": "litellm_B",
+  "mode": "dead429",
+  "sdk_max_retries": 0,
+  "logical_requests": 4,
+  "upstream_attempts": 4,
+  "attempts_per_logical": 1.0,
+  "wall_s_per_logical": 0.11477535963058472,
+  "outcomes": {
+   "RateLimitError": 4
+  },
+  "attempts_by_mode": {
+   "e429": 4
+  }
+ },
+ {
+  "tag": "baseline",
+  "arm": "litellm_B",
+  "mode": "flaky2",
+  "sdk_max_retries": 0,
+  "logical_requests": 4,
+  "upstream_attempts": 4,
+  "attempts_per_logical": 1.0,
+  "wall_s_per_logical": 0.09374141693115234,
+  "outcomes": {
+   "InternalServerError": 2,
+   "ok": 2
+  },
+  "attempts_by_mode": {
+   "flaky": 4
+  }
+ },
+ {
+  "tag": "baseline",
+  "arm": "litellm_B",
+  "mode": "dead",
+  "sdk_max_retries": 2,
+  "logical_requests": 4,
+  "upstream_attempts": 12,
+  "attempts_per_logical": 3.0,
+  "wall_s_per_logical": 1.3913660049438477,
+  "outcomes": {
+   "InternalServerError": 4
+  },
+  "attempts_by_mode": {
+   "e503": 12
+  }
+ },
+ {
+  "tag": "baseline",
+  "arm": "litellm_B",
+  "mode": "dead429",
+  "sdk_max_retries": 2,
+  "logical_requests": 4,
+  "upstream_attempts": 12,
+  "attempts_per_logical": 3.0,
+  "wall_s_per_logical": 1.386164903640747,
+  "outcomes": {
+   "RateLimitError": 4
+  },
+  "attempts_by_mode": {
+   "e429": 12
+  }
+ },
+ {
+  "tag": "baseline",
+  "arm": "litellm_B",
+  "mode": "flaky2",
+  "sdk_max_retries": 2,
+  "logical_requests": 4,
+  "upstream_attempts": 6,
+  "attempts_per_logical": 1.5,
+  "wall_s_per_logical": 0.5422727465629578,
+  "outcomes": {
+   "ok": 4
+  },
+  "attempts_by_mode": {
+   "flaky": 6
+  }
+ },
+ {
+  "tag": "baseline",
+  "arm": "litellm_C",
+  "mode": "dead",
+  "sdk_max_retries": 0,
+  "logical_requests": 4,
+  "upstream_attempts": 12,
+  "attempts_per_logical": 3.0,
+  "wall_s_per_logical": 4.8110193610191345,
+  "outcomes": {
+   "InternalServerError": 4
+  },
+  "attempts_by_mode": {
+   "e503": 12
+  }
+ },
+ {
+  "tag": "baseline",
+  "arm": "litellm_C",
+  "mode": "dead429",
+  "sdk_max_retries": 0,
+  "logical_requests": 4,
+  "upstream_attempts": 12,
+  "attempts_per_logical": 3.0,
+  "wall_s_per_logical": 4.31415319442749,
+  "outcomes": {
+   "RateLimitError": 4
+  },
+  "attempts_by_mode": {
+   "e429": 12
+  }
+ },
+ {
+  "tag": "baseline",
+  "arm": "litellm_C",
+  "mode": "dead",
+  "sdk_max_retries": 2,
+  "logical_requests": 4,
+  "upstream_attempts": 36,
+  "attempts_per_logical": 9.0,
+  "wall_s_per_logical": 15.149530708789825,
+  "outcomes": {
+   "InternalServerError": 4
+  },
+  "attempts_by_mode": {
+   "e503": 36
+  }
+ },
+ {
+  "tag": "baseline",
+  "arm": "litellm_C",
+  "mode": "dead429",
+  "sdk_max_retries": 2,
+  "logical_requests": 4,
+  "upstream_attempts": 36,
+  "attempts_per_logical": 9.0,
+  "wall_s_per_logical": 14.141785025596619,
+  "outcomes": {
+   "RateLimitError": 4
+  },
+  "attempts_by_mode": {
+   "e429": 36
+  }
+ }
+]

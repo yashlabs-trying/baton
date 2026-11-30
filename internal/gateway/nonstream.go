@@ -3,6 +3,7 @@ package gateway
 import (
 	"context"
 	"net/http"
+	"strconv"
 	"strings"
 	"time"
 
@@ -41,6 +42,7 @@ func (g *Gateway) handleNonStreaming(w http.ResponseWriter, cc *chatContext, ses
 	var finalAssembly *assembly
 
 	for attempt := 0; attempt < maxAttempts; attempt++ {
+		cc.attempts = attempt + 1
 		var resp *protocol.Response
 		asm := newAssembly(g.cfg.Reliability.MaxToolCalls, int(g.cfg.Reliability.MaxBufferBytes))
 		finalAssembly = asm
@@ -62,7 +64,11 @@ func (g *Gateway) handleNonStreaming(w http.ResponseWriter, cc *chatContext, ses
 				g.metrics.Inc("baton_recovery_total", telemetry.Labels{"level": "R3_transport", "outcome": "retry"})
 				continue
 			}
-			cc.writeErr(w, http.StatusBadGateway, *mapBackendError(err))
+			status, retryAfter := statusForBackendError(err)
+			if retryAfter != "" {
+				w.Header().Set("Retry-After", retryAfter)
+			}
+			cc.writeErr(w, status, *mapBackendError(err))
 			g.finishTurn(cc, sessionID, inferred, tx, asm, lastOutcome, path, err)
 			return
 		}
@@ -98,6 +104,7 @@ func (g *Gateway) handleNonStreaming(w http.ResponseWriter, cc *chatContext, ses
 		}
 		lastOutcome = outcome
 		if outcome.AllValid {
+			w.Header().Set("X-Baton-Attempts", strconv.Itoa(cc.attempts))
 			g.nonstreamCommit(w, cc, resp, outcome, tx, sessionID, inferred, path, backendStart, backendEnd)
 			return
 		}
@@ -133,16 +140,13 @@ func (g *Gateway) rawChat(ctx context.Context, ir *protocol.Request, asm *assemb
 		case parser.TextDelta:
 			asm.text.WriteString(ev.Text)
 		case parser.ToolEnd:
-			if ev.ParseError != nil || !ev.Complete {
-				code := "truncated_tool_call"
-				if ev.ParseError != nil {
-					code = ev.ParseError.Code
-				}
-				asm.parseErr = &parser.ScanError{Code: code, Detail: "raw tool call was not complete"}
+			name, args, reps, perr := recoverRawCandidate(ev, g.cfg.Reliability.MaxJSONDepth)
+			if perr != nil {
+				asm.parseErr = perr
 			}
 			asm.rawCands = append(asm.rawCands, reliability.Candidate{
-				Index: len(asm.rawCands), ID: newCallID(), Name: ev.Name, Arguments: ev.Arguments,
-				Envelope: ev.Envelope, Source: "raw",
+				Index: len(asm.rawCands), ID: newCallID(), Name: name, Arguments: args,
+				Envelope: ev.Envelope, Source: "raw", Repairs: reps,
 			})
 		}
 		return nil

@@ -309,7 +309,7 @@ def run(profile_name, condition_names, suites, out_dir, task_filter=None, build=
         if "baton_recovery" in wanted:
             try:
                 c = adapters.start_baton(target_url, model_override or "qwen2.5-0.5b-instruct",
-                                         "baton_recovery", recovery_enabled=True, retries=1)
+                                         "baton_recovery", recovery_enabled=True, retries=0)
                 c.extra["recovery"] = True
                 conditions.append(c)
             except Exception as exc:  # noqa: BLE001
@@ -424,3 +424,4 @@ def main(argv=None):
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

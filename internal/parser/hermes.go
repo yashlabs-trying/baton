@@ -241,17 +241,22 @@ func (p *HermesParser) pump(emit func(ToolEvent) error, finishing bool) error {
 				}
 			}
 		case stSkipToTag:
-			// Consume bytes until the closing tag is found. This path is only
-			// for malformed envelopes; the reliability engine will not expose
-			// any arguments from this block.
+			// Consume bytes until the closing tag is found. The malformed block
+			// is retained (bounded) so a deterministic repair can examine the
+			// complete envelope instead of only the prefix that parsed.
 			idx := bytes.Index(p.buf, []byte(endTag))
 			if idx < 0 {
 				held := partialSuffixLen(p.buf, endTag)
-				if len(p.buf) > held {
-					p.buf = append(p.buf[:0], p.buf[len(p.buf)-held:]...)
+				consume := len(p.buf) - held
+				p.appendBlockPart(p.buf[:consume])
+				if held > 0 {
+					p.buf = append(p.buf[:0], p.buf[consume:]...)
+				} else {
+					p.buf = p.buf[:0]
 				}
 				return nil
 			}
+			p.appendBlockPart(p.buf[:idx])
 			p.buf = p.buf[idx+len(endTag):]
 			err := p.scanErr
 			if err == nil {
@@ -457,6 +462,17 @@ func (p *HermesParser) finishBlock(emit func(ToolEvent) error, atEOF bool) error
 	p.resetBlock()
 	_ = atEOF
 	return nil
+}
+
+func (p *HermesParser) appendBlockPart(b []byte) {
+	if len(b) == 0 || len(p.block) >= p.lim.MaxCallBytes {
+		return
+	}
+	remain := p.lim.MaxCallBytes - len(p.block)
+	if len(b) > remain {
+		b = b[:remain]
+	}
+	p.block = append(p.block, b...)
 }
 
 func (p *HermesParser) emitBlockError(emit func(ToolEvent) error, err *ScanError) {

@@ -54,6 +54,9 @@ type Candidate struct {
 	Arguments []byte
 	Envelope  []byte
 	Source    string
+	// Repairs performed before schema validation (for example a deterministic
+	// envelope conversion). They are recorded, never hidden.
+	Repairs []parser.RepairRecord
 }
 
 // CallResult is the validation verdict for one candidate.
@@ -134,6 +137,8 @@ func validateOne(c Candidate, ts *ToolSet, pol Policy) CallResult {
 		Index: c.Index, ID: c.ID, Name: c.Name,
 		Arguments:          append([]byte(nil), c.Arguments...),
 		SemanticUnverified: true,
+		Repairs:            append([]parser.RepairRecord(nil), c.Repairs...),
+		Repaired:           len(c.Repairs) > 0,
 	}
 	if strings.TrimSpace(c.Name) == "" {
 		r.Code = "missing_tool_name"
@@ -163,24 +168,39 @@ func validateOne(c Candidate, ts *ToolSet, pol Policy) CallResult {
 	}
 
 	if _, err := parser.DecodeStrict(args, 64); err != nil {
-		// R1 only when the bytes are structurally broken. Schema failures on
-		// already-valid JSON are not repairable here.
-		rep := parser.RepairArguments(args, pol.Repair)
-		if !rep.Changed {
-			r.Code = scanCode(err)
-			r.Detail = err.Error()
-			return r
-		}
-		args2 := rep.Output
-		if _, err2 := parser.DecodeStrict(args2, 64); err2 != nil {
-			r.Code = scanCode(err2)
-			r.Detail = err2.Error()
+		// Order: unambiguous Python-literal conversion first, then R1
+		// structural repair. Both are revalidated; neither invents values.
+		if conv, recs, ok := parser.ConvertPythonLiterals(args, 64); ok {
+			args2 := conv
+			if _, err2 := parser.DecodeStrict(args2, 64); err2 != nil {
+				r.Code = scanCode(err2)
+				r.Detail = err2.Error()
+				r.Repairs = append(r.Repairs, recs...)
+				return r
+			}
+			r.Repairs = append(r.Repairs, recs...)
+			r.Repaired = true
+			args = args2
+		} else {
+			// R1 only when the bytes are structurally broken. Schema failures on
+			// already-valid JSON are not repairable here.
+			rep := parser.RepairArguments(args, pol.Repair)
+			if !rep.Changed {
+				r.Code = scanCode(err)
+				r.Detail = err.Error()
+				return r
+			}
+			args2 := rep.Output
+			if _, err2 := parser.DecodeStrict(args2, 64); err2 != nil {
+				r.Code = scanCode(err2)
+				r.Detail = err2.Error()
+				r.Repairs = append(r.Repairs, rep.Records...)
+				return r
+			}
 			r.Repairs = append(r.Repairs, rep.Records...)
-			return r
+			r.Repaired = true
+			args = args2
 		}
-		r.Repairs = append(r.Repairs, rep.Records...)
-		r.Repaired = true
-		args = args2
 	}
 
 	violations, err := sc.ValidateJSON(args)

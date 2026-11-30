@@ -162,3 +162,28 @@ func TestConfigRetryDefaults(t *testing.T) {
 		t.Fatalf("%+v", loaded.Server)
 	}
 }
+
+func TestRecoveryLayersAreMutuallyExclusive(t *testing.T) {
+	cfg := minimalConfig("backend:\n  base_url: \"http://127.0.0.1:1\"\n  timeout: 5s\n  max_retries: 1\nreliability:\n  regeneration:\n    enabled: true\n    max_attempts: 1\n")
+	if _, err := Load(writeTemp(t, cfg)); err == nil {
+		t.Fatal("accepted stacked retry layers")
+	}
+}
+
+func TestRegenerationIsOffByDefault(t *testing.T) {
+	c := Default()
+	if c.Reliability.Regeneration.Enabled {
+		t.Fatal("regeneration must be opt-in")
+	}
+}
+
+func TestContextModeValidation(t *testing.T) {
+	cfg := minimalConfig("context:\n  mode: reject_early\n")
+	if _, err := Load(writeTemp(t, cfg)); err == nil {
+		t.Fatal("accepted early rejection without a tokenizer")
+	}
+	cfg = minimalConfig("context:\n  mode: observe\n")
+	if _, err := Load(writeTemp(t, cfg)); err != nil {
+		t.Fatal(err)
+	}
+}

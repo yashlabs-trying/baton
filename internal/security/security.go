@@ -261,3 +261,11 @@ func Redact(s string) string {
 	s = reKey.ReplaceAllString(s, "${1}[REDACTED]\"")
 	return s
 }
+
+var reURL = regexp.MustCompile(`(?i)https?://[^\s"'<>]+`)
+
+// RedactUpstream removes upstream URLs from client-visible errors. The backend
+// identity may appear in internal traces, never in a response body or header.
+func RedactUpstream(s string) string {
+	return reURL.ReplaceAllString(s, "[upstream]")
+}

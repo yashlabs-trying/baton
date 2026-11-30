@@ -1,6 +1,6 @@
-# Baton Architecture (Phase 2–6)
+# Baton Architecture (Phase 2-6)
 
-Status: Phase 2–6 implemented and locally validated. Single-process modular monolith in Go.
+Status: Phase 2-6 implemented and locally validated. Single-process modular monolith in Go.
 Scope: OpenAI Chat Completions, OpenAI Responses (stateless subset), Anthropic Messages,
 SGLang/OpenAI-compatible backends, pinned Qwen2.5 profiles plus native-only Llama,
 native vLLM and gateway-owned raw generation, strict transactional tool-call delivery.

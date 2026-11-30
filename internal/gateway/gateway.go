@@ -205,6 +205,7 @@ type chatContext struct {
 	identity security.Identity
 	ir       *protocol.Request
 	start    time.Time
+	attempts int
 	adapter  *protocolAdapter
 }
 
@@ -314,6 +315,20 @@ func (g *Gateway) resolveSession(r *http.Request, ir *protocol.Request, id secur
 	}
 	sum := sha256.Sum256([]byte(seed.String()))
 	return "inferred_" + hex.EncodeToString(sum[:12]), true
+}
+
+// scopeSession derives the internal identity from the authenticated tenant and
+// the client's session header. The same header under two tenants never aliases
+// the same budget or storage row. The client keeps its own opaque header value.
+func (g *Gateway) scopeSession(tenant, sessionID string) string {
+	if sessionID == "" {
+		return ""
+	}
+	mac := hmac.New(sha256.New, g.hashKey)
+	mac.Write([]byte(tenant))
+	mac.Write([]byte{0})
+	mac.Write([]byte(sessionID))
+	return "s_" + hex.EncodeToString(mac.Sum(nil)[:16])
 }
 
 func (g *Gateway) promptHash(ir *protocol.Request) string {

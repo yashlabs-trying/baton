@@ -2,6 +2,7 @@ package reliability
 
 import (
 	"errors"
+	"fmt"
 	"testing"
 	"time"
 )
@@ -94,5 +95,19 @@ func TestClassifyCode(t *testing.T) {
 		if got := ClassifyCode(code); got != want {
 			t.Errorf("%q: got %s want %s", code, got, want)
 		}
+	}
+}
+
+func TestBudgetTrackerOneMillionDistinctSessionsBounded(t *testing.T) {
+	const max = 1024
+	b := NewBudgetTracker(BudgetPolicy{MaxTracked: max, IdleTTL: time.Hour})
+	for i := 0; i < 1000000; i++ {
+		b.Record(fmt.Sprintf("session-%d", i), 1, 0)
+		if i%100000 == 0 && b.Tracked() > max {
+			t.Fatalf("after %d inserts tracked=%d cap=%d", i, b.Tracked(), max)
+		}
+	}
+	if got := b.Tracked(); got > max {
+		t.Fatalf("tracked=%d cap=%d", got, max)
 	}
 }

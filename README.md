@@ -9,7 +9,7 @@ canonical request, buffers tool-call candidates, validates them against the clie
 JSON Schema, and only then commits them to the client. Text can stream; unvalidated
 calls cannot.
 
-Status: **Phase 2–6 implemented locally; live qualification pending**. Phase 1 is
+Status: **Phase 6.5 competitive integration complete locally; live qualification pending**. Phase 1 is
 live-verified on vLLM 0.34.0 with Qwen2.5-7B-AWQ and on CPU with llama.cpp. Phase 1.5
 closed the causal question: the 40/50 -> 47/50 difference is bounded R4 recovery, not
 parser or generation. Phase 2 added Anthropic Messages and OpenAI Responses boundaries
@@ -115,6 +115,22 @@ recovery), at ~5–6% more GPU-seconds per success. SGLang and second-model vali
 remain blocked. See 
 eports/phase15/FINAL_VERDICT.md.
 
+## Phase 6.5 evidence-driven results (actual Baton in Claude's harness)
+
+| Measurement | Baseline Baton | Optimized Baton | Comparator |
+|---|---:|---:|---:|
+| Index-less parallel streamed tool calls | 0 valid (502) | 4/4 valid | LiteLLM: 0 valid (merged invalid JSON) |
+| Upstream 429/500/503 class | 502 gateway error | preserved | goref/LiteLLM preserve |
+| Non-stream p50, 1 KiB prompt | 0.27–0.28 ms | 0.23 ms | goref 0.20 ms; LiteLLM 16.6–16.9 ms |
+| Non-stream CPU/request | 0.22–0.26 ms | 0.19 ms | goref 0.15 ms; LiteLLM 19.7 ms |
+| 64-chunk stream at c=500 | 330 streams/s, 3.27 CPU ms | 391 streams/s, 2.61 CPU ms | goref 379/s, 1.56 ms; LiteLLM 0/s |
+| Overload at 2,400 req/s | 2,326 ok/s, p99 385 ms | 2,354 ok/s, p99 228 ms | LiteLLM 0 ok/s at 1,200+ |
+| Retry attempts, SDK max_retries=2 | 3 | 3 | LiteLLM resilience 9 (15 s) |
+| 20x60 agent sessions | — | 2.6 s, 39 MiB peak | goref 2.0 s/14 MiB; LiteLLM 29 s/533 MiB |
+| Deterministic single-quote repair | parser abstained | 5/5 recorded fixtures repaired | LiteLLM passes malformed args |
+
+Full evidence: `reports/phase65/` and `benchmarks/claude_harness/`.
+
 ## Phase 4–6 local validation (CPU, mock backend)
 
 | Measurement | Result |
@@ -162,3 +178,4 @@ deploy/                       Dockerfile/compose
 ## License
 
 Apache-2.0 (see `LICENSE`).
+

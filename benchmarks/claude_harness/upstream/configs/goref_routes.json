@@ -1,0 +1,21 @@
+{
+ "ok": "http://127.0.0.1:9000/m/ok/c32/v1",
+ "okslow": "http://127.0.0.1:9000/m/ok/c64/d15/t200/v1",
+ "tool": "http://127.0.0.1:9000/m/tool/v1",
+ "ptool": "http://127.0.0.1:9000/m/ptool/v1",
+ "ptool_noindex": "http://127.0.0.1:9000/m/ptool_noindex/v1",
+ "ptool_interleave": "http://127.0.0.1:9000/m/ptool_interleave/v1",
+ "badargs": "http://127.0.0.1:9000/m/badargs/v1",
+ "e429": "http://127.0.0.1:9000/m/e429/v1",
+ "e500": "http://127.0.0.1:9000/m/e500/v1",
+ "e503": "http://127.0.0.1:9000/m/e503/v1",
+ "e503b": "http://127.0.0.1:9000/m/e503/v1",
+ "rst": "http://127.0.0.1:9000/m/rst/v1",
+ "notdone": "http://127.0.0.1:9000/m/notdone/c32/v1",
+ "midrst": "http://127.0.0.1:9000/m/midrst/c32/d5/v1",
+ "echo": "http://127.0.0.1:9000/m/echo/v1",
+ "flaky2": "http://127.0.0.1:9000/m/flaky2/v1",
+ "cancel": "http://127.0.0.1:9000/m/ok/c400/d10/v1",
+ "dead": "http://127.0.0.1:9000/m/e503/v1",
+ "dead429": "http://127.0.0.1:9000/m/e429/v1"
+}

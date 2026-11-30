@@ -46,8 +46,8 @@ reliability:
   max_json_depth: 64
   max_tools: 128
   regeneration:
-    enabled: true
-    max_attempts: 1
+    enabled: false
+    max_attempts: 0
   budgets:
     enabled: false
   repair:
@@ -79,4 +79,5 @@ telemetry:
   metrics: true
   otlp_endpoint: ""
   service_name: "baton"
+
 

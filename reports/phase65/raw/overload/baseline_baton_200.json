@@ -1,0 +1,50 @@
+{
+ "tag": "baseline",
+ "arm": "baton",
+ "offered_rate": 200,
+ "result": {
+  "concurrency": 1,
+  "errors": {},
+  "finish": {
+   "stop": 4000
+  },
+  "label": "",
+  "lat_ms": {
+   "max": 223.758,
+   "mean": 201.39902775000022,
+   "p50": 201.333,
+   "p95": 202.403,
+   "p99": 203.168
+  },
+  "model": "okslow",
+  "ok": 4000,
+  "ok_rps": 198.05389477174643,
+  "prompt_bytes": 256,
+  "rate": 200,
+  "request_bytes": 377,
+  "requests": 4000,
+  "saw_done": 0,
+  "status": {
+   "200": 4000
+  },
+  "stream": false,
+  "tool": {
+   "calls": 0,
+   "requests_with_invalid": 0,
+   "requests_with_tools": 0,
+   "valid": 0
+  },
+  "ttft_ms": {
+   "p50": 201.333,
+   "p95": 202.403,
+   "p99": 203.168
+  },
+  "url": "http://127.0.0.1:8100/v1/chat/completions",
+  "wall_s": 20.196522793
+ },
+ "goodput": 198.05389477174643,
+ "status": {
+  "200": 4000
+ },
+ "errors": {}
+}

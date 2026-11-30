@@ -23,7 +23,15 @@ type Config struct {
 	Reliability ReliabilityConfig `yaml:"reliability"`
 	Security    SecurityConfig    `yaml:"security"`
 	Sessions    SessionConfig     `yaml:"sessions"`
+	Context     ContextConfig     `yaml:"context"`
 	Telemetry   TelemetryConfig   `yaml:"telemetry"`
+}
+
+// ContextConfig controls context-pressure signalling. Only observation is
+// implemented: without a tokenizer Baton cannot establish a reliable lower
+// bound on token count, so it must not reject early.
+type ContextConfig struct {
+	Mode string `yaml:"mode"` // off|observe
 }
 
 type ServerConfig struct {
@@ -171,12 +179,13 @@ func Default() *Config {
 		Reliability: ReliabilityConfig{
 			Mode: "strict", MaxBufferBytes: 8 << 20, MaxToolCalls: 32,
 			MaxJSONDepth: 64, MaxTools: 128,
-			Regeneration: RegenerationConfig{Enabled: true, MaxAttempts: 1},
+			Regeneration: RegenerationConfig{Enabled: false, MaxAttempts: 0},
 			Repair:       RepairConfig{EscapeControlChars: true, RemoveTrailingComma: true, CloseContainers: true, MaxClosers: 8},
 			Budgets:      BudgetsConfig{MaxTrackedSessions: 4096, IdleTTL: time.Hour},
 		},
 		Security:  SecurityConfig{MaxConcurrent: 64, MaxConcurrentPerTenant: 16, RateLimitRPS: 50, RateLimitBurst: 100, MaxToolSchemaBytes: 512 << 10},
 		Sessions:  SessionConfig{Enabled: true, SQLitePath: "baton.db", InferSessions: false},
+		Context:   ContextConfig{Mode: "off"},
 		Telemetry: TelemetryConfig{LogLevel: "info", Metrics: true, ServiceName: "baton"},
 	}
 }
@@ -321,6 +330,11 @@ func (c *Config) Validate() error {
 	if c.Reliability.Regeneration.MaxAttempts > 3 {
 		return fmt.Errorf("reliability.regeneration.max_attempts must not exceed 3")
 	}
+	// One request-wide budget: do not stack the gateway regeneration ladder on
+	// top of transport retries. Choose one layer explicitly.
+	if c.Reliability.Regeneration.Enabled && c.Backend.MaxRetries > 0 {
+		return fmt.Errorf("reliability.regeneration and backend.max_retries are mutually exclusive; use one recovery budget")
+	}
 	if c.Reliability.Repair.MaxClosers < 0 {
 		return fmt.Errorf("reliability.repair.max_closers must not be negative")
 	}
@@ -362,6 +376,11 @@ func (c *Config) Validate() error {
 	}
 	if c.Security.MaxToolSchemaBytes <= 0 {
 		return fmt.Errorf("security.max_tool_schema_bytes must be positive")
+	}
+	switch c.Context.Mode {
+	case "", "off", "observe":
+	default:
+		return fmt.Errorf("context.mode must be off or observe; early rejection requires a tokenizer and is not implemented")
 	}
 	return nil
 }

@@ -82,6 +82,7 @@ func (g *Gateway) admit(w http.ResponseWriter, r *http.Request, a *protocolAdapt
 			cancel()
 		}
 		g.metrics.Inc("baton_overload_total", telemetry.Labels{"tenant": identity.Tenant})
+		w.Header().Set("Retry-After", "1")
 		span.Finish(err)
 		release()
 		a.writeError(w, http.StatusServiceUnavailable, protocol.StreamError{Code: "overloaded", Message: "too many concurrent requests", Retryable: true})
@@ -158,7 +159,12 @@ func (g *Gateway) prepare(w http.ResponseWriter, r *http.Request, ad *admission,
 	}
 	sessionID, inferred := g.resolveSession(r, ir, ad.identity)
 	if sessionID != "" {
-		w.Header().Set("X-Baton-Session-Id", sessionID)
+		if !inferred {
+			w.Header().Set("X-Baton-Session-Id", sessionID)
+			sessionID = g.scopeSession(ad.identity.Tenant, sessionID)
+		} else {
+			w.Header().Set("X-Baton-Session-Id", sessionID)
+		}
 	}
 	if g.budgets != nil {
 		if err := g.budgets.Admit(sessionID); err != nil {
@@ -171,6 +177,7 @@ func (g *Gateway) prepare(w http.ResponseWriter, r *http.Request, ad *admission,
 			return fail(http.StatusTooManyRequests, protocol.StreamError{Code: code, Message: err.Error()})
 		}
 	}
+	g.observeContext(w, ir)
 	cc := &chatContext{ctx: ad.ctx, span: ad.span, reqID: ad.reqID, identity: ad.identity, ir: ir, start: ad.start, adapter: a}
 	g.metrics.Inc("baton_requests_total", telemetry.Labels{"tenant": ad.identity.Tenant, "model": g.profile.ID, "stream": strconv.FormatBool(ir.Stream), "execution": g.executionMode() + ":" + a.name})
 	return cc, sessionID, inferred, true

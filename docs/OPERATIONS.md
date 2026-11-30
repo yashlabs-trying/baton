@@ -1,4 +1,4 @@
-# Operations guide
+﻿# Operations guide
 
 Single-process gateway in front of one OpenAI-compatible inference backend. No
 Kubernetes, Redis, or external queue is required.
@@ -43,10 +43,11 @@ Validated at startup; unknown fields and unsafe combinations are rejected.
 | | `retry_backoff` | base backoff; `Retry-After` honored and capped |
 | | `capabilities.*` | declared, not guessed |
 | `reliability` | `mode` | `strict` (text streams) or `strict_full` (whole turn buffered) |
-| | `regeneration` | bounded model retry; `max_attempts` 0–3 |
+| | `regeneration` | opt-in bounded model retry; off by default; exclusive with backend retries |
 | | `budgets` | opt-in session limits (turns/duration/tokens/repeats) |
 | `security` | auth, rate limit, concurrency, tool allowlist, host allowlist |
 | `sessions` | SQLite metadata, inferred-session opt-in |
+| `context` | `mode`: `off` or `observe` (pressure headers; no early rejection) |
 | `telemetry` | log level, Prometheus, OTLP/HTTP JSON endpoint |
 
 Execution/capability consistency is enforced: `execution=native` requires
@@ -59,6 +60,12 @@ Execution/capability consistency is enforced: `execution=native` requires
   retried up to `backend.max_retries`; protocol corruption (bad JSON/SSE) is not.
 - After text or tool-call bytes are delivered, a failure marks the turn
   `uncertain_delivery`; no retry or regeneration follows.
+- Upstream 429/500/502/503/504 and `Retry-After` are preserved when the failure
+  happens before delivery; the client keeps the upstream error class.
+- `reliability.regeneration` and `backend.max_retries` are mutually exclusive:
+  one request-wide budget, not stacked layers.
+- `X-Baton-Attempts` is returned on non-streaming success and on streaming
+  responses where no text was sent before commit.
 - Side-effectful tool execution is outside Baton; exactly-once is not claimed.
 
 ## 4. Metrics that matter
@@ -113,3 +120,6 @@ python -m benchmarks.batonbench --profile local --conditions direct,baton,baton_
 
 See `benchmarks/batonbench/README.md` for profiles, LiteLLM wiring, gates, and
 evidence files.
+
+
+

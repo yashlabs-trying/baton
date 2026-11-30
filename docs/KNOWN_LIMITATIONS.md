@@ -64,3 +64,26 @@ These are deliberate, verified limitations, not roadmap promises.
 - Context length is not enforced by Baton before generation; an oversized prompt is
   rejected by the backend (observed with a 4096-token llama.cpp context).
 
+
+## Phase 6.5 measured gaps
+
+- The transparent request path is not byte-preserving: Baton decodes to AgentIR
+  and re-serializes for the backend, and rebuilds SSE from canonical events. This
+  is the cost of validation; measured non-stream overhead is +0.02-0.03 ms p50
+  versus the Go reference on the same mock.
+- Context control is observation only (context.mode: observe). Early rejection
+  needs an authoritative tokenizer; the 16-bytes/token lower bound is not safe
+  enough to reject.
+- Prefix-affine routing is not implemented: the backend list has one configured
+  target. No cache-hit claim is made.
+- Admission rejects fast with 503 + Retry-After at the concurrency ceiling; it
+  has no bounded wait queue. Measured goodput at 4x offered load remained above
+  97% of peak with bounded p99.
+- SQLite session rows are persistence, not resident state; the budget tracker is
+  bounded separately (max_tracked_sessions, TTL). Very large distinct-session
+  workloads still consume disk unless retention is configured.
+- LiteLLM was pinned to version 1.111.1 and its wheel SHA-256 was recorded, but
+  the upstream commit 5da7b235 could not be verified because GitHub is
+  unreachable from this host.
+- Rust LiteLLM gateway was exercised only on its supported non-stream, no-tools
+  slice; streaming and tools returned 501.

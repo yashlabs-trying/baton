@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"net"
 	"net/http"
 	"strings"
 	"time"
@@ -67,6 +68,7 @@ func NewOpenAIBackend(opt OpenAIOptions) (*OpenAIBackend, error) {
 		opt.RetryBackoff = 200 * time.Millisecond
 	}
 	tr := &http.Transport{
+		DialContext:           (&net.Dialer{Timeout: 3 * time.Second, KeepAlive: 30 * time.Second}).DialContext,
 		Proxy:                 http.ProxyFromEnvironment,
 		MaxIdleConns:          64,
 		MaxIdleConnsPerHost:   32,
@@ -329,6 +331,9 @@ func (b *OpenAIBackend) ChatStream(ctx context.Context, req *protocol.Request, e
 	finish := protocol.FinishStop
 	started := map[int]bool{}
 	toolIDs := map[int]string{}
+	slotByID := map[string]int{}
+	nextSlot := 0
+	lastSlot := -1
 	sawTerminal := false
 	for {
 		payload, err := dec.Next()
@@ -368,17 +373,46 @@ func (b *OpenAIBackend) ChatStream(ctx context.Context, req *protocol.Request, e
 				}
 			}
 			for _, tc := range d.ToolCalls {
-				idx := 0
-				if tc.Index != nil {
+				idx := -1
+				switch {
+				case tc.Index != nil:
 					idx = *tc.Index
+					if tc.ID != "" {
+						slotByID[tc.ID] = idx
+					}
+				case tc.ID != "":
+					if existing, ok := slotByID[tc.ID]; ok {
+						idx = existing
+					} else {
+						idx = nextSlot
+						nextSlot++
+						slotByID[tc.ID] = idx
+					}
+				case lastSlot >= 0:
+					// Index-less continuation. Slots are assigned by id on the
+					// first delta; never by position within the current chunk.
+					idx = lastSlot
+				default:
+					idx = nextSlot
+					nextSlot++
 				}
+				if idx >= nextSlot {
+					nextSlot = idx + 1
+				}
+				lastSlot = idx
 				if !started[idx] {
 					started[idx] = true
 					id := tc.ID
 					if id == "" {
+						id = toolIDs[idx]
+					}
+					if id == "" {
 						id = fmt.Sprintf("call_%d", idx)
 					}
 					toolIDs[idx] = id
+					if tc.ID != "" {
+						slotByID[tc.ID] = idx
+					}
 					if err := emit(protocol.StreamEvent{Type: protocol.EventToolCallStart, ToolCall: &protocol.ToolCallStream{Index: idx, ID: id, Name: tc.Function.Name}}); err != nil {
 						return nil, "", err
 					}

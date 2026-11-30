@@ -328,16 +328,13 @@ func (g *Gateway) runRaw(ctx context.Context, cc *chatContext, ir *protocol.Requ
 		case parser.TextDelta:
 			return s.emitText(ev.Text, false)
 		case parser.ToolEnd:
-			if ev.ParseError != nil || !ev.Complete {
-				code := "truncated_tool_call"
-				if ev.ParseError != nil {
-					code = ev.ParseError.Code
-				}
-				s.asm.parseErr = &parser.ScanError{Code: code, Detail: "raw tool call was not complete"}
+			name, args, reps, perr := recoverRawCandidate(ev, g.cfg.Reliability.MaxJSONDepth)
+			if perr != nil {
+				s.asm.parseErr = perr
 			}
 			s.asm.rawCands = append(s.asm.rawCands, reliability.Candidate{
-				Index: len(s.asm.rawCands), ID: newCallID(), Name: ev.Name, Arguments: ev.Arguments,
-				Envelope: ev.Envelope, Source: "raw",
+				Index: len(s.asm.rawCands), ID: newCallID(), Name: name, Arguments: args,
+				Envelope: ev.Envelope, Source: "raw", Repairs: reps,
 			})
 		}
 		return nil
@@ -385,6 +382,25 @@ func (g *Gateway) renderInputs(ir *protocol.Request) ([]model.ChatMessage, []mod
 		tools = append(tools, model.ToolSpec{Name: t.Name, Description: t.Description, Parameters: t.Parameters, Strict: t.Strict})
 	}
 	return msgs, tools, nil
+}
+
+// recoverRawCandidate turns a malformed Hermes envelope into a candidate only
+// when a restricted, deterministic conversion succeeds. Otherwise the original
+// typed parse error is preserved and no call is delivered.
+func recoverRawCandidate(ev parser.ToolEvent, maxDepth int) (string, []byte, []parser.RepairRecord, *parser.ScanError) {
+	if ev.ParseError == nil && ev.Complete {
+		return ev.Name, ev.Arguments, nil, nil
+	}
+	if len(ev.Envelope) > 0 {
+		if name, args, rec, ok := parser.RecoverToolEnvelope(ev.Envelope, maxDepth); ok {
+			return name, args, []parser.RepairRecord{*rec}, nil
+		}
+	}
+	code := "truncated_tool_call"
+	if ev.ParseError != nil {
+		code = ev.ParseError.Code
+	}
+	return ev.Name, ev.Arguments, nil, &parser.ScanError{Code: code, Detail: "raw tool call was not complete"}
 }
 
 func newCallID() string {
@@ -437,6 +453,7 @@ func (g *Gateway) handleStreaming(w http.ResponseWriter, cc *chatContext, sessio
 	var lastSink *sink
 
 	for attempt := 0; attempt < maxAttempts; attempt++ {
+		cc.attempts = attempt + 1
 		asm := newAssembly(g.cfg.Reliability.MaxToolCalls, int(g.cfg.Reliability.MaxBufferBytes))
 		s := &sink{
 			g: g, ctx: cc.ctx, cc: cc, asm: asm, tx: tx, w: w,
@@ -476,7 +493,11 @@ func (g *Gateway) handleStreaming(w http.ResponseWriter, cc *chatContext, sessio
 				g.metrics.Inc("baton_recovery_total", telemetry.Labels{"level": "R3_transport", "outcome": "retry"})
 				continue
 			}
-			cc.writeErr(w, http.StatusBadGateway, *se)
+			status, retryAfter := statusForBackendError(err)
+			if retryAfter != "" {
+				w.Header().Set("Retry-After", retryAfter)
+			}
+			cc.writeErr(w, status, *se)
 			g.finishTurn(cc, sessionID, inferred, tx, asm, lastOutcome, path, err)
 			return
 		}
@@ -588,6 +609,10 @@ func finishFor(f protocol.FinishReason, calls int) protocol.FinishReason {
 }
 
 func (g *Gateway) commitStream(cc *chatContext, s *sink, calls []reliability.CallResult, finish protocol.FinishReason, usage protocol.Usage, includeUsage bool) error {
+	// If no bytes have been sent yet, the attempt count is still settable.
+	if !s.asm.textSent && !s.strictFull {
+		s.w.Header().Set("X-Baton-Attempts", fmt.Sprint(cc.attempts))
+	}
 	if s.strictFull {
 		if s.asm.reasoning.Len() > 0 {
 			w := s.ensureWriter()
@@ -711,6 +736,29 @@ func (g *Gateway) recordOverhead(cc *chatContext, backendStart, backendEnd time.
 	g.metrics.Observe("baton_request_duration_ms", float64(time.Since(cc.start).Microseconds())/1000.0, telemetry.Labels{"mode": g.cfg.Reliability.Mode})
 }
 
+// statusForBackendError preserves the upstream HTTP class for failures that
+// happen before any byte reached the client. Auth and client errors are not
+// forwarded (they would describe the gateway's upstream, not the caller).
+func statusForBackendError(err error) (int, string) {
+	var be *backend.Error
+	if errors.As(err, &be) {
+		switch be.Status {
+		case http.StatusTooManyRequests, http.StatusInternalServerError,
+			http.StatusBadGateway, http.StatusServiceUnavailable, http.StatusGatewayTimeout:
+			retryAfter := ""
+			if be.RetryAfter > 0 {
+				secs := int(be.RetryAfter / time.Second)
+				if be.RetryAfter%time.Second != 0 {
+					secs++
+				}
+				retryAfter = fmt.Sprint(secs)
+			}
+			return be.Status, retryAfter
+		}
+	}
+	return http.StatusBadGateway, ""
+}
+
 func mapBackendError(err error) *protocol.StreamError {
 	if errors.Is(err, context.DeadlineExceeded) {
 		return &protocol.StreamError{Code: "timeout", Message: "request deadline exceeded", Retryable: true}
@@ -724,7 +772,7 @@ func mapBackendError(err error) *protocol.StreamError {
 		if code == "" {
 			code = "backend_error"
 		}
-		return &protocol.StreamError{Code: code, Message: security.Redact(be.Message), Retryable: be.Retryable}
+		return &protocol.StreamError{Code: code, Message: security.RedactUpstream(security.Redact(be.Message)), Retryable: be.Retryable}
 	}
 	var se *protocol.StreamError
 	if errors.As(err, &se) {
@@ -734,7 +782,7 @@ func mapBackendError(err error) *protocol.StreamError {
 	if errors.As(err, &capErr) {
 		return &protocol.StreamError{Code: "unsupported_capability", Message: capErr.Error()}
 	}
-	return &protocol.StreamError{Code: "backend_error", Message: security.Redact(err.Error())}
+	return &protocol.StreamError{Code: "backend_error", Message: security.RedactUpstream(security.Redact(err.Error()))}
 }
 
 func outcomeError(o reliability.Outcome, backendErr error) protocol.StreamError {
@@ -771,6 +819,8 @@ func (g *Gateway) finishTurn(cc *chatContext, sessionID string, inferred bool, t
 	if runErr != nil {
 		finish = "error"
 	}
+	g.metrics.Observe("baton_attempts_per_request", float64(cc.attempts), nil)
+	cc.span.SetAttr("backend", g.backend.Name())
 	g.metrics.Add("baton_tool_calls_validated_total", float64(len(outcome.Calls)), nil)
 	if runErr != nil {
 		code := mapBackendError(runErr).Code

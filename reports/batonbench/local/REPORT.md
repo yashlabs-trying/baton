@@ -16,7 +16,7 @@ the independent verifier inspects only client-observed responses.
 |---|---|
 | Correctness | **GO** |
 | Recovery | **GO** |
-| Performance | **GO** |
+| Performance | **INCONCLUSIVE** |
 | Reliability | **GO** |
 | Security | **GO** |
 | Compatibility | **CONDITIONAL GO** |
@@ -49,7 +49,7 @@ the independent verifier inspects only client-observed responses.
 | direct | r_malformed | PASS | expected_unrecovered |
 | direct | r_truncated | PASS | expected_unrecovered |
 | direct | r_negative_control | PASS | text |
-| baton | r_malformed | PASS | expected_unrecovered |
+| baton | r_malformed | PASS | tools_deterministic |
 | baton | r_truncated | PASS | expected_unrecovered |
 | baton | r_schema_unrecoverable | PASS | error |
 | baton | r_truncated_unrecoverable | PASS | error |
@@ -69,9 +69,9 @@ either rejected or passed through; it is not counted as a recovery success.
 
 | Condition | p50 ms | p95 ms | TTFT p50 ms | RPS | p50 overhead ms | p95 overhead ms | RPS ratio |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| direct | 1.188 | 1.760 | 0.813 | 795 | — | — | 1.00 |
-| baton | 1.590 | 2.507 | 1.353 | 579 | +0.402 | +0.747 | 0.73 |
-| baton_recovery | 1.557 | 2.482 | 1.301 | 592 | +0.369 | +0.722 | 0.74 |
+| direct | 0.677 | 1.170 | 0.496 | 1312 | — | — | 1.00 |
+| baton | 2.236 | 4.817 | 1.911 | 341 | +1.558 | +3.646 | 0.26 |
+| baton_recovery | 2.183 | 2.919 | 1.842 | 426 | +1.506 | +1.749 | 0.32 |
 
 Gate: p50 overhead ≤ 1.0 ms, p95 overhead ≤ 5.0 ms, RPS ratio ≥ 0.80.
 
@@ -88,25 +88,25 @@ Concurrency — direct:
 
 | Level | Requests | Errors | RPS | p50 ms | p95 ms | p99 ms |
 |---:|---:|---:|---:|---:|---:|---:|
-| 1 | 300 | 0 | 573 | 1.503 | 2.616 | 3.363 |
-| 10 | 300 | 0 | 703 | 13.459 | 20.629 | 37.075 |
-| 50 | 300 | 0 | 608 | 40.207 | 212.261 | 299.508 |
+| 1 | 300 | 0 | 492 | 1.913 | 2.456 | 2.773 |
+| 10 | 300 | 0 | 493 | 18.710 | 31.070 | 41.428 |
+| 50 | 300 | 0 | 378 | 59.936 | 416.768 | 492.210 |
 
 Concurrency — baton:
 
 | Level | Requests | Errors | RPS | p50 ms | p95 ms | p99 ms |
 |---:|---:|---:|---:|---:|---:|---:|
-| 1 | 300 | 0 | 427 | 1.811 | 5.013 | 7.688 |
-| 10 | 300 | 0 | 612 | 14.916 | 26.346 | 36.866 |
-| 50 | 300 | 0 | 618 | 43.408 | 87.338 | 99.798 |
+| 1 | 300 | 0 | 387 | 2.310 | 3.164 | 3.917 |
+| 10 | 300 | 0 | 459 | 20.427 | 32.531 | 36.880 |
+| 50 | 300 | 0 | 408 | 68.651 | 183.686 | 265.236 |
 
 Concurrency — baton_recovery:
 
 | Level | Requests | Errors | RPS | p50 ms | p95 ms | p99 ms |
 |---:|---:|---:|---:|---:|---:|---:|
-| 1 | 300 | 0 | 542 | 1.670 | 2.708 | 3.557 |
-| 10 | 300 | 0 | 764 | 12.113 | 18.576 | 31.681 |
-| 50 | 300 | 0 | 652 | 37.222 | 76.198 | 161.405 |
+| 1 | 300 | 0 | 406 | 2.277 | 3.045 | 3.665 |
+| 10 | 300 | 0 | 461 | 20.554 | 30.395 | 40.770 |
+| 50 | 300 | 0 | 410 | 64.337 | 204.245 | 290.358 |
 
 ## Failure diagnosis
 
