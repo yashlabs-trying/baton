@@ -1,0 +1,550 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "tokenizer": "transformers",
+ "cases": [
+  {
+   "name": "no_tools_system",
+   "messages": [
+    {
+     "role": "system",
+     "content": "S"
+    },
+    {
+     "role": "user",
+     "content": "U"
+    }
+   ],
+   "tools": [],
+   "add_generation_prompt": true,
+   "expected": "<|im_start|>system\nS<|im_end|>\n<|im_start|>user\nU<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "name": "no_tools_no_system",
+   "messages": [
+    {
+     "role": "user",
+     "content": "U"
+    }
+   ],
+   "tools": [],
+   "add_generation_prompt": true,
+   "expected": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nU<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "name": "no_tools_multiturn",
+   "messages": [
+    {
+     "role": "user",
+     "content": "U1"
+    },
+    {
+     "role": "assistant",
+     "content": "A1"
+    },
+    {
+     "role": "user",
+     "content": "U2"
+    }
+   ],
+   "tools": [],
+   "add_generation_prompt": true,
+   "expected": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nU1<|im_end|>\n<|im_start|>assistant\nA1<|im_end|>\n<|im_start|>user\nU2<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "name": "tools_system",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a coding agent."
+    },
+    {
+     "role": "user",
+     "content": "Read a.go"
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "read_file",
+      "description": "Read a file",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "path": {
+         "type": "string",
+         "description": "file path"
+        },
+        "line": {
+         "type": "integer",
+         "minimum": 1
+        }
+       },
+       "required": [
+        "path",
+        "line"
+       ],
+       "additionalProperties": false
+      }
+     }
+    }
+   ],
+   "add_generation_prompt": true,
+   "expected": "<|im_start|>system\nYou are a coding agent.\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read_file\", \"description\": \"Read a file\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"file path\"}, \"line\": {\"type\": \"integer\", \"minimum\": 1}}, \"required\": [\"path\", \"line\"], \"additionalProperties\": false}}}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n<|im_start|>user\nRead a.go<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "name": "tools_no_system",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Read a.go"
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "read_file",
+      "description": "Read a file",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "path": {
+         "type": "string",
+         "description": "file path"
+        },
+        "line": {
+         "type": "integer",
+         "minimum": 1
+        }
+       },
+       "required": [
+        "path",
+        "line"
+       ],
+       "additionalProperties": false
+      }
+     }
+    }
+   ],
+   "add_generation_prompt": true,
+   "expected": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read_file\", \"description\": \"Read a file\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"file path\"}, \"line\": {\"type\": \"integer\", \"minimum\": 1}}, \"required\": [\"path\", \"line\"], \"additionalProperties\": false}}}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n<|im_start|>user\nRead a.go<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "name": "tools_two",
+   "messages": [
+    {
+     "role": "system",
+     "content": "S"
+    },
+    {
+     "role": "user",
+     "content": "U"
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "read_file",
+      "description": "Read a file",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "path": {
+         "type": "string",
+         "description": "file path"
+        },
+        "line": {
+         "type": "integer",
+         "minimum": 1
+        }
+       },
+       "required": [
+        "path",
+        "line"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "write_file",
+      "description": "Write",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "text": {
+         "type": "string",
+         "description": "héllo 😀 \"quoted\""
+        },
+        "flags": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "ratio": {
+         "type": "number"
+        },
+        "nested": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      },
+      "strict": true
+     }
+    }
+   ],
+   "add_generation_prompt": true,
+   "expected": "<|im_start|>system\nS\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read_file\", \"description\": \"Read a file\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"file path\"}, \"line\": {\"type\": \"integer\", \"minimum\": 1}}, \"required\": [\"path\", \"line\"], \"additionalProperties\": false}}}\n{\"type\": \"function\", \"function\": {\"name\": \"write_file\", \"description\": \"Write\", \"parameters\": {\"type\": \"object\", \"properties\": {\"text\": {\"type\": \"string\", \"description\": \"héllo 😀 \\\"quoted\\\"\"}, \"flags\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"ratio\": {\"type\": \"number\"}, \"nested\": {\"type\": \"object\", \"properties\": {\"ok\": {\"type\": \"boolean\"}}}}}, \"strict\": true}}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n<|im_start|>user\nU<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "name": "assistant_tool_call",
+   "messages": [
+    {
+     "role": "system",
+     "content": "S"
+    },
+    {
+     "role": "user",
+     "content": "U"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "read_file",
+        "arguments": {
+         "path": "a.go",
+         "line": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "content": "package main",
+     "tool_call_id": "c1"
+    },
+    {
+     "role": "user",
+     "content": "now fix"
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "read_file",
+      "description": "Read a file",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "path": {
+         "type": "string",
+         "description": "file path"
+        },
+        "line": {
+         "type": "integer",
+         "minimum": 1
+        }
+       },
+       "required": [
+        "path",
+        "line"
+       ],
+       "additionalProperties": false
+      }
+     }
+    }
+   ],
+   "add_generation_prompt": true,
+   "expected": "<|im_start|>system\nS\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read_file\", \"description\": \"Read a file\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"file path\"}, \"line\": {\"type\": \"integer\", \"minimum\": 1}}, \"required\": [\"path\", \"line\"], \"additionalProperties\": false}}}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n<|im_start|>user\nU<|im_end|>\n<|im_start|>assistant\n<tool_call>\n{\"name\": \"read_file\", \"arguments\": {\"path\": \"a.go\", \"line\": 1}}\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\npackage main\n</tool_response><|im_end|>\n<|im_start|>user\nnow fix<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "name": "assistant_tool_call_with_content",
+   "messages": [
+    {
+     "role": "user",
+     "content": "U"
+    },
+    {
+     "role": "assistant",
+     "content": "Let me read.",
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "read_file",
+        "arguments": {
+         "path": "a.go",
+         "line": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "content": "x",
+     "tool_call_id": "c1"
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "read_file",
+      "description": "Read a file",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "path": {
+         "type": "string",
+         "description": "file path"
+        },
+        "line": {
+         "type": "integer",
+         "minimum": 1
+        }
+       },
+       "required": [
+        "path",
+        "line"
+       ],
+       "additionalProperties": false
+      }
+     }
+    }
+   ],
+   "add_generation_prompt": true,
+   "expected": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read_file\", \"description\": \"Read a file\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"file path\"}, \"line\": {\"type\": \"integer\", \"minimum\": 1}}, \"required\": [\"path\", \"line\"], \"additionalProperties\": false}}}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n<|im_start|>user\nU<|im_end|>\n<|im_start|>assistant\nLet me read.\n<tool_call>\n{\"name\": \"read_file\", \"arguments\": {\"path\": \"a.go\", \"line\": 1}}\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\nx\n</tool_response><|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "name": "parallel_tool_results",
+   "messages": [
+    {
+     "role": "user",
+     "content": "U"
+    },
+    {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "read_file",
+        "arguments": {
+         "path": "a.go",
+         "line": 1
+        }
+       }
+      },
+      {
+       "type": "function",
+       "function": {
+        "name": "read_file",
+        "arguments": {
+         "path": "b.go",
+         "line": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "content": "A",
+     "tool_call_id": "c1"
+    },
+    {
+     "role": "tool",
+     "content": "B",
+     "tool_call_id": "c2"
+    },
+    {
+     "role": "user",
+     "content": "next"
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "read_file",
+      "description": "Read a file",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "path": {
+         "type": "string",
+         "description": "file path"
+        },
+        "line": {
+         "type": "integer",
+         "minimum": 1
+        }
+       },
+       "required": [
+        "path",
+        "line"
+       ],
+       "additionalProperties": false
+      }
+     }
+    }
+   ],
+   "add_generation_prompt": true,
+   "expected": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read_file\", \"description\": \"Read a file\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"file path\"}, \"line\": {\"type\": \"integer\", \"minimum\": 1}}, \"required\": [\"path\", \"line\"], \"additionalProperties\": false}}}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n<|im_start|>user\nU<|im_end|>\n<|im_start|>assistant\n<tool_call>\n{\"name\": \"read_file\", \"arguments\": {\"path\": \"a.go\", \"line\": 1}}\n</tool_call>\n<tool_call>\n{\"name\": \"read_file\", \"arguments\": {\"path\": \"b.go\", \"line\": 2}}\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\nA\n</tool_response>\n<tool_response>\nB\n</tool_response><|im_end|>\n<|im_start|>user\nnext<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "name": "unicode",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Système 😀"
+    },
+    {
+     "role": "user",
+     "content": "héllo\nworld\t\"quoted\""
+    },
+    {
+     "role": "assistant",
+     "content": "ok"
+    },
+    {
+     "role": "user",
+     "content": "done"
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "write_file",
+      "description": "écrire 😀",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "text": {
+         "type": "string",
+         "description": "héllo 😀 \"quoted\""
+        },
+        "flags": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "ratio": {
+         "type": "number"
+        },
+        "nested": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "add_generation_prompt": true,
+   "expected": "<|im_start|>system\nSystème 😀\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"write_file\", \"description\": \"écrire 😀\", \"parameters\": {\"type\": \"object\", \"properties\": {\"text\": {\"type\": \"string\", \"description\": \"héllo 😀 \\\"quoted\\\"\"}, \"flags\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"ratio\": {\"type\": \"number\"}, \"nested\": {\"type\": \"object\", \"properties\": {\"ok\": {\"type\": \"boolean\"}}}}}}}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n<|im_start|>user\nhéllo\nworld\t\"quoted\"<|im_end|>\n<|im_start|>assistant\nok<|im_end|>\n<|im_start|>user\ndone<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "name": "float_args",
+   "messages": [
+    {
+     "role": "user",
+     "content": "U"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "write_file",
+        "arguments": {
+         "text": "x",
+         "ratio": 1.5,
+         "flags": [
+          "a",
+          "b"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "write_file",
+      "description": "Write",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "text": {
+         "type": "string",
+         "description": "héllo 😀 \"quoted\""
+        },
+        "flags": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "ratio": {
+         "type": "number"
+        },
+        "nested": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "add_generation_prompt": true,
+   "expected": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"write_file\", \"description\": \"Write\", \"parameters\": {\"type\": \"object\", \"properties\": {\"text\": {\"type\": \"string\", \"description\": \"héllo 😀 \\\"quoted\\\"\"}, \"flags\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"ratio\": {\"type\": \"number\"}, \"nested\": {\"type\": \"object\", \"properties\": {\"ok\": {\"type\": \"boolean\"}}}}}}}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n<|im_start|>user\nU<|im_end|>\n<|im_start|>assistant\n<tool_call>\n{\"name\": \"write_file\", \"arguments\": {\"text\": \"x\", \"ratio\": 1.5, \"flags\": [\"a\", \"b\"]}}\n</tool_call><|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "name": "no_gen_prompt",
+   "messages": [
+    {
+     "role": "user",
+     "content": "U"
+    }
+   ],
+   "tools": [],
+   "add_generation_prompt": false,
+   "expected": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nU<|im_end|>\n"
+  }
+ ]
+}

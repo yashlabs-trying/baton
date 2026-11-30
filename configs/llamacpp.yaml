@@ -1,0 +1,71 @@
+server:
+  addr: ":8080"
+  max_body_bytes: 8388608
+  read_header_timeout: 10s
+  idle_timeout: 120s
+  shutdown_timeout: 15s
+  profiles_dir: "profiles/models"
+
+auth:
+  required: true
+  tokens:
+    - token_env: BATON_TOKEN
+      id: local-dev
+      tenant: local
+      tools: []
+
+model:
+  id: qwen2.5-0.5b-instruct
+  execution: raw
+
+backend:
+  name: llama.cpp
+  type: openai
+  base_url: "http://127.0.0.1:8001"
+  api_key_env: ""
+  model: qwen2.5-0.5b-instruct
+  timeout: 900s
+  capabilities:
+    native_tool_parsing: false
+    structured_output: false
+    raw_completion: true
+    usage: false
+    cancellation: true
+
+reliability:
+  mode: strict_full
+  max_buffer_bytes: 8388608
+  max_tool_calls: 16
+  max_json_depth: 64
+  max_tools: 64
+  regeneration:
+    enabled: false
+    max_attempts: 0
+  repair:
+    escape_control_chars: true
+    remove_trailing_comma: true
+    close_containers: true
+    max_closers: 8
+
+security:
+  max_concurrent: 8
+  max_concurrent_per_tenant: 4
+  rate_limit_rps: 5
+  rate_limit_burst: 10
+  allowed_backend_hosts:
+    - 127.0.0.1
+    - localhost
+  tool_allowlist: []
+  max_tool_schema_bytes: 524288
+  allow_prompt_persistence: false
+
+sessions:
+  enabled: true
+  sqlite_path: "baton-cpu.db"
+  infer_sessions: true
+
+telemetry:
+  log_level: "info"
+  metrics: true
+  otlp_endpoint: ""
+  service_name: "baton-cpu"

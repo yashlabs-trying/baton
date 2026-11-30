@@ -1,0 +1,5063 @@
+{
+  "fixtures": "tests/fixtures/parser/generated.jsonl",
+  "fixture_count": 1227,
+  "upstream_source": "/home/yashs/vllm/vllm/tool_parsers/hermes_tool_parser.py",
+  "chunks": {
+    "whole": {
+      "baton": {
+        "correct": 1227,
+        "false_valid": 0,
+        "missed": 0,
+        "wrong_calls": 0
+      },
+      "upstream": {
+        "correct": 1088,
+        "false_valid": 97,
+        "missed": 42,
+        "wrong_calls": 0
+      },
+      "upstream_errors": 0,
+      "baton_errors": 0,
+      "disagreements": [
+        {
+          "id": "gen-00061",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"content\":\"<tool_call>{fake"
+          ]
+        },
+        {
+          "id": "gen-00062",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"content\":\"<tool_call>{fake"
+          ]
+        },
+        {
+          "id": "gen-00063",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"content\":\"<tool_call>{fake"
+          ]
+        },
+        {
+          "id": "gen-00064",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"content\":\"<tool_call>{fake"
+          ]
+        },
+        {
+          "id": "gen-00065",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"content\":\"<tool_call>{fake"
+          ]
+        },
+        {
+          "id": "gen-00066",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"content\": \"<tool_call>{fake"
+          ]
+        },
+        {
+          "id": "gen-00067",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"content\": \"<tool_call>{fake"
+          ]
+        },
+        {
+          "id": "gen-00068",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"content\": \"<tool_call>{fake"
+          ]
+        },
+        {
+          "id": "gen-00069",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"content\": \"<tool_call>{fake"
+          ]
+        },
+        {
+          "id": "gen-00070",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"content\": \"<tool_call>{fake"
+          ]
+        },
+        {
+          "id": "gen-00071",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\n    \"content\": \"<tool_call>{fake"
+          ]
+        },
+        {
+          "id": "gen-00072",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\n    \"content\": \"<tool_call>{fake"
+          ]
+        },
+        {
+          "id": "gen-00073",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\n    \"content\": \"<tool_call>{fake"
+          ]
+        },
+        {
+          "id": "gen-00074",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\n    \"content\": \"<tool_call>{fake"
+          ]
+        },
+        {
+          "id": "gen-00075",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\n    \"content\": \"<tool_call>{fake"
+          ]
+        },
+        {
+          "id": "gen-00076",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"content\": \"<tool_call>{fake"
+          ]
+        },
+        {
+          "id": "gen-00077",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"content\": \"<tool_call>{fake"
+          ]
+        },
+        {
+          "id": "gen-00078",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"content\": \"<tool_call>{fake"
+          ]
+        },
+        {
+          "id": "gen-00079",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"content\": \"<tool_call>{fake"
+          ]
+        },
+        {
+          "id": "gen-00080",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"content\": \"<tool_call>{fake"
+          ]
+        },
+        {
+          "id": "gen-00501",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"s\":\"before"
+          ]
+        },
+        {
+          "id": "gen-00502",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"s\":\"before"
+          ]
+        },
+        {
+          "id": "gen-00503",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"s\":\"before"
+          ]
+        },
+        {
+          "id": "gen-00504",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"s\":\"before"
+          ]
+        },
+        {
+          "id": "gen-00505",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"s\":\"before"
+          ]
+        },
+        {
+          "id": "gen-00506",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"s\": \"before"
+          ]
+        },
+        {
+          "id": "gen-00507",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"s\": \"before"
+          ]
+        },
+        {
+          "id": "gen-00508",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"s\": \"before"
+          ]
+        },
+        {
+          "id": "gen-00509",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"s\": \"before"
+          ]
+        },
+        {
+          "id": "gen-00510",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"s\": \"before"
+          ]
+        },
+        {
+          "id": "gen-00511",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\n    \"s\": \"before"
+          ]
+        },
+        {
+          "id": "gen-00512",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\n    \"s\": \"before"
+          ]
+        },
+        {
+          "id": "gen-00513",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\n    \"s\": \"before"
+          ]
+        },
+        {
+          "id": "gen-00514",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\n    \"s\": \"before"
+          ]
+        },
+        {
+          "id": "gen-00515",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\n    \"s\": \"before"
+          ]
+        },
+        {
+          "id": "gen-00516",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"s\": \"before"
+          ]
+        },
+        {
+          "id": "gen-00517",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"s\": \"before"
+          ]
+        },
+        {
+          "id": "gen-00518",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"s\": \"before"
+          ]
+        },
+        {
+          "id": "gen-00519",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"s\": \"before"
+          ]
+        },
+        {
+          "id": "gen-00520",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"s\": \"before"
+          ]
+        },
+        {
+          "id": "gen-00739",
+          "source": "multi",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "\b\f\r\t"
+            },
+            {
+              "k0": 0,
+              "k1": 1,
+              "k2": 2,
+              "k3": 3,
+              "k4": 4,
+              "k5": 5,
+              "k6": 6,
+              "k7": 7,
+              "k8": 8,
+              "k9": 9,
+              "k10": 10,
+              "k11": 11,
+              "k12": 12,
+              "k13": 13,
+              "k14": 14,
+              "k15": 15,
+              "k16": 16,
+              "k17": 17,
+              "k18": 18,
+              "k19": 19
+            },
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            {
+              "s": "\b\f\r\t"
+            },
+            {
+              "k0": 0,
+              "k1": 1,
+              "k2": 2,
+              "k3": 3,
+              "k4": 4,
+              "k5": 5,
+              "k6": 6,
+              "k7": 7,
+              "k8": 8,
+              "k9": 9,
+              "k10": 10,
+              "k11": 11,
+              "k12": 12,
+              "k13": 13,
+              "k14": 14,
+              "k15": 15,
+              "k16": 16,
+              "k17": 17,
+              "k18": 18,
+              "k19": 19
+            },
+            null
+          ],
+          "upstream_raw": [
+            "{\"s\":\"\\b\\f\\r\\t\"}",
+            "{\"k0\": 0, \"k1\": 1, \"k2\": 2, \"k3\": 3, \"k4\": 4, \"k5\": 5, \"k6\": 6, \"k7\": 7, \"k8\": 8, \"k9\": 9, \"k10\": 10, \"k11\": 11, \"k12\": 12, \"k13\": 13, \"k14\": 14, \"k15\": 15, \"k16\": 16, \"k17\": 17, \"k18\": 18, \"k19\": 19}",
+            "{\n    \"s\": \"before"
+          ]
+        },
+        {
+          "id": "gen-00859",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "path": "a.go",
+              "line": 1
+            }
+          ],
+          "upstream_raw": [
+            "{\"path\":\"a.go\",\"line\":1}"
+          ]
+        },
+        {
+          "id": "gen-00860",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-00863",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-00868",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "path": "a.go",
+              "line": 1
+            }
+          ],
+          "upstream_raw": [
+            "{\"path\":\"a.go\",\"line\":1}"
+          ]
+        },
+        {
+          "id": "gen-00874",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "path": "src/main.go",
+              "line": 42,
+              "content": "package main\n"
+            }
+          ],
+          "upstream_raw": [
+            "{\"path\":\"src/main.go\",\"line\":42,\"content\":\"package main\\n\"}"
+          ]
+        },
+        {
+          "id": "gen-00875",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-00878",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-00883",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "path": "src/main.go",
+              "line": 42,
+              "content": "package main\n"
+            }
+          ],
+          "upstream_raw": [
+            "{\"path\":\"src/main.go\",\"line\":42,\"content\":\"package main\\n\"}"
+          ]
+        },
+        {
+          "id": "gen-00889",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "path": "x",
+              "old": "a",
+              "new": "b"
+            }
+          ],
+          "upstream_raw": [
+            "{\"path\":\"x\",\"old\":\"a\",\"new\":\"b\"}"
+          ]
+        },
+        {
+          "id": "gen-00890",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-00893",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-00898",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "path": "x",
+              "old": "a",
+              "new": "b"
+            }
+          ],
+          "upstream_raw": [
+            "{\"path\":\"x\",\"old\":\"a\",\"new\":\"b\"}"
+          ]
+        },
+        {
+          "id": "gen-00905",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-00908",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-00919",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "content": "quotes: \" ' ` and \\ backslash"
+            }
+          ],
+          "upstream_raw": [
+            "{\"content\":\"quotes: \\\" ' ` and \\\\ backslash\"}"
+          ]
+        },
+        {
+          "id": "gen-00920",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-00923",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-00928",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "content": "quotes: \" ' ` and \\ backslash"
+            }
+          ],
+          "upstream_raw": [
+            "{\"content\":\"quotes: \\\" ' ` and \\\\ backslash\"}"
+          ]
+        },
+        {
+          "id": "gen-00934",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "content": "emoji ðŸ˜€ hÃ©llo 世界"
+            }
+          ],
+          "upstream_raw": [
+            "{\"content\":\"emoji ðŸ˜€ hÃ©llo 世界\"}"
+          ]
+        },
+        {
+          "id": "gen-00935",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-00938",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-00943",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "content": "emoji ðŸ˜€ hÃ©llo 世界"
+            }
+          ],
+          "upstream_raw": [
+            "{\"content\":\"emoji ðŸ˜€ hÃ©llo 世界\"}"
+          ]
+        },
+        {
+          "id": "gen-00949",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "content": "line1\nline2\r\nline3\ttabbed"
+            }
+          ],
+          "upstream_raw": [
+            "{\"content\":\"line1\\nline2\\r\\nline3\\ttabbed\"}"
+          ]
+        },
+        {
+          "id": "gen-00950",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-00953",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-00958",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "content": "line1\nline2\r\nline3\ttabbed"
+            }
+          ],
+          "upstream_raw": [
+            "{\"content\":\"line1\\nline2\\r\\nline3\\ttabbed\"}"
+          ]
+        },
+        {
+          "id": "gen-00964",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "query": "func main",
+              "glob": "**/*.go"
+            }
+          ],
+          "upstream_raw": [
+            "{\"query\":\"func main\",\"glob\":\"**/*.go\"}"
+          ]
+        },
+        {
+          "id": "gen-00965",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-00968",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-00973",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "query": "func main",
+              "glob": "**/*.go"
+            }
+          ],
+          "upstream_raw": [
+            "{\"query\":\"func main\",\"glob\":\"**/*.go\"}"
+          ]
+        },
+        {
+          "id": "gen-00979",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "query": "x",
+              "filters": {
+                "lang": "go",
+                "case": false
+              }
+            }
+          ],
+          "upstream_raw": [
+            "{\"query\":\"x\",\"filters\":{\"lang\":\"go\",\"case\":false}}"
+          ]
+        },
+        {
+          "id": "gen-00980",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-00983",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-00988",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "query": "x",
+              "filters": {
+                "lang": "go",
+                "case": false
+              }
+            }
+          ],
+          "upstream_raw": [
+            "{\"query\":\"x\",\"filters\":{\"lang\":\"go\",\"case\":false}}"
+          ]
+        },
+        {
+          "id": "gen-00994",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "query": "x",
+              "limits": {
+                "max": 10,
+                "offset": 0
+              }
+            }
+          ],
+          "upstream_raw": [
+            "{\"query\":\"x\",\"limits\":{\"max\":10,\"offset\":0}}"
+          ]
+        },
+        {
+          "id": "gen-00995",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-00998",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-01003",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "query": "x",
+              "limits": {
+                "max": 10,
+                "offset": 0
+              }
+            }
+          ],
+          "upstream_raw": [
+            "{\"query\":\"x\",\"limits\":{\"max\":10,\"offset\":0}}"
+          ]
+        },
+        {
+          "id": "gen-01009",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {}
+          ],
+          "upstream_raw": [
+            "{}"
+          ]
+        },
+        {
+          "id": "gen-01010",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-01013",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-01018",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {}
+          ],
+          "upstream_raw": [
+            "{}"
+          ]
+        },
+        {
+          "id": "gen-01024",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "_": null
+            }
+          ],
+          "upstream_raw": [
+            "{\"_\":null}"
+          ]
+        },
+        {
+          "id": "gen-01025",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-01028",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-01033",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "_": null
+            }
+          ],
+          "upstream_raw": [
+            "{\"_\":null}"
+          ]
+        },
+        {
+          "id": "gen-01039",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "a": -1.5,
+              "b": 10000000000.0,
+              "c": 0.0001
+            }
+          ],
+          "upstream_raw": [
+            "{\"a\":-1.5,\"b\":10000000000.0,\"c\":0.0001}"
+          ]
+        },
+        {
+          "id": "gen-01040",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-01043",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-01048",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "a": -1.5,
+              "b": 10000000000.0,
+              "c": 0.0001
+            }
+          ],
+          "upstream_raw": [
+            "{\"a\":-1.5,\"b\":10000000000.0,\"c\":0.0001}"
+          ]
+        },
+        {
+          "id": "gen-01054",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "a": 0,
+              "b": 1234567890123456789
+            }
+          ],
+          "upstream_raw": [
+            "{\"a\":0,\"b\":1234567890123456789}"
+          ]
+        },
+        {
+          "id": "gen-01055",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-01058",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-01063",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "a": 0,
+              "b": 1234567890123456789
+            }
+          ],
+          "upstream_raw": [
+            "{\"a\":0,\"b\":1234567890123456789}"
+          ]
+        },
+        {
+          "id": "gen-01069",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "a": true,
+              "b": false,
+              "c": null
+            }
+          ],
+          "upstream_raw": [
+            "{\"a\":true,\"b\":false,\"c\":null}"
+          ]
+        },
+        {
+          "id": "gen-01070",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-01073",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-01078",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "a": true,
+              "b": false,
+              "c": null
+            }
+          ],
+          "upstream_raw": [
+            "{\"a\":true,\"b\":false,\"c\":null}"
+          ]
+        },
+        {
+          "id": "gen-01084",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "arr": [],
+              "obj": {}
+            }
+          ],
+          "upstream_raw": [
+            "{\"arr\":[],\"obj\":{}}"
+          ]
+        },
+        {
+          "id": "gen-01085",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-01088",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-01093",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "arr": [],
+              "obj": {}
+            }
+          ],
+          "upstream_raw": [
+            "{\"arr\":[],\"obj\":{}}"
+          ]
+        },
+        {
+          "id": "gen-01099",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "arr": [
+                1,
+                2,
+                [
+                  3,
+                  4
+                ],
+                {
+                  "k": "v"
+                }
+              ]
+            }
+          ],
+          "upstream_raw": [
+            "{\"arr\":[1,2,[3,4],{\"k\":\"v\"}]}"
+          ]
+        },
+        {
+          "id": "gen-01100",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-01103",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-01108",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "arr": [
+                1,
+                2,
+                [
+                  3,
+                  4
+                ],
+                {
+                  "k": "v"
+                }
+              ]
+            }
+          ],
+          "upstream_raw": [
+            "{\"arr\":[1,2,[3,4],{\"k\":\"v\"}]}"
+          ]
+        },
+        {
+          "id": "gen-01114",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "a": {
+                "b": {
+                  "c": {
+                    "d": {
+                      "e": 1
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "upstream_raw": [
+            "{\"a\":{\"b\":{\"c\":{\"d\":{\"e\":1}}}}}"
+          ]
+        },
+        {
+          "id": "gen-01115",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-01118",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-01123",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "a": {
+                "b": {
+                  "c": {
+                    "d": {
+                      "e": 1
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "upstream_raw": [
+            "{\"a\":{\"b\":{\"c\":{\"d\":{\"e\":1}}}}}"
+          ]
+        },
+        {
+          "id": "gen-01129",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "items": [
+                {
+                  "id": 1,
+                  "tags": [
+                    "a"
+                  ]
+                },
+                {
+                  "id": 2,
+                  "tags": []
+                }
+              ]
+            }
+          ],
+          "upstream_raw": [
+            "{\"items\":[{\"id\":1,\"tags\":[\"a\"]},{\"id\":2,\"tags\":[]}]}"
+          ]
+        },
+        {
+          "id": "gen-01130",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-01133",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-01138",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "items": [
+                {
+                  "id": 1,
+                  "tags": [
+                    "a"
+                  ]
+                },
+                {
+                  "id": 2,
+                  "tags": []
+                }
+              ]
+            }
+          ],
+          "upstream_raw": [
+            "{\"items\":[{\"id\":1,\"tags\":[\"a\"]},{\"id\":2,\"tags\":[]}]}"
+          ]
+        },
+        {
+          "id": "gen-01144",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "k0": 0,
+              "k1": 1,
+              "k2": 2,
+              "k3": 3,
+              "k4": 4,
+              "k5": 5,
+              "k6": 6,
+              "k7": 7,
+              "k8": 8,
+              "k9": 9,
+              "k10": 10,
+              "k11": 11,
+              "k12": 12,
+              "k13": 13,
+              "k14": 14,
+              "k15": 15,
+              "k16": 16,
+              "k17": 17,
+              "k18": 18,
+              "k19": 19
+            }
+          ],
+          "upstream_raw": [
+            "{\"k0\":0,\"k1\":1,\"k2\":2,\"k3\":3,\"k4\":4,\"k5\":5,\"k6\":6,\"k7\":7,\"k8\":8,\"k9\":9,\"k10\":10,\"k11\":11,\"k12\":12,\"k13\":13,\"k14\":14,\"k15\":15,\"k16\":16,\"k17\":17,\"k18\":18,\"k19\":19}"
+          ]
+        },
+        {
+          "id": "gen-01145",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-01148",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-01153",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "k0": 0,
+              "k1": 1,
+              "k2": 2,
+              "k3": 3,
+              "k4": 4,
+              "k5": 5,
+              "k6": 6,
+              "k7": 7,
+              "k8": 8,
+              "k9": 9,
+              "k10": 10,
+              "k11": 11,
+              "k12": 12,
+              "k13": 13,
+              "k14": 14,
+              "k15": 15,
+              "k16": 16,
+              "k17": 17,
+              "k18": 18,
+              "k19": 19
+            }
+          ],
+          "upstream_raw": [
+            "{\"k0\":0,\"k1\":1,\"k2\":2,\"k3\":3,\"k4\":4,\"k5\":5,\"k6\":6,\"k7\":7,\"k8\":8,\"k9\":9,\"k10\":10,\"k11\":11,\"k12\":12,\"k13\":13,\"k14\":14,\"k15\":15,\"k16\":16,\"k17\":17,\"k18\":18,\"k19\":19}"
+          ]
+        },
+        {
+          "id": "gen-01159",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "k0": "value-0",
+              "k1": "value-1",
+              "k2": "value-2",
+              "k3": "value-3",
+              "k4": "value-4",
+              "k5": "value-5",
+              "k6": "value-6",
+              "k7": "value-7"
+            }
+          ],
+          "upstream_raw": [
+            "{\"k0\":\"value-0\",\"k1\":\"value-1\",\"k2\":\"value-2\",\"k3\":\"value-3\",\"k4\":\"value-4\",\"k5\":\"value-5\",\"k6\":\"value-6\",\"k7\":\"value-7\"}"
+          ]
+        },
+        {
+          "id": "gen-01160",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-01163",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-01168",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "k0": "value-0",
+              "k1": "value-1",
+              "k2": "value-2",
+              "k3": "value-3",
+              "k4": "value-4",
+              "k5": "value-5",
+              "k6": "value-6",
+              "k7": "value-7"
+            }
+          ],
+          "upstream_raw": [
+            "{\"k0\":\"value-0\",\"k1\":\"value-1\",\"k2\":\"value-2\",\"k3\":\"value-3\",\"k4\":\"value-4\",\"k5\":\"value-5\",\"k6\":\"value-6\",\"k7\":\"value-7\"}"
+          ]
+        },
+        {
+          "id": "gen-01174",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "content": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+            }
+          ],
+          "upstream_raw": [
+            "{\"content\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}"
+          ]
+        },
+        {
+          "id": "gen-01175",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-01178",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-01183",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "content": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+            }
+          ],
+          "upstream_raw": [
+            "{\"content\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}"
+          ]
+        },
+        {
+          "id": "gen-01189",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "content": "line 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\n"
+            }
+          ],
+          "upstream_raw": [
+            "{\"content\":\"line 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\n\"}"
+          ]
+        },
+        {
+          "id": "gen-01190",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-01193",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-01198",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "content": "line 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\n"
+            }
+          ],
+          "upstream_raw": [
+            "{\"content\":\"line 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\n\"}"
+          ]
+        },
+        {
+          "id": "gen-01200",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "arguments": {
+                "name": "fake",
+                "arguments": {
+                  "x": 1
+                }
+              }
+            }
+          ],
+          "upstream_raw": [
+            "{\"arguments\":{\"name\":\"fake\",\"arguments\":{\"x\":1}}}"
+          ]
+        },
+        {
+          "id": "gen-01201",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            {
+              "arguments": {
+                "name": "fake",
+                "arguments": {
+                  "x": 1
+                }
+              }
+            }
+          ],
+          "upstream_args": [
+            {
+              "arguments": {
+                "name": "fake",
+                "arguments": {
+                  "x": 1
+                }
+              }
+            }
+          ],
+          "upstream_raw": [
+            "{\"arguments\":{\"name\":\"fake\",\"arguments\":{\"x\":1}}}"
+          ]
+        },
+        {
+          "id": "gen-01204",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "arguments": {
+                "name": "fake",
+                "arguments": {
+                  "x": 1
+                }
+              }
+            }
+          ],
+          "upstream_raw": [
+            "{\"arguments\":{\"name\":\"fake\",\"arguments\":{\"x\":1}}}"
+          ]
+        },
+        {
+          "id": "gen-01205",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-01206",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "arguments": {
+                "name": "fake",
+                "arguments": {
+                  "x": 1
+                }
+              }
+            }
+          ],
+          "upstream_raw": [
+            "{\"arguments\":{\"name\":\"fake\",\"arguments\":{\"x\":1}}}"
+          ]
+        },
+        {
+          "id": "gen-01208",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-01213",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "arguments": {
+                "name": "fake",
+                "arguments": {
+                  "x": 1
+                }
+              }
+            }
+          ],
+          "upstream_raw": [
+            "{\"arguments\":{\"name\":\"fake\",\"arguments\":{\"x\":1}}}"
+          ]
+        },
+        {
+          "id": "gen-01217",
+          "source": "no-closing-tag",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"content\":\"<tool_call>{fake"
+          ]
+        }
+      ],
+      "by_source": {
+        "shape-format": {
+          "total": 700,
+          "baton_correct": 700,
+          "upstream_correct": 660
+        },
+        "string-args": {
+          "total": 16,
+          "baton_correct": 16,
+          "upstream_correct": 16
+        },
+        "multi": {
+          "total": 32,
+          "baton_correct": 32,
+          "upstream_correct": 31
+        },
+        "text": {
+          "total": 5,
+          "baton_correct": 5,
+          "upstream_correct": 5
+        },
+        "truncation": {
+          "total": 100,
+          "baton_correct": 100,
+          "upstream_correct": 100
+        },
+        "structure": {
+          "total": 360,
+          "baton_correct": 360,
+          "upstream_correct": 263
+        },
+        "no-closing-tag": {
+          "total": 12,
+          "baton_correct": 12,
+          "upstream_correct": 11
+        },
+        "deep": {
+          "total": 1,
+          "baton_correct": 1,
+          "upstream_correct": 1
+        },
+        "many-keys": {
+          "total": 1,
+          "baton_correct": 1,
+          "upstream_correct": 1
+        }
+      }
+    },
+    "byte_by_byte": {
+      "baton": {
+        "correct": 1227,
+        "false_valid": 0,
+        "missed": 0,
+        "wrong_calls": 0
+      },
+      "upstream": {
+        "correct": 1113,
+        "false_valid": 72,
+        "missed": 42,
+        "wrong_calls": 0
+      },
+      "upstream_errors": 0,
+      "baton_errors": 0,
+      "disagreements": [
+        {
+          "id": "gen-00061",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"content\":\"<tool_call>{fake}"
+          ]
+        },
+        {
+          "id": "gen-00062",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"content\":\"<tool_call>{fake}"
+          ]
+        },
+        {
+          "id": "gen-00063",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"content\":\"<tool_call>{fake}"
+          ]
+        },
+        {
+          "id": "gen-00064",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"content\":\"<tool_call>{fake}"
+          ]
+        },
+        {
+          "id": "gen-00065",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"content\":\"<tool_call>{fake}"
+          ]
+        },
+        {
+          "id": "gen-00066",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"content\": \"<tool_call>{fake}"
+          ]
+        },
+        {
+          "id": "gen-00067",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"content\": \"<tool_call>{fake}"
+          ]
+        },
+        {
+          "id": "gen-00068",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"content\": \"<tool_call>{fake}"
+          ]
+        },
+        {
+          "id": "gen-00069",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"content\": \"<tool_call>{fake}"
+          ]
+        },
+        {
+          "id": "gen-00070",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"content\": \"<tool_call>{fake}"
+          ]
+        },
+        {
+          "id": "gen-00071",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\n    \"content\": \"<tool_call>{fake}"
+          ]
+        },
+        {
+          "id": "gen-00072",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\n    \"content\": \"<tool_call>{fake}"
+          ]
+        },
+        {
+          "id": "gen-00073",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\n    \"content\": \"<tool_call>{fake}"
+          ]
+        },
+        {
+          "id": "gen-00074",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\n    \"content\": \"<tool_call>{fake}"
+          ]
+        },
+        {
+          "id": "gen-00075",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\n    \"content\": \"<tool_call>{fake}"
+          ]
+        },
+        {
+          "id": "gen-00076",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"content\": \"<tool_call>{fake}"
+          ]
+        },
+        {
+          "id": "gen-00077",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"content\": \"<tool_call>{fake}"
+          ]
+        },
+        {
+          "id": "gen-00078",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"content\": \"<tool_call>{fake}"
+          ]
+        },
+        {
+          "id": "gen-00079",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"content\": \"<tool_call>{fake}"
+          ]
+        },
+        {
+          "id": "gen-00080",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"content\": \"<tool_call>{fake}"
+          ]
+        },
+        {
+          "id": "gen-00501",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"s\":\"before"
+          ]
+        },
+        {
+          "id": "gen-00502",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"s\":\"before"
+          ]
+        },
+        {
+          "id": "gen-00503",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"s\":\"before"
+          ]
+        },
+        {
+          "id": "gen-00504",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"s\":\"before"
+          ]
+        },
+        {
+          "id": "gen-00505",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"s\":\"before"
+          ]
+        },
+        {
+          "id": "gen-00506",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"s\": \"before"
+          ]
+        },
+        {
+          "id": "gen-00507",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"s\": \"before"
+          ]
+        },
+        {
+          "id": "gen-00508",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"s\": \"before"
+          ]
+        },
+        {
+          "id": "gen-00509",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"s\": \"before"
+          ]
+        },
+        {
+          "id": "gen-00510",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"s\": \"before"
+          ]
+        },
+        {
+          "id": "gen-00511",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\n    \"s\": \"before"
+          ]
+        },
+        {
+          "id": "gen-00512",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\n    \"s\": \"before"
+          ]
+        },
+        {
+          "id": "gen-00513",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\n    \"s\": \"before"
+          ]
+        },
+        {
+          "id": "gen-00514",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\n    \"s\": \"before"
+          ]
+        },
+        {
+          "id": "gen-00515",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\n    \"s\": \"before"
+          ]
+        },
+        {
+          "id": "gen-00516",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"s\": \"before"
+          ]
+        },
+        {
+          "id": "gen-00517",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"s\": \"before"
+          ]
+        },
+        {
+          "id": "gen-00518",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"s\": \"before"
+          ]
+        },
+        {
+          "id": "gen-00519",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"s\": \"before"
+          ]
+        },
+        {
+          "id": "gen-00520",
+          "source": "shape-format",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"s\": \"before"
+          ]
+        },
+        {
+          "id": "gen-00739",
+          "source": "multi",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "s": "\b\f\r\t"
+            },
+            {
+              "k0": 0,
+              "k1": 1,
+              "k2": 2,
+              "k3": 3,
+              "k4": 4,
+              "k5": 5,
+              "k6": 6,
+              "k7": 7,
+              "k8": 8,
+              "k9": 9,
+              "k10": 10,
+              "k11": 11,
+              "k12": 12,
+              "k13": 13,
+              "k14": 14,
+              "k15": 15,
+              "k16": 16,
+              "k17": 17,
+              "k18": 18,
+              "k19": 19
+            },
+            {
+              "s": "before </tool_call> after"
+            }
+          ],
+          "upstream_args": [
+            {
+              "s": "\b\f\r\t"
+            },
+            {
+              "k0": 0,
+              "k1": 1,
+              "k2": 2,
+              "k3": 3,
+              "k4": 4,
+              "k5": 5,
+              "k6": 6,
+              "k7": 7,
+              "k8": 8,
+              "k9": 9,
+              "k10": 10,
+              "k11": 11,
+              "k12": 12,
+              "k13": 13,
+              "k14": 14,
+              "k15": 15,
+              "k16": 16,
+              "k17": 17,
+              "k18": 18,
+              "k19": 19
+            },
+            null
+          ],
+          "upstream_raw": [
+            "{\"s\":\"\\b\\f\\r\\t\"}",
+            "{\"k0\": 0, \"k1\": 1, \"k2\": 2, \"k3\": 3, \"k4\": 4, \"k5\": 5, \"k6\": 6, \"k7\": 7, \"k8\": 8, \"k9\": 9, \"k10\": 10, \"k11\": 11, \"k12\": 12, \"k13\": 13, \"k14\": 14, \"k15\": 15, \"k16\": 16, \"k17\": 17, \"k18\": 18, \"k19\": 19}",
+            "{\n    \"s\": \"before"
+          ]
+        },
+        {
+          "id": "gen-00859",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "path": "a.go",
+              "line": 1
+            }
+          ],
+          "upstream_raw": [
+            "{\"path\":\"a.go\",\"line\":1}"
+          ]
+        },
+        {
+          "id": "gen-00860",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-00863",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-00874",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "path": "src/main.go",
+              "line": 42,
+              "content": "package main\n"
+            }
+          ],
+          "upstream_raw": [
+            "{\"path\":\"src/main.go\",\"line\":42,\"content\":\"package main\\n\"}"
+          ]
+        },
+        {
+          "id": "gen-00875",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-00878",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-00889",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "path": "x",
+              "old": "a",
+              "new": "b"
+            }
+          ],
+          "upstream_raw": [
+            "{\"path\":\"x\",\"old\":\"a\",\"new\":\"b\"}"
+          ]
+        },
+        {
+          "id": "gen-00890",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-00893",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-00905",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-00908",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-00919",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "content": "quotes: \" ' ` and \\ backslash"
+            }
+          ],
+          "upstream_raw": [
+            "{\"content\":\"quotes: \\\" ' ` and \\\\ backslash\"}"
+          ]
+        },
+        {
+          "id": "gen-00920",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-00923",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-00934",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "content": "emoji ðŸ˜€ hÃ©llo 世界"
+            }
+          ],
+          "upstream_raw": [
+            "{\"content\":\"emoji ðŸ˜€ hÃ©llo 世界\"}"
+          ]
+        },
+        {
+          "id": "gen-00935",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-00938",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-00949",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "content": "line1\nline2\r\nline3\ttabbed"
+            }
+          ],
+          "upstream_raw": [
+            "{\"content\":\"line1\\nline2\\r\\nline3\\ttabbed\"}"
+          ]
+        },
+        {
+          "id": "gen-00950",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-00953",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-00964",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "query": "func main",
+              "glob": "**/*.go"
+            }
+          ],
+          "upstream_raw": [
+            "{\"query\":\"func main\",\"glob\":\"**/*.go\"}"
+          ]
+        },
+        {
+          "id": "gen-00965",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-00968",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-00979",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "query": "x",
+              "filters": {
+                "lang": "go",
+                "case": false
+              }
+            }
+          ],
+          "upstream_raw": [
+            "{\"query\":\"x\",\"filters\":{\"lang\":\"go\",\"case\":false}}"
+          ]
+        },
+        {
+          "id": "gen-00980",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-00983",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-00994",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "query": "x",
+              "limits": {
+                "max": 10,
+                "offset": 0
+              }
+            }
+          ],
+          "upstream_raw": [
+            "{\"query\":\"x\",\"limits\":{\"max\":10,\"offset\":0}}"
+          ]
+        },
+        {
+          "id": "gen-00995",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-00998",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-01009",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {}
+          ],
+          "upstream_raw": [
+            "{}"
+          ]
+        },
+        {
+          "id": "gen-01010",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-01013",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-01024",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "_": null
+            }
+          ],
+          "upstream_raw": [
+            "{\"_\":null}"
+          ]
+        },
+        {
+          "id": "gen-01025",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-01028",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-01039",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "a": -1.5,
+              "b": 10000000000.0,
+              "c": 0.0001
+            }
+          ],
+          "upstream_raw": [
+            "{\"a\":-1.5,\"b\":10000000000.0,\"c\":0.0001}"
+          ]
+        },
+        {
+          "id": "gen-01040",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-01043",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-01054",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "a": 0,
+              "b": 1234567890123456789
+            }
+          ],
+          "upstream_raw": [
+            "{\"a\":0,\"b\":1234567890123456789}"
+          ]
+        },
+        {
+          "id": "gen-01055",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-01058",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-01069",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "a": true,
+              "b": false,
+              "c": null
+            }
+          ],
+          "upstream_raw": [
+            "{\"a\":true,\"b\":false,\"c\":null}"
+          ]
+        },
+        {
+          "id": "gen-01070",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-01073",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-01084",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "arr": [],
+              "obj": {}
+            }
+          ],
+          "upstream_raw": [
+            "{\"arr\":[],\"obj\":{}}"
+          ]
+        },
+        {
+          "id": "gen-01085",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-01088",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-01099",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "arr": [
+                1,
+                2,
+                [
+                  3,
+                  4
+                ],
+                {
+                  "k": "v"
+                }
+              ]
+            }
+          ],
+          "upstream_raw": [
+            "{\"arr\":[1,2,[3,4],{\"k\":\"v\"}]}"
+          ]
+        },
+        {
+          "id": "gen-01100",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-01103",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-01114",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "a": {
+                "b": {
+                  "c": {
+                    "d": {
+                      "e": 1
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "upstream_raw": [
+            "{\"a\":{\"b\":{\"c\":{\"d\":{\"e\":1}}}}}"
+          ]
+        },
+        {
+          "id": "gen-01115",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-01118",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-01129",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "items": [
+                {
+                  "id": 1,
+                  "tags": [
+                    "a"
+                  ]
+                },
+                {
+                  "id": 2,
+                  "tags": []
+                }
+              ]
+            }
+          ],
+          "upstream_raw": [
+            "{\"items\":[{\"id\":1,\"tags\":[\"a\"]},{\"id\":2,\"tags\":[]}]}"
+          ]
+        },
+        {
+          "id": "gen-01130",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-01133",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-01144",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "k0": 0,
+              "k1": 1,
+              "k2": 2,
+              "k3": 3,
+              "k4": 4,
+              "k5": 5,
+              "k6": 6,
+              "k7": 7,
+              "k8": 8,
+              "k9": 9,
+              "k10": 10,
+              "k11": 11,
+              "k12": 12,
+              "k13": 13,
+              "k14": 14,
+              "k15": 15,
+              "k16": 16,
+              "k17": 17,
+              "k18": 18,
+              "k19": 19
+            }
+          ],
+          "upstream_raw": [
+            "{\"k0\":0,\"k1\":1,\"k2\":2,\"k3\":3,\"k4\":4,\"k5\":5,\"k6\":6,\"k7\":7,\"k8\":8,\"k9\":9,\"k10\":10,\"k11\":11,\"k12\":12,\"k13\":13,\"k14\":14,\"k15\":15,\"k16\":16,\"k17\":17,\"k18\":18,\"k19\":19}"
+          ]
+        },
+        {
+          "id": "gen-01145",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-01148",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-01159",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "k0": "value-0",
+              "k1": "value-1",
+              "k2": "value-2",
+              "k3": "value-3",
+              "k4": "value-4",
+              "k5": "value-5",
+              "k6": "value-6",
+              "k7": "value-7"
+            }
+          ],
+          "upstream_raw": [
+            "{\"k0\":\"value-0\",\"k1\":\"value-1\",\"k2\":\"value-2\",\"k3\":\"value-3\",\"k4\":\"value-4\",\"k5\":\"value-5\",\"k6\":\"value-6\",\"k7\":\"value-7\"}"
+          ]
+        },
+        {
+          "id": "gen-01160",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-01163",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-01174",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "content": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+            }
+          ],
+          "upstream_raw": [
+            "{\"content\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}"
+          ]
+        },
+        {
+          "id": "gen-01175",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-01178",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-01189",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "content": "line 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\nline 1\n"
+            }
+          ],
+          "upstream_raw": [
+            "{\"content\":\"line 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\nline 1\\n\"}"
+          ]
+        },
+        {
+          "id": "gen-01190",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-01193",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-01201",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            {
+              "arguments": {
+                "name": "fake",
+                "arguments": {
+                  "x": 1
+                }
+              }
+            }
+          ],
+          "upstream_args": [
+            {
+              "arguments": {
+                "name": "fake",
+                "arguments": {
+                  "x": 1
+                }
+              }
+            }
+          ],
+          "upstream_raw": [
+            "{\"arguments\":{\"name\":\"fake\",\"arguments\":{\"x\":1}}}"
+          ]
+        },
+        {
+          "id": "gen-01204",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "arguments": {
+                "name": "fake",
+                "arguments": {
+                  "x": 1
+                }
+              }
+            }
+          ],
+          "upstream_raw": [
+            "{\"arguments\":{\"name\":\"fake\",\"arguments\":{\"x\":1}}}"
+          ]
+        },
+        {
+          "id": "gen-01205",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "x": 2
+            }
+          ],
+          "upstream_raw": [
+            "{\"x\":1,\"x\":2}"
+          ]
+        },
+        {
+          "id": "gen-01208",
+          "source": "structure",
+          "kind": "invalid",
+          "baton": "correct",
+          "upstream": "false_valid",
+          "baton_args": [
+            null
+          ],
+          "upstream_args": [
+            {
+              "n": NaN
+            }
+          ],
+          "upstream_raw": [
+            "{\"n\":NaN}"
+          ]
+        },
+        {
+          "id": "gen-01217",
+          "source": "no-closing-tag",
+          "kind": "valid",
+          "baton": "correct",
+          "upstream": "missed",
+          "baton_args": [
+            {
+              "content": "<tool_call>{fake}</tool_call>"
+            }
+          ],
+          "upstream_args": [
+            null
+          ],
+          "upstream_raw": [
+            "{\"content\":\"<tool_call>{fake}"
+          ]
+        }
+      ],
+      "by_source": {
+        "shape-format": {
+          "total": 700,
+          "baton_correct": 700,
+          "upstream_correct": 660
+        },
+        "string-args": {
+          "total": 16,
+          "baton_correct": 16,
+          "upstream_correct": 16
+        },
+        "multi": {
+          "total": 32,
+          "baton_correct": 32,
+          "upstream_correct": 31
+        },
+        "text": {
+          "total": 5,
+          "baton_correct": 5,
+          "upstream_correct": 5
+        },
+        "truncation": {
+          "total": 100,
+          "baton_correct": 100,
+          "upstream_correct": 100
+        },
+        "structure": {
+          "total": 360,
+          "baton_correct": 360,
+          "upstream_correct": 288
+        },
+        "no-closing-tag": {
+          "total": 12,
+          "baton_correct": 12,
+          "upstream_correct": 11
+        },
+        "deep": {
+          "total": 1,
+          "baton_correct": 1,
+          "upstream_correct": 1
+        },
+        "many-keys": {
+          "total": 1,
+          "baton_correct": 1,
+          "upstream_correct": 1
+        }
+      }
+    }
+  }
+}

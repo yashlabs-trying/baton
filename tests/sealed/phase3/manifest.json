@@ -1,0 +1,132 @@
+{
+  "frozen": "2026-11-29",
+  "count": 25,
+  "manifest_sha256": "99f88d5786e311ba18b4854cafeb29bd9b7005b93694cb14dc0b7ac7b90397ff",
+  "tasks": [
+    {
+      "id": "sealed-create-0",
+      "category": "create",
+      "prompt": "Create sealed_note_0.txt whose entire content is exactly: sealed-2"
+    },
+    {
+      "id": "sealed-create-1",
+      "category": "create",
+      "prompt": "Create sealed_note_1.txt whose entire content is exactly: sealed-15"
+    },
+    {
+      "id": "sealed-create-2",
+      "category": "create",
+      "prompt": "Create sealed_note_2.txt whose entire content is exactly: sealed-28"
+    },
+    {
+      "id": "sealed-create-3",
+      "category": "create",
+      "prompt": "Create sealed_note_3.txt whose entire content is exactly: sealed-41"
+    },
+    {
+      "id": "sealed-create-4",
+      "category": "create",
+      "prompt": "Create sealed_note_4.txt whose entire content is exactly: sealed-54"
+    },
+    {
+      "id": "sealed-fix-0",
+      "category": "fix",
+      "prompt": "Read sealed_math_0.py and fix add so add(17, 4) is mathematically correct. Keep the function name."
+    },
+    {
+      "id": "sealed-fix-1",
+      "category": "fix",
+      "prompt": "Read sealed_math_1.py and fix sub so sub(20, 5) is mathematically correct. Keep the function name."
+    },
+    {
+      "id": "sealed-fix-2",
+      "category": "fix",
+      "prompt": "Read sealed_math_2.py and fix mul so mul(23, 6) is mathematically correct. Keep the function name."
+    },
+    {
+      "id": "sealed-fix-3",
+      "category": "fix",
+      "prompt": "Read sealed_math_3.py and fix div so div(26, 7) is mathematically correct. Keep the function name."
+    },
+    {
+      "id": "sealed-fix-4",
+      "category": "fix",
+      "prompt": "Read sealed_math_4.py and fix mod so mod(29, 8) is mathematically correct. Keep the function name."
+    },
+    {
+      "id": "sealed-addfn-0",
+      "category": "addfn",
+      "prompt": "Read sealed_lib_0.py and add a function answer_0() that returns 200. Preserve existing functions."
+    },
+    {
+      "id": "sealed-addfn-1",
+      "category": "addfn",
+      "prompt": "Read sealed_lib_1.py and add a function answer_1() that returns 207. Preserve existing functions."
+    },
+    {
+      "id": "sealed-addfn-2",
+      "category": "addfn",
+      "prompt": "Read sealed_lib_2.py and add a function answer_2() that returns 214. Preserve existing functions."
+    },
+    {
+      "id": "sealed-addfn-3",
+      "category": "addfn",
+      "prompt": "Read sealed_lib_3.py and add a function answer_3() that returns 221. Preserve existing functions."
+    },
+    {
+      "id": "sealed-addfn-4",
+      "category": "addfn",
+      "prompt": "Read sealed_lib_4.py and add a function answer_4() that returns 228. Preserve existing functions."
+    },
+    {
+      "id": "sealed-config-0",
+      "category": "config",
+      "prompt": "Read sealed_cfg_0.ini and set sealed_flag_0 to enabled. Preserve the other keys."
+    },
+    {
+      "id": "sealed-config-1",
+      "category": "config",
+      "prompt": "Read sealed_cfg_1.ini and set sealed_flag_1 to enabled. Preserve the other keys."
+    },
+    {
+      "id": "sealed-config-2",
+      "category": "config",
+      "prompt": "Read sealed_cfg_2.ini and set sealed_flag_2 to enabled. Preserve the other keys."
+    },
+    {
+      "id": "sealed-config-3",
+      "category": "config",
+      "prompt": "Read sealed_cfg_3.ini and set sealed_flag_3 to enabled. Preserve the other keys."
+    },
+    {
+      "id": "sealed-config-4",
+      "category": "config",
+      "prompt": "Read sealed_cfg_4.ini and set sealed_flag_4 to enabled. Preserve the other keys."
+    },
+    {
+      "id": "sealed-syntax-0",
+      "category": "syntax",
+      "prompt": "Read sealed_bad_0.py and fix the syntax error so the file parses."
+    },
+    {
+      "id": "sealed-syntax-1",
+      "category": "syntax",
+      "prompt": "Read sealed_bad_1.py and fix the syntax error so the file parses."
+    },
+    {
+      "id": "sealed-syntax-2",
+      "category": "syntax",
+      "prompt": "Read sealed_bad_2.py and fix the syntax error so the file parses."
+    },
+    {
+      "id": "sealed-syntax-3",
+      "category": "syntax",
+      "prompt": "Read sealed_bad_3.py and fix the syntax error so the file parses."
+    },
+    {
+      "id": "sealed-syntax-4",
+      "category": "syntax",
+      "prompt": "Read sealed_bad_4.py and fix the syntax error so the file parses."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+goos: linux
+goarch: amd64
+pkg: github.com/yashlabs-opensource/baton/internal/parser
+cpu: 11th Gen Intel(R) Core(TM) i5-1155G7 @ 2.50GHz
+BenchmarkHermesWhole-8        	     100	  11228746 ns/op	  21.37 MB/s	 5879273 B/op	   79221 allocs/op
+BenchmarkHermesByteByByte-8   	      79	  15356955 ns/op	  15.63 MB/s	 5878069 B/op	  103998 allocs/op
+PASS
+ok  	github.com/yashlabs-opensource/baton/internal/parser	2.435s

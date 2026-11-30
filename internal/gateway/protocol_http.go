@@ -1,0 +1,196 @@
+package gateway
+
+import (
+	"context"
+	"errors"
+	"io"
+	"net/http"
+	"strconv"
+	"strings"
+	"time"
+
+	"github.com/yashlabs-opensource/baton/internal/protocol"
+	"github.com/yashlabs-opensource/baton/internal/security"
+	"github.com/yashlabs-opensource/baton/internal/telemetry"
+)
+
+type admission struct {
+	ctx      context.Context
+	span     *telemetry.Span
+	reqID    string
+	identity security.Identity
+	body     []byte
+	start    time.Time
+	release  func()
+}
+
+func (g *Gateway) admit(w http.ResponseWriter, r *http.Request, a *protocolAdapter) (*admission, bool) {
+	start := time.Now()
+	reqID := g.requestID(r)
+	w.Header().Set("X-Request-ID", reqID)
+	g.inflight.Add(1)
+	ctx := r.Context()
+	if tp := r.Header.Get("Traceparent"); tp != "" {
+		if tc, ok := telemetry.ParseTraceparent(tp); ok {
+			ctx = telemetry.WithTraceContext(ctx, tc)
+		}
+	}
+	ctx, span := g.tracer.Start(ctx, "gateway."+a.name)
+	if ct := r.Header.Get("Content-Type"); ct != "" && !strings.HasPrefix(ct, "application/json") {
+		span.Finish(nil)
+		g.inflight.Add(-1)
+		a.writeError(w, http.StatusUnsupportedMediaType, protocol.StreamError{Code: "unsupported_media_type", Message: "Content-Type must be application/json"})
+		return nil, false
+	}
+	identity, err := g.auth.Authenticate(r.Header)
+	if err != nil {
+		g.metrics.Inc("baton_auth_failures_total", nil)
+		span.Finish(err)
+		g.inflight.Add(-1)
+		a.writeError(w, http.StatusUnauthorized, protocol.StreamError{Code: "invalid_api_key", Message: "invalid or missing bearer token"})
+		return nil, false
+	}
+	if !g.limiter.Allow(identity.Tenant) {
+		g.metrics.Inc("baton_rate_limited_total", telemetry.Labels{"tenant": identity.Tenant})
+		w.Header().Set("Retry-After", "1")
+		span.Finish(nil)
+		g.inflight.Add(-1)
+		a.writeError(w, http.StatusTooManyRequests, protocol.StreamError{Code: "rate_limit_exceeded", Message: "request rate limit exceeded"})
+		return nil, false
+	}
+	release, err := g.gate.Acquire(ctx, identity.Tenant)
+	if err != nil {
+		g.metrics.Inc("baton_overload_total", telemetry.Labels{"tenant": identity.Tenant})
+		span.Finish(err)
+		g.inflight.Add(-1)
+		a.writeError(w, http.StatusServiceUnavailable, protocol.StreamError{Code: "overloaded", Message: "too many concurrent requests", Retryable: true})
+		return nil, false
+	}
+	fail := func(status int, e protocol.StreamError) {
+		release()
+		span.Finish(nil)
+		g.inflight.Add(-1)
+		a.writeError(w, status, e)
+	}
+	limited := http.MaxBytesReader(w, r.Body, g.cfg.Server.MaxBodyBytes)
+	body, err := io.ReadAll(limited)
+	if err != nil {
+		var maxErr *http.MaxBytesError
+		if errors.As(err, &maxErr) {
+			fail(http.StatusRequestEntityTooLarge, protocol.StreamError{Code: "request_too_large", Message: "request body exceeds limit"})
+		} else {
+			fail(http.StatusBadRequest, protocol.StreamError{Code: "invalid_request", Message: "could not read request body"})
+		}
+		return nil, false
+	}
+	if len(body) == 0 {
+		fail(http.StatusBadRequest, protocol.StreamError{Code: "invalid_request", Message: "empty request body"})
+		return nil, false
+	}
+	return &admission{ctx: ctx, span: span, reqID: reqID, identity: identity, body: body, start: start, release: release}, true
+}
+
+func (a *admission) close() {
+	if a.release != nil {
+		a.release()
+	}
+	if a.span != nil {
+		a.span.Finish(nil)
+	}
+}
+
+func (g *Gateway) prepare(w http.ResponseWriter, r *http.Request, ad *admission, ir *protocol.Request, a *protocolAdapter) (*chatContext, string, bool, bool) {
+	fail := func(status int, e protocol.StreamError) (*chatContext, string, bool, bool) {
+		a.writeError(w, status, e)
+		return nil, "", false, false
+	}
+	if err := g.resolveModel(ir.Model); err != nil {
+		return fail(http.StatusBadRequest, protocol.StreamError{Code: "model_not_found", Message: err.Error()})
+	}
+	if len(ir.Tools) > g.cfg.Reliability.MaxTools {
+		return fail(http.StatusBadRequest, protocol.StreamError{Code: "too_many_tools", Message: "tool count exceeds limit"})
+	}
+	for _, t := range ir.Tools {
+		if int64(len(t.Parameters)) > int64(g.cfg.Security.MaxToolSchemaBytes) {
+			return fail(http.StatusBadRequest, protocol.StreamError{Code: "tool_schema_too_large", Message: "tool schema exceeds limit", Param: t.Name})
+		}
+	}
+	names := make([]string, 0, len(ir.Tools))
+	for _, t := range ir.Tools {
+		names = append(names, t.Name)
+	}
+	if err := security.CheckToolAllowlist(ad.identity, g.cfg.Security.ToolAllowlist, names); err != nil {
+		g.metrics.Inc("baton_tool_allowlist_denied_total", telemetry.Labels{"tenant": ad.identity.Tenant})
+		return fail(http.StatusForbidden, protocol.StreamError{Code: "tool_not_allowed", Message: err.Error()})
+	}
+	if ir.Sampling.MaxTokens != nil && *ir.Sampling.MaxTokens <= 0 {
+		return fail(http.StatusBadRequest, protocol.StreamError{Code: "invalid_request", Message: "max_tokens must be positive"})
+	}
+	sessionID, inferred := g.resolveSession(r, ir, ad.identity)
+	if sessionID != "" {
+		w.Header().Set("X-Baton-Session-Id", sessionID)
+	}
+	cc := &chatContext{ctx: ad.ctx, span: ad.span, reqID: ad.reqID, identity: ad.identity, ir: ir, start: ad.start, adapter: a}
+	g.metrics.Inc("baton_requests_total", telemetry.Labels{"tenant": ad.identity.Tenant, "model": g.profile.ID, "stream": strconv.FormatBool(ir.Stream), "execution": g.executionMode() + ":" + a.name})
+	return cc, sessionID, inferred, true
+}
+
+func (g *Gateway) handleAnthropic(w http.ResponseWriter, r *http.Request) {
+	a := anthropicAdapter(g.profile.ID)
+	ad, ok := g.admit(w, r, a)
+	if !ok {
+		return
+	}
+	defer ad.close()
+	wire, err := protocol.DecodeAnthropicRequest(ad.body)
+	if err != nil {
+		a.writeError(w, http.StatusBadRequest, protocol.StreamError{Code: "invalid_request", Message: security.Redact(err.Error())})
+		return
+	}
+	ir, err := wire.ToAgentIR()
+	if err != nil {
+		g.metrics.Inc("baton_request_decode_errors_total", nil)
+		a.writeError(w, http.StatusUnprocessableEntity, protocol.StreamError{Code: "unsupported_capability", Message: security.Redact(err.Error())})
+		return
+	}
+	ir.ID = ad.reqID
+	cc, sessionID, inferred, ok := g.prepare(w, r, ad, ir, a)
+	if !ok {
+		return
+	}
+	if ir.Stream {
+		g.handleStreaming(w, cc, sessionID, inferred)
+		return
+	}
+	g.handleNonStreaming(w, cc, sessionID, inferred)
+}
+
+func (g *Gateway) handleResponses(w http.ResponseWriter, r *http.Request) {
+	a := responsesAdapter(g.profile.ID)
+	ad, ok := g.admit(w, r, a)
+	if !ok {
+		return
+	}
+	defer ad.close()
+	wire, err := protocol.DecodeResponsesRequest(ad.body)
+	if err != nil {
+		a.writeError(w, http.StatusBadRequest, protocol.StreamError{Code: "invalid_request", Message: security.Redact(err.Error())})
+		return
+	}
+	ir, err := wire.ToAgentIR()
+	if err != nil {
+		g.metrics.Inc("baton_request_decode_errors_total", nil)
+		a.writeError(w, http.StatusUnprocessableEntity, protocol.StreamError{Code: "unsupported_capability", Message: security.Redact(err.Error())})
+		return
+	}
+	ir.ID = ad.reqID
+	cc, sessionID, inferred, ok := g.prepare(w, r, ad, ir, a)
+	if !ok {
+		return
+	}
+	if ir.Stream {
+		g.handleStreaming(w, cc, sessionID, inferred)
+		return
+	}
+	g.handleNonStreaming(w, cc, sessionID, inferred)
+}

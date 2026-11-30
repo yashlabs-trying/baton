@@ -1,0 +1,19 @@
+name: sglang
+type: openai
+status: adapter-compatible-not-live-verified
+source_commit: bad4ba9eba
+source_date: "2026-09-27"
+endpoints:
+  chat: /v1/chat/completions
+  completions: /v1/completions
+  health: /health
+capabilities:
+  native_tool_parsing: true
+  structured_output: true
+  raw_completion: true
+  usage: true
+  cancellation: true
+notes:
+  - "SGLang exposes an OpenAI-compatible surface; Baton reuses the existing OpenAI transport and only differs by base URL/capabilities."
+  - "Tool parser name is model-specific (e.g. qwen25/hermes for Qwen, llama3 for Llama); verify the served configuration before enabling native parsing."
+  - "No live SGLang run was performed in Phase 2; status is adapter-compatible, not verified."

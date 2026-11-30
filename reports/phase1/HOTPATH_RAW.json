@@ -1,0 +1,22 @@
+{
+  "direct_backend_client_ms": {
+    "max": 9.608,
+    "mean": 0.4472205,
+    "n": 2000,
+    "p50": 0.387,
+    "p95": 0.883,
+    "p99": 1.393
+  },
+  "gateway_end_to_end_ms": {
+    "max": 8.518,
+    "mean": 0.8123240000000007,
+    "n": 2000,
+    "p50": 0.693,
+    "p95": 1.511,
+    "p99": 2.04
+  },
+  "gateway_postbackend_mean_ms": 0.08057380952380959,
+  "gateway_prebackend_mean_ms": 0.07286857142857149,
+  "n": 2000,
+  "p95_difference_ms": 0.6279999999999999
+}

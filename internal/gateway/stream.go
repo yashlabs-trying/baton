@@ -1,0 +1,784 @@
+package gateway
+
+import (
+	"context"
+	"crypto/rand"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"net/http"
+	"strings"
+	"time"
+
+	"github.com/yashlabs-opensource/baton/internal/backend"
+	"github.com/yashlabs-opensource/baton/internal/model"
+	"github.com/yashlabs-opensource/baton/internal/parser"
+	"github.com/yashlabs-opensource/baton/internal/protocol"
+	"github.com/yashlabs-opensource/baton/internal/reliability"
+	"github.com/yashlabs-opensource/baton/internal/security"
+	"github.com/yashlabs-opensource/baton/internal/storage"
+	"github.com/yashlabs-opensource/baton/internal/telemetry"
+)
+
+type pendingCall struct {
+	index   int
+	id      string
+	name    string
+	args    []byte
+	started bool
+}
+
+type callBuffer struct {
+	m        map[int]*pendingCall
+	order    []int
+	maxCalls int
+	maxBytes int
+	bytes    int
+}
+
+func newCallBuffer(maxCalls, maxBytes int) *callBuffer {
+	return &callBuffer{m: map[int]*pendingCall{}, maxCalls: maxCalls, maxBytes: maxBytes}
+}
+
+func (b *callBuffer) start(index int, id, name string) error {
+	p := b.m[index]
+	if p == nil {
+		if len(b.order) >= b.maxCalls {
+			return fmt.Errorf("tool call count exceeds %d", b.maxCalls)
+		}
+		p = &pendingCall{index: index}
+		b.m[index] = p
+		b.order = append(b.order, index)
+	}
+	if id != "" {
+		p.id = id
+	}
+	if name != "" {
+		p.name = name
+	}
+	p.started = true
+	return nil
+}
+
+func (b *callBuffer) delta(index int, frag string) error {
+	p := b.m[index]
+	if p == nil {
+		if err := b.start(index, "", ""); err != nil {
+			return err
+		}
+		p = b.m[index]
+	}
+	if len(p.args)+len(frag) > b.maxBytes || b.bytes+len(frag) > b.maxBytes {
+		return fmt.Errorf("tool call arguments exceed %d bytes", b.maxBytes)
+	}
+	p.args = append(p.args, frag...)
+	b.bytes += len(frag)
+	return nil
+}
+
+func (b *callBuffer) candidates() []reliability.Candidate {
+	out := make([]reliability.Candidate, 0, len(b.order))
+	for i, idx := range b.order {
+		p := b.m[idx]
+		out = append(out, reliability.Candidate{
+			Index: i, ID: p.id, Name: p.name, Arguments: p.args, Source: "native",
+		})
+	}
+	return out
+}
+
+type assembly struct {
+	text      strings.Builder
+	reasoning strings.Builder
+	calls     *callBuffer
+	finish    protocol.FinishReason
+	usage     protocol.Usage
+	rawCands  []reliability.Candidate
+	parseErr  *parser.ScanError
+	textSent  bool
+}
+
+func newAssembly(maxCalls, maxBytes int) *assembly {
+	return &assembly{calls: newCallBuffer(maxCalls, maxBytes)}
+}
+
+// pathFor decides native vs gateway-owned raw generation from declared
+// capabilities. It never falls back silently: an unrepresentable request is an
+// explicit capability error.
+func (g *Gateway) pathFor(ir *protocol.Request) (string, error) {
+	hasTools := len(ir.Tools) > 0
+	caps := g.backend.Capabilities()
+	switch g.cfg.Model.Execution {
+	case "native":
+		if hasTools && !caps.NativeToolParsing {
+			return "", fmt.Errorf("execution=native but backend %q has no native tool parser", g.backend.Name())
+		}
+		return "native", nil
+	case "raw":
+		if !caps.RawCompletion {
+			return "", fmt.Errorf("execution=raw but backend %q has no raw completion API", g.backend.Name())
+		}
+		if g.renderer == nil {
+			return "", fmt.Errorf("execution=raw but no renderer for profile %q", g.profile.ID)
+		}
+		if ir.ResponseFormat != nil {
+			return "", fmt.Errorf("response_format is not supported on the raw path in Phase 1")
+		}
+		return "raw", nil
+	default:
+		if !hasTools || caps.NativeToolParsing {
+			return "native", nil
+		}
+		if caps.RawCompletion && g.renderer != nil {
+			return "raw", nil
+		}
+		return "", fmt.Errorf("backend %q cannot parse tools natively and has no raw completion path", g.backend.Name())
+	}
+}
+
+func (g *Gateway) buildToolSet(ir *protocol.Request) (*reliability.ToolSet, error) {
+	return reliability.BuildToolSet(ir.Tools)
+}
+
+// checkChoiceInvariants enforces tool_choice/parallel_tool_calls semantics that
+// a backend may ignore. It never rewrites the call.
+func checkChoiceInvariants(ir *protocol.Request, cands []reliability.Candidate) *protocol.StreamError {
+	if len(cands) == 0 {
+		return nil
+	}
+	if ir.ToolChoice != nil {
+		switch ir.ToolChoice.Mode {
+		case protocol.ToolChoiceNone:
+			return &protocol.StreamError{Code: "tool_calls_forbidden", Message: "model produced tool calls but tool_choice is none"}
+		case protocol.ToolChoiceNamed:
+			for _, c := range cands {
+				if c.Name != ir.ToolChoice.Name {
+					return &protocol.StreamError{Code: "tool_choice_violation", Message: fmt.Sprintf("model called %q but tool_choice requires %q", c.Name, ir.ToolChoice.Name)}
+				}
+			}
+		}
+	}
+	if ir.ParallelToolCalls != nil && !*ir.ParallelToolCalls && len(cands) > 1 {
+		return &protocol.StreamError{Code: "parallel_tool_calls_disabled", Message: "model produced multiple tool calls but parallel_tool_calls is false"}
+	}
+	return nil
+}
+
+func (g *Gateway) policy() reliability.Policy {
+	p := reliability.DefaultPolicy()
+	p.Repair = parser.RepairOptions{
+		EscapeControlChars:  g.cfg.Reliability.Repair.EscapeControlChars,
+		RemoveTrailingComma: g.cfg.Reliability.Repair.RemoveTrailingComma,
+		CloseContainers:     g.cfg.Reliability.Repair.CloseContainers,
+		MaxClosers:          g.cfg.Reliability.Repair.MaxClosers,
+	}
+	if g.profile != nil {
+		rp := g.profile.Recovery.Repair
+		p.Repair.EscapeControlChars = p.Repair.EscapeControlChars && rp.EscapeControlChars
+		p.Repair.RemoveTrailingComma = p.Repair.RemoveTrailingComma && rp.RemoveTrailingComma
+		p.Repair.CloseContainers = p.Repair.CloseContainers && rp.CloseContainers
+	}
+	return p
+}
+
+func (g *Gateway) strictFull(ir *protocol.Request) bool {
+	return g.cfg.Reliability.Mode == "strict_full" && len(ir.Tools) > 0
+}
+
+// sink forwards text according to the mode and buffers tool calls.
+type sink struct {
+	g            *Gateway
+	ctx          context.Context
+	cc           *chatContext
+	asm          *assembly
+	tx           *reliability.Transaction
+	w            http.ResponseWriter
+	writer       streamEncoder
+	strictFull   bool
+	includeUsage bool
+	firstTextAt  time.Time
+}
+
+func (s *sink) ensureWriter() streamEncoder {
+	if s.writer == nil {
+		s.writer = s.cc.adapterOr().newStream(s.w, s.cc.reqID, s.includeUsage)
+	}
+	return s.writer
+}
+
+func (s *sink) emitText(text string, reasoning bool) error {
+	if text == "" {
+		return nil
+	}
+	if s.strictFull {
+		limit := int(s.g.cfg.Reliability.MaxBufferBytes)
+		if limit > 0 && s.asm.text.Len()+s.asm.reasoning.Len()+len(text) > limit {
+			return &protocol.StreamError{Code: "buffer_limit_exceeded", Message: "buffered response exceeds configured limit"}
+		}
+		if reasoning {
+			s.asm.reasoning.WriteString(text)
+		} else {
+			s.asm.text.WriteString(text)
+		}
+		return nil
+	}
+	w := s.ensureWriter()
+	ev := protocol.StreamEvent{Type: protocol.EventContentDelta, Content: text}
+	if reasoning {
+		ev = protocol.StreamEvent{Type: protocol.EventReasoningDelta, Reasoning: text}
+	}
+	if err := w.Emit(s.ctx, ev); err != nil {
+		return err
+	}
+	s.tx.MarkTextDelivered(len(text))
+	s.asm.textSent = true
+	s.recordFirstDelivery()
+	return nil
+}
+
+func (s *sink) recordFirstDelivery() {
+	if !s.firstTextAt.IsZero() {
+		return
+	}
+	s.firstTextAt = time.Now()
+	ms := float64(s.firstTextAt.Sub(s.cc.start).Microseconds()) / 1000.0
+	s.g.metrics.Observe("baton_ttft_ms", ms, telemetry.Labels{"mode": s.g.cfg.Reliability.Mode})
+}
+
+func (s *sink) onNative(ev protocol.StreamEvent) error {
+	switch ev.Type {
+	case protocol.EventContentDelta:
+		return s.emitText(ev.Content, false)
+	case protocol.EventReasoningDelta:
+		return s.emitText(ev.Reasoning, true)
+	case protocol.EventToolCallStart:
+		if ev.ToolCall == nil {
+			return nil
+		}
+		if err := s.asm.calls.start(ev.ToolCall.Index, ev.ToolCall.ID, ev.ToolCall.Name); err != nil {
+			return &protocol.StreamError{Code: "too_many_tool_calls", Message: err.Error()}
+		}
+	case protocol.EventToolCallArgs:
+		if ev.ToolCall == nil {
+			return nil
+		}
+		if err := s.asm.calls.delta(ev.ToolCall.Index, ev.ToolCall.ArgumentsDelta); err != nil {
+			return &protocol.StreamError{Code: "tool_call_too_large", Message: err.Error()}
+		}
+	case protocol.EventFinish:
+		s.asm.finish = ev.Finish
+	case protocol.EventUsage:
+		if ev.Usage != nil {
+			s.asm.usage = *ev.Usage
+		}
+	}
+	return nil
+}
+
+func (g *Gateway) runNative(ctx context.Context, cc *chatContext, ir *protocol.Request, s *sink) error {
+	usage, finish, err := g.backend.ChatStream(ctx, ir, s.onNative)
+	if err != nil {
+		return err
+	}
+	if usage != nil && s.asm.usage.TotalTokens == 0 && s.asm.usage.PromptTokens == 0 && s.asm.usage.CompletionTokens == 0 {
+		s.asm.usage = *usage
+	}
+	if s.asm.finish == "" {
+		s.asm.finish = finish
+	}
+	return nil
+}
+
+func (g *Gateway) runRaw(ctx context.Context, cc *chatContext, ir *protocol.Request, s *sink) error {
+	msgs, tools, err := g.renderInputs(ir)
+	if err != nil {
+		return err
+	}
+	prompt, err := g.renderer.RenderRequest(msgs, tools, true)
+	if err != nil {
+		return &protocol.StreamError{Code: "render_error", Message: err.Error()}
+	}
+	hp := parser.NewHermesParser(parser.Limits{
+		MaxDepth: g.cfg.Reliability.MaxJSONDepth, MaxToolCalls: g.cfg.Reliability.MaxToolCalls,
+		MaxBytes: int(g.cfg.Reliability.MaxBufferBytes), MaxCallBytes: int(g.cfg.Reliability.MaxBufferBytes),
+	})
+	emitParser := func(ev parser.ToolEvent) error {
+		switch ev.Kind {
+		case parser.TextDelta:
+			return s.emitText(ev.Text, false)
+		case parser.ToolEnd:
+			if ev.ParseError != nil || !ev.Complete {
+				code := "truncated_tool_call"
+				if ev.ParseError != nil {
+					code = ev.ParseError.Code
+				}
+				s.asm.parseErr = &parser.ScanError{Code: code, Detail: "raw tool call was not complete"}
+			}
+			s.asm.rawCands = append(s.asm.rawCands, reliability.Candidate{
+				Index: len(s.asm.rawCands), ID: newCallID(), Name: ev.Name, Arguments: ev.Arguments,
+				Envelope: ev.Envelope, Source: "raw",
+			})
+		}
+		return nil
+	}
+	usage, finish, err := g.backend.RawCompletionStream(ctx, prompt, ir.Sampling, func(delta string) error {
+		return hp.Write([]byte(delta), emitParser)
+	})
+	if err != nil {
+		return err
+	}
+	if err := hp.Finish(emitParser); err != nil {
+		return err
+	}
+	if usage != nil {
+		s.asm.usage = *usage
+	}
+	if s.asm.finish == "" {
+		s.asm.finish = finish
+	}
+	return nil
+}
+
+func (g *Gateway) renderInputs(ir *protocol.Request) ([]model.ChatMessage, []model.ToolSpec, error) {
+	msgs := make([]model.ChatMessage, 0, len(ir.Messages))
+	for i, m := range ir.Messages {
+		if m.Role == protocol.RoleDeveloper {
+			return nil, nil, &protocol.CapabilityError{Feature: "developer_role", Detail: "raw renderer supports system/user/assistant/tool"}
+		}
+		for _, c := range m.Content {
+			if c.Type != protocol.ContentText && c.Type != protocol.ContentRefusal {
+				return nil, nil, &protocol.CapabilityError{Feature: "multimodal_raw", Detail: string(c.Type)}
+			}
+		}
+		cm := model.ChatMessage{Role: string(m.Role), Content: m.Text(), ToolCallID: m.ToolCallID}
+		for _, tc := range m.ToolCalls {
+			cm.ToolCalls = append(cm.ToolCalls, model.RenderedToolCall{Name: tc.Name, Arguments: tc.Arguments})
+		}
+		if m.Role == protocol.RoleTool && m.ToolCallID == "" {
+			return nil, nil, fmt.Errorf("messages[%d]: tool message requires tool_call_id", i)
+		}
+		msgs = append(msgs, cm)
+	}
+	tools := make([]model.ToolSpec, 0, len(ir.Tools))
+	for _, t := range ir.Tools {
+		tools = append(tools, model.ToolSpec{Name: t.Name, Description: t.Description, Parameters: t.Parameters, Strict: t.Strict})
+	}
+	return msgs, tools, nil
+}
+
+func newCallID() string {
+	var b [12]byte
+	_, _ = rand.Read(b[:])
+	return "call_" + hex.EncodeToString(b[:])
+}
+
+// handleStreaming runs the attempt loop, validates, and commits atomically.
+func (g *Gateway) handleStreaming(w http.ResponseWriter, cc *chatContext, sessionID string, inferred bool) {
+	ir := cc.ir
+	path, err := g.pathFor(ir)
+	if err != nil {
+		cc.writeErr(w, http.StatusUnprocessableEntity, protocol.StreamError{Code: "unsupported_capability", Message: err.Error()})
+		return
+	}
+	if path == "raw" {
+		if _, _, err := g.renderInputs(ir); err != nil {
+			cc.writeErr(w, http.StatusUnprocessableEntity, protocol.StreamError{Code: "unsupported_capability", Message: err.Error()})
+			return
+		}
+	}
+	policy := g.policy()
+	ts, err := g.buildToolSet(ir)
+	if err != nil {
+		cc.writeErr(w, http.StatusBadRequest, protocol.StreamError{Code: "invalid_tool_schema", Message: security.Redact(err.Error())})
+		return
+	}
+	if len(ts.Warnings) > 0 {
+		cc.span.SetAttr("schema_warnings", strings.Join(ts.Warnings, "; "))
+	}
+	tx := reliability.NewTransaction()
+	tx.Begin()
+	tx.MarkBuffering()
+
+	maxAttempts := 1
+	if g.cfg.Reliability.Regeneration.Enabled {
+		maxAttempts += g.cfg.Reliability.Regeneration.MaxAttempts
+		if maxAttempts < 1 {
+			maxAttempts = 1
+		}
+	}
+	includeUsage := ir.StreamOptions.IncludeUsage
+	strictFull := g.strictFull(ir)
+
+	var lastOutcome reliability.Outcome
+	var lastErr error
+	var activeWriter streamEncoder
+	wroteAny := false
+	var lastSink *sink
+
+	for attempt := 0; attempt < maxAttempts; attempt++ {
+		asm := newAssembly(g.cfg.Reliability.MaxToolCalls, int(g.cfg.Reliability.MaxBufferBytes))
+		s := &sink{
+			g: g, ctx: cc.ctx, cc: cc, asm: asm, tx: tx, w: w,
+			strictFull: strictFull, includeUsage: includeUsage,
+		}
+		lastSink = s
+		if attempt > 0 {
+			tx.MarkBuffering()
+			g.metrics.Inc("baton_recovery_total", telemetry.Labels{"level": regenLevel(attempt, path), "outcome": "attempt"})
+		}
+		backendStart := time.Now()
+		if path == "native" {
+			err = g.runNative(cc.ctx, cc, ir, s)
+		} else {
+			err = g.runRaw(cc.ctx, cc, ir, s)
+		}
+		backendEnd := time.Now()
+		cc.span.SetAttr("execution_path", path)
+		cc.span.SetAttr("attempt", attempt)
+		if s.writer != nil {
+			activeWriter = s.writer
+			wroteAny = true
+		}
+
+		if err != nil {
+			lastErr = err
+			se := mapBackendError(err)
+			if wroteAny && activeWriter != nil {
+				tx.MarkUncertain()
+				_ = activeWriter.Emit(cc.ctx, protocol.StreamEvent{Type: protocol.EventError, Error: se})
+				_ = activeWriter.Finish(cc.ctx)
+				g.finishTurn(cc, sessionID, inferred, tx, asm, lastOutcome, path, err)
+				return
+			}
+			if attempt < maxAttempts-1 && tx.MayRegenerate() && cc.ctx.Err() == nil {
+				g.metrics.Inc("baton_recovery_total", telemetry.Labels{"level": "R3_transport", "outcome": "retry"})
+				continue
+			}
+			cc.writeErr(w, http.StatusBadGateway, *se)
+			g.finishTurn(cc, sessionID, inferred, tx, asm, lastOutcome, path, err)
+			return
+		}
+
+		tx.MarkValidating()
+		var cands []reliability.Candidate
+		if path == "native" {
+			cands = asm.calls.candidates()
+		} else {
+			cands = asm.rawCands
+		}
+		outcome := lastOutcome
+		if choiceErr := checkChoiceInvariants(ir, cands); choiceErr != nil {
+			outcome = reliability.Outcome{AllValid: false, Code: choiceErr.Code, Message: choiceErr.Message}
+		} else if len(cands) > 0 || asm.parseErr != nil {
+			outcome = reliability.ValidateCalls(cands, ts, policy)
+			if asm.parseErr != nil {
+				outcome.AllValid = false
+				if outcome.Code == "" {
+					outcome.Code = asm.parseErr.Code
+					outcome.Message = asm.parseErr.Detail
+				}
+			}
+		} else {
+			// No tool call was requested or produced. Plain text is a valid
+			// agent response; absence of a call is not a protocol failure.
+			outcome = reliability.Outcome{AllValid: true}
+		}
+		lastOutcome = outcome
+		g.observeOutcome(outcome)
+
+		if outcome.AllValid {
+			finish := asm.finish
+			if finish == "" {
+				finish = protocol.FinishStop
+			}
+			finish = finishFor(finish, len(outcome.Calls))
+			if err := g.commitStream(cc, s, outcome.Calls, finish, asm.usage, includeUsage); err != nil {
+				if s.writer != nil {
+					tx.MarkUncertain()
+				}
+				g.finishTurn(cc, sessionID, inferred, tx, asm, outcome, path, err)
+				return
+			}
+			if s.writer != nil {
+				activeWriter = s.writer
+				wroteAny = true
+			}
+			g.recordOverhead(cc, backendStart, backendEnd)
+			g.finishTurn(cc, sessionID, inferred, tx, asm, outcome, path, nil)
+			return
+		}
+
+		if attempt < maxAttempts-1 && g.cfg.Reliability.Regeneration.Enabled && tx.MayRegenerate() && !wroteAny && canRegenerateOutcome(outcome) {
+			if err := tx.Regenerate(); err != nil {
+				break
+			}
+			ir = g.regenRequest(ir, outcome, path)
+			continue
+		}
+		break
+	}
+
+	se := outcomeError(lastOutcome, lastErr)
+	g.metrics.Inc("baton_recovery_total", telemetry.Labels{"level": "R5", "outcome": "failed"})
+	if wroteAny && activeWriter != nil {
+		tx.MarkUncertain()
+		_ = activeWriter.Emit(cc.ctx, protocol.StreamEvent{Type: protocol.EventError, Error: &se})
+		_ = activeWriter.Finish(cc.ctx)
+	} else {
+		cc.writeErr(w, http.StatusBadGateway, se)
+	}
+	var asmCopy *assembly
+	if lastSink != nil {
+		asmCopy = lastSink.asm
+	}
+	g.finishTurn(cc, sessionID, inferred, tx, asmCopy, lastOutcome, path, lastErr)
+}
+
+func regenLevel(attempt int, path string) string {
+	if path == "native" && attempt == 1 {
+		return "R3"
+	}
+	return "R4"
+}
+
+func finishFor(f protocol.FinishReason, calls int) protocol.FinishReason {
+	if calls == 0 {
+		if f == "" {
+			return protocol.FinishStop
+		}
+		return f
+	}
+	if f == protocol.FinishLength || f == protocol.FinishContent {
+		return f
+	}
+	return protocol.FinishToolCalls
+}
+
+func (g *Gateway) commitStream(cc *chatContext, s *sink, calls []reliability.CallResult, finish protocol.FinishReason, usage protocol.Usage, includeUsage bool) error {
+	if s.strictFull {
+		if s.asm.reasoning.Len() > 0 {
+			w := s.ensureWriter()
+			if err := w.Emit(cc.ctx, protocol.StreamEvent{Type: protocol.EventReasoningDelta, Reasoning: s.asm.reasoning.String()}); err != nil {
+				return err
+			}
+			s.tx.MarkTextDelivered(s.asm.reasoning.Len())
+			s.recordFirstDelivery()
+		}
+		if s.asm.text.Len() > 0 {
+			w := s.ensureWriter()
+			if err := w.Emit(cc.ctx, protocol.StreamEvent{Type: protocol.EventContentDelta, Content: s.asm.text.String()}); err != nil {
+				return err
+			}
+			s.tx.MarkTextDelivered(s.asm.text.Len())
+			s.recordFirstDelivery()
+		}
+	}
+	w := s.ensureWriter()
+	// Commit before any tool-call bytes are exposed. No regeneration may
+	// follow this point.
+	s.tx.Commit(len(calls))
+	usedIDs := map[string]bool{}
+	for i := range calls {
+		c := &calls[i]
+		if c.ID == "" || usedIDs[c.ID] {
+			c.ID = newCallID()
+		}
+		usedIDs[c.ID] = true
+		if err := w.Emit(cc.ctx, protocol.StreamEvent{Type: protocol.EventToolCallStart, ToolCall: &protocol.ToolCallStream{Index: c.Index, ID: c.ID, Name: c.Name}}); err != nil {
+			return err
+		}
+		if len(c.Arguments) > 0 {
+			if err := w.Emit(cc.ctx, protocol.StreamEvent{Type: protocol.EventToolCallArgs, ToolCall: &protocol.ToolCallStream{Index: c.Index, ID: c.ID, ArgumentsDelta: string(c.Arguments)}}); err != nil {
+				return err
+			}
+		}
+	}
+	if len(calls) > 0 {
+		if err := w.Emit(cc.ctx, protocol.StreamEvent{Type: protocol.EventToolCallEnd, ToolCall: &protocol.ToolCallStream{Index: len(calls) - 1}}); err != nil {
+			return err
+		}
+	}
+	if err := w.Emit(cc.ctx, protocol.StreamEvent{Type: protocol.EventFinish, Finish: finish}); err != nil {
+		return err
+	}
+	if includeUsage {
+		usage.TotalTokens = usage.PromptTokens + usage.CompletionTokens
+		if err := w.Emit(cc.ctx, protocol.StreamEvent{Type: protocol.EventUsage, Usage: &usage}); err != nil {
+			return err
+		}
+	}
+	s.tx.MarkCallsDelivered(len(calls))
+	g.metrics.Add("baton_tokens_total", float64(usage.CompletionTokens), telemetry.Labels{"kind": "completion", "model": g.profile.ID})
+	g.metrics.Add("baton_tokens_total", float64(usage.PromptTokens), telemetry.Labels{"kind": "prompt", "model": g.profile.ID})
+	if s.asm.textSent {
+		g.metrics.Observe("baton_gateway_commit_latency_ms", float64(time.Since(cc.start).Microseconds())/1000.0, telemetry.Labels{"mode": g.cfg.Reliability.Mode})
+	}
+	return w.Finish(cc.ctx)
+}
+
+func canRegenerateOutcome(o reliability.Outcome) bool {
+	switch o.Code {
+	case "tool_calls_forbidden", "tool_choice_violation", "parallel_tool_calls_disabled":
+		return false
+	}
+	return true
+}
+
+func (g *Gateway) regenRequest(ir *protocol.Request, outcome reliability.Outcome, path string) *protocol.Request {
+	cp := *ir
+	if path == "native" {
+		cp.ToolChoice = &protocol.ToolChoice{Mode: protocol.ToolChoiceRequired}
+		if len(outcome.Calls) > 1 {
+			f := false
+			cp.ParallelToolCalls = &f
+		}
+		return &cp
+	}
+	msgs := append([]protocol.Message(nil), ir.Messages...)
+	msgs = append(msgs, protocol.Message{
+		Role:    protocol.RoleUser,
+		Content: []protocol.ContentBlock{{Type: protocol.ContentText, Text: recoveryInstruction(outcome.Code)}},
+	})
+	cp.Messages = msgs
+	return &cp
+}
+
+// recoveryInstruction is the validated generic instruction used in the
+// Phase 1.5 recovery experiment. Defect-specific variants were prototyped but
+// not live-validated, so they are not used.
+func recoveryInstruction(code string) string {
+	return "Your previous response did not contain a valid tool call. Respond with exactly one or more <tool_call>{\"name\": ..., \"arguments\": ...}</tool_call> blocks and no other text."
+}
+
+func (g *Gateway) observeOutcome(o reliability.Outcome) {
+	for _, c := range o.Calls {
+		res := "valid"
+		if !c.Valid {
+			res = "invalid"
+		}
+		g.metrics.Inc("baton_tool_calls_total", telemetry.Labels{"result": res})
+		for _, v := range c.Violations {
+			g.metrics.Inc("baton_schema_violations_total", telemetry.Labels{"code": v.Code})
+		}
+		for _, r := range c.Repairs {
+			level := "R1"
+			if r.Level == parser.R2AlternativeParse {
+				level = "R2"
+			}
+			g.metrics.Inc("baton_repairs_total", telemetry.Labels{"level": level, "kind": r.Kind})
+		}
+	}
+}
+
+func (g *Gateway) recordOverhead(cc *chatContext, backendStart, backendEnd time.Time) {
+	pre := float64(backendStart.Sub(cc.start).Microseconds()) / 1000.0
+	post := float64(time.Since(backendEnd).Microseconds()) / 1000.0
+	g.metrics.Observe("baton_gateway_prebackend_ms", pre, nil)
+	g.metrics.Observe("baton_gateway_postbackend_ms", post, nil)
+	g.metrics.Observe("baton_request_duration_ms", float64(time.Since(cc.start).Microseconds())/1000.0, telemetry.Labels{"mode": g.cfg.Reliability.Mode})
+}
+
+func mapBackendError(err error) *protocol.StreamError {
+	var be *backend.Error
+	if errors.As(err, &be) {
+		code := be.Code
+		if code == "" {
+			code = "backend_error"
+		}
+		return &protocol.StreamError{Code: code, Message: security.Redact(be.Message), Retryable: be.Retryable}
+	}
+	var se *protocol.StreamError
+	if errors.As(err, &se) {
+		return se
+	}
+	var capErr *protocol.CapabilityError
+	if errors.As(err, &capErr) {
+		return &protocol.StreamError{Code: "unsupported_capability", Message: capErr.Error()}
+	}
+	return &protocol.StreamError{Code: "backend_error", Message: security.Redact(err.Error())}
+}
+
+func outcomeError(o reliability.Outcome, backendErr error) protocol.StreamError {
+	code := o.Code
+	if code == "" {
+		code = "invalid_tool_call"
+	}
+	msg := o.Message
+	if msg == "" && backendErr != nil {
+		msg = security.Redact(backendErr.Error())
+	}
+	if msg == "" {
+		msg = "model output did not validate as a tool call"
+	}
+	return protocol.StreamError{Code: code, Message: msg, Details: o.Details}
+}
+
+// finishTurn records the turn and emits session-level observational signals.
+func (g *Gateway) finishTurn(cc *chatContext, sessionID string, inferred bool, tx *reliability.Transaction, asm *assembly, outcome reliability.Outcome, path string, runErr error) {
+	snap := tx.Snapshot()
+	calls := 0
+	hashes := make([]storage.ToolCallRecord, 0, len(outcome.Calls))
+	for _, c := range outcome.Calls {
+		calls++
+		sum := sha256.Sum256(c.Arguments)
+		hashes = append(hashes, storage.ToolCallRecord{
+			Name: c.Name, ArgsSHA256: hex.EncodeToString(sum[:]), Valid: c.Valid, Repaired: c.Repaired,
+		})
+	}
+	finish := ""
+	if asm != nil {
+		finish = string(asm.finish)
+	}
+	if runErr != nil {
+		finish = "error"
+	}
+	g.metrics.Add("baton_tool_calls_validated_total", float64(len(outcome.Calls)), nil)
+	if sessionID != "" && g.store != nil {
+		ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+		defer cancel()
+		rec := storage.TurnRecord{
+			SessionID: sessionID, Tenant: cc.identity.Tenant, RequestID: cc.reqID,
+			Model: g.profile.ID, ToolCalls: calls, Repaired: outcome.Repaired,
+			Recovery: recoverySummary(snap), LatencyMS: time.Since(cc.start).Milliseconds(),
+			PromptHash: g.promptHash(cc.ir), InferredSession: inferred, ToolCallHashes: hashes,
+			FinishReason: finish, FailureCode: failureCode(outcome),
+		}
+		signals, err := g.store.RecordTurn(ctx, rec)
+		if err != nil {
+			g.log.Warn("session record failed", "error", err.Error(), "session", sessionID)
+		}
+		for _, sig := range signals {
+			g.metrics.Inc("baton_session_signals_total", telemetry.Labels{"kind": sig.Kind})
+			g.log.Info("session signal", "session", sessionID, "kind", sig.Kind, "count", sig.Count)
+		}
+	}
+	cc.span.SetAttr("transaction_state", string(snap.State))
+	cc.span.SetAttr("tool_calls", calls)
+	cc.span.SetAttr("repaired", outcome.Repaired)
+	cc.span.SetAttr("execution_path", path)
+	if runErr != nil {
+		cc.span.SetAttr("error_code", mapBackendError(runErr).Code)
+	}
+}
+
+func recoverySummary(s reliability.Snapshot) string {
+	switch {
+	case s.Uncertain:
+		return "uncertain_delivery"
+	case s.Regenerations > 0:
+		return "regenerated"
+	default:
+		return "none"
+	}
+}
+
+func failureCode(o reliability.Outcome) string {
+	if o.AllValid {
+		return ""
+	}
+	return o.Code
+}
+
+var _ = json.Valid

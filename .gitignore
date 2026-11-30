@@ -1,0 +1,33 @@
+# Build artifacts
+/bin/
+/dist/
+*.exe
+*.test
+*.out
+baton
+batonctl
+
+# Local databases and sessions
+*.db
+*.db-shm
+*.db-wal
+
+# Live evaluation sandboxes
+tests/live/work/
+tests/live/opencode/task/
+
+# Go caches (when reproducing on Windows/WSL)
+.gocache/
+.tmp/
+tmp/
+
+# Editor/OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Secrets
+.env
+*.pem
+*.key

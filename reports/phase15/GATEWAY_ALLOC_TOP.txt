@@ -1,0 +1,33 @@
+File: gateway.test
+Build ID: f1d8ff76354e7bfdc791fdf28f10d0750f266207
+Type: alloc_space
+Time: 2026-11-29 08:12:42 UTC
+Showing nodes accounting for 426.66MB, 66.20% of 644.47MB total
+Dropped 104 nodes (cum <= 3.22MB)
+Showing top 25 nodes out of 123
+      flat  flat%   sum%        cum   cum%
+   59.01MB  9.16%  9.16%    64.51MB 10.01%  github.com/yashlabs-opensource/baton/internal/parser.(*Scanner).finishString
+   34.01MB  5.28% 14.43%    35.01MB  5.43%  net/textproto.MIMEHeader.Set (inline)
+   30.01MB  4.66% 19.09%    30.51MB  4.73%  net/textproto.readMIMEHeader
+   25.51MB  3.96% 23.05%    25.51MB  3.96%  net/http.Header.Clone
+   24.01MB  3.72% 26.77%    24.01MB  3.72%  github.com/yashlabs-opensource/baton/internal/schema.(*compiler).compile
+   19.50MB  3.03% 29.80%    20.51MB  3.18%  encoding/json.Marshal
+   19.50MB  3.03% 32.82%    19.50MB  3.03%  strings.(*Builder).WriteString
+   18.57MB  2.88% 35.71%    18.57MB  2.88%  net/http.init.func15
+   17.01MB  2.64% 38.34%    17.01MB  2.64%  encoding/json.(*Decoder).refill
+   15.51MB  2.41% 40.75%    15.51MB  2.41%  io.ReadAll
+   13.50MB  2.10% 42.85%       20MB  3.10%  net/http.NewRequestWithContext
+      13MB  2.02% 44.86%    29.50MB  4.58%  github.com/yashlabs-opensource/baton/internal/parser.(*strictDecoder).object
+      13MB  2.02% 46.88%    36.01MB  5.59%  github.com/yashlabs-opensource/baton/internal/protocol.(*OpenAISSEWriter).writeChunk
+      12MB  1.86% 48.74%   136.53MB 21.18%  github.com/yashlabs-opensource/baton/internal/protocol.DecodeOpenAIChatRequest
+   11.51MB  1.79% 50.53%    56.51MB  8.77%  github.com/yashlabs-opensource/baton/internal/reliability.BuildToolSet
+   11.50MB  1.78% 52.31%    22.50MB  3.49%  github.com/yashlabs-opensource/baton/internal/protocol.(*OpenAIChatRequest).ToAgentIR
+   11.50MB  1.78% 54.10%    49.02MB  7.61%  github.com/yashlabs-opensource/baton/internal/protocol.(*OpenAISSEWriter).Emit
+      11MB  1.71% 55.81%    29.50MB  4.58%  github.com/yashlabs-opensource/baton/internal/parser.(*strictDecoder).value
+   10.50MB  1.63% 57.44%       14MB  2.17%  net/http.(*Transport).getConn
+   10.50MB  1.63% 59.06%    24.51MB  3.80%  net/http.(*persistConn).roundTrip
+    9.50MB  1.47% 60.54%     9.50MB  1.47%  encoding/json.NewDecoder (inline)
+    9.50MB  1.47% 62.01%     9.50MB  1.47%  net/url.parse
+       9MB  1.40% 63.41%        9MB  1.40%  net/http.setupRewindBody
+       9MB  1.40% 64.81%        9MB  1.40%  github.com/yashlabs-opensource/baton/internal/telemetry.(*Span).SetAttr
+       9MB  1.40% 66.20%    45.51MB  7.06%  net/http.(*conn).readRequest

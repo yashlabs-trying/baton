@@ -1,0 +1,1134 @@
+{
+  "condition": "A_seed42",
+  "tool_choice": "auto",
+  "base_url": "http://127.0.0.1:8000/v1",
+  "model": "qwen2.5-7b-instruct-awq",
+  "tasks": 50,
+  "success": 40,
+  "success_rate": 0.8,
+  "turns": 130,
+  "tool_calls": 80,
+  "protocol_errors": 0,
+  "schema_errors": 0,
+  "gateway_errors": 0,
+  "prompt_tokens": 43601,
+  "completion_tokens": 3653,
+  "wall_seconds": 86.20328617095947,
+  "gpu_seconds": 86.20328617095947,
+  "tasks_per_gpu_hour": 1670.4699599782928,
+  "gpu_seconds_per_success": 2.1550821542739866,
+  "mean_latency_ms": 654.3615384615384,
+  "results": [
+    {
+      "task": "create-0",
+      "category": "create",
+      "success": true,
+      "turns": 2,
+      "tool_calls": 1,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        717,
+        385
+      ],
+      "prompt_tokens": 624,
+      "completion_tokens": 46,
+      "finish_reasons": [
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "create-1",
+      "category": "create",
+      "success": true,
+      "turns": 2,
+      "tool_calls": 1,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        721,
+        407
+      ],
+      "prompt_tokens": 627,
+      "completion_tokens": 48,
+      "finish_reasons": [
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "create-2",
+      "category": "create",
+      "success": true,
+      "turns": 2,
+      "tool_calls": 1,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        722,
+        407
+      ],
+      "prompt_tokens": 627,
+      "completion_tokens": 48,
+      "finish_reasons": [
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "create-3",
+      "category": "create",
+      "success": true,
+      "turns": 2,
+      "tool_calls": 1,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        722,
+        408
+      ],
+      "prompt_tokens": 627,
+      "completion_tokens": 48,
+      "finish_reasons": [
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "create-4",
+      "category": "create",
+      "success": true,
+      "turns": 2,
+      "tool_calls": 1,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        721,
+        407
+      ],
+      "prompt_tokens": 627,
+      "completion_tokens": 48,
+      "finish_reasons": [
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "create-5",
+      "category": "create",
+      "success": true,
+      "turns": 2,
+      "tool_calls": 1,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        722,
+        407
+      ],
+      "prompt_tokens": 627,
+      "completion_tokens": 48,
+      "finish_reasons": [
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "create-6",
+      "category": "create",
+      "success": true,
+      "turns": 2,
+      "tool_calls": 1,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        722,
+        430
+      ],
+      "prompt_tokens": 627,
+      "completion_tokens": 49,
+      "finish_reasons": [
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "create-7",
+      "category": "create",
+      "success": true,
+      "turns": 2,
+      "tool_calls": 1,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        722,
+        430
+      ],
+      "prompt_tokens": 627,
+      "completion_tokens": 49,
+      "finish_reasons": [
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "create-8",
+      "category": "create",
+      "success": true,
+      "turns": 2,
+      "tool_calls": 1,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        721,
+        407
+      ],
+      "prompt_tokens": 627,
+      "completion_tokens": 48,
+      "finish_reasons": [
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "create-9",
+      "category": "create",
+      "success": true,
+      "turns": 2,
+      "tool_calls": 1,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        721,
+        385
+      ],
+      "prompt_tokens": 627,
+      "completion_tokens": 47,
+      "finish_reasons": [
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "fix-0",
+      "category": "fix",
+      "success": true,
+      "turns": 3,
+      "tool_calls": 2,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        522,
+        924,
+        699
+      ],
+      "prompt_tokens": 1063,
+      "completion_tokens": 92,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "fix-1",
+      "category": "fix",
+      "success": true,
+      "turns": 3,
+      "tool_calls": 2,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        508,
+        924,
+        722
+      ],
+      "prompt_tokens": 1063,
+      "completion_tokens": 93,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "fix-2",
+      "category": "fix",
+      "success": true,
+      "turns": 3,
+      "tool_calls": 2,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        509,
+        924,
+        812
+      ],
+      "prompt_tokens": 1063,
+      "completion_tokens": 97,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "fix-3",
+      "category": "fix",
+      "success": true,
+      "turns": 3,
+      "tool_calls": 2,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        509,
+        902,
+        701
+      ],
+      "prompt_tokens": 1062,
+      "completion_tokens": 91,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "fix-4",
+      "category": "fix",
+      "success": true,
+      "turns": 3,
+      "tool_calls": 2,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        510,
+        924,
+        812
+      ],
+      "prompt_tokens": 1063,
+      "completion_tokens": 97,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "fix-5",
+      "category": "fix",
+      "success": true,
+      "turns": 3,
+      "tool_calls": 2,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        509,
+        925,
+        723
+      ],
+      "prompt_tokens": 1063,
+      "completion_tokens": 93,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "fix-6",
+      "category": "fix",
+      "success": true,
+      "turns": 3,
+      "tool_calls": 2,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        509,
+        924,
+        901
+      ],
+      "prompt_tokens": 1063,
+      "completion_tokens": 101,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "fix-7",
+      "category": "fix",
+      "success": true,
+      "turns": 3,
+      "tool_calls": 2,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        509,
+        924,
+        745
+      ],
+      "prompt_tokens": 1063,
+      "completion_tokens": 94,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "fix-8",
+      "category": "fix",
+      "success": true,
+      "turns": 3,
+      "tool_calls": 2,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        509,
+        902,
+        364
+      ],
+      "prompt_tokens": 1065,
+      "completion_tokens": 76,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "fix-9",
+      "category": "fix",
+      "success": true,
+      "turns": 3,
+      "tool_calls": 2,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        509,
+        925,
+        813
+      ],
+      "prompt_tokens": 1066,
+      "completion_tokens": 97,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "addfn-0",
+      "category": "addfn",
+      "success": false,
+      "turns": 2,
+      "tool_calls": 1,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        509,
+        1150
+      ],
+      "prompt_tokens": 631,
+      "completion_tokens": 72,
+      "finish_reasons": [
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "addfn-1",
+      "category": "addfn",
+      "success": false,
+      "turns": 2,
+      "tool_calls": 1,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        509,
+        1149
+      ],
+      "prompt_tokens": 633,
+      "completion_tokens": 72,
+      "finish_reasons": [
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "addfn-2",
+      "category": "addfn",
+      "success": false,
+      "turns": 2,
+      "tool_calls": 1,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        509,
+        1149
+      ],
+      "prompt_tokens": 633,
+      "completion_tokens": 72,
+      "finish_reasons": [
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "addfn-3",
+      "category": "addfn",
+      "success": false,
+      "turns": 2,
+      "tool_calls": 1,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        509,
+        1171
+      ],
+      "prompt_tokens": 633,
+      "completion_tokens": 73,
+      "finish_reasons": [
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "addfn-4",
+      "category": "addfn",
+      "success": false,
+      "turns": 2,
+      "tool_calls": 1,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        509,
+        1170
+      ],
+      "prompt_tokens": 633,
+      "completion_tokens": 73,
+      "finish_reasons": [
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "addfn-5",
+      "category": "addfn",
+      "success": false,
+      "turns": 2,
+      "tool_calls": 1,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        508,
+        1126
+      ],
+      "prompt_tokens": 633,
+      "completion_tokens": 71,
+      "finish_reasons": [
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "addfn-6",
+      "category": "addfn",
+      "success": false,
+      "turns": 2,
+      "tool_calls": 1,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        509,
+        1126
+      ],
+      "prompt_tokens": 633,
+      "completion_tokens": 71,
+      "finish_reasons": [
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "addfn-7",
+      "category": "addfn",
+      "success": false,
+      "turns": 2,
+      "tool_calls": 1,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        509,
+        1149
+      ],
+      "prompt_tokens": 633,
+      "completion_tokens": 72,
+      "finish_reasons": [
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "addfn-8",
+      "category": "addfn",
+      "success": false,
+      "turns": 2,
+      "tool_calls": 1,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        508,
+        1171
+      ],
+      "prompt_tokens": 633,
+      "completion_tokens": 73,
+      "finish_reasons": [
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "addfn-9",
+      "category": "addfn",
+      "success": false,
+      "turns": 2,
+      "tool_calls": 1,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        509,
+        1171
+      ],
+      "prompt_tokens": 635,
+      "completion_tokens": 73,
+      "finish_reasons": [
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "cfg-0",
+      "category": "config",
+      "success": true,
+      "turns": 3,
+      "tool_calls": 2,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        508,
+        811,
+        407
+      ],
+      "prompt_tokens": 1019,
+      "completion_tokens": 74,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "cfg-1",
+      "category": "config",
+      "success": true,
+      "turns": 3,
+      "tool_calls": 2,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        520,
+        811,
+        407
+      ],
+      "prompt_tokens": 1019,
+      "completion_tokens": 74,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "cfg-2",
+      "category": "config",
+      "success": true,
+      "turns": 3,
+      "tool_calls": 2,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        520,
+        811,
+        385
+      ],
+      "prompt_tokens": 1019,
+      "completion_tokens": 73,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "cfg-3",
+      "category": "config",
+      "success": true,
+      "turns": 3,
+      "tool_calls": 2,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        519,
+        811,
+        475
+      ],
+      "prompt_tokens": 1019,
+      "completion_tokens": 77,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "cfg-4",
+      "category": "config",
+      "success": true,
+      "turns": 3,
+      "tool_calls": 2,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        520,
+        812,
+        408
+      ],
+      "prompt_tokens": 1019,
+      "completion_tokens": 74,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "cfg-5",
+      "category": "config",
+      "success": true,
+      "turns": 3,
+      "tool_calls": 2,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        521,
+        812,
+        386
+      ],
+      "prompt_tokens": 1019,
+      "completion_tokens": 73,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "cfg-6",
+      "category": "config",
+      "success": true,
+      "turns": 3,
+      "tool_calls": 2,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        520,
+        811,
+        385
+      ],
+      "prompt_tokens": 1019,
+      "completion_tokens": 73,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "cfg-7",
+      "category": "config",
+      "success": true,
+      "turns": 3,
+      "tool_calls": 2,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        520,
+        811,
+        385
+      ],
+      "prompt_tokens": 1019,
+      "completion_tokens": 73,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "cfg-8",
+      "category": "config",
+      "success": true,
+      "turns": 3,
+      "tool_calls": 2,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        520,
+        811,
+        430
+      ],
+      "prompt_tokens": 1019,
+      "completion_tokens": 75,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "cfg-9",
+      "category": "config",
+      "success": true,
+      "turns": 3,
+      "tool_calls": 2,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        520,
+        811,
+        431
+      ],
+      "prompt_tokens": 1019,
+      "completion_tokens": 75,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "syntax-0",
+      "category": "syntax",
+      "success": true,
+      "turns": 3,
+      "tool_calls": 2,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        520,
+        878,
+        430
+      ],
+      "prompt_tokens": 1018,
+      "completion_tokens": 78,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "syntax-1",
+      "category": "syntax",
+      "success": true,
+      "turns": 3,
+      "tool_calls": 2,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        507,
+        879,
+        430
+      ],
+      "prompt_tokens": 1018,
+      "completion_tokens": 78,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "syntax-2",
+      "category": "syntax",
+      "success": true,
+      "turns": 3,
+      "tool_calls": 2,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        507,
+        878,
+        430
+      ],
+      "prompt_tokens": 1018,
+      "completion_tokens": 78,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "syntax-3",
+      "category": "syntax",
+      "success": true,
+      "turns": 3,
+      "tool_calls": 2,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        508,
+        879,
+        430
+      ],
+      "prompt_tokens": 1018,
+      "completion_tokens": 78,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "syntax-4",
+      "category": "syntax",
+      "success": true,
+      "turns": 3,
+      "tool_calls": 2,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        508,
+        878,
+        430
+      ],
+      "prompt_tokens": 1018,
+      "completion_tokens": 78,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "syntax-5",
+      "category": "syntax",
+      "success": true,
+      "turns": 3,
+      "tool_calls": 2,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        508,
+        879,
+        430
+      ],
+      "prompt_tokens": 1018,
+      "completion_tokens": 78,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "syntax-6",
+      "category": "syntax",
+      "success": true,
+      "turns": 3,
+      "tool_calls": 2,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        507,
+        878,
+        430
+      ],
+      "prompt_tokens": 1018,
+      "completion_tokens": 78,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "syntax-7",
+      "category": "syntax",
+      "success": true,
+      "turns": 3,
+      "tool_calls": 2,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        507,
+        879,
+        430
+      ],
+      "prompt_tokens": 1018,
+      "completion_tokens": 78,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "syntax-8",
+      "category": "syntax",
+      "success": true,
+      "turns": 3,
+      "tool_calls": 2,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        508,
+        878,
+        430
+      ],
+      "prompt_tokens": 1018,
+      "completion_tokens": 78,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    },
+    {
+      "task": "syntax-9",
+      "category": "syntax",
+      "success": true,
+      "turns": 3,
+      "tool_calls": 2,
+      "protocol_errors": [],
+      "gateway_errors": [],
+      "schema_errors": [],
+      "latency_ms": [
+        507,
+        878,
+        430
+      ],
+      "prompt_tokens": 1018,
+      "completion_tokens": 78,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "transcript": null
+    }
+  ],
+  "note": "50 independently verified file-editing tasks. Costs use GPU-seconds only; no price is assumed."
+}

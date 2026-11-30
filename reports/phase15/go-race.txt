@@ -1,0 +1,5 @@
+ok  	github.com/yashlabs-opensource/baton/internal/gateway	(cached)
+ok  	github.com/yashlabs-opensource/baton/internal/parser	(cached)
+ok  	github.com/yashlabs-opensource/baton/internal/reliability	(cached)
+ok  	github.com/yashlabs-opensource/baton/internal/schema	(cached)
+ok  	github.com/yashlabs-opensource/baton/internal/backend	(cached)

@@ -1,0 +1,78 @@
+# HELP baton_gateway_postbackend_ms Gateway validation/commit work after backend completion.
+# HELP baton_gateway_prebackend_ms Gateway work before the backend call returns headers.
+# HELP baton_recovery_total Recovery ladder outcomes.
+# HELP baton_request_duration_ms End-to-end request duration.
+# HELP baton_requests_total Inference requests handled by the gateway.
+# HELP baton_schema_violations_total JSON Schema violations by code.
+# HELP baton_tool_calls_total Validated tool calls by result.
+baton_tool_calls_total{result="valid"} 10
+baton_requests_total{execution="raw",model="qwen2.5-0.5b-instruct",stream="true",tenant="local"} 1
+baton_tokens_total{kind="prompt",model="qwen2.5-0.5b-instruct"} 0
+baton_tool_calls_total{result="invalid"} 2
+baton_recovery_total{level="R5",outcome="failed"} 2
+baton_schema_violations_total{code="schema_additional"} 1
+baton_requests_total{execution="raw",model="qwen2.5-0.5b-instruct",stream="false",tenant="local"} 18
+baton_tool_calls_validated_total 12
+baton_tokens_total{kind="completion",model="qwen2.5-0.5b-instruct"} 0
+baton_errors_total{code="unknown_tool"} 1
+baton_errors_total{code="schema_invalid"} 1
+baton_gateway_postbackend_ms_bucket{le="0.5"} 17
+baton_gateway_postbackend_ms_bucket{le="1"} 17
+baton_gateway_postbackend_ms_bucket{le="2"} 17
+baton_gateway_postbackend_ms_bucket{le="5"} 17
+baton_gateway_postbackend_ms_bucket{le="10"} 17
+baton_gateway_postbackend_ms_bucket{le="25"} 17
+baton_gateway_postbackend_ms_bucket{le="50"} 17
+baton_gateway_postbackend_ms_bucket{le="100"} 17
+baton_gateway_postbackend_ms_bucket{le="250"} 17
+baton_gateway_postbackend_ms_bucket{le="500"} 17
+baton_gateway_postbackend_ms_bucket{le="1000"} 17
+baton_gateway_postbackend_ms_bucket{le="2500"} 17
+baton_gateway_postbackend_ms_bucket{le="5000"} 17
+baton_gateway_postbackend_ms_bucket{le="10000"} 17
+baton_gateway_postbackend_ms_bucket{le="30000"} 17
+baton_gateway_postbackend_ms_bucket{le="60000"} 17
+baton_gateway_postbackend_ms_bucket{le="120000"} 17
+baton_gateway_postbackend_ms_bucket{le="+Inf"} 17
+baton_gateway_postbackend_ms_sum 0.8940000000000002
+baton_gateway_postbackend_ms_count 17
+baton_gateway_prebackend_ms_bucket{le="0.5"} 16
+baton_gateway_prebackend_ms_bucket{le="1"} 17
+baton_gateway_prebackend_ms_bucket{le="2"} 17
+baton_gateway_prebackend_ms_bucket{le="5"} 17
+baton_gateway_prebackend_ms_bucket{le="10"} 17
+baton_gateway_prebackend_ms_bucket{le="25"} 17
+baton_gateway_prebackend_ms_bucket{le="50"} 17
+baton_gateway_prebackend_ms_bucket{le="100"} 17
+baton_gateway_prebackend_ms_bucket{le="250"} 17
+baton_gateway_prebackend_ms_bucket{le="500"} 17
+baton_gateway_prebackend_ms_bucket{le="1000"} 17
+baton_gateway_prebackend_ms_bucket{le="2500"} 17
+baton_gateway_prebackend_ms_bucket{le="5000"} 17
+baton_gateway_prebackend_ms_bucket{le="10000"} 17
+baton_gateway_prebackend_ms_bucket{le="30000"} 17
+baton_gateway_prebackend_ms_bucket{le="60000"} 17
+baton_gateway_prebackend_ms_bucket{le="120000"} 17
+baton_gateway_prebackend_ms_bucket{le="+Inf"} 17
+baton_gateway_prebackend_ms_sum 3.3000000000000003
+baton_gateway_prebackend_ms_count 17
+baton_request_duration_ms_bucket{mode="strict_full",le="0.5"} 0
+baton_request_duration_ms_bucket{mode="strict_full",le="1"} 0
+baton_request_duration_ms_bucket{mode="strict_full",le="2"} 0
+baton_request_duration_ms_bucket{mode="strict_full",le="5"} 0
+baton_request_duration_ms_bucket{mode="strict_full",le="10"} 0
+baton_request_duration_ms_bucket{mode="strict_full",le="25"} 0
+baton_request_duration_ms_bucket{mode="strict_full",le="50"} 0
+baton_request_duration_ms_bucket{mode="strict_full",le="100"} 0
+baton_request_duration_ms_bucket{mode="strict_full",le="250"} 0
+baton_request_duration_ms_bucket{mode="strict_full",le="500"} 0
+baton_request_duration_ms_bucket{mode="strict_full",le="1000"} 0
+baton_request_duration_ms_bucket{mode="strict_full",le="2500"} 23
+baton_request_duration_ms_bucket{mode="strict_full",le="5000"} 29
+baton_request_duration_ms_bucket{mode="strict_full",le="10000"} 33
+baton_request_duration_ms_bucket{mode="strict_full",le="30000"} 33
+baton_request_duration_ms_bucket{mode="strict_full",le="60000"} 33
+baton_request_duration_ms_bucket{mode="strict_full",le="120000"} 33
+baton_request_duration_ms_bucket{mode="strict_full",le="+Inf"} 33
+baton_request_duration_ms_sum{mode="strict_full"} 88210.16699999999
+baton_request_duration_ms_count{mode="strict_full"} 33

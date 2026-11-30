@@ -1,0 +1,19 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "baton": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Baton Gateway",
+      "options": {
+        "baseURL": "http://127.0.0.1:8080/v1",
+        "apiKey": "{env:BATON_TOKEN}"
+      },
+      "models": {
+        "qwen2.5-0.5b-instruct": {
+          "name": "Qwen2.5 0.5B Instruct (Baton)"
+        }
+      }
+    }
+  },
+  "model": "baton/qwen2.5-0.5b-instruct"
+}
