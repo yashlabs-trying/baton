@@ -1,0 +1,23 @@
+{
+ "source": "c30a255",
+ "phase8": "bc8728e",
+ "qual4_branch": "qualification/phase8-9-causal",
+ "qual4_source_fix": "gateway allowlist wiring",
+ "spend_round25_inr": 0.0105,
+ "total_spend_inr": 5.67,
+ "gpu": false,
+ "files": {
+  "context_pressure_manifest.json": "fd9eba23f421c0afdb2a08034667e19bf06f1416fa98bc7c298c28f81d38197e",
+  "development_manifest.json": "895f7afe4e0e4274313ea054922f715cd862c0b9774271ac4e5ecc5423fcced7",
+  "extension_results.json": "92741699980907bf65c68cc918be1003ff936a1512661544808598962038218d",
+  "final_verdict.json": "af01cc64732156788128a9044a1e8db7c90ace07761b2f12ac61e1cc72c6fd5d",
+  "frozen_hypotheses.json": "6ed45b88865464bcf15576dfc2e5522fb8dcc69b266577882245928a800c87dc",
+  "gemini_schema_audit.json": "0ff457168f600833dc088a8a50bfcdc3b4b7a0d8809acddd0ed6750f7ec345bf",
+  "historical_reconciliation.json": "a38798347a0e8b96f1c1e2661113efdd0de8d6edf3216d6dcd8c9c0929a14860",
+  "historical_task_manifest.json": "44c947dd2010bde108fd7d101d19f83a6c4af3e57e7413ae208c0522ecb99366",
+  "phase85_live_results.json": "9463f10a676476f96a460f75da46fba45f8a4f06478d286526cb68733762ce67",
+  "sdk_retry_behavior.json": "f58a891df0f1e46e58a873a8474f3ea6b0969a7a89ac57765092987731eabe2e",
+  "sealed_holdout_manifest.json": "fcfe45b2bd94b6af2f4fbe206cdf435f10d088be04d8cfa0dadb03ed13e56476",
+  "spending_ledger.jsonl": "7ac1c086ef91ac59684be74839bf0e07c618771a433465c52008ea39a0248007"
+ }
+}

@@ -255,7 +255,7 @@ func (g *Gateway) handleChat(w http.ResponseWriter, r *http.Request) {
 	}
 	defer ad.close()
 
-	wire, err := protocol.DecodeOpenAIChatRequest(ad.body)
+	wire, err := protocol.DecodeOpenAIChatRequestAllow(ad.body, g.allowedUnknown)
 	if err != nil {
 		g.metrics.Inc("baton_request_decode_errors_total", nil)
 		a.writeError(w, http.StatusBadRequest, protocol.StreamError{Code: "invalid_request", Message: security.Redact(err.Error())})

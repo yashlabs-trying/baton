@@ -1,0 +1,11 @@
+{
+ "accepted": 618,
+ "policy": "strict Gemini schema rejection; no silent weakening",
+ "reject_reasons": {
+  "$ref": 1,
+  "additionalProperties": 259,
+  "anyOf": 122
+ },
+ "rejected": 382,
+ "schemas": 1000
+}

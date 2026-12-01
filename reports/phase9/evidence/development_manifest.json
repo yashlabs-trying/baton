@@ -1,0 +1,1336 @@
+{
+ "seed": 20261202,
+ "partition": "development",
+ "tasks": [
+  {
+   "id": "q3_add_041",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_add_041.py": "def base_15():\n    return 1\n"
+   },
+   "instruction": "Read q3_add_041.py and add function q3_add_041() returning 402. Preserve the existing function.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_add_041.py",
+    "functions": {
+     "base_15": 1,
+     "q3_add_041": 402
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_add_042",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_add_042.py": "def base_16():\n    return 1\n"
+   },
+   "instruction": "Read q3_add_042.py and add function q3_add_042() returning 569. Preserve the existing function.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_add_042.py",
+    "functions": {
+     "base_16": 1,
+     "q3_add_042": 569
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_add_043",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_add_043.py": "def base_17():\n    return 1\n"
+   },
+   "instruction": "Read q3_add_043.py and add function q3_add_043() returning 698. Preserve the existing function.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_add_043.py",
+    "functions": {
+     "base_17": 1,
+     "q3_add_043": 698
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_add_044",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_add_044.py": "def base_18():\n    return 1\n"
+   },
+   "instruction": "Read q3_add_044.py and add function q3_add_044() returning 667. Preserve the existing function.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_add_044.py",
+    "functions": {
+     "base_18": 1,
+     "q3_add_044": 667
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_add_045",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_add_045.py": "def base_19():\n    return 1\n"
+   },
+   "instruction": "Read q3_add_045.py and add function q3_add_045() returning 593. Preserve the existing function.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_add_045.py",
+    "functions": {
+     "base_19": 1,
+     "q3_add_045": 593
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_add_046",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_add_046.py": "def base_20():\n    return 1\n"
+   },
+   "instruction": "Read q3_add_046.py and add function q3_add_046() returning 877. Preserve the existing function.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_add_046.py",
+    "functions": {
+     "base_20": 1,
+     "q3_add_046": 877
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_add_047",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_add_047.py": "def base_21():\n    return 1\n"
+   },
+   "instruction": "Read q3_add_047.py and add function q3_add_047() returning 148. Preserve the existing function.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_add_047.py",
+    "functions": {
+     "base_21": 1,
+     "q3_add_047": 148
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_add_048",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_add_048.py": "def base_22():\n    return 1\n"
+   },
+   "instruction": "Read q3_add_048.py and add function q3_add_048() returning 395. Preserve the existing function.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_add_048.py",
+    "functions": {
+     "base_22": 1,
+     "q3_add_048": 395
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_add_049",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_add_049.py": "def base_23():\n    return 1\n"
+   },
+   "instruction": "Read q3_add_049.py and add function q3_add_049() returning 495. Preserve the existing function.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_add_049.py",
+    "functions": {
+     "base_23": 1,
+     "q3_add_049": 495
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_add_050",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_add_050.py": "def base_24():\n    return 1\n"
+   },
+   "instruction": "Read q3_add_050.py and add function q3_add_050() returning 188. Preserve the existing function.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_add_050.py",
+    "functions": {
+     "base_24": 1,
+     "q3_add_050": 188
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_fix_051",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_fix_051.py": "def q3_fix_051()\n    return 54\n"
+   },
+   "instruction": "Fix the syntax error in q3_fix_051.py so q3_fix_051() returns 54 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_fix_051.py",
+    "functions": {
+     "q3_fix_051": 54
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_fix_052",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_fix_052.py": "def q3_fix_052()\n    return 35\n"
+   },
+   "instruction": "Fix the syntax error in q3_fix_052.py so q3_fix_052() returns 35 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_fix_052.py",
+    "functions": {
+     "q3_fix_052": 35
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_fix_053",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_fix_053.py": "def q3_fix_053()\n    return 45\n"
+   },
+   "instruction": "Fix the syntax error in q3_fix_053.py so q3_fix_053() returns 45 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_fix_053.py",
+    "functions": {
+     "q3_fix_053": 45
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_fix_054",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_fix_054.py": "def q3_fix_054()\n    return 70\n"
+   },
+   "instruction": "Fix the syntax error in q3_fix_054.py so q3_fix_054() returns 70 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_fix_054.py",
+    "functions": {
+     "q3_fix_054": 70
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_fix_055",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_fix_055.py": "def q3_fix_055()\n    return 70\n"
+   },
+   "instruction": "Fix the syntax error in q3_fix_055.py so q3_fix_055() returns 70 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_fix_055.py",
+    "functions": {
+     "q3_fix_055": 70
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_fix_056",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_fix_056.py": "def q3_fix_056()\n    return 35\n"
+   },
+   "instruction": "Fix the syntax error in q3_fix_056.py so q3_fix_056() returns 35 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_fix_056.py",
+    "functions": {
+     "q3_fix_056": 35
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_fix_057",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_fix_057.py": "def q3_fix_057()\n    return 64\n"
+   },
+   "instruction": "Fix the syntax error in q3_fix_057.py so q3_fix_057() returns 64 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_fix_057.py",
+    "functions": {
+     "q3_fix_057": 64
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_fix_058",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_fix_058.py": "def q3_fix_058()\n    return 52\n"
+   },
+   "instruction": "Fix the syntax error in q3_fix_058.py so q3_fix_058() returns 52 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_fix_058.py",
+    "functions": {
+     "q3_fix_058": 52
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_fix_059",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_fix_059.py": "def q3_fix_059()\n    return 38\n"
+   },
+   "instruction": "Fix the syntax error in q3_fix_059.py so q3_fix_059() returns 38 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_fix_059.py",
+    "functions": {
+     "q3_fix_059": 38
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_fix_060",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_fix_060.py": "def q3_fix_060()\n    return 20\n"
+   },
+   "instruction": "Fix the syntax error in q3_fix_060.py so q3_fix_060() returns 20 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_fix_060.py",
+    "functions": {
+     "q3_fix_060": 20
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_fix_061",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_fix_061.py": "def q3_fix_061()\n    return 22\n"
+   },
+   "instruction": "Fix the syntax error in q3_fix_061.py so q3_fix_061() returns 22 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_fix_061.py",
+    "functions": {
+     "q3_fix_061": 22
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_fix_062",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_fix_062.py": "def q3_fix_062()\n    return 45\n"
+   },
+   "instruction": "Fix the syntax error in q3_fix_062.py so q3_fix_062() returns 45 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_fix_062.py",
+    "functions": {
+     "q3_fix_062": 45
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_fix_063",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_fix_063.py": "def q3_fix_063()\n    return 44\n"
+   },
+   "instruction": "Fix the syntax error in q3_fix_063.py so q3_fix_063() returns 44 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_fix_063.py",
+    "functions": {
+     "q3_fix_063": 44
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_fix_064",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_fix_064.py": "def q3_fix_064()\n    return 64\n"
+   },
+   "instruction": "Fix the syntax error in q3_fix_064.py so q3_fix_064() returns 64 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_fix_064.py",
+    "functions": {
+     "q3_fix_064": 64
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_fix_065",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_fix_065.py": "def q3_fix_065()\n    return 55\n"
+   },
+   "instruction": "Fix the syntax error in q3_fix_065.py so q3_fix_065() returns 55 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_fix_065.py",
+    "functions": {
+     "q3_fix_065": 55
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_fix_066",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_fix_066.py": "def q3_fix_066()\n    return 58\n"
+   },
+   "instruction": "Fix the syntax error in q3_fix_066.py so q3_fix_066() returns 58 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_fix_066.py",
+    "functions": {
+     "q3_fix_066": 58
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_fix_067",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_fix_067.py": "def q3_fix_067()\n    return 87\n"
+   },
+   "instruction": "Fix the syntax error in q3_fix_067.py so q3_fix_067() returns 87 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_fix_067.py",
+    "functions": {
+     "q3_fix_067": 87
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_fix_068",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_fix_068.py": "def q3_fix_068()\n    return 68\n"
+   },
+   "instruction": "Fix the syntax error in q3_fix_068.py so q3_fix_068() returns 68 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_fix_068.py",
+    "functions": {
+     "q3_fix_068": 68
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_fix_069",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_fix_069.py": "def q3_fix_069()\n    return 45\n"
+   },
+   "instruction": "Fix the syntax error in q3_fix_069.py so q3_fix_069() returns 45 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_fix_069.py",
+    "functions": {
+     "q3_fix_069": 45
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_fix_070",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_fix_070.py": "def q3_fix_070()\n    return 43\n"
+   },
+   "instruction": "Fix the syntax error in q3_fix_070.py so q3_fix_070() returns 43 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_fix_070.py",
+    "functions": {
+     "q3_fix_070": 43
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_fix_071",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_fix_071.py": "def q3_fix_071()\n    return 68\n"
+   },
+   "instruction": "Fix the syntax error in q3_fix_071.py so q3_fix_071() returns 68 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_fix_071.py",
+    "functions": {
+     "q3_fix_071": 68
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_fix_072",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_fix_072.py": "def q3_fix_072()\n    return 29\n"
+   },
+   "instruction": "Fix the syntax error in q3_fix_072.py so q3_fix_072() returns 29 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_fix_072.py",
+    "functions": {
+     "q3_fix_072": 29
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_fix_073",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_fix_073.py": "def q3_fix_073()\n    return 45\n"
+   },
+   "instruction": "Fix the syntax error in q3_fix_073.py so q3_fix_073() returns 45 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_fix_073.py",
+    "functions": {
+     "q3_fix_073": 45
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_fix_074",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_fix_074.py": "def q3_fix_074()\n    return 69\n"
+   },
+   "instruction": "Fix the syntax error in q3_fix_074.py so q3_fix_074() returns 69 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_fix_074.py",
+    "functions": {
+     "q3_fix_074": 69
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_fix_075",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_fix_075.py": "def q3_fix_075()\n    return 10\n"
+   },
+   "instruction": "Fix the syntax error in q3_fix_075.py so q3_fix_075() returns 10 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_fix_075.py",
+    "functions": {
+     "q3_fix_075": 10
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_fix_076",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_fix_076.py": "def q3_fix_076()\n    return 60\n"
+   },
+   "instruction": "Fix the syntax error in q3_fix_076.py so q3_fix_076() returns 60 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_fix_076.py",
+    "functions": {
+     "q3_fix_076": 60
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_fix_077",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_fix_077.py": "def q3_fix_077()\n    return 35\n"
+   },
+   "instruction": "Fix the syntax error in q3_fix_077.py so q3_fix_077() returns 35 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_fix_077.py",
+    "functions": {
+     "q3_fix_077": 35
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_fix_078",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_fix_078.py": "def q3_fix_078()\n    return 69\n"
+   },
+   "instruction": "Fix the syntax error in q3_fix_078.py so q3_fix_078() returns 69 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_fix_078.py",
+    "functions": {
+     "q3_fix_078": 69
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_fix_079",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_fix_079.py": "def q3_fix_079()\n    return 49\n"
+   },
+   "instruction": "Fix the syntax error in q3_fix_079.py so q3_fix_079() returns 49 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_fix_079.py",
+    "functions": {
+     "q3_fix_079": 49
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_fix_080",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_fix_080.py": "def q3_fix_080()\n    return 33\n"
+   },
+   "instruction": "Fix the syntax error in q3_fix_080.py so q3_fix_080() returns 33 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q3_fix_080.py",
+    "functions": {
+     "q3_fix_080": 33
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  }
+ ]
+}
