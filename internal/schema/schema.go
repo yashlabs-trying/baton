@@ -615,6 +615,19 @@ func valuesEqual(a, b *parser.Value) bool {
 	return false
 }
 
+// RootRejectsAdditionalProperties reports whether this compiled validator will
+// itself reject an unknown top-level property: the root is an object schema
+// node with additionalProperties:false and no $ref (a $ref node short-circuits
+// and ignores sibling keywords in this validator). Model-aware schema
+// intelligence uses it as the completeness gate before it removes that keyword
+// from the model-facing copy of a schema.
+func (s *Schema) RootRejectsAdditionalProperties() bool {
+	if s == nil || s.root == nil || s.root.falseSchema || s.root.ref != "" {
+		return false
+	}
+	return s.root.additional != nil && !*s.root.additional && s.root.additionalSchema == nil
+}
+
 // Summary renders violations compactly for error details.
 func Summary(vs []Violation) string {
 	if len(vs) == 0 {

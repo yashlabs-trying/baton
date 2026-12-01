@@ -105,10 +105,17 @@ func (b *OpenAIBackend) modelName(req *protocol.Request) string {
 	return req.Model
 }
 
+// ForwardsRawBody reports whether this backend will send req.RawBody upstream
+// byte for byte. Model-aware schema intelligence edits only RawBody, so it
+// applies only when this holds; otherwise the change would be silently lost.
+func (b *OpenAIBackend) ForwardsRawBody(req *protocol.Request) bool {
+	return len(req.RawBody) > 0 && b.modelOverride == "" && req.Model == b.model
+}
+
 func (b *OpenAIBackend) buildChatBody(req *protocol.Request, stream bool) ([]byte, error) {
 	// Same-protocol fast path: the strict front door has already validated the
 	// bytes, and no model rewrite is needed. This avoids a large re-encode.
-	if len(req.RawBody) > 0 && b.modelOverride == "" && req.Model == b.model && req.Stream == stream {
+	if b.ForwardsRawBody(req) && req.Stream == stream {
 		return req.RawBody, nil
 	}
 	return protocol.BuildOpenAIChatBody(req, stream, b.modelName(req), b.caps.StructuredOutput)

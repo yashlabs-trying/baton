@@ -186,6 +186,9 @@ func (g *Gateway) prepare(w http.ResponseWriter, r *http.Request, ad *admission,
 	}
 	g.observeContext(w, ir)
 	cc := &chatContext{ctx: ad.ctx, span: ad.span, reqID: ad.reqID, identity: ad.identity, ir: ir, backend: selected, start: ad.start, adapter: a}
+	if g.masi != nil {
+		g.applySchemaIntelligence(w, cc, a)
+	}
 	g.metrics.Inc("baton_requests_total", telemetry.Labels{"tenant": ad.identity.Tenant, "model": g.profile.ID, "backend": selected.Name(), "stream": strconv.FormatBool(ir.Stream), "execution": g.executionMode() + ":" + a.name})
 	return cc, sessionID, inferred, true
 }

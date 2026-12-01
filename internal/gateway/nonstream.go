@@ -25,7 +25,7 @@ func (g *Gateway) handleNonStreaming(w http.ResponseWriter, cc *chatContext, ses
 		return
 	}
 	policy := g.policy()
-	ts, err := g.buildToolSet(ir)
+	ts, err := g.toolSetFor(cc)
 	if err != nil {
 		cc.writeErr(w, http.StatusBadRequest, protocol.StreamError{Code: "invalid_tool_schema", Message: security.Redact(err.Error())})
 		return

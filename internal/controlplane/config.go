@@ -12,6 +12,7 @@ import (
 	"gopkg.in/yaml.v3"
 
 	"github.com/yashlabs-opensource/baton/internal/backend"
+	"github.com/yashlabs-opensource/baton/internal/schemaintel"
 	"github.com/yashlabs-opensource/baton/internal/security"
 )
 
@@ -27,6 +28,28 @@ type Config struct {
 	Telemetry   TelemetryConfig   `yaml:"telemetry"`
 	Providers   []ProviderConfig  `yaml:"providers"`
 	Routes      []RouteConfig     `yaml:"routes"`
+
+	SchemaIntelligence SchemaIntelligenceConfig `yaml:"schema_intelligence"`
+}
+
+// SchemaIntelligenceConfig controls Model-Aware Schema Intelligence (MASI).
+// Off by default. "experimental" applies exactly one registered profile, and
+// only when the operator-declared runtime matches that profile's evidenced
+// runtime field for field. Baton cannot observe most of these fields on the
+// wire, so the declaration is the operator's responsibility.
+type SchemaIntelligenceConfig struct {
+	Mode    string                    `yaml:"mode"` // off|experimental (auto is reserved)
+	Profile string                    `yaml:"profile"`
+	Runtime SchemaIntelligenceRuntime `yaml:"runtime"`
+}
+
+type SchemaIntelligenceRuntime struct {
+	Backend        string `yaml:"backend"`
+	BackendVersion string `yaml:"backend_version"`
+	ToolParser     string `yaml:"tool_parser"`
+	// ModelRevision is recorded for audit only; the Phase 9 evidence did not
+	// pin a weights revision, so it cannot be matched yet.
+	ModelRevision string `yaml:"model_revision"`
 }
 
 // ProviderConfig declares one compiled compatibility provider. Credentials are
@@ -443,6 +466,9 @@ func (c *Config) Validate() error {
 	if err := c.Reliability.Budgets.validate(); err != nil {
 		return err
 	}
+	if err := c.validateSchemaIntelligence(); err != nil {
+		return err
+	}
 	if r := c.Reliability.ToolArgumentRepair; r.Enabled {
 		if len(r.Tools) == 0 || len(r.Fields) == 0 {
 			return fmt.Errorf("reliability.tool_argument_repair requires explicit tools and fields")
@@ -621,4 +647,44 @@ func (c *Config) BackendCaps() backend.Capabilities {
 		Usage:             b.Usage,
 		Cancellation:      b.Cancellation,
 	}
+}
+
+// validateSchemaIntelligence rejects any MASI configuration the evidence does
+// not cover. Experimental mode must name a registered profile, declare the
+// exact runtime it was evidenced on, use the native single-model path, and
+// keep other generation-affecting mechanisms off so the effect stays
+// attributable and no extra inference is introduced.
+func (c *Config) validateSchemaIntelligence() error {
+	si := c.SchemaIntelligence
+	switch si.Mode {
+	case "", schemaintel.ModeOff:
+		return nil
+	case schemaintel.ModeAuto:
+		return fmt.Errorf("schema_intelligence.mode auto is reserved: no profile has been promoted")
+	case schemaintel.ModeExperimental:
+	default:
+		return fmt.Errorf("schema_intelligence.mode must be off or experimental")
+	}
+	p, ok := schemaintel.Lookup(si.Profile)
+	if !ok {
+		return fmt.Errorf("schema_intelligence.profile %q is not registered (known: %s)", si.Profile, strings.Join(schemaintel.IDs(), ", "))
+	}
+	rt := si.Runtime
+	if rt.Backend != p.Runtime.Backend || rt.BackendVersion != p.Runtime.BackendVersion || rt.ToolParser != p.Runtime.ToolParser {
+		return fmt.Errorf("schema_intelligence.runtime must declare backend=%s backend_version=%s tool_parser=%s for profile %s",
+			p.Runtime.Backend, p.Runtime.BackendVersion, p.Runtime.ToolParser, p.ID)
+	}
+	if c.Model.ID != p.Runtime.ModelProfileID {
+		return fmt.Errorf("schema_intelligence profile %s requires model.id %s", p.ID, p.Runtime.ModelProfileID)
+	}
+	if c.Model.Execution != "native" {
+		return fmt.Errorf("schema_intelligence experimental mode requires model.execution native")
+	}
+	if c.Reliability.Regeneration.Enabled {
+		return fmt.Errorf("schema_intelligence experimental mode requires reliability.regeneration.enabled=false")
+	}
+	if c.Reliability.ToolArgumentRepair.Enabled {
+		return fmt.Errorf("schema_intelligence experimental mode requires reliability.tool_argument_repair.enabled=false")
+	}
+	return nil
 }

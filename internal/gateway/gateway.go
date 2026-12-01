@@ -25,6 +25,7 @@ import (
 	"github.com/yashlabs-opensource/baton/internal/model"
 	"github.com/yashlabs-opensource/baton/internal/protocol"
 	"github.com/yashlabs-opensource/baton/internal/reliability"
+	"github.com/yashlabs-opensource/baton/internal/schemaintel"
 	"github.com/yashlabs-opensource/baton/internal/security"
 	"github.com/yashlabs-opensource/baton/internal/storage"
 	"github.com/yashlabs-opensource/baton/internal/telemetry"
@@ -49,6 +50,8 @@ type Gateway struct {
 	draining       atomic.Bool
 	inflight       atomic.Int64
 	adapters       adapterSet
+	// masi is the enabled model-aware schema profile; nil when off.
+	masi *schemaintel.Profile
 }
 
 // adapterSet holds stateless protocol adapters. Reusing them avoids per-request
@@ -117,6 +120,9 @@ func New(opt Options) (*Gateway, error) {
 			MaxTurns: b.MaxTurns, MaxDuration: b.MaxDuration, MaxTotalTokens: b.MaxTotalTokens,
 			MaxRepeatedCalls: b.MaxRepeatedCalls, MaxTracked: b.MaxTrackedSessions, IdleTTL: b.IdleTTL,
 		})
+	}
+	if g.masi, err = loadSchemaProfile(opt.Config, opt.Profile); err != nil {
+		return nil, err
 	}
 	if g.profile != nil {
 		g.adapters = adapterSet{
@@ -234,6 +240,9 @@ type chatContext struct {
 	start    time.Time
 	attempts int
 	adapter  *protocolAdapter
+	// toolSet is the compiled original contract when schema intelligence
+	// already built it; handlers reuse it instead of compiling twice.
+	toolSet *reliability.ToolSet
 }
 
 func (cc *chatContext) adapterOr() *protocolAdapter {
