@@ -19,6 +19,8 @@
  "evidence_files": {
   "bench_compat.txt": "be93d927b0c5f6c399fdad044058f8e30282e6d59432fca55971caf04cc24cd8",
   "bench_gateway.txt": "d32f273a46b9f58603110a231c76a3c13f93da05d57d7656ba72eedbfff2a69e",
+  "gemini_schema_audit.json": "1849a488a2c5f654a21eb6188fc686acec72fe90490f8e71776fb0b18433928b",
+  "phase8_manifest.json": "923a225c6bc149ab33d8027fa10b28ef2f620fa84bee09712dcd4f884786b31b",
   "providerbench_local.json": "1f59bb728a9f5fe6bc0388c1a373b1b0a4ed0b77e12c7596ed2e3443b5d4f899",
   "race.log": "cce261771725361648f2b3786ab8ec2395d1c36e02e6dc24fe89453a90861c32",
   "test_all.log": "df1622386d153185e39833199d1d2be2b853c6b3554dc60596d5616c947214bd",
