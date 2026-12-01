@@ -1,0 +1,1 @@
+{"id": "msg_fix_1", "type": "message", "role": "assistant", "model": "{model}", "content": [{"type": "text", "text": "Paris: 18C and cloudy."}], "stop_reason": "end_turn", "stop_sequence": null, "usage": {"input_tokens": 42, "output_tokens": 11}}

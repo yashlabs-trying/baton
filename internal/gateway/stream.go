@@ -126,18 +126,18 @@ func newAssembly(maxCalls, maxBytes int) *assembly {
 // pathFor decides native vs gateway-owned raw generation from declared
 // capabilities. It never falls back silently: an unrepresentable request is an
 // explicit capability error.
-func (g *Gateway) pathFor(ir *protocol.Request) (string, error) {
+func (g *Gateway) pathFor(ir *protocol.Request, b backend.Backend) (string, error) {
 	hasTools := len(ir.Tools) > 0
-	caps := g.backend.Capabilities()
+	caps := b.Capabilities()
 	switch g.cfg.Model.Execution {
 	case "native":
 		if hasTools && !caps.NativeToolParsing {
-			return "", fmt.Errorf("execution=native but backend %q has no native tool parser", g.backend.Name())
+			return "", fmt.Errorf("execution=native but backend %q has no native tool parser", b.Name())
 		}
 		return "native", nil
 	case "raw":
 		if !caps.RawCompletion {
-			return "", fmt.Errorf("execution=raw but backend %q has no raw completion API", g.backend.Name())
+			return "", fmt.Errorf("execution=raw but backend %q has no raw completion API", b.Name())
 		}
 		if g.renderer == nil {
 			return "", fmt.Errorf("execution=raw but no renderer for profile %q", g.profile.ID)
@@ -153,7 +153,7 @@ func (g *Gateway) pathFor(ir *protocol.Request) (string, error) {
 		if caps.RawCompletion && g.renderer != nil {
 			return "raw", nil
 		}
-		return "", fmt.Errorf("backend %q cannot parse tools natively and has no raw completion path", g.backend.Name())
+		return "", fmt.Errorf("backend %q cannot parse tools natively and has no raw completion path", b.Name())
 	}
 }
 
@@ -297,7 +297,7 @@ func (s *sink) onNative(ev protocol.StreamEvent) error {
 }
 
 func (g *Gateway) runNative(ctx context.Context, cc *chatContext, ir *protocol.Request, s *sink) error {
-	usage, finish, err := g.backend.ChatStream(ctx, ir, s.onNative)
+	usage, finish, err := cc.backend.ChatStream(ctx, ir, s.onNative)
 	if err != nil {
 		return err
 	}
@@ -339,7 +339,7 @@ func (g *Gateway) runRaw(ctx context.Context, cc *chatContext, ir *protocol.Requ
 		}
 		return nil
 	}
-	usage, finish, err := g.backend.RawCompletionStream(ctx, prompt, ir.Sampling, func(delta string) error {
+	usage, finish, err := cc.backend.RawCompletionStream(ctx, prompt, ir.Sampling, func(delta string) error {
 		return hp.Write([]byte(delta), emitParser)
 	})
 	if err != nil {
@@ -412,7 +412,7 @@ func newCallID() string {
 // handleStreaming runs the attempt loop, validates, and commits atomically.
 func (g *Gateway) handleStreaming(w http.ResponseWriter, cc *chatContext, sessionID string, inferred bool) {
 	ir := cc.ir
-	path, err := g.pathFor(ir)
+	path, err := g.pathFor(ir, cc.backend)
 	if err != nil {
 		cc.writeErr(w, http.StatusUnprocessableEntity, protocol.StreamError{Code: "unsupported_capability", Message: err.Error()})
 		return
@@ -834,7 +834,7 @@ func (g *Gateway) finishTurn(cc *chatContext, sessionID string, inferred bool, t
 		finish = "error"
 	}
 	g.metrics.Observe("baton_attempts_per_request", float64(cc.attempts), nil)
-	cc.span.SetAttr("backend", g.backend.Name())
+	cc.span.SetAttr("backend", cc.backend.Name())
 	g.metrics.Add("baton_tool_calls_validated_total", float64(len(outcome.Calls)), nil)
 	if runErr != nil {
 		code := mapBackendError(runErr).Code

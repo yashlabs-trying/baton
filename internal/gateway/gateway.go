@@ -35,6 +35,7 @@ type Gateway struct {
 	profile  *model.Profile
 	renderer model.Renderer
 	backend  backend.Backend
+	backends *backend.Registry
 	metrics  *telemetry.Metrics
 	tracer   *telemetry.Tracer
 	store    *storage.Store
@@ -62,6 +63,7 @@ type Options struct {
 	Profile  *model.Profile
 	Renderer model.Renderer
 	Backend  backend.Backend
+	Backends *backend.Registry
 	Metrics  *telemetry.Metrics
 	Tracer   *telemetry.Tracer
 	Store    *storage.Store
@@ -80,6 +82,15 @@ func New(opt Options) (*Gateway, error) {
 		limiter: security.NewLimiter(opt.Config.Security.RateLimitRPS, opt.Config.Security.RateLimitBurst),
 		gate:    security.NewGate(opt.Config.Security.MaxConcurrent, opt.Config.Security.MaxConcurrentPerTenant),
 		log:     opt.Logger, hashKey: opt.HashKey,
+	}
+	if opt.Backends != nil {
+		g.backends = opt.Backends
+	} else {
+		reg, err := backend.NewRegistry(opt.Backend, nil)
+		if err != nil {
+			return nil, err
+		}
+		g.backends = reg
 	}
 	if g.log == nil {
 		g.log = slog.Default()
@@ -145,6 +156,11 @@ func (g *Gateway) handleModels(w http.ResponseWriter, r *http.Request) {
 		Data   []m    `json:"data"`
 	}{Object: "list"}
 	out.Data = append(out.Data, m{ID: g.profile.ID, Object: "model", OwnedBy: "baton"})
+	if g.backends != nil {
+		for _, id := range g.backends.Routes() {
+			out.Data = append(out.Data, m{ID: id, Object: "model", OwnedBy: "baton"})
+		}
+	}
 	w.Header().Set("Content-Type", "application/json")
 	_ = json.NewEncoder(w).Encode(out)
 }
@@ -158,10 +174,13 @@ func (g *Gateway) handleReady(w http.ResponseWriter, r *http.Request) {
 	}
 	ctx, cancel := context.WithTimeout(r.Context(), 3*time.Second)
 	defer cancel()
-	if err := g.backend.Health(ctx); err != nil {
+	for name, err := range g.backends.Health(ctx) {
+		if err == nil {
+			continue
+		}
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusServiceUnavailable)
-		_ = json.NewEncoder(w).Encode(map[string]string{"status": "backend_unhealthy", "error": security.Redact(err.Error())})
+		_ = json.NewEncoder(w).Encode(map[string]string{"status": "backend_unhealthy", "backend": name, "error": security.Redact(err.Error())})
 		return
 	}
 	w.Header().Set("Content-Type", "application/json")
@@ -204,6 +223,7 @@ type chatContext struct {
 	reqID    string
 	identity security.Identity
 	ir       *protocol.Request
+	backend  backend.Backend
 	start    time.Time
 	attempts int
 	adapter  *protocolAdapter
@@ -272,6 +292,9 @@ func (g *Gateway) resolveModel(requested string) error {
 		allowed[alias] = true
 	}
 	if allowed[requested] {
+		return nil
+	}
+	if g.backends != nil && g.backends.HasRoute(requested) {
 		return nil
 	}
 	return fmt.Errorf("model %q is not available; served models: %s", requested, g.profile.ID)

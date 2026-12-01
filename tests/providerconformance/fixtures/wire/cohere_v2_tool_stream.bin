@@ -1,0 +1,18 @@
+event: message-start
+data: {"type": "message-start", "id": "co-fix-1", "delta": {"message": {"role": "assistant"}}}
+
+event: tool-call-start
+data: {"type": "tool-call-start", "index": 0, "delta": {"message": {"tool_calls": {"id": "get_weather_fix_1", "type": "function", "function": {"name": "get_weather", "arguments": ""}}}}}
+
+event: tool-call-delta
+data: {"type": "tool-call-delta", "index": 0, "delta": {"message": {"tool_calls": {"function": {"arguments": "{\"city\":"}}}}}
+
+event: tool-call-delta
+data: {"type": "tool-call-delta", "index": 0, "delta": {"message": {"tool_calls": {"function": {"arguments": "\"Paris\"}"}}}}}
+
+event: tool-call-end
+data: {"type": "tool-call-end", "index": 0}
+
+event: message-end
+data: {"type": "message-end", "delta": {"finish_reason": "TOOL_CALL", "usage": {"tokens": {"input_tokens": 42, "output_tokens": 11}}}}
+

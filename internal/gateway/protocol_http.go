@@ -9,6 +9,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/yashlabs-opensource/baton/internal/backend"
 	"github.com/yashlabs-opensource/baton/internal/protocol"
 	"github.com/yashlabs-opensource/baton/internal/reliability"
 	"github.com/yashlabs-opensource/baton/internal/security"
@@ -65,6 +66,8 @@ func (g *Gateway) admit(w http.ResponseWriter, r *http.Request, a *protocolAdapt
 		a.writeError(w, http.StatusUnauthorized, protocol.StreamError{Code: "invalid_api_key", Message: "invalid or missing bearer token"})
 		return nil, false
 	}
+	// Tenant identity must follow the request into credential selection.
+	ctx = backend.WithTenant(ctx, identity.Tenant)
 	if !g.limiter.Allow(identity.Tenant) {
 		if cancel != nil {
 			cancel()
@@ -138,6 +141,10 @@ func (g *Gateway) prepare(w http.ResponseWriter, r *http.Request, ad *admission,
 	if err := g.resolveModel(ir.Model); err != nil {
 		return fail(http.StatusBadRequest, protocol.StreamError{Code: "model_not_found", Message: err.Error()})
 	}
+	selected, err := g.backends.ForModel(ir.Model)
+	if err != nil {
+		return fail(http.StatusBadRequest, protocol.StreamError{Code: "model_not_found", Message: err.Error()})
+	}
 	if len(ir.Tools) > g.cfg.Reliability.MaxTools {
 		return fail(http.StatusBadRequest, protocol.StreamError{Code: "too_many_tools", Message: "tool count exceeds limit"})
 	}
@@ -178,8 +185,8 @@ func (g *Gateway) prepare(w http.ResponseWriter, r *http.Request, ad *admission,
 		}
 	}
 	g.observeContext(w, ir)
-	cc := &chatContext{ctx: ad.ctx, span: ad.span, reqID: ad.reqID, identity: ad.identity, ir: ir, start: ad.start, adapter: a}
-	g.metrics.Inc("baton_requests_total", telemetry.Labels{"tenant": ad.identity.Tenant, "model": g.profile.ID, "stream": strconv.FormatBool(ir.Stream), "execution": g.executionMode() + ":" + a.name})
+	cc := &chatContext{ctx: ad.ctx, span: ad.span, reqID: ad.reqID, identity: ad.identity, ir: ir, backend: selected, start: ad.start, adapter: a}
+	g.metrics.Inc("baton_requests_total", telemetry.Labels{"tenant": ad.identity.Tenant, "model": g.profile.ID, "backend": selected.Name(), "stream": strconv.FormatBool(ir.Stream), "execution": g.executionMode() + ":" + a.name})
 	return cc, sessionID, inferred, true
 }
 

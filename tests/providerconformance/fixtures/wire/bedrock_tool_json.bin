@@ -1,0 +1,1 @@
+{"output": {"message": {"role": "assistant", "content": [{"toolUse": {"toolUseId": "tooluse_fix_1", "name": "get_weather", "input": {"city": "Paris"}}}]}}, "stopReason": "tool_use", "usage": {"inputTokens": 42, "outputTokens": 11, "totalTokens": 53}, "metrics": {"latencyMs": 100}}

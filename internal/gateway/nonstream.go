@@ -7,6 +7,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/yashlabs-opensource/baton/internal/backend"
 	"github.com/yashlabs-opensource/baton/internal/model"
 	"github.com/yashlabs-opensource/baton/internal/parser"
 	"github.com/yashlabs-opensource/baton/internal/protocol"
@@ -18,7 +19,7 @@ import (
 
 func (g *Gateway) handleNonStreaming(w http.ResponseWriter, cc *chatContext, sessionID string, inferred bool) {
 	ir := cc.ir
-	path, err := g.pathFor(ir)
+	path, err := g.pathFor(ir, cc.backend)
 	if err != nil {
 		cc.writeErr(w, http.StatusUnprocessableEntity, protocol.StreamError{Code: "unsupported_capability", Message: err.Error()})
 		return
@@ -52,9 +53,9 @@ func (g *Gateway) handleNonStreaming(w http.ResponseWriter, cc *chatContext, ses
 		}
 		backendStart := time.Now()
 		if path == "native" {
-			resp, err = g.backend.Chat(cc.ctx, ir)
+			resp, err = cc.backend.Chat(cc.ctx, ir)
 		} else {
-			resp, err = g.rawChat(cc.ctx, ir, asm)
+			resp, err = g.rawChat(cc.ctx, cc.backend, ir, asm)
 		}
 		backendEnd := time.Now()
 		g.metrics.Observe("baton_upstream_ms", float64(backendEnd.Sub(backendStart).Microseconds())/1000.0, telemetry.Labels{"path": path})
@@ -137,7 +138,7 @@ func (g *Gateway) handleNonStreaming(w http.ResponseWriter, cc *chatContext, ses
 	g.finishTurn(cc, sessionID, inferred, tx, finalAssembly, lastOutcome, path, lastErr)
 }
 
-func (g *Gateway) rawChat(ctx context.Context, ir *protocol.Request, asm *assembly) (*protocol.Response, error) {
+func (g *Gateway) rawChat(ctx context.Context, b backend.Backend, ir *protocol.Request, asm *assembly) (*protocol.Response, error) {
 	msgs, tools, err := g.renderInputs(ir)
 	if err != nil {
 		return nil, err
@@ -166,7 +167,7 @@ func (g *Gateway) rawChat(ctx context.Context, ir *protocol.Request, asm *assemb
 		}
 		return nil
 	}
-	usage, finish, err := g.backend.RawCompletionStream(ctx, prompt, ir.Sampling, func(delta string) error {
+	usage, finish, err := b.RawCompletionStream(ctx, prompt, ir.Sampling, func(delta string) error {
 		return hp.Write([]byte(delta), emit)
 	})
 	if err != nil {

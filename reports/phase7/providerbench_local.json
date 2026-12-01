@@ -1,0 +1,6429 @@
+{
+ "by_family": {
+  "anthropic_messages": [
+   6,
+   0
+  ],
+  "bedrock_converse": [
+   6,
+   0
+  ],
+  "cohere_v2_chat": [
+   14,
+   0
+  ],
+  "gemini_generate_content": [
+   21,
+   0
+  ],
+  "ollama_chat": [
+   7,
+   0
+  ],
+  "openai_chat": [
+   742,
+   0
+  ]
+ },
+ "cases": 798,
+ "definitions": 114,
+ "fail": 0,
+ "note": "Deterministic mock endpoints and independent protocol contracts. No external network, no paid calls.",
+ "pass": 796,
+ "profile": "LOCAL",
+ "providers": 114,
+ "results": [
+  {
+   "provider": "abliteration",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 1064
+  },
+  {
+   "provider": "abliteration",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1758
+  },
+  {
+   "provider": "abliteration",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 3182
+  },
+  {
+   "provider": "abliteration",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2271
+  },
+  {
+   "provider": "abliteration",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2302
+  },
+  {
+   "provider": "abliteration",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 5826
+  },
+  {
+   "provider": "abliteration",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2920
+  },
+  {
+   "provider": "ai21",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 2054
+  },
+  {
+   "provider": "ai21",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2094
+  },
+  {
+   "provider": "ai21",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "ai21",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 4305
+  },
+  {
+   "provider": "ai21",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3518
+  },
+  {
+   "provider": "ai21",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1579
+  },
+  {
+   "provider": "ai21",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2909
+  },
+  {
+   "provider": "ai21_chat",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 2071
+  },
+  {
+   "provider": "ai21_chat",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3885
+  },
+  {
+   "provider": "ai21_chat",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2868
+  },
+  {
+   "provider": "ai21_chat",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 1519
+  },
+  {
+   "provider": "ai21_chat",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2017
+  },
+  {
+   "provider": "ai21_chat",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2015
+  },
+  {
+   "provider": "ai21_chat",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2012
+  },
+  {
+   "provider": "ai302",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "ai302",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2015
+  },
+  {
+   "provider": "ai302",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "ai302",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "ai302",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2170
+  },
+  {
+   "provider": "ai302",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2017
+  },
+  {
+   "provider": "ai302",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2013
+  },
+  {
+   "provider": "aihubmix",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 2017
+  },
+  {
+   "provider": "aihubmix",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "aihubmix",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 6848
+  },
+  {
+   "provider": "aihubmix",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2091
+  },
+  {
+   "provider": "aihubmix",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "aihubmix",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 10203
+  },
+  {
+   "provider": "aihubmix",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3381
+  },
+  {
+   "provider": "aiml",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "aiml",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2030
+  },
+  {
+   "provider": "aiml",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "aiml",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "aiml",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "aiml",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2049
+  },
+  {
+   "provider": "aiml",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2013
+  },
+  {
+   "provider": "aiohttp_openai",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "aiohttp_openai",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 4428
+  },
+  {
+   "provider": "aiohttp_openai",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 6158
+  },
+  {
+   "provider": "aiohttp_openai",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "aiohttp_openai",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "aiohttp_openai",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 10417
+  },
+  {
+   "provider": "aiohttp_openai",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "amazon_nova",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 5496
+  },
+  {
+   "provider": "amazon_nova",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 9674
+  },
+  {
+   "provider": "amazon_nova",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "amazon_nova",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "amazon_nova",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2047
+  },
+  {
+   "provider": "amazon_nova",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "amazon_nova",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "anthropic",
+   "family": "anthropic_messages",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 533
+  },
+  {
+   "provider": "anthropic",
+   "family": "anthropic_messages",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2062
+  },
+  {
+   "provider": "anthropic",
+   "family": "anthropic_messages",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 3567
+  },
+  {
+   "provider": "anthropic",
+   "family": "anthropic_messages",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2644
+  },
+  {
+   "provider": "anthropic",
+   "family": "anthropic_messages",
+   "scenario": "structured",
+   "status": "unsupported",
+   "checks": 0,
+   "failures": [
+    "protocol has no response_format; fail-fast by design"
+   ],
+   "latency_us": 0
+  },
+  {
+   "provider": "anthropic",
+   "family": "anthropic_messages",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3039
+  },
+  {
+   "provider": "anthropic",
+   "family": "anthropic_messages",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2053
+  },
+  {
+   "provider": "anyscale",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 1555
+  },
+  {
+   "provider": "anyscale",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1564
+  },
+  {
+   "provider": "anyscale",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 1549
+  },
+  {
+   "provider": "anyscale",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 3162
+  },
+  {
+   "provider": "anyscale",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3181
+  },
+  {
+   "provider": "anyscale",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 4705
+  },
+  {
+   "provider": "anyscale",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1583
+  },
+  {
+   "provider": "apertis",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "apertis",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3609
+  },
+  {
+   "provider": "apertis",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "apertis",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 6658
+  },
+  {
+   "provider": "apertis",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "apertis",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2121
+  },
+  {
+   "provider": "apertis",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1139
+  },
+  {
+   "provider": "assemblyai",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "assemblyai",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "assemblyai",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2575
+  },
+  {
+   "provider": "assemblyai",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "assemblyai",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 5613
+  },
+  {
+   "provider": "assemblyai",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "assemblyai",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 4658
+  },
+  {
+   "provider": "azure",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "azure",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3285
+  },
+  {
+   "provider": "azure",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "azure",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 6949
+  },
+  {
+   "provider": "azure",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "azure",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "azure",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 7806
+  },
+  {
+   "provider": "baichuan",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 4750
+  },
+  {
+   "provider": "baichuan",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3050
+  },
+  {
+   "provider": "baichuan",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "baichuan",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "baichuan",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3794
+  },
+  {
+   "provider": "baichuan",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "baichuan",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 7413
+  },
+  {
+   "provider": "baseten",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "baseten",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "baseten",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 8277
+  },
+  {
+   "provider": "baseten",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2023
+  },
+  {
+   "provider": "baseten",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "baseten",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1537
+  },
+  {
+   "provider": "baseten",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "bedrock",
+   "family": "bedrock_converse",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "bedrock",
+   "family": "bedrock_converse",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "bedrock",
+   "family": "bedrock_converse",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 4636
+  },
+  {
+   "provider": "bedrock",
+   "family": "bedrock_converse",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 3226
+  },
+  {
+   "provider": "bedrock",
+   "family": "bedrock_converse",
+   "scenario": "structured",
+   "status": "unsupported",
+   "checks": 0,
+   "failures": [
+    "protocol has no response_format; fail-fast by design"
+   ],
+   "latency_us": 0
+  },
+  {
+   "provider": "bedrock",
+   "family": "bedrock_converse",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 4088
+  },
+  {
+   "provider": "bedrock",
+   "family": "bedrock_converse",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1512
+  },
+  {
+   "provider": "bedrock_mantle",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 1738
+  },
+  {
+   "provider": "bedrock_mantle",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3370
+  },
+  {
+   "provider": "bedrock_mantle",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 4868
+  },
+  {
+   "provider": "bedrock_mantle",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 3130
+  },
+  {
+   "provider": "bedrock_mantle",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2307
+  },
+  {
+   "provider": "bedrock_mantle",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2862
+  },
+  {
+   "provider": "bedrock_mantle",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2012
+  },
+  {
+   "provider": "cerebras",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 1129
+  },
+  {
+   "provider": "cerebras",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2248
+  },
+  {
+   "provider": "cerebras",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2238
+  },
+  {
+   "provider": "cerebras",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2248
+  },
+  {
+   "provider": "cerebras",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2299
+  },
+  {
+   "provider": "cerebras",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1723
+  },
+  {
+   "provider": "cerebras",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2974
+  },
+  {
+   "provider": "charity_engine",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 1165
+  },
+  {
+   "provider": "charity_engine",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2182
+  },
+  {
+   "provider": "charity_engine",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2897
+  },
+  {
+   "provider": "charity_engine",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2755
+  },
+  {
+   "provider": "charity_engine",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2266
+  },
+  {
+   "provider": "charity_engine",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1780
+  },
+  {
+   "provider": "charity_engine",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2441
+  },
+  {
+   "provider": "chutes",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 1657
+  },
+  {
+   "provider": "chutes",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1667
+  },
+  {
+   "provider": "chutes",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 1691
+  },
+  {
+   "provider": "chutes",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2413
+  },
+  {
+   "provider": "chutes",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2228
+  },
+  {
+   "provider": "chutes",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2280
+  },
+  {
+   "provider": "chutes",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2231
+  },
+  {
+   "provider": "codestral",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 1127
+  },
+  {
+   "provider": "codestral",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2916
+  },
+  {
+   "provider": "codestral",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2298
+  },
+  {
+   "provider": "codestral",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2312
+  },
+  {
+   "provider": "codestral",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1713
+  },
+  {
+   "provider": "codestral",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1686
+  },
+  {
+   "provider": "codestral",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2277
+  },
+  {
+   "provider": "cohere",
+   "family": "cohere_v2_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 1135
+  },
+  {
+   "provider": "cohere",
+   "family": "cohere_v2_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1720
+  },
+  {
+   "provider": "cohere",
+   "family": "cohere_v2_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2277
+  },
+  {
+   "provider": "cohere",
+   "family": "cohere_v2_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2314
+  },
+  {
+   "provider": "cohere",
+   "family": "cohere_v2_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2928
+  },
+  {
+   "provider": "cohere",
+   "family": "cohere_v2_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2250
+  },
+  {
+   "provider": "cohere",
+   "family": "cohere_v2_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2295
+  },
+  {
+   "provider": "cohere_chat",
+   "family": "cohere_v2_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 4767
+  },
+  {
+   "provider": "cohere_chat",
+   "family": "cohere_v2_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2252
+  },
+  {
+   "provider": "cohere_chat",
+   "family": "cohere_v2_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 3888
+  },
+  {
+   "provider": "cohere_chat",
+   "family": "cohere_v2_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "cohere_chat",
+   "family": "cohere_v2_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1070
+  },
+  {
+   "provider": "cohere_chat",
+   "family": "cohere_v2_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2263
+  },
+  {
+   "provider": "cohere_chat",
+   "family": "cohere_v2_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2262
+  },
+  {
+   "provider": "cometapi",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "cometapi",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2516
+  },
+  {
+   "provider": "cometapi",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 5815
+  },
+  {
+   "provider": "cometapi",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2078
+  },
+  {
+   "provider": "cometapi",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "cometapi",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2045
+  },
+  {
+   "provider": "cometapi",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "compactifai",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "compactifai",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "compactifai",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "compactifai",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "compactifai",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 8791
+  },
+  {
+   "provider": "compactifai",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "compactifai",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "custom_openai",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "custom_openai",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "custom_openai",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "custom_openai",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 4935
+  },
+  {
+   "provider": "custom_openai",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 5239
+  },
+  {
+   "provider": "custom_openai",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 9733
+  },
+  {
+   "provider": "custom_openai",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "dashscope",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "dashscope",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "dashscope",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 1049
+  },
+  {
+   "provider": "dashscope",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 3300
+  },
+  {
+   "provider": "dashscope",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 10105
+  },
+  {
+   "provider": "dashscope",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "dashscope",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "databricks",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "databricks",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1020
+  },
+  {
+   "provider": "databricks",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2016
+  },
+  {
+   "provider": "databricks",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2014
+  },
+  {
+   "provider": "databricks",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2063
+  },
+  {
+   "provider": "databricks",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3136
+  },
+  {
+   "provider": "databricks",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2013
+  },
+  {
+   "provider": "datarobot",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 1919
+  },
+  {
+   "provider": "datarobot",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "datarobot",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 6825
+  },
+  {
+   "provider": "datarobot",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 3554
+  },
+  {
+   "provider": "datarobot",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "datarobot",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 4229
+  },
+  {
+   "provider": "datarobot",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "deepinfra",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 3792
+  },
+  {
+   "provider": "deepinfra",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "deepinfra",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "deepinfra",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 5156
+  },
+  {
+   "provider": "deepinfra",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 6601
+  },
+  {
+   "provider": "deepinfra",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2011
+  },
+  {
+   "provider": "deepinfra",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "deepseek",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "deepseek",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 6071
+  },
+  {
+   "provider": "deepseek",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "deepseek",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 5986
+  },
+  {
+   "provider": "deepseek",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1022
+  },
+  {
+   "provider": "deepseek",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1513
+  },
+  {
+   "provider": "deepseek",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3067
+  },
+  {
+   "provider": "docker_model_runner",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 2224
+  },
+  {
+   "provider": "docker_model_runner",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "docker_model_runner",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "docker_model_runner",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 4440
+  },
+  {
+   "provider": "docker_model_runner",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3865
+  },
+  {
+   "provider": "docker_model_runner",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2009
+  },
+  {
+   "provider": "docker_model_runner",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2513
+  },
+  {
+   "provider": "empower",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 2582
+  },
+  {
+   "provider": "empower",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "empower",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "empower",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 10283
+  },
+  {
+   "provider": "empower",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "empower",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "empower",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "featherless_ai",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "featherless_ai",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "featherless_ai",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "featherless_ai",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 3854
+  },
+  {
+   "provider": "featherless_ai",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 6516
+  },
+  {
+   "provider": "featherless_ai",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1007
+  },
+  {
+   "provider": "featherless_ai",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "fireworks_ai",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 8022
+  },
+  {
+   "provider": "fireworks_ai",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2015
+  },
+  {
+   "provider": "fireworks_ai",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "fireworks_ai",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "fireworks_ai",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "fireworks_ai",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2776
+  },
+  {
+   "provider": "fireworks_ai",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 4054
+  },
+  {
+   "provider": "friendliai",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "friendliai",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1451
+  },
+  {
+   "provider": "friendliai",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2049
+  },
+  {
+   "provider": "friendliai",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "friendliai",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3040
+  },
+  {
+   "provider": "friendliai",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2050
+  },
+  {
+   "provider": "friendliai",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2017
+  },
+  {
+   "provider": "galadriel",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "galadriel",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "galadriel",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "galadriel",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 7131
+  },
+  {
+   "provider": "galadriel",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "galadriel",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "galadriel",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 10224
+  },
+  {
+   "provider": "gemini",
+   "family": "gemini_generate_content",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "gemini",
+   "family": "gemini_generate_content",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1787
+  },
+  {
+   "provider": "gemini",
+   "family": "gemini_generate_content",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 1972
+  },
+  {
+   "provider": "gemini",
+   "family": "gemini_generate_content",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2689
+  },
+  {
+   "provider": "gemini",
+   "family": "gemini_generate_content",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3417
+  },
+  {
+   "provider": "gemini",
+   "family": "gemini_generate_content",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2942
+  },
+  {
+   "provider": "gemini",
+   "family": "gemini_generate_content",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3239
+  },
+  {
+   "provider": "gitee_ai",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 3610
+  },
+  {
+   "provider": "gitee_ai",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 7984
+  },
+  {
+   "provider": "gitee_ai",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2013
+  },
+  {
+   "provider": "gitee_ai",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "gitee_ai",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2011
+  },
+  {
+   "provider": "gitee_ai",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "gitee_ai",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "github",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 2108
+  },
+  {
+   "provider": "github",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "github",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 3878
+  },
+  {
+   "provider": "github",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 1011
+  },
+  {
+   "provider": "github",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 5271
+  },
+  {
+   "provider": "github",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2605
+  },
+  {
+   "provider": "github",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "gmi",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 3200
+  },
+  {
+   "provider": "gmi",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "gmi",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2299
+  },
+  {
+   "provider": "gmi",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 1040
+  },
+  {
+   "provider": "gmi",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 6373
+  },
+  {
+   "provider": "gmi",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2013
+  },
+  {
+   "provider": "gmi",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "gradient_ai",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 4956
+  },
+  {
+   "provider": "gradient_ai",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "gradient_ai",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 5770
+  },
+  {
+   "provider": "gradient_ai",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "gradient_ai",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "gradient_ai",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "gradient_ai",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3814
+  },
+  {
+   "provider": "groq",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "groq",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3562
+  },
+  {
+   "provider": "groq",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2011
+  },
+  {
+   "provider": "groq",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2009
+  },
+  {
+   "provider": "groq",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2258
+  },
+  {
+   "provider": "groq",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "groq",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 6694
+  },
+  {
+   "provider": "helicone",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 6125
+  },
+  {
+   "provider": "helicone",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "helicone",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "helicone",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "helicone",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 5249
+  },
+  {
+   "provider": "helicone",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 4192
+  },
+  {
+   "provider": "helicone",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "heroku",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 2777
+  },
+  {
+   "provider": "heroku",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "heroku",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 9275
+  },
+  {
+   "provider": "heroku",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "heroku",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "heroku",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "heroku",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "hosted_vllm",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "hosted_vllm",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3392
+  },
+  {
+   "provider": "hosted_vllm",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "hosted_vllm",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "hosted_vllm",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2006
+  },
+  {
+   "provider": "hosted_vllm",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2014
+  },
+  {
+   "provider": "hosted_vllm",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "huggingface",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 7280
+  },
+  {
+   "provider": "huggingface",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "huggingface",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "huggingface",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "huggingface",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2839
+  },
+  {
+   "provider": "huggingface",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 6021
+  },
+  {
+   "provider": "huggingface",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 4435
+  },
+  {
+   "provider": "hunyuan",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "hunyuan",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 4658
+  },
+  {
+   "provider": "hunyuan",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 4353
+  },
+  {
+   "provider": "hunyuan",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 590
+  },
+  {
+   "provider": "hunyuan",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "hunyuan",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1539
+  },
+  {
+   "provider": "hunyuan",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "hyperbolic",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "hyperbolic",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "hyperbolic",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "hyperbolic",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "hyperbolic",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3744
+  },
+  {
+   "provider": "hyperbolic",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "hyperbolic",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 6171
+  },
+  {
+   "provider": "inference_net",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 3397
+  },
+  {
+   "provider": "inference_net",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 10501
+  },
+  {
+   "provider": "inference_net",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 3156
+  },
+  {
+   "provider": "inference_net",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "inference_net",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1761
+  },
+  {
+   "provider": "inference_net",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "inference_net",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "jdcloud",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "jdcloud",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "jdcloud",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "jdcloud",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2957
+  },
+  {
+   "provider": "jdcloud",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 7148
+  },
+  {
+   "provider": "jdcloud",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2015
+  },
+  {
+   "provider": "jdcloud",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "lambda_ai",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "lambda_ai",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 10413
+  },
+  {
+   "provider": "lambda_ai",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2398
+  },
+  {
+   "provider": "lambda_ai",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2021
+  },
+  {
+   "provider": "lambda_ai",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "lambda_ai",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "lambda_ai",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "litellm_proxy",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "litellm_proxy",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "litellm_proxy",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 7968
+  },
+  {
+   "provider": "litellm_proxy",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2716
+  },
+  {
+   "provider": "litellm_proxy",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "litellm_proxy",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 4705
+  },
+  {
+   "provider": "litellm_proxy",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1017
+  },
+  {
+   "provider": "llamacpp",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "llamacpp",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1549
+  },
+  {
+   "provider": "llamacpp",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 1517
+  },
+  {
+   "provider": "llamacpp",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "llamacpp",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3389
+  },
+  {
+   "provider": "llamacpp",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "llamacpp",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 4125
+  },
+  {
+   "provider": "llamafile",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "llamafile",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 10535
+  },
+  {
+   "provider": "llamafile",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 5095
+  },
+  {
+   "provider": "llamafile",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 1509
+  },
+  {
+   "provider": "llamafile",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "llamafile",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "llamafile",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "llamagate",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 1418
+  },
+  {
+   "provider": "llamagate",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2058
+  },
+  {
+   "provider": "llamagate",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2017
+  },
+  {
+   "provider": "llamagate",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 3028
+  },
+  {
+   "provider": "llamagate",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3019
+  },
+  {
+   "provider": "llamagate",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2043
+  },
+  {
+   "provider": "llamagate",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2039
+  },
+  {
+   "provider": "lm_studio",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "lm_studio",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "lm_studio",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 1122
+  },
+  {
+   "provider": "lm_studio",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 1046
+  },
+  {
+   "provider": "lm_studio",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 4956
+  },
+  {
+   "provider": "lm_studio",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2565
+  },
+  {
+   "provider": "lm_studio",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1272
+  },
+  {
+   "provider": "lmdeploy",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 1042
+  },
+  {
+   "provider": "lmdeploy",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1142
+  },
+  {
+   "provider": "lmdeploy",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 1545
+  },
+  {
+   "provider": "lmdeploy",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 3118
+  },
+  {
+   "provider": "lmdeploy",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1032
+  },
+  {
+   "provider": "lmdeploy",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1004
+  },
+  {
+   "provider": "lmdeploy",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "maritalk",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 3111
+  },
+  {
+   "provider": "maritalk",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3230
+  },
+  {
+   "provider": "maritalk",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2111
+  },
+  {
+   "provider": "maritalk",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 529
+  },
+  {
+   "provider": "maritalk",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1572
+  },
+  {
+   "provider": "maritalk",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1519
+  },
+  {
+   "provider": "maritalk",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1576
+  },
+  {
+   "provider": "meta_llama",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "meta_llama",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3635
+  },
+  {
+   "provider": "meta_llama",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2012
+  },
+  {
+   "provider": "meta_llama",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2035
+  },
+  {
+   "provider": "meta_llama",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2515
+  },
+  {
+   "provider": "meta_llama",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 4205
+  },
+  {
+   "provider": "meta_llama",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2214
+  },
+  {
+   "provider": "minimax",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 2464
+  },
+  {
+   "provider": "minimax",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "minimax",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 4753
+  },
+  {
+   "provider": "minimax",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2333
+  },
+  {
+   "provider": "minimax",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 4576
+  },
+  {
+   "provider": "minimax",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "minimax",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 6656
+  },
+  {
+   "provider": "mistral",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 2058
+  },
+  {
+   "provider": "mistral",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2991
+  },
+  {
+   "provider": "mistral",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 3524
+  },
+  {
+   "provider": "mistral",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 6684
+  },
+  {
+   "provider": "mistral",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "mistral",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1656
+  },
+  {
+   "provider": "mistral",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2464
+  },
+  {
+   "provider": "mlx_lm",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "mlx_lm",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2023
+  },
+  {
+   "provider": "mlx_lm",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2029
+  },
+  {
+   "provider": "mlx_lm",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 3778
+  },
+  {
+   "provider": "mlx_lm",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2018
+  },
+  {
+   "provider": "mlx_lm",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2020
+  },
+  {
+   "provider": "mlx_lm",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2076
+  },
+  {
+   "provider": "modelscope",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 5566
+  },
+  {
+   "provider": "modelscope",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "modelscope",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "modelscope",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "modelscope",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 4095
+  },
+  {
+   "provider": "modelscope",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 4030
+  },
+  {
+   "provider": "modelscope",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2011
+  },
+  {
+   "provider": "moonshot",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 10207
+  },
+  {
+   "provider": "moonshot",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "moonshot",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "moonshot",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "moonshot",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "moonshot",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "moonshot",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3201
+  },
+  {
+   "provider": "nano-gpt",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "nano-gpt",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2015
+  },
+  {
+   "provider": "nano-gpt",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 4233
+  },
+  {
+   "provider": "nano-gpt",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "nano-gpt",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "nano-gpt",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2025
+  },
+  {
+   "provider": "nano-gpt",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2260
+  },
+  {
+   "provider": "nebius",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "nebius",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2526
+  },
+  {
+   "provider": "nebius",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 3444
+  },
+  {
+   "provider": "nebius",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "nebius",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2083
+  },
+  {
+   "provider": "nebius",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "nebius",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 7558
+  },
+  {
+   "provider": "nousresearch",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 1603
+  },
+  {
+   "provider": "nousresearch",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2409
+  },
+  {
+   "provider": "nousresearch",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "nousresearch",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 4811
+  },
+  {
+   "provider": "nousresearch",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2023
+  },
+  {
+   "provider": "nousresearch",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 5906
+  },
+  {
+   "provider": "nousresearch",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "novita",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 3114
+  },
+  {
+   "provider": "novita",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "novita",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "novita",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2772
+  },
+  {
+   "provider": "novita",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 8662
+  },
+  {
+   "provider": "novita",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "novita",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "nscale",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "nscale",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "nscale",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2019
+  },
+  {
+   "provider": "nscale",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 3932
+  },
+  {
+   "provider": "nscale",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 4171
+  },
+  {
+   "provider": "nscale",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "nscale",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 4592
+  },
+  {
+   "provider": "nvidia_nim",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "nvidia_nim",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2012
+  },
+  {
+   "provider": "nvidia_nim",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2016
+  },
+  {
+   "provider": "nvidia_nim",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "nvidia_nim",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2010
+  },
+  {
+   "provider": "nvidia_nim",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "nvidia_nim",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 4489
+  },
+  {
+   "provider": "ollama_chat",
+   "family": "ollama_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 2537
+  },
+  {
+   "provider": "ollama_chat",
+   "family": "ollama_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 10301
+  },
+  {
+   "provider": "ollama_chat",
+   "family": "ollama_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "ollama_chat",
+   "family": "ollama_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 7583
+  },
+  {
+   "provider": "ollama_chat",
+   "family": "ollama_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "ollama_chat",
+   "family": "ollama_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "ollama_chat",
+   "family": "ollama_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "ollama_cloud",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "ollama_cloud",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1514
+  },
+  {
+   "provider": "ollama_cloud",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 5116
+  },
+  {
+   "provider": "ollama_cloud",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 3597
+  },
+  {
+   "provider": "ollama_cloud",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "ollama_cloud",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "ollama_cloud",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3552
+  },
+  {
+   "provider": "openai",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 3918
+  },
+  {
+   "provider": "openai",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2033
+  },
+  {
+   "provider": "openai",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2908
+  },
+  {
+   "provider": "openai",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "openai",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2007
+  },
+  {
+   "provider": "openai",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 4713
+  },
+  {
+   "provider": "openai",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2012
+  },
+  {
+   "provider": "openrouter",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 1691
+  },
+  {
+   "provider": "openrouter",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1684
+  },
+  {
+   "provider": "openrouter",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2237
+  },
+  {
+   "provider": "openrouter",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2135
+  },
+  {
+   "provider": "openrouter",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1691
+  },
+  {
+   "provider": "openrouter",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2263
+  },
+  {
+   "provider": "openrouter",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2250
+  },
+  {
+   "provider": "openvino_model_server",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 2115
+  },
+  {
+   "provider": "openvino_model_server",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1730
+  },
+  {
+   "provider": "openvino_model_server",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2194
+  },
+  {
+   "provider": "openvino_model_server",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2735
+  },
+  {
+   "provider": "openvino_model_server",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2227
+  },
+  {
+   "provider": "openvino_model_server",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2262
+  },
+  {
+   "provider": "openvino_model_server",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2181
+  },
+  {
+   "provider": "ovhcloud",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 1731
+  },
+  {
+   "provider": "ovhcloud",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2416
+  },
+  {
+   "provider": "ovhcloud",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2311
+  },
+  {
+   "provider": "ovhcloud",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2337
+  },
+  {
+   "provider": "ovhcloud",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1675
+  },
+  {
+   "provider": "ovhcloud",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2776
+  },
+  {
+   "provider": "ovhcloud",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2759
+  },
+  {
+   "provider": "perplexity",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 2917
+  },
+  {
+   "provider": "perplexity",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3353
+  },
+  {
+   "provider": "perplexity",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2179
+  },
+  {
+   "provider": "perplexity",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 1578
+  },
+  {
+   "provider": "perplexity",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1659
+  },
+  {
+   "provider": "perplexity",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1915
+  },
+  {
+   "provider": "perplexity",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1690
+  },
+  {
+   "provider": "poe",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "poe",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 5602
+  },
+  {
+   "provider": "poe",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "poe",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "poe",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "poe",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "poe",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "portkey",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 6163
+  },
+  {
+   "provider": "portkey",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2252
+  },
+  {
+   "provider": "portkey",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "portkey",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "portkey",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2009
+  },
+  {
+   "provider": "portkey",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 8418
+  },
+  {
+   "provider": "portkey",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2051
+  },
+  {
+   "provider": "ppio",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 2014
+  },
+  {
+   "provider": "ppio",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "ppio",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2612
+  },
+  {
+   "provider": "ppio",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 1818
+  },
+  {
+   "provider": "ppio",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 4753
+  },
+  {
+   "provider": "ppio",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2305
+  },
+  {
+   "provider": "ppio",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3224
+  },
+  {
+   "provider": "publicai",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "publicai",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2044
+  },
+  {
+   "provider": "publicai",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2018
+  },
+  {
+   "provider": "publicai",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2580
+  },
+  {
+   "provider": "publicai",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3527
+  },
+  {
+   "provider": "publicai",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1519
+  },
+  {
+   "provider": "publicai",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2731
+  },
+  {
+   "provider": "qianfan",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "qianfan",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3430
+  },
+  {
+   "provider": "qianfan",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 1013
+  },
+  {
+   "provider": "qianfan",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 1756
+  },
+  {
+   "provider": "qianfan",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2049
+  },
+  {
+   "provider": "qianfan",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "qianfan",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3836
+  },
+  {
+   "provider": "reka",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 2534
+  },
+  {
+   "provider": "reka",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "reka",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "reka",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 7604
+  },
+  {
+   "provider": "reka",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "reka",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "reka",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 8314
+  },
+  {
+   "provider": "requesty",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "requesty",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "requesty",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "requesty",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 4656
+  },
+  {
+   "provider": "requesty",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 8289
+  },
+  {
+   "provider": "requesty",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2042
+  },
+  {
+   "provider": "requesty",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "sambanova",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 3126
+  },
+  {
+   "provider": "sambanova",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1551
+  },
+  {
+   "provider": "sambanova",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "sambanova",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 5500
+  },
+  {
+   "provider": "sambanova",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "sambanova",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "sambanova",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 5563
+  },
+  {
+   "provider": "sarvam",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 5222
+  },
+  {
+   "provider": "sarvam",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 5588
+  },
+  {
+   "provider": "sarvam",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 1015
+  },
+  {
+   "provider": "sarvam",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "sarvam",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2022
+  },
+  {
+   "provider": "sarvam",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1895
+  },
+  {
+   "provider": "sarvam",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "scaleway",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 2536
+  },
+  {
+   "provider": "scaleway",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 6653
+  },
+  {
+   "provider": "scaleway",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "scaleway",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 3795
+  },
+  {
+   "provider": "scaleway",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2334
+  },
+  {
+   "provider": "scaleway",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "scaleway",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "sensenova",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "sensenova",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3965
+  },
+  {
+   "provider": "sensenova",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2051
+  },
+  {
+   "provider": "sensenova",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2992
+  },
+  {
+   "provider": "sensenova",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2015
+  },
+  {
+   "provider": "sensenova",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2078
+  },
+  {
+   "provider": "sensenova",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3984
+  },
+  {
+   "provider": "sglang",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 4539
+  },
+  {
+   "provider": "sglang",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1756
+  },
+  {
+   "provider": "sglang",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2012
+  },
+  {
+   "provider": "sglang",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "sglang",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2012
+  },
+  {
+   "provider": "sglang",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 4118
+  },
+  {
+   "provider": "sglang",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1008
+  },
+  {
+   "provider": "siliconflow",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "siliconflow",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "siliconflow",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 10384
+  },
+  {
+   "provider": "siliconflow",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "siliconflow",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "siliconflow",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "siliconflow",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "siliconflow_cn",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "siliconflow_cn",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "siliconflow_cn",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2082
+  },
+  {
+   "provider": "siliconflow_cn",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "siliconflow_cn",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 4407
+  },
+  {
+   "provider": "siliconflow_cn",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 5712
+  },
+  {
+   "provider": "siliconflow_cn",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "spark",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 1520
+  },
+  {
+   "provider": "spark",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 9261
+  },
+  {
+   "provider": "spark",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 3567
+  },
+  {
+   "provider": "spark",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2013
+  },
+  {
+   "provider": "spark",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2017
+  },
+  {
+   "provider": "spark",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "spark",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "stepfun",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 2015
+  },
+  {
+   "provider": "stepfun",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2014
+  },
+  {
+   "provider": "stepfun",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 4436
+  },
+  {
+   "provider": "stepfun",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 3281
+  },
+  {
+   "provider": "stepfun",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "stepfun",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2077
+  },
+  {
+   "provider": "stepfun",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2015
+  },
+  {
+   "provider": "synthetic",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 5920
+  },
+  {
+   "provider": "synthetic",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1035
+  },
+  {
+   "provider": "synthetic",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "synthetic",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "synthetic",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1049
+  },
+  {
+   "provider": "synthetic",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2011
+  },
+  {
+   "provider": "synthetic",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2009
+  },
+  {
+   "provider": "tgi",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 1517
+  },
+  {
+   "provider": "tgi",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1535
+  },
+  {
+   "provider": "tgi",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2009
+  },
+  {
+   "provider": "tgi",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 3022
+  },
+  {
+   "provider": "tgi",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2031
+  },
+  {
+   "provider": "tgi",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2010
+  },
+  {
+   "provider": "tgi",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1510
+  },
+  {
+   "provider": "together_ai",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "together_ai",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "together_ai",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 4771
+  },
+  {
+   "provider": "together_ai",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 1758
+  },
+  {
+   "provider": "together_ai",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "together_ai",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "together_ai",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 5634
+  },
+  {
+   "provider": "triton_openai",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 8107
+  },
+  {
+   "provider": "triton_openai",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 8799
+  },
+  {
+   "provider": "triton_openai",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "triton_openai",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "triton_openai",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "triton_openai",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "triton_openai",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "unify",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 3390
+  },
+  {
+   "provider": "unify",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "unify",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 1740
+  },
+  {
+   "provider": "unify",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "unify",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3954
+  },
+  {
+   "provider": "unify",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "unify",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2747
+  },
+  {
+   "provider": "upstage",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 2546
+  },
+  {
+   "provider": "upstage",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1519
+  },
+  {
+   "provider": "upstage",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "upstage",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 3448
+  },
+  {
+   "provider": "upstage",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2683
+  },
+  {
+   "provider": "upstage",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1037
+  },
+  {
+   "provider": "upstage",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2570
+  },
+  {
+   "provider": "veniceai",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 3486
+  },
+  {
+   "provider": "veniceai",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1009
+  },
+  {
+   "provider": "veniceai",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2149
+  },
+  {
+   "provider": "veniceai",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "veniceai",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3049
+  },
+  {
+   "provider": "veniceai",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "veniceai",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 3622
+  },
+  {
+   "provider": "vercel_ai_gateway",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 2620
+  },
+  {
+   "provider": "vercel_ai_gateway",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "vercel_ai_gateway",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 5533
+  },
+  {
+   "provider": "vercel_ai_gateway",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2012
+  },
+  {
+   "provider": "vercel_ai_gateway",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "vercel_ai_gateway",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2578
+  },
+  {
+   "provider": "vercel_ai_gateway",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2154
+  },
+  {
+   "provider": "vertex_ai",
+   "family": "gemini_generate_content",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "vertex_ai",
+   "family": "gemini_generate_content",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 4040
+  },
+  {
+   "provider": "vertex_ai",
+   "family": "gemini_generate_content",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2063
+  },
+  {
+   "provider": "vertex_ai",
+   "family": "gemini_generate_content",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2015
+  },
+  {
+   "provider": "vertex_ai",
+   "family": "gemini_generate_content",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2560
+  },
+  {
+   "provider": "vertex_ai",
+   "family": "gemini_generate_content",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2546
+  },
+  {
+   "provider": "vertex_ai",
+   "family": "gemini_generate_content",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1009
+  },
+  {
+   "provider": "vertex_ai_beta",
+   "family": "gemini_generate_content",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "vertex_ai_beta",
+   "family": "gemini_generate_content",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1011
+  },
+  {
+   "provider": "vertex_ai_beta",
+   "family": "gemini_generate_content",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2386
+  },
+  {
+   "provider": "vertex_ai_beta",
+   "family": "gemini_generate_content",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "vertex_ai_beta",
+   "family": "gemini_generate_content",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2565
+  },
+  {
+   "provider": "vertex_ai_beta",
+   "family": "gemini_generate_content",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "vertex_ai_beta",
+   "family": "gemini_generate_content",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 5168
+  },
+  {
+   "provider": "vllm",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "vllm",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 4476
+  },
+  {
+   "provider": "vllm",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 3534
+  },
+  {
+   "provider": "vllm",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2029
+  },
+  {
+   "provider": "vllm",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2186
+  },
+  {
+   "provider": "vllm",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 5378
+  },
+  {
+   "provider": "vllm",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "volcengine",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "volcengine",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 1509
+  },
+  {
+   "provider": "volcengine",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "volcengine",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "volcengine",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "volcengine",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "volcengine",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 6624
+  },
+  {
+   "provider": "wandb",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 2063
+  },
+  {
+   "provider": "wandb",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "wandb",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "wandb",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 4781
+  },
+  {
+   "provider": "wandb",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 5579
+  },
+  {
+   "provider": "wandb",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 10234
+  },
+  {
+   "provider": "wandb",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "watsonx",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 2017
+  },
+  {
+   "provider": "watsonx",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "watsonx",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 4216
+  },
+  {
+   "provider": "watsonx",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 4052
+  },
+  {
+   "provider": "watsonx",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 8316
+  },
+  {
+   "provider": "watsonx",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "watsonx",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "writer",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "writer",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 6697
+  },
+  {
+   "provider": "writer",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 3735
+  },
+  {
+   "provider": "writer",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "writer",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "writer",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "writer",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "xai",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "xai",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2014
+  },
+  {
+   "provider": "xai",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "xai",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "xai",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2587
+  },
+  {
+   "provider": "xai",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 5967
+  },
+  {
+   "provider": "xai",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2474
+  },
+  {
+   "provider": "xiaomi_mimo",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "xiaomi_mimo",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "xiaomi_mimo",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 3749
+  },
+  {
+   "provider": "xiaomi_mimo",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 3053
+  },
+  {
+   "provider": "xiaomi_mimo",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 4535
+  },
+  {
+   "provider": "xiaomi_mimo",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 8853
+  },
+  {
+   "provider": "xiaomi_mimo",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "xinference",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 2054
+  },
+  {
+   "provider": "xinference",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "xinference",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 0
+  },
+  {
+   "provider": "xinference",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 4589
+  },
+  {
+   "provider": "xinference",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 7276
+  },
+  {
+   "provider": "xinference",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2013
+  },
+  {
+   "provider": "xinference",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "yi",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 0
+  },
+  {
+   "provider": "yi",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2070
+  },
+  {
+   "provider": "yi",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2012
+  },
+  {
+   "provider": "yi",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 4249
+  },
+  {
+   "provider": "yi",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2015
+  },
+  {
+   "provider": "yi",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2017
+  },
+  {
+   "provider": "yi",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 511
+  },
+  {
+   "provider": "zai",
+   "family": "openai_chat",
+   "scenario": "error",
+   "status": "pass",
+   "checks": 2,
+   "latency_us": 2016
+  },
+  {
+   "provider": "zai",
+   "family": "openai_chat",
+   "scenario": "multiturn",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "zai",
+   "family": "openai_chat",
+   "scenario": "stream",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 8961
+  },
+  {
+   "provider": "zai",
+   "family": "openai_chat",
+   "scenario": "stream_tools",
+   "status": "pass",
+   "checks": 4,
+   "latency_us": 2017
+  },
+  {
+   "provider": "zai",
+   "family": "openai_chat",
+   "scenario": "structured",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  },
+  {
+   "provider": "zai",
+   "family": "openai_chat",
+   "scenario": "text",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 2878
+  },
+  {
+   "provider": "zai",
+   "family": "openai_chat",
+   "scenario": "tools",
+   "status": "pass",
+   "checks": 3,
+   "latency_us": 0
+  }
+ ],
+ "unique_providers": 105,
+ "unsupported": 2
+}

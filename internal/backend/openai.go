@@ -1,13 +1,11 @@
 package backend
 
 import (
-	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
-	"net"
 	"net/http"
 	"strings"
 	"time"
@@ -20,16 +18,13 @@ import (
 type OpenAIBackend struct {
 	baseURL string
 	apiKey  string
-	client  *http.Client
+	tr      *Transport
 	caps    Capabilities
 	name    string
 	// modelOverride forces a backend model name while the client-facing model
 	// remains whatever the client requested.
-	modelOverride    string
-	model            string
-	maxResponseBytes int64
-	retries          int
-	retryBackoff     time.Duration
+	modelOverride string
+	model         string
 }
 
 type OpenAIOptions struct {
@@ -46,48 +41,30 @@ type OpenAIOptions struct {
 	// been streamed to a client.
 	Retries      int
 	RetryBackoff time.Duration
+	// Transport optionally shares one pool/retry controller with other
+	// backends. Nil creates a transport from the fields above.
+	Transport *Transport
 }
 
 func NewOpenAIBackend(opt OpenAIOptions) (*OpenAIBackend, error) {
 	if strings.TrimSpace(opt.BaseURL) == "" {
 		return nil, errors.New("backend base URL is required")
 	}
-	if opt.Timeout <= 0 {
-		opt.Timeout = 10 * time.Minute
-	}
-	if opt.MaxResponseBytes <= 0 {
-		opt.MaxResponseBytes = 32 << 20
-	}
-	if opt.Retries < 0 {
-		opt.Retries = 0
-	}
-	if opt.Retries > 5 {
-		opt.Retries = 5
-	}
-	if opt.RetryBackoff <= 0 {
-		opt.RetryBackoff = 200 * time.Millisecond
-	}
-	tr := &http.Transport{
-		DialContext:           (&net.Dialer{Timeout: 3 * time.Second, KeepAlive: 30 * time.Second}).DialContext,
-		Proxy:                 http.ProxyFromEnvironment,
-		MaxIdleConns:          64,
-		MaxIdleConnsPerHost:   32,
-		IdleConnTimeout:       90 * time.Second,
-		ResponseHeaderTimeout: opt.Timeout,
-		ExpectContinueTimeout: time.Second,
-		ForceAttemptHTTP2:     true,
+	tr := opt.Transport
+	if tr == nil {
+		tr = NewTransport(TransportOptions{
+			Timeout: opt.Timeout, Retries: opt.Retries, RetryBackoff: opt.RetryBackoff,
+			MaxResponseBytes: opt.MaxResponseBytes,
+		})
 	}
 	return &OpenAIBackend{
-		baseURL:          strings.TrimRight(opt.BaseURL, "/"),
-		apiKey:           opt.APIKey,
-		client:           &http.Client{Transport: tr},
-		caps:             opt.Caps,
-		name:             opt.Name,
-		modelOverride:    opt.ModelOverride,
-		model:            opt.Model,
-		maxResponseBytes: opt.MaxResponseBytes,
-		retries:          opt.Retries,
-		retryBackoff:     opt.RetryBackoff,
+		baseURL:       strings.TrimRight(opt.BaseURL, "/"),
+		apiKey:        opt.APIKey,
+		tr:            tr,
+		caps:          opt.Caps,
+		name:          opt.Name,
+		modelOverride: opt.ModelOverride,
+		model:         opt.Model,
 	}, nil
 }
 
@@ -102,8 +79,8 @@ func (b *OpenAIBackend) Health(ctx context.Context) error {
 		if err != nil {
 			return err
 		}
-		b.auth(req)
-		resp, err := b.client.Do(req)
+		b.auth(req.Header)
+		resp, err := b.tr.Client().Do(req)
 		if err != nil {
 			continue
 		}
@@ -116,9 +93,9 @@ func (b *OpenAIBackend) Health(ctx context.Context) error {
 	return &Error{Code: "backend_unhealthy", Message: "no health endpoint responded successfully"}
 }
 
-func (b *OpenAIBackend) auth(req *http.Request) {
+func (b *OpenAIBackend) auth(h http.Header) {
 	if b.apiKey != "" {
-		req.Header.Set("Authorization", "Bearer "+b.apiKey)
+		h.Set("Authorization", "Bearer "+b.apiKey)
 	}
 }
 
@@ -135,168 +112,14 @@ func (b *OpenAIBackend) buildChatBody(req *protocol.Request, stream bool) ([]byt
 	if len(req.RawBody) > 0 && b.modelOverride == "" && req.Model == b.model && req.Stream == stream {
 		return req.RawBody, nil
 	}
-	msgs, err := protocol.ToOpenAIMessages(req.Messages)
-	if err != nil {
-		return nil, err
-	}
-	body := map[string]any{
-		"model":    b.modelName(req),
-		"messages": msgs,
-	}
-	if len(req.Tools) > 0 {
-		body["tools"] = req.OpenAITools()
-		if tc := req.OpenAIToolChoiceJSON(); len(tc) > 0 {
-			body["tool_choice"] = json.RawMessage(tc)
-		}
-		if req.ParallelToolCalls != nil {
-			body["parallel_tool_calls"] = *req.ParallelToolCalls
-		}
-	}
-	s := req.Sampling
-	put := func(k string, v any) { body[k] = v }
-	if s.Temperature != nil {
-		put("temperature", *s.Temperature)
-	}
-	if s.TopP != nil {
-		put("top_p", *s.TopP)
-	}
-	if s.TopK != nil {
-		put("top_k", *s.TopK)
-	}
-	if s.MinP != nil {
-		put("min_p", *s.MinP)
-	}
-	if s.MaxTokens != nil {
-		put("max_tokens", *s.MaxTokens)
-	}
-	if s.MinTokens != nil {
-		put("min_tokens", *s.MinTokens)
-	}
-	if len(s.Stop) > 0 {
-		if len(s.Stop) == 1 {
-			put("stop", s.Stop[0])
-		} else {
-			put("stop", s.Stop)
-		}
-	}
-	if s.Seed != nil {
-		put("seed", *s.Seed)
-	}
-	if s.PresencePenalty != nil {
-		put("presence_penalty", *s.PresencePenalty)
-	}
-	if s.FrequencyPenalty != nil {
-		put("frequency_penalty", *s.FrequencyPenalty)
-	}
-	if s.RepetitionPenalty != nil {
-		put("repetition_penalty", *s.RepetitionPenalty)
-	}
-	if req.ResponseFormat != nil && b.caps.StructuredOutput {
-		rf := map[string]any{}
-		switch req.ResponseFormat.Mode {
-		case protocol.ResponseFormatJSONObject:
-			rf["type"] = "json_object"
-		case protocol.ResponseFormatJSONSchema:
-			inner := map[string]any{"name": req.ResponseFormat.Name, "schema": json.RawMessage(req.ResponseFormat.Schema), "strict": req.ResponseFormat.Strict}
-			if req.ResponseFormat.Description != "" {
-				inner["description"] = req.ResponseFormat.Description
-			}
-			rf["type"] = "json_schema"
-			rf["json_schema"] = inner
-		}
-		if len(rf) > 0 {
-			body["response_format"] = rf
-		}
-	}
-	if stream {
-		body["stream"] = true
-		if req.StreamOptions.IncludeUsage {
-			body["stream_options"] = map[string]bool{"include_usage": true}
-		}
-	}
-	return json.Marshal(body)
+	return protocol.BuildOpenAIChatBody(req, stream, b.modelName(req), b.caps.StructuredOutput)
 }
 
 func (b *OpenAIBackend) post(ctx context.Context, path string, body []byte) (*http.Response, error) {
-	attempts := b.retries + 1
-	var lastErr error
-	for attempt := 0; attempt < attempts; attempt++ {
-		resp, err := b.postOnce(ctx, path, body)
-		if err == nil {
-			return resp, nil
-		}
-		lastErr = err
-		if attempt == attempts-1 || !retryablePreHeader(err) {
-			return nil, err
-		}
-		if ctx.Err() != nil {
-			return nil, err
-		}
-		delay := b.retryBackoff << attempt
-		if be, ok := err.(*Error); ok && be.RetryAfter > 0 {
-			delay = be.RetryAfter
-		}
-		if delay > 2*time.Second {
-			delay = 2 * time.Second
-		}
-		t := time.NewTimer(delay)
-		select {
-		case <-ctx.Done():
-			t.Stop()
-			return nil, &Error{Code: "canceled", Message: ctx.Err().Error(), Cause: ctx.Err()}
-		case <-t.C:
-		}
-	}
-	return nil, lastErr
-}
-
-func retryablePreHeader(err error) bool {
-	var be *Error
-	if !errors.As(err, &be) {
-		return false
-	}
-	if be.Cause != nil && errors.Is(be.Cause, context.Canceled) {
-		return false
-	}
-	return be.Retryable
-}
-
-// postOnce performs a single upstream attempt. It returns an error before any
-// response body is exposed when the status is non-2xx, so callers can safely
-// retry; successful responses are streamed by the caller and are never retried.
-func (b *OpenAIBackend) postOnce(ctx context.Context, path string, body []byte) (*http.Response, error) {
-	httpReq, err := http.NewRequestWithContext(ctx, http.MethodPost, b.baseURL+path, bytes.NewReader(body))
-	if err != nil {
-		return nil, err
-	}
-	httpReq.Header.Set("Content-Type", "application/json")
-	b.auth(httpReq)
-	resp, err := b.client.Do(httpReq)
-	if err != nil {
-		if ctx.Err() != nil {
-			return nil, &Error{Code: "canceled", Message: ctx.Err().Error(), Cause: ctx.Err()}
-		}
-		return nil, &Error{Code: "backend_unreachable", Message: err.Error(), Cause: err, Retryable: true}
-	}
-	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		defer resp.Body.Close()
-		raw, _ := io.ReadAll(io.LimitReader(resp.Body, 1<<20))
-		msg := strings.TrimSpace(string(raw))
-		code := "backend_error"
-		var env protocol.OpenAIErrorEnvelope
-		if json.Unmarshal(raw, &env) == nil && env.Error.Message != "" {
-			msg = env.Error.Message
-			if env.Error.Code != "" {
-				code = env.Error.Code
-			}
-		}
-		return nil, &Error{
-			Status: resp.StatusCode, Code: code, Message: msg,
-			Retryable:  resp.StatusCode == 429 || resp.StatusCode >= 500,
-			RetryAfter: protocol.ParseRetryAfter(resp.Header, 0),
-		}
-	}
-	return resp, nil
+	h := make(http.Header, 2)
+	h.Set("Content-Type", "application/json")
+	b.auth(h)
+	return b.tr.Post(ctx, b.baseURL+path, h, body)
 }
 
 func (b *OpenAIBackend) Chat(ctx context.Context, req *protocol.Request) (*protocol.Response, error) {
@@ -309,7 +132,7 @@ func (b *OpenAIBackend) Chat(ctx context.Context, req *protocol.Request) (*proto
 		return nil, err
 	}
 	defer resp.Body.Close()
-	raw, err := io.ReadAll(io.LimitReader(resp.Body, b.maxResponseBytes))
+	raw, err := io.ReadAll(io.LimitReader(resp.Body, b.tr.MaxResponseBytes()))
 	if err != nil {
 		return nil, &Error{Code: "backend_read_error", Message: err.Error(), Cause: err, Retryable: false}
 	}
@@ -401,8 +224,6 @@ func (b *OpenAIBackend) ChatStream(ctx context.Context, req *protocol.Request, e
 						slotByID[tc.ID] = idx
 					}
 				case lastSlot >= 0:
-					// Index-less continuation. Slots are assigned by id on the
-					// first delta; never by position within the current chunk.
 					idx = lastSlot
 				default:
 					idx = nextSlot

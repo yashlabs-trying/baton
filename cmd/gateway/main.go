@@ -14,6 +14,7 @@ import (
 	"syscall"
 
 	"github.com/yashlabs-opensource/baton/internal/backend"
+	"github.com/yashlabs-opensource/baton/internal/compat"
 	"github.com/yashlabs-opensource/baton/internal/controlplane"
 	"github.com/yashlabs-opensource/baton/internal/gateway"
 	"github.com/yashlabs-opensource/baton/internal/model"
@@ -73,14 +74,22 @@ func run() error {
 		}
 	}
 
-	bk, err := backend.NewOpenAIBackend(backend.OpenAIOptions{
-		Name: cfg.Backend.Name, BaseURL: cfg.Backend.BaseURL, APIKey: cfg.Backend.APIKey,
-		Timeout: cfg.Backend.Timeout, Caps: cfg.BackendCaps(), Model: cfg.Backend.Model,
-		ModelOverride: profile.BackendModel, MaxResponseBytes: cfg.Backend.MaxResponseBytes,
-		Retries: cfg.Backend.MaxRetries, RetryBackoff: cfg.Backend.RetryBackoff,
+	sharedTransport := backend.NewTransport(backend.TransportOptions{
+		Timeout: cfg.Backend.Timeout, Retries: cfg.Backend.MaxRetries,
+		RetryBackoff: cfg.Backend.RetryBackoff, MaxResponseBytes: cfg.Backend.MaxResponseBytes,
 	})
-	if err != nil {
-		return err
+	var bk backend.Backend
+	if cfg.Backend.BaseURL != "" {
+		bk, err = backend.NewOpenAIBackend(backend.OpenAIOptions{
+			Name: cfg.Backend.Name, BaseURL: cfg.Backend.BaseURL, APIKey: cfg.Backend.APIKey,
+			Timeout: cfg.Backend.Timeout, Caps: cfg.BackendCaps(), Model: cfg.Backend.Model,
+			ModelOverride: profile.BackendModel, MaxResponseBytes: cfg.Backend.MaxResponseBytes,
+			Retries: cfg.Backend.MaxRetries, RetryBackoff: cfg.Backend.RetryBackoff,
+			Transport: sharedTransport,
+		})
+		if err != nil {
+			return err
+		}
 	}
 
 	var store *storage.Store
@@ -119,8 +128,12 @@ func run() error {
 		_, _ = rand.Read(hashKey[:])
 	}
 
+	backends, err := buildBackends(cfg, bk, sharedTransport, metrics)
+	if err != nil {
+		return err
+	}
 	gw, err := gateway.New(gateway.Options{
-		Config: cfg, Profile: profile, Renderer: renderer, Backend: bk,
+		Config: cfg, Profile: profile, Renderer: renderer, Backend: bk, Backends: backends,
 		Metrics: metrics, Tracer: tracer, Store: store, Logger: log, HashKey: hashKey[:],
 	})
 	if err != nil {
@@ -140,9 +153,13 @@ func run() error {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 	errCh := make(chan error, 1)
+	defaultName := "universal"
+	if bk != nil {
+		defaultName = bk.Name()
+	}
 	go func() {
 		log.Info("baton listening", "addr", cfg.Server.Addr, "model", profile.ID,
-			"backend", bk.Name(), "execution", cfg.Model.Execution, "mode", cfg.Reliability.Mode,
+			"backend", defaultName, "routes", len(cfg.Routes), "execution", cfg.Model.Execution, "mode", cfg.Reliability.Mode,
 			"version", version.String())
 		var err error
 		if cfg.Server.TLSCertFile != "" && cfg.Server.TLSKeyFile != "" {
@@ -166,6 +183,100 @@ func run() error {
 	_ = srv.Shutdown(shutdownCtx)
 	tracer.Flush()
 	return nil
+}
+
+// buildBackends compiles the provider catalog and binds each configured route
+// to one UniversalBackend. All routes share one Transport, so retries, pools
+// and response limits are not duplicated.
+func buildBackends(cfg *controlplane.Config, def backend.Backend, tr *backend.Transport, metrics *telemetry.Metrics) (*backend.Registry, error) {
+	if len(cfg.Routes) == 0 && len(cfg.Providers) == 0 {
+		return backend.NewRegistry(def, nil)
+	}
+	cat, err := compat.NewCatalog()
+	if err != nil {
+		return nil, err
+	}
+	providers := make(map[string]controlplane.ProviderConfig, len(cfg.Providers))
+	for _, p := range cfg.Providers {
+		providers[p.Name] = p
+	}
+	metrics.Describe("baton_compat_requests_total", "Requests prepared by the native compatibility engine.")
+	metrics.Describe("baton_compat_dropped_params_total", "Parameters intentionally dropped for a provider contract.")
+	routes := make(map[string]backend.Backend, len(cfg.Routes))
+	for _, rt := range cfg.Routes {
+		pc, ok := providers[rt.Provider]
+		if !ok {
+			return nil, fmt.Errorf("route %q references undeclared provider %q", rt.Model, rt.Provider)
+		}
+		specName := pc.Provider
+		if specName == "" {
+			specName = pc.Name
+		}
+		prov, ok := cat.Registry.Get(specName)
+		if !ok {
+			return nil, fmt.Errorf("provider %q is not in the compatibility catalog", specName)
+		}
+		upstream := rt.UpstreamModel
+		if upstream == "" {
+			upstream = pc.UpstreamModel
+		}
+		if upstream == "" {
+			return nil, fmt.Errorf("route %q has no upstream_model", rt.Model)
+		}
+		policy := compat.CapabilityPolicy(pc.CapabilityPolicy)
+		defaultCreds := providerCredentials(pc)
+		resolver := func(tenant string) (compat.Credentials, bool) {
+			if len(pc.Tenants) == 0 {
+				return defaultCreds, true
+			}
+			tc, ok := pc.Tenants[tenant]
+			if !ok {
+				return compat.Credentials{}, false
+			}
+			return tenantCredentials(tc), true
+		}
+		ub, err := backend.NewUniversalBackend(backend.UniversalOptions{
+			Name: pc.Name + ":" + upstream, Provider: prov, Engine: compat.New(cat.Registry, compat.Options{TrustedIngress: true}),
+			Upstream:             upstream,
+			Creds:                defaultCreds,
+			CredentialsForTenant: resolver,
+			Transport:            tr, Caps: backend.Capabilities{
+				NativeToolParsing: true, StructuredOutput: true, Usage: true, Cancellation: true,
+			},
+			CapabilityPolicy: policy, IncludeResponseFormat: true,
+			OnPrepare: func(s backend.PrepareStats) {
+				path := "translated"
+				if s.Passthrough {
+					path = "passthrough"
+				}
+				metrics.Inc("baton_compat_requests_total", telemetry.Labels{"provider": s.Provider, "path": path})
+				for _, p := range s.Dropped {
+					metrics.Inc("baton_compat_dropped_params_total", telemetry.Labels{"provider": s.Provider, "param": p})
+				}
+			},
+		})
+		if err != nil {
+			return nil, err
+		}
+		routes[rt.Model] = ub
+	}
+	return backend.NewRegistry(def, routes)
+}
+
+func providerCredentials(p controlplane.ProviderConfig) compat.Credentials {
+	return compat.Credentials{
+		APIKey: p.APIKey, AccessKeyID: p.AccessKeyID, SecretAccessKey: p.SecretAccessKey,
+		SessionToken: p.SessionToken, Region: p.Region, Project: p.Project,
+		APIVersion: p.APIVersion, BaseURL: p.BaseURL,
+	}
+}
+
+func tenantCredentials(p controlplane.TenantProviderConfig) compat.Credentials {
+	return compat.Credentials{
+		APIKey: p.APIKey, AccessKeyID: p.AccessKeyID, SecretAccessKey: p.SecretAccessKey,
+		SessionToken: p.SessionToken, Region: p.Region, Project: p.Project,
+		APIVersion: p.APIVersion, BaseURL: p.BaseURL,
+	}
 }
 
 func newLogger(level string) *slog.Logger {

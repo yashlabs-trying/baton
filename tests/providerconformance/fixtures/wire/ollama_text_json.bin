@@ -1,0 +1,1 @@
+{"model": "{model}", "created_at": "2024-01-01T00:00:00Z", "message": {"role": "assistant", "content": "Paris: 18C and cloudy."}, "done": true, "done_reason": "stop", "prompt_eval_count": 42, "eval_count": 11}

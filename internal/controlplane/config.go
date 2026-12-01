@@ -25,6 +25,57 @@ type Config struct {
 	Sessions    SessionConfig     `yaml:"sessions"`
 	Context     ContextConfig     `yaml:"context"`
 	Telemetry   TelemetryConfig   `yaml:"telemetry"`
+	Providers   []ProviderConfig  `yaml:"providers"`
+	Routes      []RouteConfig     `yaml:"routes"`
+}
+
+// ProviderConfig declares one compiled compatibility provider. Credentials are
+// resolved from the environment or config; clients can never supply them or
+// override the upstream URL.
+type ProviderConfig struct {
+	Name             string `yaml:"name"`
+	Provider         string `yaml:"provider"` // compat catalog name; defaults to name
+	BaseURL          string `yaml:"base_url"`
+	APIKey           string `yaml:"api_key"`
+	APIKeyEnv        string `yaml:"api_key_env"`
+	UpstreamModel    string `yaml:"upstream_model"`
+	Region           string `yaml:"region"`
+	Project          string `yaml:"project"`
+	APIVersion       string `yaml:"api_version"`
+	AccessKeyID      string `yaml:"access_key_id"`
+	SecretAccessKey  string `yaml:"secret_access_key"`
+	SessionToken     string `yaml:"session_token"`
+	AccessKeyEnv     string `yaml:"access_key_env"`
+	SecretKeyEnv     string `yaml:"secret_key_env"`
+	SessionTokenEnv  string `yaml:"session_token_env"`
+	CapabilityPolicy string `yaml:"capability_policy"` // allow_unknown|strict
+	// Tenants scopes credentials to authenticated tenant ids. When any tenant
+	// is configured, an unlisted tenant is rejected rather than falling back.
+	Tenants map[string]TenantProviderConfig `yaml:"tenants"`
+}
+
+// TenantProviderConfig overrides credentials for one tenant.
+type TenantProviderConfig struct {
+	APIKey          string `yaml:"api_key"`
+	APIKeyEnv       string `yaml:"api_key_env"`
+	BaseURL         string `yaml:"base_url"`
+	Region          string `yaml:"region"`
+	Project         string `yaml:"project"`
+	APIVersion      string `yaml:"api_version"`
+	AccessKeyID     string `yaml:"access_key_id"`
+	SecretAccessKey string `yaml:"secret_access_key"`
+	SessionToken    string `yaml:"session_token"`
+	AccessKeyEnv    string `yaml:"access_key_env"`
+	SecretKeyEnv    string `yaml:"secret_key_env"`
+	SessionTokenEnv string `yaml:"session_token_env"`
+}
+
+// RouteConfig maps a client-visible model name to a provider. UpstreamModel
+// overrides the provider default for that route.
+type RouteConfig struct {
+	Model         string `yaml:"model"`
+	Provider      string `yaml:"provider"`
+	UpstreamModel string `yaml:"upstream_model"`
 }
 
 // ContextConfig controls context-pressure signalling. Only observation is
@@ -232,6 +283,36 @@ func (c *Config) applyEnv() error {
 		// run without authentication. The gateway simply omits the header.
 		c.Backend.APIKey = os.Getenv(c.Backend.APIKeyEnv)
 	}
+	for i := range c.Providers {
+		p := &c.Providers[i]
+		if p.APIKey == "" && p.APIKeyEnv != "" {
+			p.APIKey = os.Getenv(p.APIKeyEnv)
+		}
+		if p.AccessKeyID == "" && p.AccessKeyEnv != "" {
+			p.AccessKeyID = os.Getenv(p.AccessKeyEnv)
+		}
+		if p.SecretAccessKey == "" && p.SecretKeyEnv != "" {
+			p.SecretAccessKey = os.Getenv(p.SecretKeyEnv)
+		}
+		if p.SessionToken == "" && p.SessionTokenEnv != "" {
+			p.SessionToken = os.Getenv(p.SessionTokenEnv)
+		}
+		for name, t := range p.Tenants {
+			if t.APIKey == "" && t.APIKeyEnv != "" {
+				t.APIKey = os.Getenv(t.APIKeyEnv)
+			}
+			if t.AccessKeyID == "" && t.AccessKeyEnv != "" {
+				t.AccessKeyID = os.Getenv(t.AccessKeyEnv)
+			}
+			if t.SecretAccessKey == "" && t.SecretKeyEnv != "" {
+				t.SecretAccessKey = os.Getenv(t.SecretKeyEnv)
+			}
+			if t.SessionToken == "" && t.SessionTokenEnv != "" {
+				t.SessionToken = os.Getenv(t.SessionTokenEnv)
+			}
+			p.Tenants[name] = t
+		}
+	}
 	for i := range c.Auth.Tokens {
 		t := &c.Auth.Tokens[i]
 		if t.Token == "" && t.TokenEnv != "" {
@@ -280,13 +361,19 @@ func (c *Config) Validate() error {
 	default:
 		return fmt.Errorf("model.execution must be auto, native, or raw")
 	}
-	if c.Backend.BaseURL == "" {
-		return fmt.Errorf("backend.base_url is required")
+	useUniversal := len(c.Providers) > 0 || len(c.Routes) > 0
+	if c.Backend.BaseURL == "" && !useUniversal {
+		return fmt.Errorf("backend.base_url is required when no providers are configured")
 	}
-	switch c.Backend.Type {
-	case "openai", "":
-	default:
-		return fmt.Errorf("backend.type %q is not supported; only openai-compatible servers are implemented", c.Backend.Type)
+	if c.Backend.BaseURL != "" {
+		switch c.Backend.Type {
+		case "openai", "":
+		default:
+			return fmt.Errorf("backend.type %q is not supported; only openai-compatible servers are implemented", c.Backend.Type)
+		}
+		if err := security.ValidateBackendURL(c.Backend.BaseURL, c.Security.AllowedBackendHosts); err != nil {
+			return err
+		}
 	}
 	if c.Backend.Timeout <= 0 {
 		return fmt.Errorf("backend.timeout must be positive")
@@ -300,13 +387,13 @@ func (c *Config) Validate() error {
 	if c.Backend.RetryBackoff < 0 {
 		return fmt.Errorf("backend.retry_backoff must not be negative")
 	}
-	if c.Model.Execution == "native" && !c.Backend.Capabilities.NativeToolParsing {
+	if c.Model.Execution == "native" && c.Backend.BaseURL != "" && !c.Backend.Capabilities.NativeToolParsing {
 		return fmt.Errorf("model.execution=native requires backend.capabilities.native_tool_parsing")
 	}
-	if c.Model.Execution == "raw" && !c.Backend.Capabilities.RawCompletion {
+	if c.Model.Execution == "raw" && c.Backend.BaseURL != "" && !c.Backend.Capabilities.RawCompletion {
 		return fmt.Errorf("model.execution=raw requires backend.capabilities.raw_completion")
 	}
-	if err := security.ValidateBackendURL(c.Backend.BaseURL, c.Security.AllowedBackendHosts); err != nil {
+	if err := c.validateProviders(); err != nil {
 		return err
 	}
 	for i, h := range c.Security.AllowedBackendHosts {
@@ -382,6 +469,53 @@ func (c *Config) Validate() error {
 	case "", "off", "observe":
 	default:
 		return fmt.Errorf("context.mode must be off or observe; early rejection requires a tokenizer and is not implemented")
+	}
+	return nil
+}
+
+func (c *Config) validateProviders() error {
+	names := map[string]bool{}
+	for i, p := range c.Providers {
+		if strings.TrimSpace(p.Name) == "" {
+			return fmt.Errorf("providers[%d].name is required", i)
+		}
+		if names[p.Name] {
+			return fmt.Errorf("providers[%d].name %q is duplicated", i, p.Name)
+		}
+		names[p.Name] = true
+		if p.BaseURL != "" {
+			if err := security.ValidateBackendURL(p.BaseURL, c.Security.AllowedBackendHosts); err != nil {
+				return fmt.Errorf("providers[%d].base_url: %w", i, err)
+			}
+		}
+		switch p.CapabilityPolicy {
+		case "", "allow_unknown", "strict":
+		default:
+			return fmt.Errorf("providers[%d].capability_policy must be allow_unknown or strict", i)
+		}
+		for tenant, tc := range p.Tenants {
+			if strings.TrimSpace(tenant) == "" {
+				return fmt.Errorf("providers[%d].tenants has an empty tenant id", i)
+			}
+			if tc.BaseURL != "" {
+				if err := security.ValidateBackendURL(tc.BaseURL, c.Security.AllowedBackendHosts); err != nil {
+					return fmt.Errorf("providers[%d].tenants[%s].base_url: %w", i, tenant, err)
+				}
+			}
+		}
+	}
+	models := map[string]bool{}
+	for i, r := range c.Routes {
+		if strings.TrimSpace(r.Model) == "" {
+			return fmt.Errorf("routes[%d].model is required", i)
+		}
+		if models[r.Model] {
+			return fmt.Errorf("routes[%d].model %q is duplicated", i, r.Model)
+		}
+		models[r.Model] = true
+		if !names[r.Provider] {
+			return fmt.Errorf("routes[%d].provider %q is not declared under providers", i, r.Provider)
+		}
 	}
 	return nil
 }
