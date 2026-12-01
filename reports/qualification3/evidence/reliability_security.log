@@ -1,0 +1,338 @@
+packages: gateway protocol reliability security backend compat
+=== RUN   TestAdversarialRequestScenarios
+--- PASS: TestAdversarialRequestScenarios (0.07s)
+=== RUN   TestHotPathLatency
+    bench_test.go:176: set BATON_BENCH=1 to run the latency benchmark
+--- SKIP: TestHotPathLatency (0.00s)
+=== RUN   TestBufferingTTFT
+    bench_test.go:261: set BATON_BENCH=1 to run the TTFT benchmark
+--- SKIP: TestBufferingTTFT (0.00s)
+=== RUN   TestGatewayStreamValid
+--- PASS: TestGatewayStreamValid (0.00s)
+=== RUN   TestGatewayStrictFullNoPartialCalls
+--- PASS: TestGatewayStrictFullNoPartialCalls (0.00s)
+=== RUN   TestGatewayStrictStreamsTextThenError
+--- PASS: TestGatewayStrictStreamsTextThenError (0.01s)
+=== RUN   TestGatewayRepairTrailingComma
+--- PASS: TestGatewayRepairTrailingComma (0.02s)
+=== RUN   TestGatewayDoubleEncoded
+--- PASS: TestGatewayDoubleEncoded (0.01s)
+=== RUN   TestGatewayRegeneration
+--- PASS: TestGatewayRegeneration (0.00s)
+=== RUN   TestGatewayRawPath
+--- PASS: TestGatewayRawPath (0.00s)
+=== RUN   TestGatewayRawTruncated
+--- PASS: TestGatewayRawTruncated (0.00s)
+=== RUN   TestGatewayAuth
+--- PASS: TestGatewayAuth (0.00s)
+=== RUN   TestGatewayToolAllowlist
+--- PASS: TestGatewayToolAllowlist (0.00s)
+=== RUN   TestGatewayModelNotFound
+--- PASS: TestGatewayModelNotFound (0.00s)
+=== RUN   TestGatewayBodyLimit
+--- PASS: TestGatewayBodyLimit (0.51s)
+=== RUN   TestGatewayRateLimit
+--- PASS: TestGatewayRateLimit (0.00s)
+=== RUN   TestGatewaySessionSignal
+2026/12/01 10:16:47 INFO session signal session=s_c480c29669c6a7c5e39f562a8325eac9 kind=repeated_tool_call count=3
+--- PASS: TestGatewaySessionSignal (0.02s)
+=== RUN   TestGatewayCancellation
+--- PASS: TestGatewayCancellation (0.00s)
+=== RUN   TestGatewayNonStreaming
+--- PASS: TestGatewayNonStreaming (0.00s)
+=== RUN   TestGatewayNonStreamingInvalid
+--- PASS: TestGatewayNonStreamingInvalid (0.00s)
+=== RUN   TestStreamNonStreamEquivalence
+--- PASS: TestStreamNonStreamEquivalence (0.00s)
+=== RUN   TestGatewayBufferLimit
+--- PASS: TestGatewayBufferLimit (0.00s)
+=== RUN   TestGatewayToolChoiceInvariants
+--- PASS: TestGatewayToolChoiceInvariants (0.01s)
+=== RUN   TestGatewayNonStreamRecoveryMetric
+--- PASS: TestGatewayNonStreamRecoveryMetric (0.00s)
+=== RUN   TestConcurrencySweep
+    load_phase4_test.go:29: set BATON_LOAD=1
+--- SKIP: TestConcurrencySweep (0.00s)
+=== RUN   TestHotPathPhase4
+    load_phase4_test.go:169: set BATON_BENCH=1
+--- SKIP: TestHotPathPhase4 (0.00s)
+=== RUN   TestMockConcurrencyLoad
+    phase15_bench_test.go:105: set BATON_LOAD=1
+--- SKIP: TestMockConcurrencyLoad (0.00s)
+=== RUN   TestGatewayBudgetRejectsAfterLimit
+--- PASS: TestGatewayBudgetRejectsAfterLimit (0.00s)
+=== RUN   TestGatewayDrainingReadiness
+--- PASS: TestGatewayDrainingReadiness (0.00s)
+=== RUN   TestGatewayInflightGaugeReturnsToZero
+--- PASS: TestGatewayInflightGaugeReturnsToZero (0.00s)
+=== RUN   TestGatewayFailureClassMetric
+--- PASS: TestGatewayFailureClassMetric (0.01s)
+=== RUN   TestGatewayRequestTimeout
+--- PASS: TestGatewayRequestTimeout (0.03s)
+=== RUN   TestGatewayMalformedSSE
+--- PASS: TestGatewayMalformedSSE (0.00s)
+=== RUN   TestGatewayTruncatedStreamAfterTextIsUncertain
+--- PASS: TestGatewayTruncatedStreamAfterTextIsUncertain (0.00s)
+=== RUN   TestGatewayClientCancellationStopsBackend
+--- PASS: TestGatewayClientCancellationStopsBackend (0.00s)
+=== RUN   TestRawPythonLiteralRepair
+--- PASS: TestRawPythonLiteralRepair (0.00s)
+=== RUN   TestRawPythonLiteralRepairAbstains
+--- PASS: TestRawPythonLiteralRepairAbstains (0.00s)
+=== RUN   TestUpstreamStatusAndRetryAfterPreserved
+--- PASS: TestUpstreamStatusAndRetryAfterPreserved (0.00s)
+=== RUN   TestSessionIdentityIsTenantScoped
+--- PASS: TestSessionIdentityIsTenantScoped (0.00s)
+=== RUN   TestContextObservationHeaders
+--- PASS: TestContextObservationHeaders (0.01s)
+=== RUN   TestUpstreamAddressNotDisclosed
+--- PASS: TestUpstreamAddressNotDisclosed (0.00s)
+=== RUN   TestAttemptHeaderOnNonStreaming
+--- PASS: TestAttemptHeaderOnNonStreaming (0.00s)
+=== RUN   TestNativeContentRecovery
+--- PASS: TestNativeContentRecovery (0.01s)
+=== RUN   TestNativeContentRecoveryRejectsProse
+--- PASS: TestNativeContentRecoveryRejectsProse (0.00s)
+=== RUN   TestUsageSourceHeader
+--- PASS: TestUsageSourceHeader (0.00s)
+=== RUN   TestAnthropicNonStream
+--- PASS: TestAnthropicNonStream (0.00s)
+=== RUN   TestAnthropicStream
+--- PASS: TestAnthropicStream (0.00s)
+=== RUN   TestResponsesNonStream
+--- PASS: TestResponsesNonStream (0.00s)
+=== RUN   TestResponsesStream
+--- PASS: TestResponsesStream (0.00s)
+=== RUN   TestProtocolUnsupportedCapabilities
+--- PASS: TestProtocolUnsupportedCapabilities (0.00s)
+=== RUN   TestSoakStability
+    soak_phase5_test.go:26: set BATON_SOAK=1
+--- SKIP: TestSoakStability (0.00s)
+=== RUN   TestUniversalRouteUsesGatewayLifecycle
+--- PASS: TestUniversalRouteUsesGatewayLifecycle (0.00s)
+PASS
+ok  	github.com/yashlabs-opensource/baton/internal/gateway	0.802s
+=== RUN   TestAdversarialSSEInputs
+--- PASS: TestAdversarialSSEInputs (0.05s)
+=== RUN   TestSSEWriterRoundTrip
+--- PASS: TestSSEWriterRoundTrip (0.02s)
+=== RUN   TestSSEDecoderCommentsAndMultiline
+--- PASS: TestSSEDecoderCommentsAndMultiline (0.00s)
+=== RUN   TestSSEDecoderLimit
+--- PASS: TestSSEDecoderLimit (0.00s)
+=== RUN   TestDecodeOpenAIStrict
+--- PASS: TestDecodeOpenAIStrict (0.00s)
+=== RUN   TestToOpenAIMessagesPreserves
+--- PASS: TestToOpenAIMessagesPreserves (0.00s)
+=== RUN   TestUsageConversion
+--- PASS: TestUsageConversion (0.00s)
+=== RUN   TestOpenAISSEWriterEmitWithoutWriteHeader
+--- PASS: TestOpenAISSEWriterEmitWithoutWriteHeader (0.00s)
+=== RUN   TestOpenAISSEWriterFinishIdempotent
+--- PASS: TestOpenAISSEWriterFinishIdempotent (0.00s)
+=== RUN   TestOpenAISSEWriterRejectsEventAfterFinish
+--- PASS: TestOpenAISSEWriterRejectsEventAfterFinish (0.00s)
+=== RUN   FuzzSSEDecoder
+=== RUN   FuzzSSEDecoder/seed#0
+=== RUN   FuzzSSEDecoder/seed#1
+=== RUN   FuzzSSEDecoder/seed#2
+--- PASS: FuzzSSEDecoder (0.00s)
+    --- PASS: FuzzSSEDecoder/seed#0 (0.00s)
+    --- PASS: FuzzSSEDecoder/seed#1 (0.00s)
+    --- PASS: FuzzSSEDecoder/seed#2 (0.00s)
+PASS
+ok  	github.com/yashlabs-opensource/baton/internal/protocol	0.110s
+=== RUN   TestBudgetTrackerDisabledByConstruction
+--- PASS: TestBudgetTrackerDisabledByConstruction (0.00s)
+=== RUN   TestBudgetTrackerTurnLimit
+--- PASS: TestBudgetTrackerTurnLimit (0.00s)
+=== RUN   TestBudgetTrackerTokensAndRepeats
+--- PASS: TestBudgetTrackerTokensAndRepeats (0.00s)
+=== RUN   TestBudgetTrackerDuration
+--- PASS: TestBudgetTrackerDuration (0.00s)
+=== RUN   TestBudgetTrackerBoundedAndExpires
+--- PASS: TestBudgetTrackerBoundedAndExpires (0.00s)
+=== RUN   TestClassifyCode
+--- PASS: TestClassifyCode (0.00s)
+=== RUN   TestBudgetTrackerOneMillionDistinctSessionsBounded
+--- PASS: TestBudgetTrackerOneMillionDistinctSessionsBounded (1.69s)
+=== RUN   TestDoubleEscapeRepairIsScopedAndRecorded
+--- PASS: TestDoubleEscapeRepairIsScopedAndRecorded (0.00s)
+=== RUN   TestDoubleEscapeAbstainsOnAmbiguousEscapes
+--- PASS: TestDoubleEscapeAbstainsOnAmbiguousEscapes (0.00s)
+=== RUN   TestDoubleEscapeRequiresToolAndFieldAllowlist
+--- PASS: TestDoubleEscapeRequiresToolAndFieldAllowlist (0.00s)
+=== RUN   TestDoubleEscapeDisabledByDefault
+--- PASS: TestDoubleEscapeDisabledByDefault (0.00s)
+=== RUN   TestTransactionLifecycle
+--- PASS: TestTransactionLifecycle (0.00s)
+=== RUN   TestTransactionRegeneration
+--- PASS: TestTransactionRegeneration (0.00s)
+=== RUN   TestValidateR0
+--- PASS: TestValidateR0 (0.00s)
+=== RUN   TestValidateRepairs
+--- PASS: TestValidateRepairs (0.00s)
+=== RUN   TestValidateNoInvention
+--- PASS: TestValidateNoInvention (0.00s)
+=== RUN   TestValidateUnknownTool
+--- PASS: TestValidateUnknownTool (0.00s)
+=== RUN   TestValidateDuplicateKeys
+--- PASS: TestValidateDuplicateKeys (0.00s)
+=== RUN   TestValidateDoubleEncoded
+--- PASS: TestValidateDoubleEncoded (0.00s)
+=== RUN   TestValidateTruncatedString
+--- PASS: TestValidateTruncatedString (0.00s)
+=== RUN   TestValidateMultiple
+--- PASS: TestValidateMultiple (0.00s)
+=== RUN   TestBuildToolSetErrors
+--- PASS: TestBuildToolSetErrors (0.00s)
+PASS
+ok  	github.com/yashlabs-opensource/baton/internal/reliability	1.711s
+=== RUN   TestAuthenticator
+--- PASS: TestAuthenticator (0.00s)
+=== RUN   TestToolAllowlist
+--- PASS: TestToolAllowlist (0.00s)
+=== RUN   TestLimiter
+--- PASS: TestLimiter (0.00s)
+=== RUN   TestGate
+--- PASS: TestGate (0.00s)
+=== RUN   TestBackendURL
+--- PASS: TestBackendURL (0.00s)
+=== RUN   TestRedact
+--- PASS: TestRedact (0.00s)
+=== RUN   TestRedactUpstreamTopology
+--- PASS: TestRedactUpstreamTopology (0.00s)
+PASS
+ok  	github.com/yashlabs-opensource/baton/internal/security	0.022s
+=== RUN   TestChatStreamParsesSSE
+--- PASS: TestChatStreamParsesSSE (0.01s)
+=== RUN   TestBackendHTTPError
+--- PASS: TestBackendHTTPError (0.01s)
+=== RUN   TestBackendStreamErrorPayload
+--- PASS: TestBackendStreamErrorPayload (0.01s)
+=== RUN   TestBackendCancellation
+--- PASS: TestBackendCancellation (0.05s)
+=== RUN   TestRawCompletionStream
+--- PASS: TestRawCompletionStream (0.00s)
+=== RUN   TestRawBodyFastPath
+--- PASS: TestRawBodyFastPath (0.00s)
+=== RUN   TestIndexlessParallelToolCalls
+--- PASS: TestIndexlessParallelToolCalls (0.02s)
+=== RUN   TestIndexlessFragmentation
+--- PASS: TestIndexlessFragmentation (4.83s)
+=== RUN   TestRetryOn503BeforeHeaders
+--- PASS: TestRetryOn503BeforeHeaders (0.00s)
+=== RUN   TestNoRetryOn400
+--- PASS: TestNoRetryOn400 (0.00s)
+=== RUN   TestRetryHonorsContextCancellation
+--- PASS: TestRetryHonorsContextCancellation (0.03s)
+=== RUN   TestRetryBackoffIsBounded
+--- PASS: TestRetryBackoffIsBounded (0.15s)
+=== RUN   TestIncompleteStreamIsRejected
+--- PASS: TestIncompleteStreamIsRejected (0.00s)
+=== RUN   TestRawCompletionUsageIsMeasured
+--- PASS: TestRawCompletionUsageIsMeasured (0.00s)
+=== RUN   TestUniversalOpenAIPassthroughAndRewrite
+--- PASS: TestUniversalOpenAIPassthroughAndRewrite (0.00s)
+=== RUN   TestUniversalCrossProtocolAnthropic
+--- PASS: TestUniversalCrossProtocolAnthropic (0.00s)
+=== RUN   TestUniversalStream
+--- PASS: TestUniversalStream (0.00s)
+=== RUN   TestUniversalErrorIsTypedAndNotRetriedAfterHeaders
+--- PASS: TestUniversalErrorIsTypedAndNotRetriedAfterHeaders (0.00s)
+=== RUN   TestUniversalNoBaseURLNeverFallsBackToOpenAI
+--- PASS: TestUniversalNoBaseURLNeverFallsBackToOpenAI (0.00s)
+=== RUN   TestUniversalCapabilityRejection
+--- PASS: TestUniversalCapabilityRejection (0.00s)
+=== RUN   TestUniversalTenantCredentialsAreIsolated
+--- PASS: TestUniversalTenantCredentialsAreIsolated (0.00s)
+PASS
+ok  	github.com/yashlabs-opensource/baton/internal/backend	5.143s
+=== RUN   TestRegistryMemory
+    bench_test.go:356: compiled 77 providers; heap delta 54400 bytes (706.5 bytes/provider)
+--- PASS: TestRegistryMemory (0.03s)
+=== RUN   TestCatalogCompiles
+--- PASS: TestCatalogCompiles (0.00s)
+=== RUN   TestExtraProvidersHaveProvenance
+--- PASS: TestExtraProvidersHaveProvenance (0.00s)
+=== RUN   TestVertexURLTemplating
+--- PASS: TestVertexURLTemplating (0.00s)
+=== RUN   TestDuplicateTopLevelKeysRejected
+--- PASS: TestDuplicateTopLevelKeysRejected (0.00s)
+=== RUN   TestInvalidUnicodeAndAmbiguousNumbersDoNotPanic
+--- PASS: TestInvalidUnicodeAndAmbiguousNumbersDoNotPanic (0.00s)
+=== RUN   TestNoUnexpectedEndpointFromClientBytes
+--- PASS: TestNoUnexpectedEndpointFromClientBytes (0.00s)
+=== RUN   TestCachedTokenSourceRefreshesAhead
+--- PASS: TestCachedTokenSourceRefreshesAhead (0.00s)
+=== RUN   TestCachedTokenSourceCoalescesConcurrentRefresh
+--- PASS: TestCachedTokenSourceCoalescesConcurrentRefresh (0.05s)
+=== RUN   TestCachedTokenSourcePropagatesRefreshFailure
+--- PASS: TestCachedTokenSourcePropagatesRefreshFailure (0.00s)
+=== RUN   TestStaticTokenSourceRejectsEmpty
+--- PASS: TestStaticTokenSourceRejectsEmpty (0.00s)
+=== RUN   TestScanTopLevelMatchesStdlib
+--- PASS: TestScanTopLevelMatchesStdlib (0.00s)
+=== RUN   TestPatchTopLevel
+--- PASS: TestPatchTopLevel (0.00s)
+=== RUN   TestFastPathPassthroughIsZeroCopy
+--- PASS: TestFastPathPassthroughIsZeroCopy (0.00s)
+=== RUN   TestDeveloperRoleQuirkIsTriggerGated
+--- PASS: TestDeveloperRoleQuirkIsTriggerGated (0.00s)
+=== RUN   TestEveryGeneratedProviderPreparesAPlainRequest
+--- PASS: TestEveryGeneratedProviderPreparesAPlainRequest (0.00s)
+=== RUN   FuzzScannerSafety
+=== RUN   FuzzScannerSafety/seed#0
+=== RUN   FuzzScannerSafety/seed#1
+=== RUN   FuzzScannerSafety/seed#2
+=== RUN   FuzzScannerSafety/seed#3
+=== RUN   FuzzScannerSafety/seed#4
+=== RUN   FuzzScannerSafety/seed#5
+=== RUN   FuzzScannerSafety/seed#6
+--- PASS: FuzzScannerSafety (0.02s)
+    --- PASS: FuzzScannerSafety/seed#0 (0.00s)
+    --- PASS: FuzzScannerSafety/seed#1 (0.00s)
+    --- PASS: FuzzScannerSafety/seed#2 (0.00s)
+    --- PASS: FuzzScannerSafety/seed#3 (0.00s)
+    --- PASS: FuzzScannerSafety/seed#4 (0.00s)
+    --- PASS: FuzzScannerSafety/seed#5 (0.00s)
+    --- PASS: FuzzScannerSafety/seed#6 (0.00s)
+=== RUN   FuzzPrepareSafety
+=== RUN   FuzzPrepareSafety/seed#0
+=== RUN   FuzzPrepareSafety/seed#1
+=== RUN   FuzzPrepareSafety/seed#2
+=== RUN   FuzzPrepareSafety/seed#3
+=== RUN   FuzzPrepareSafety/seed#4
+=== RUN   FuzzPrepareSafety/ce717e7b9c66f215
+--- PASS: FuzzPrepareSafety (0.05s)
+    --- PASS: FuzzPrepareSafety/seed#0 (0.00s)
+    --- PASS: FuzzPrepareSafety/seed#1 (0.00s)
+    --- PASS: FuzzPrepareSafety/seed#2 (0.00s)
+    --- PASS: FuzzPrepareSafety/seed#3 (0.00s)
+    --- PASS: FuzzPrepareSafety/seed#4 (0.00s)
+    --- PASS: FuzzPrepareSafety/ce717e7b9c66f215 (0.00s)
+=== RUN   FuzzDecodeSafety
+=== RUN   FuzzDecodeSafety/seed#0
+=== RUN   FuzzDecodeSafety/seed#1
+=== RUN   FuzzDecodeSafety/seed#2
+=== RUN   FuzzDecodeSafety/seed#3
+=== RUN   FuzzDecodeSafety/seed#4
+--- PASS: FuzzDecodeSafety (0.00s)
+    --- PASS: FuzzDecodeSafety/seed#0 (0.00s)
+    --- PASS: FuzzDecodeSafety/seed#1 (0.00s)
+    --- PASS: FuzzDecodeSafety/seed#2 (0.00s)
+    --- PASS: FuzzDecodeSafety/seed#3 (0.00s)
+    --- PASS: FuzzDecodeSafety/seed#4 (0.00s)
+=== RUN   FuzzScanTopLevel
+=== RUN   FuzzScanTopLevel/seed#0
+=== RUN   FuzzScanTopLevel/seed#1
+=== RUN   FuzzScanTopLevel/seed#2
+=== RUN   FuzzScanTopLevel/seed#3
+--- PASS: FuzzScanTopLevel (0.01s)
+    --- PASS: FuzzScanTopLevel/seed#0 (0.00s)
+    --- PASS: FuzzScanTopLevel/seed#1 (0.00s)
+    --- PASS: FuzzScanTopLevel/seed#2 (0.00s)
+    --- PASS: FuzzScanTopLevel/seed#3 (0.00s)
+PASS
+ok  	github.com/yashlabs-opensource/baton/internal/compat	0.212s
+exit=0

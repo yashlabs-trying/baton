@@ -1,0 +1,84 @@
+goos: linux
+goarch: amd64
+pkg: github.com/yashlabs-opensource/baton/internal/compat
+cpu: 11th Gen Intel(R) Core(TM) i5-1155G7 @ 2.50GHz
+BenchmarkPrepare_OpenAI_Passthrough/1KiB-8         	  697120	      1994 ns/op	 757.22 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_OpenAI_Passthrough/1KiB-8         	  502323	      2018 ns/op	 748.24 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_OpenAI_Passthrough/1KiB-8         	  584977	      2093 ns/op	 721.57 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_OpenAI_Passthrough/100KiB-8       	   73227	     16463 ns/op	6100.62 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_OpenAI_Passthrough/100KiB-8       	   78423	     15107 ns/op	6648.39 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_OpenAI_Passthrough/100KiB-8       	   76334	     15002 ns/op	6694.84 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_OpenAI_Passthrough/1MiB-8         	    8204	    139400 ns/op	7314.54 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_OpenAI_Passthrough/1MiB-8         	    9394	    134723 ns/op	7568.43 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_OpenAI_Passthrough/1MiB-8         	    8103	    140905 ns/op	7236.37 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_OpenAI_Passthrough/4MiB-8         	    1766	    641502 ns/op	6354.26 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_OpenAI_Passthrough/4MiB-8         	    1964	    639171 ns/op	6377.43 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_OpenAI_Passthrough/4MiB-8         	    1732	    610410 ns/op	6677.92 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_OpenAI_Passthrough/8MiB-8         	     895	   1342053 ns/op	6073.55 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_OpenAI_Passthrough/8MiB-8         	     900	   1329239 ns/op	6132.10 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_OpenAI_Passthrough/8MiB-8         	     936	   1566494 ns/op	5203.36 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_Groq_Splice/1KiB-8                	  200865	      5479 ns/op	 278.68 MB/s	    1414 B/op	      29 allocs/op
+BenchmarkPrepare_Groq_Splice/1KiB-8                	  297358	      4486 ns/op	 340.38 MB/s	    1415 B/op	      29 allocs/op
+BenchmarkPrepare_Groq_Splice/1KiB-8                	  228214	      4557 ns/op	 335.06 MB/s	    1414 B/op	      29 allocs/op
+BenchmarkPrepare_Groq_Splice/100KiB-8              	   24544	     42340 ns/op	2372.51 MB/s	    4445 B/op	     207 allocs/op
+BenchmarkPrepare_Groq_Splice/100KiB-8              	   32732	     36005 ns/op	2789.95 MB/s	    4447 B/op	     207 allocs/op
+BenchmarkPrepare_Groq_Splice/100KiB-8              	   32814	     39065 ns/op	2571.44 MB/s	    4406 B/op	     207 allocs/op
+BenchmarkPrepare_Groq_Splice/1MiB-8                	    2924	    368903 ns/op	2764.03 MB/s	   45352 B/op	    1861 allocs/op
+BenchmarkPrepare_Groq_Splice/1MiB-8                	    3386	    479194 ns/op	2127.87 MB/s	   43665 B/op	    1861 allocs/op
+BenchmarkPrepare_Groq_Splice/1MiB-8                	    2492	    550831 ns/op	1851.13 MB/s	   41197 B/op	    1861 allocs/op
+BenchmarkPrepare_Groq_Splice/4MiB-8                	     484	   2405465 ns/op	1694.59 MB/s	  228800 B/op	    7361 allocs/op
+BenchmarkPrepare_Groq_Splice/4MiB-8                	     400	   2837788 ns/op	1436.43 MB/s	  159725 B/op	    7361 allocs/op
+BenchmarkPrepare_Groq_Splice/4MiB-8                	     421	   2581648 ns/op	1578.95 MB/s	  186883 B/op	    7361 allocs/op
+BenchmarkPrepare_Groq_Splice/8MiB-8                	     228	   5035183 ns/op	1618.82 MB/s	  343652 B/op	   14693 allocs/op
+BenchmarkPrepare_Groq_Splice/8MiB-8                	     219	   4901989 ns/op	1662.80 MB/s	  422751 B/op	   14693 allocs/op
+BenchmarkPrepare_Groq_Splice/8MiB-8                	     279	   4066909 ns/op	2004.24 MB/s	  353294 B/op	   14693 allocs/op
+BenchmarkResolve/providers=1-8                     	72208095	        18.04 ns/op	       0 B/op	       0 allocs/op
+BenchmarkResolve/providers=1-8                     	66907044	        15.40 ns/op	       0 B/op	       0 allocs/op
+BenchmarkResolve/providers=1-8                     	67346185	        15.95 ns/op	       0 B/op	       0 allocs/op
+BenchmarkResolve/providers=78-8                    	72849482	        16.32 ns/op	       0 B/op	       0 allocs/op
+BenchmarkResolve/providers=78-8                    	74900732	        16.73 ns/op	       0 B/op	       0 allocs/op
+BenchmarkResolve/providers=78-8                    	73097437	        22.26 ns/op	       0 B/op	       0 allocs/op
+BenchmarkResolve/providers=1000-8                  	57594762	        20.32 ns/op	       0 B/op	       0 allocs/op
+BenchmarkResolve/providers=1000-8                  	64880113	        20.51 ns/op	       0 B/op	       0 allocs/op
+BenchmarkResolve/providers=1000-8                  	59758785	        24.67 ns/op	       0 B/op	       0 allocs/op
+BenchmarkE2E/baseline_transparent-8                	    6720	    190778 ns/op	   22547 B/op	      92 allocs/op
+BenchmarkE2E/baseline_transparent-8                	    6763	    214346 ns/op	   22593 B/op	      92 allocs/op
+BenchmarkE2E/baseline_transparent-8                	    6507	    196779 ns/op	   22500 B/op	      92 allocs/op
+BenchmarkE2E/compat_openai_fastpath-8              	    5383	    216598 ns/op	   22974 B/op	     108 allocs/op
+BenchmarkE2E/compat_openai_fastpath-8              	    6400	    201844 ns/op	   22911 B/op	     108 allocs/op
+BenchmarkE2E/compat_openai_fastpath-8              	    5560	    227470 ns/op	   22876 B/op	     108 allocs/op
+BenchmarkE2E/compat_anthropic_translate-8          	    2565	    400441 ns/op	   45670 B/op	     262 allocs/op
+BenchmarkE2E/compat_anthropic_translate-8          	    2936	    403689 ns/op	   46117 B/op	     263 allocs/op
+BenchmarkE2E/compat_anthropic_translate-8          	    3097	    337236 ns/op	   46385 B/op	     263 allocs/op
+BenchmarkPrepare_UntrustedValidation/1KiB-8        	  293797	      3807 ns/op	 396.66 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_UntrustedValidation/1KiB-8        	  335930	      3806 ns/op	 396.69 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_UntrustedValidation/1KiB-8        	  279766	      3664 ns/op	 412.15 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_UntrustedValidation/100KiB-8      	   17024	     68820 ns/op	1459.41 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_UntrustedValidation/100KiB-8      	   17947	     67070 ns/op	1497.48 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_UntrustedValidation/100KiB-8      	   17655	     72058 ns/op	1393.83 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_UntrustedValidation/1MiB-8        	    1512	    696177 ns/op	1464.63 MB/s	     769 B/op	      14 allocs/op
+BenchmarkPrepare_UntrustedValidation/1MiB-8        	    1708	    687890 ns/op	1482.28 MB/s	     769 B/op	      14 allocs/op
+BenchmarkPrepare_UntrustedValidation/1MiB-8        	    1812	    695470 ns/op	1466.12 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_UntrustedValidation/4MiB-8        	     411	   2901221 ns/op	1405.02 MB/s	     771 B/op	      14 allocs/op
+BenchmarkPrepare_UntrustedValidation/4MiB-8        	     418	   2917648 ns/op	1397.11 MB/s	     770 B/op	      14 allocs/op
+BenchmarkPrepare_UntrustedValidation/4MiB-8        	     396	   3066440 ns/op	1329.32 MB/s	     773 B/op	      14 allocs/op
+BenchmarkPrepare_UntrustedValidation/8MiB-8        	     193	   6144304 ns/op	1326.60 MB/s	     775 B/op	      14 allocs/op
+BenchmarkPrepare_UntrustedValidation/8MiB-8        	     199	   6908700 ns/op	1179.82 MB/s	     777 B/op	      14 allocs/op
+BenchmarkPrepare_UntrustedValidation/8MiB-8        	     100	  11773608 ns/op	 692.31 MB/s	     791 B/op	      14 allocs/op
+BenchmarkFullDecodeReencode/1KiB-8                 	   59310	     22908 ns/op	  66.66 MB/s	    4021 B/op	      20 allocs/op
+BenchmarkFullDecodeReencode/1KiB-8                 	   40314	     27673 ns/op	  55.18 MB/s	    4020 B/op	      20 allocs/op
+BenchmarkFullDecodeReencode/1KiB-8                 	   49220	     21052 ns/op	  72.53 MB/s	    4023 B/op	      20 allocs/op
+BenchmarkFullDecodeReencode/100KiB-8               	    2154	    638760 ns/op	 157.26 MB/s	  294291 B/op	     118 allocs/op
+BenchmarkFullDecodeReencode/100KiB-8               	    1542	    725703 ns/op	 138.42 MB/s	  293206 B/op	     118 allocs/op
+BenchmarkFullDecodeReencode/100KiB-8               	    1693	    816996 ns/op	 122.95 MB/s	  290544 B/op	     118 allocs/op
+BenchmarkFullDecodeReencode/1MiB-8                 	     100	  10221107 ns/op	  99.76 MB/s	 5415331 B/op	     984 allocs/op
+BenchmarkFullDecodeReencode/1MiB-8                 	     132	   8786534 ns/op	 116.05 MB/s	 5698174 B/op	     986 allocs/op
+BenchmarkFullDecodeReencode/1MiB-8                 	     136	   9363313 ns/op	 108.90 MB/s	 5907350 B/op	     989 allocs/op
+BenchmarkFullDecodeReencode/4MiB-8                 	      43	  30978805 ns/op	 131.58 MB/s	24797376 B/op	    3750 allocs/op
+BenchmarkFullDecodeReencode/4MiB-8                 	      50	  25851607 ns/op	 157.68 MB/s	26466088 B/op	    3753 allocs/op
+BenchmarkFullDecodeReencode/4MiB-8                 	      37	  33041956 ns/op	 123.37 MB/s	25553336 B/op	    3751 allocs/op
+BenchmarkFullDecodeReencode/8MiB-8                 	      21	  53326147 ns/op	 152.85 MB/s	51598110 B/op	    7424 allocs/op
+BenchmarkFullDecodeReencode/8MiB-8                 	      19	  59524638 ns/op	 136.94 MB/s	46163117 B/op	    7417 allocs/op
+BenchmarkFullDecodeReencode/8MiB-8                 	      25	  63861910 ns/op	 127.64 MB/s	43178141 B/op	    7414 allocs/op
+PASS
+ok  	github.com/yashlabs-opensource/baton/internal/compat	117.584s

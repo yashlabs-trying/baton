@@ -1,0 +1,9 @@
+go: go version go1.27.0 linux/amd64
+note: golang.org/x/sys v0.22.0 replaced by cached v0.47.0 for this race run only; go.mod restored after.
+packages: internal/compat internal/backend internal/reliability internal/gateway internal/controlplane
+ok  	github.com/yashlabs-opensource/baton/internal/compat	1.157s
+ok  	github.com/yashlabs-opensource/baton/internal/backend	17.308s
+ok  	github.com/yashlabs-opensource/baton/internal/reliability	6.351s
+ok  	github.com/yashlabs-opensource/baton/internal/gateway	1.926s
+ok  	github.com/yashlabs-opensource/baton/internal/controlplane	1.057s
+exit=0

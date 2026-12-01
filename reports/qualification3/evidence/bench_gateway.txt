@@ -1,0 +1,12 @@
+goos: linux
+goarch: amd64
+pkg: github.com/yashlabs-opensource/baton/internal/gateway
+cpu: 11th Gen Intel(R) Core(TM) i5-1155G7 @ 2.50GHz
+BenchmarkGatewayNoTools-8   	    4208	    355561 ns/op	   18243 B/op	     226 allocs/op
+BenchmarkGatewayNoTools-8   	    3298	    312301 ns/op	   18473 B/op	     227 allocs/op
+BenchmarkGatewayNoTools-8   	    3096	    343633 ns/op	   18513 B/op	     227 allocs/op
+BenchmarkGatewayTools-8     	    2398	    453086 ns/op	   33831 B/op	     406 allocs/op
+BenchmarkGatewayTools-8     	    2748	    508958 ns/op	   33754 B/op	     406 allocs/op
+BenchmarkGatewayTools-8     	    3130	    466759 ns/op	   33564 B/op	     406 allocs/op
+PASS
+ok  	github.com/yashlabs-opensource/baton/internal/gateway	8.792s

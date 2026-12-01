@@ -1,0 +1,12 @@
+{
+ "null_content": {
+  "sha256": "181e9abab509e76723547fc664b09def8acb22410aac06306194cd6cd7cb9ebc",
+  "length": 928,
+  "prompt": "<|im_start|>system\nYou are a coding agent.\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"function\": {\"description\": \"write\", \"name\": \"write_file\", \"parameters\": {\"properties\": {\"content\": {\"type\": \"string\"}, \"path\": {\"type\": \"string\"}}, \"required\": [\"path\", \"content\"], \"type\": \"object\"}}, \"type\": \"function\"}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n<|im_start|>user\nwrite it<|im_end|>\n<|im_start|>assistant\n<tool_call>\n{\"name\": \"write_file\", \"arguments\": \"{\\\"path\\\":\\\"a.py\\\",\\\"content\\\":\\\"def f():\\\\\\\\n    return 1\\\"}\"}\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\nOK\n</tool_response><|im_end|>\n<|im_start|>assistant\n"
+ },
+ "missing_content": {
+  "sha256": "181e9abab509e76723547fc664b09def8acb22410aac06306194cd6cd7cb9ebc",
+  "length": 928,
+  "prompt": "<|im_start|>system\nYou are a coding agent.\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"function\": {\"description\": \"write\", \"name\": \"write_file\", \"parameters\": {\"properties\": {\"content\": {\"type\": \"string\"}, \"path\": {\"type\": \"string\"}}, \"required\": [\"path\", \"content\"], \"type\": \"object\"}}, \"type\": \"function\"}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n<|im_start|>user\nwrite it<|im_end|>\n<|im_start|>assistant\n<tool_call>\n{\"name\": \"write_file\", \"arguments\": \"{\\\"path\\\":\\\"a.py\\\",\\\"content\\\":\\\"def f():\\\\\\\\n    return 1\\\"}\"}\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\nOK\n</tool_response><|im_end|>\n<|im_start|>assistant\n"
+ }
+}

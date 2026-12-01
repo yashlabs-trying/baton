@@ -1,0 +1,27 @@
+id: hermes-3-llama-3.1-8b-awq
+family: llama
+revision: "informatiker/Hermes-3-Llama-3.1-8B-AWQ-INT4"
+tokenizer_revision: "native backend tokenizer; gateway raw rendering unsupported"
+context_limit: 8192
+tool_syntax: hermes
+parser: hermes
+backend_model: hermes-3-llama-3.1-8b-awq
+capabilities:
+  native_tool_parsing: true
+  structured_output: true
+  raw_completion: false
+  parallel_tool_calls: true
+  reasoning: false
+  tokenize: false
+recovery:
+  allow_repair: true
+  allow_regeneration: true
+  max_regenerations: 1
+  repair:
+    escape_control_chars: true
+    remove_trailing_comma: true
+    close_containers: true
+    max_closers: 8
+notes:
+  - "Third-party AWQ INT4 quantization of NousResearch Hermes-3-Llama-3.1-8B, derived from Meta Llama 3.1; not the official Meta instruct checkpoint."
+  - "Native-only profile; no gateway-owned Llama template is pinned."

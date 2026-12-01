@@ -1,0 +1,58 @@
+{
+ "schema": 1,
+ "source_commit": "c30a255",
+ "foundation": "81d38f4",
+ "phase7_commit": "b8bf927",
+ "branch": "qualification/round3-unified",
+ "provider_registry": {
+  "definitions": 114,
+  "unique_providers": 105,
+  "sha256": "4a5a238954e22f73f4af240160bd0d1f587aafa4105c6d8f413ed77ffce36c4d"
+ },
+ "model_profiles": {
+  "tree_sha256": "80b4eeea7db7139349e1021dbbfac5e1f5bf7e84da8a1fbba8e65c86179740a6",
+  "files": 12
+ },
+ "manifests": {
+  "conformance_fixtures.sha256": "23a64f5bbe846a0fe3050d29e529905d2dc8d32689846203e1e9ffe4f15ddec3",
+  "conformance_wire_index.json": "4c090b63d82616a560a1621c768a491083109d3cb00b7b15e4b985a986779c45",
+  "providerbench_live_plan.json": "85f14b391a649f0d99e240c89a10a31197dfc54dff3658bf2de14775e1eb8a36",
+  "q3_gpu_manifest.json": "282234b92d951d3c95174cfd4a32931108e121475faacbda2d35718013f9dcce"
+ },
+ "binaries": {
+  "baton-linux-amd64": "7edb439fd83a01e1dddf292152ec8ac6292b14f296cad59ddd5fc404730c791c",
+  "baton-windows-amd64.exe": "5dfe952246e0411cf8c53e39a2fa2e119cfa17d999a73c9b745ddbd54f9dfc68",
+  "providerbench-linux-amd64": "22121dc51c1cec47b6111c158b32e74891c7dfdf1d4684339252815c39550487",
+  "providerbench-windows-amd64.exe": "b78fecfcb90e740f7592b817558a214a7073612bef2f2430ee9d7f320ceb7c73"
+ },
+ "features_enabled": [
+  "single-backend phase6 path",
+  "universal provider routes when configured",
+  "strict and strict_full validation",
+  "native and raw execution",
+  "shared transport pool and pre-header bounded retry",
+  "SSE streaming with usage accounting",
+  "capability policy allow_unknown by default",
+  "per-tenant credentials",
+  "sessions and budgets when configured",
+  "trusted-ingress compat fast path for configured provider routes"
+ ],
+ "features_disabled_by_default": [
+  "provider routing (no providers/routes config)",
+  "double-escaped string repair (explicit tools/fields required)",
+  "encoded raw history (profile option; default object)",
+  "regeneration",
+  "native content-envelope recovery",
+  "session budgets",
+  "paid live provider calls",
+  "GPU qualification"
+ ],
+ "build_caveats": [
+  "Linux binaries use build-only x/sys v0.47.0 substitution (v0.22.0 archive unavailable offline); go.mod unchanged",
+  "Windows binary uses declared dependencies"
+ ],
+ "not_executed": [
+  "paid API calls",
+  "GPU task qualification"
+ ]
+}

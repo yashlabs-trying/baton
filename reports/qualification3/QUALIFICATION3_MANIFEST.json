@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "candidate_source_commit": "c30a255",
+ "branch": "qualification/round3-unified",
+ "phase7_commit": "b8bf927",
+ "foundation": "81d38f4",
+ "qualification2_untouched": true,
+ "files": {
+  "evidence/frozen_registry.json": "a5644723b2c90a1a339cff038b91d8a383d490345ec2259fcae8d0966934805a",
+  "evidence/conformance_report.json": "c7547b407dae5f322759af5f97ae4a6ae9a902f70330b011856243379871a6c2",
+  "evidence/baton_verification.json": "65b51ba9116d66913c755627c7e08ad8e82a802c1fe87bb4b83d474093121c2d",
+  "evidence/providerbench_local.json": "edf1e4d391b6430a9601c1b09e30521b76950c5789e5117df9b76e3d962ce16e",
+  "evidence/providerbench_live_plan.json": "85f14b391a649f0d99e240c89a10a31197dfc54dff3658bf2de14775e1eb8a36",
+  "evidence/gateway_performance.json": "6c0685c26ef92f984dcc9f604778e84d2e1e8463a4c70a64c32fe555551bd0c4",
+  "evidence/race.log": "50ad674a2fd6a31a6db5a2435f82420cec730613efd9d0a0a01a446113b4ee9a",
+  "evidence/fuzz_run.log": "18beea5367b974493d0c518666f09577fb50f52842f7079f7e6b83e15ad9154a",
+  "evidence/test_all.log": "fabe5a67aceb2b2c80f3f3c82aedac53da0571792b0de80c9dad6b8c9052824d",
+  "q3_gpu_manifest.json": "282234b92d951d3c95174cfd4a32931108e121475faacbda2d35718013f9dcce",
+  "SCORECARD.json": "6ec38035fbfd4b13da4a0a84237ae48651c08052cbe8b778fb6cf5bd241ba400",
+  "baton-q3-bundle.tar.gz": "a7fdd8c646fcd3d9c5b47803a096ad5e650d03fd55586b753559b1d4005c0c68"
+ },
+ "not_executed": [
+  "paid API calls",
+  "GPU qualification"
+ ]
+}

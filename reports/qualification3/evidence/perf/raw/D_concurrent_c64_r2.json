@@ -1,0 +1,40 @@
+{
+ "concurrency": 64,
+ "errors": {},
+ "finish": {
+  "stop": 800
+ },
+ "label": "",
+ "lat_ms": {
+  "max": 39.55,
+  "mean": 8.861060000000004,
+  "p50": 8.113,
+  "p95": 17.956,
+  "p99": 25.203
+ },
+ "model": "mock",
+ "ok": 800,
+ "ok_rps": 6942.674122809397,
+ "prompt_bytes": 1024,
+ "rate": 0,
+ "request_bytes": 1143,
+ "requests": 800,
+ "saw_done": 0,
+ "status": {
+  "200": 800
+ },
+ "stream": false,
+ "tool": {
+  "calls": 0,
+  "requests_with_invalid": 0,
+  "requests_with_tools": 0,
+  "valid": 0
+ },
+ "ttft_ms": {
+  "p50": 8.113,
+  "p95": 17.956,
+  "p99": 25.203
+ },
+ "url": "http://127.0.0.1:8101/v1/chat/completions",
+ "wall_s": 0.115229375
+}
