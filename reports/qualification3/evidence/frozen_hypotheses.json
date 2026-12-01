@@ -1,0 +1,18 @@
+{
+ "frozen_at": "2026-12-01",
+ "candidate_source": "c30a255",
+ "primary_arms": ["direct_native", "litellm_native_1_111_1", "baton_native", "direct_raw", "baton_raw"],
+ "secondary_arms": ["baton_raw_encoded_history", "baton_native_double_escape_repair"],
+ "hypotheses": [
+  {"id": "H1", "statement": "Baton native is non-inferior to direct native", "margin": "5 pp, one-sided 95%", "test": "paired McNemar + CI"},
+  {"id": "H2", "statement": "Baton raw improves verified success over Baton native by at least 10 pp", "margin": "10 pp", "test": "paired McNemar"},
+  {"id": "H3", "statement": "Baton raw is non-inferior to encoded direct raw", "margin": "3 pp", "test": "paired CI"},
+  {"id": "H4", "statement": "Deterministic repair produces net natural-task benefit", "margin": "net > 0 with 0 negative controls", "test": "repair vs no-repair"},
+  {"id": "H5", "statement": "Baton reduces tokens or model calls per success by >=10%", "margin": ">=10% on at least one, report both", "test": "paired bootstrap"},
+  {"id": "H6", "statement": "Gateway CPU/RSS remains within 3x of the minimal reference", "margin": "3x", "test": "matched load"},
+  {"id": "H7", "statement": "Real context pressure causes no avoidable task loss", "margin": "no loss at 25/50/75/90%", "test": "context ladder"},
+  {"id": "H8", "statement": "Q2 LiteLLM advantage has an identifiable first divergence", "margin": "descriptive, no p-value", "test": "upstream capture + replay"}
+ ],
+ "execution_priorities": ["P0 H1-H3/H8 and raw reliability", "P0 approved $5 live matrix", "P1 H4-H7", "P2 optional arms"],
+ "frozen": true
+}

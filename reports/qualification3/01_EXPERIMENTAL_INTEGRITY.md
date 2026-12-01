@@ -64,3 +64,9 @@ the time values are estimates and labelled as such.
 - Stage C differences below ~10?15% are treated as host noise.
 - All subgroup and first-divergence labels remain exploratory unless a
   controlled GPU replay confirms them.
+
+## Frozen hypotheses and margins
+
+Primary/secondary hypotheses and margins are fixed in
+`evidence/frozen_hypotheses.json` before any GPU/live execution. They must not be
+changed after observing Q3 outcomes.
