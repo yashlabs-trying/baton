@@ -134,6 +134,7 @@ func (g *Gateway) handleNonStreaming(w http.ResponseWriter, cc *chatContext, ses
 		break
 	}
 	g.metrics.Inc("baton_recovery_total", telemetry.Labels{"level": "R5", "outcome": "failed"})
+	setToolOutcomeHeaders(w, lastOutcome)
 	cc.writeErr(w, http.StatusBadGateway, outcomeError(lastOutcome, lastErr))
 	g.finishTurn(cc, sessionID, inferred, tx, finalAssembly, lastOutcome, path, lastErr)
 }

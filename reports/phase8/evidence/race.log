@@ -1,0 +1,5 @@
+ok  	github.com/yashlabs-opensource/baton/internal/compat	1.101s
+ok  	github.com/yashlabs-opensource/baton/internal/protocol	1.072s
+ok  	github.com/yashlabs-opensource/baton/internal/controlplane	1.022s
+ok  	github.com/yashlabs-opensource/baton/internal/reliability	3.413s
+ok  	github.com/yashlabs-opensource/baton/internal/gateway	1.749s

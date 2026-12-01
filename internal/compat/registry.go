@@ -13,6 +13,7 @@ type Protocol uint8
 
 const (
 	ProtoOpenAIChat Protocol = iota + 1
+	ProtoOpenAIResponses
 	ProtoAnthropicMessages
 	ProtoGeminiGenerateContent
 	ProtoBedrockConverse
@@ -24,6 +25,8 @@ func (p Protocol) String() string {
 	switch p {
 	case ProtoOpenAIChat:
 		return "openai_chat"
+	case ProtoOpenAIResponses:
+		return "openai_responses"
 	case ProtoAnthropicMessages:
 		return "anthropic_messages"
 	case ProtoGeminiGenerateContent:

@@ -200,9 +200,14 @@ type SecurityConfig struct {
 	RateLimitRPS           float64  `yaml:"rate_limit_rps"`
 	RateLimitBurst         float64  `yaml:"rate_limit_burst"`
 	AllowedBackendHosts    []string `yaml:"allowed_backend_hosts"`
-	ToolAllowlist          []string `yaml:"tool_allowlist"`
-	MaxToolSchemaBytes     int      `yaml:"max_tool_schema_bytes"`
-	AllowPromptPersistence bool     `yaml:"allow_prompt_persistence"`
+	// AllowedUnknownRequestFields is a deployment allowlist of harmless
+	// top-level OpenAI Chat fields that the typed decoder may ignore and the
+	// same-protocol path may forward. It is never client controlled. Sensitive
+	// or routing fields are rejected at config load.
+	AllowedUnknownRequestFields []string `yaml:"allowed_unknown_fields"`
+	ToolAllowlist               []string `yaml:"tool_allowlist"`
+	MaxToolSchemaBytes          int      `yaml:"max_tool_schema_bytes"`
+	AllowPromptPersistence      bool     `yaml:"allow_prompt_persistence"`
 }
 
 type SessionConfig struct {
@@ -489,6 +494,9 @@ func (c *Config) Validate() error {
 	if c.Security.MaxToolSchemaBytes <= 0 {
 		return fmt.Errorf("security.max_tool_schema_bytes must be positive")
 	}
+	if err := validateUnknownFieldAllowlist(c.Security.AllowedUnknownRequestFields); err != nil {
+		return err
+	}
 	switch c.Context.Mode {
 	case "", "off", "observe":
 	default:
@@ -539,6 +547,29 @@ func (c *Config) validateProviders() error {
 		models[r.Model] = true
 		if !names[r.Provider] {
 			return fmt.Errorf("routes[%d].provider %q is not declared under providers", i, r.Provider)
+		}
+	}
+	return nil
+}
+
+func validateUnknownFieldAllowlist(fields []string) error {
+	forbidden := map[string]bool{
+		"model": true, "messages": true, "stream": true, "tools": true, "tool_choice": true,
+		"base_url": true, "url": true, "endpoint": true, "api_key": true, "authorization": true,
+		"token": true, "headers": true, "backend": true, "tenant": true, "budget": true,
+		"retries": true, "timeout": true, "api_base": true, "provider": true,
+	}
+	for i, f := range fields {
+		if strings.TrimSpace(f) != f || f == "" || len(f) > 64 {
+			return fmt.Errorf("security.allowed_unknown_fields[%d] is invalid", i)
+		}
+		for _, r := range f {
+			if !(r == '_' || r == '-' || r == '.' || (r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') || (r >= '0' && r <= '9')) {
+				return fmt.Errorf("security.allowed_unknown_fields[%d] contains an invalid character", i)
+			}
+		}
+		if forbidden[strings.ToLower(f)] || strings.HasPrefix(strings.ToLower(f), "x-baton") {
+			return fmt.Errorf("security.allowed_unknown_fields[%d] %q is not safe to allow", i, f)
 		}
 	}
 	return nil

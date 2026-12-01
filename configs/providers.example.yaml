@@ -61,3 +61,11 @@ routes:
 # Raw-path history representation is a per-model profile option:
 #   history_tool_arguments: object   # default
 #   history_tool_arguments: encoded  # experimental; Q2 ablation arm
+
+# Phase 8 optional compatibility policy (default is strict rejection):
+# security:
+#   allowed_unknown_fields: ["harmless_sdk_metadata"]
+#
+# Gemini schema policy is strict by default: unsupported oneOf/anyOf/allOf,
+# additionalProperties, $ref and conditional keywords reject the tool before
+# any upstream call. Do not re-enable silent approximation.

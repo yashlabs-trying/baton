@@ -83,7 +83,7 @@ var ExtraProviders = []ProviderSpec{
 		APIKeyEnv: []string{"SPARK_API_KEY"}, ChatPath: "/chat/completions",
 		Auth: AuthSpec{Kind: AuthBearer}, Quirks: QuirkDeveloperToSystem,
 		Classification: "config_only", Verification: "registered",
-		Source: "xfyun.cn/doc/spark/HTTPè°ƒç”¨æ–‡æ¡£ (OpenAI-compatible endpoint)",
+		Source: "xfyun.cn/doc/spark/HTTP??????????????????????????? (OpenAI-compatible endpoint)",
 	},
 	{
 		Name: "sensenova", Protocol: ProtoOpenAIChat, BaseURL: "https://api.sensenova.cn/compatible-mode/v1",
@@ -251,6 +251,13 @@ var ExtraProviders = []ProviderSpec{
 		Source: "docs.nvidia.com/deeplearning/triton-inference-server (OpenAI-compatible frontend)",
 	},
 
+	{
+		Name: "openai_responses", Protocol: ProtoOpenAIResponses, BaseURL: "https://api.openai.com/v1",
+		APIKeyEnv: []string{"OPENAI_API_KEY"}, ChatPath: "/responses",
+		Auth: AuthSpec{Kind: AuthBearer}, Quirks: 0,
+		Classification: "protocol_engine", Verification: "registered",
+		Source: "platform.openai.com/docs/api-reference/responses (stateless outbound adapter, experimental)",
+	},
 	// ---- Providers whose auth/token is supplied by Baton's credential seam ----
 	{
 		Name: "vertex_ai", Protocol: ProtoGeminiGenerateContent,

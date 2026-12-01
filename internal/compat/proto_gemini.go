@@ -1,7 +1,6 @@
 package compat
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"strings"
@@ -67,36 +66,6 @@ type gemReq struct {
 	Tools             []gemTool       `json:"tools,omitempty"`
 	ToolConfig        json.RawMessage `json:"toolConfig,omitempty"`
 	GenerationConfig  map[string]any  `json:"generationConfig,omitempty"`
-}
-
-// cleanSchema removes JSON-Schema keywords the Gemini API rejects. Trigger-gated:
-// the schema is only decoded when one of the keywords is present.
-func cleanSchema(raw json.RawMessage) json.RawMessage {
-	if !bytes.Contains(raw, []byte(`"additionalProperties"`)) && !bytes.Contains(raw, []byte(`"$schema"`)) {
-		return raw
-	}
-	var v any
-	if json.Unmarshal(raw, &v) != nil {
-		return raw
-	}
-	var walk func(any)
-	walk = func(x any) {
-		switch t := x.(type) {
-		case map[string]any:
-			delete(t, "additionalProperties")
-			delete(t, "$schema")
-			for _, c := range t {
-				walk(c)
-			}
-		case []any:
-			for _, c := range t {
-				walk(c)
-			}
-		}
-	}
-	walk(v)
-	b, _ := json.Marshal(v)
-	return b
 }
 
 func contentToGemParts(req *ChatRequest, raw json.RawMessage) []gemPart {
@@ -186,8 +155,12 @@ func (geminiEngine) EncodeRequest(dst []byte, req *ChatRequest, p *Provider, mod
 	if len(req.Tools) > 0 {
 		decls := make([]gemFuncDecl, 0, len(req.Tools))
 		for _, t := range req.Tools {
+			params, err := cleanSchema(t.Function.Parameters, t.Function.Name)
+			if err != nil {
+				return nil, err
+			}
 			decls = append(decls, gemFuncDecl{Name: t.Function.Name, Description: t.Function.Description,
-				Parameters: cleanSchema(t.Function.Parameters)})
+				Parameters: params})
 		}
 		gr.Tools = []gemTool{{FunctionDeclarations: decls}}
 		fc := map[string]any{}

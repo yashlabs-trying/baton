@@ -1,0 +1,1 @@
+{"id":"resp_text","object":"response","model":"bench-model","status":"completed","output":[{"type":"message","content":[{"type":"output_text","text":"ok"}]}],"usage":{"input_tokens":2,"output_tokens":2,"total_tokens":4}}

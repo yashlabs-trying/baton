@@ -592,6 +592,7 @@ func (g *Gateway) handleStreaming(w http.ResponseWriter, cc *chatContext, sessio
 		_ = activeWriter.Emit(cc.ctx, protocol.StreamEvent{Type: protocol.EventError, Error: &se})
 		_ = activeWriter.Finish(cc.ctx)
 	} else {
+		setToolOutcomeHeaders(w, lastOutcome)
 		cc.writeErr(w, http.StatusBadGateway, se)
 	}
 	var asmCopy *assembly
@@ -807,6 +808,29 @@ func mapBackendError(err error) *protocol.StreamError {
 		return &protocol.StreamError{Code: "unsupported_capability", Message: capErr.Error()}
 	}
 	return &protocol.StreamError{Code: "backend_error", Message: security.RedactUpstream(security.Redact(err.Error()))}
+}
+
+func setToolOutcomeHeaders(w http.ResponseWriter, o reliability.Outcome) {
+	if o.AllValid || len(o.Calls) == 0 {
+		return
+	}
+	w.Header().Set("X-Baton-Error-Category", "model_tool_call")
+	w.Header().Set("X-Baton-Tool-Call-Executed", "false")
+	w.Header().Set("X-Baton-Corrective-Inference", "allowed")
+	if o.Code != "" {
+		w.Header().Set("X-Baton-Error-Code", o.Code)
+	}
+	for _, c := range o.Calls {
+		if !c.Valid {
+			if c.ID != "" {
+				w.Header().Set("X-Baton-Tool-Call-Id", c.ID)
+			}
+			if c.Name != "" {
+				w.Header().Set("X-Baton-Tool-Name", c.Name)
+			}
+			break
+		}
+	}
 }
 
 func outcomeError(o reliability.Outcome, backendErr error) protocol.StreamError {

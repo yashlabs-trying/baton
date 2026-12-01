@@ -31,23 +31,24 @@ import (
 )
 
 type Gateway struct {
-	cfg      *controlplane.Config
-	profile  *model.Profile
-	renderer model.Renderer
-	backend  backend.Backend
-	backends *backend.Registry
-	metrics  *telemetry.Metrics
-	tracer   *telemetry.Tracer
-	store    *storage.Store
-	auth     *security.Authenticator
-	limiter  *security.Limiter
-	gate     *security.Gate
-	log      *slog.Logger
-	hashKey  []byte
-	budgets  *reliability.BudgetTracker
-	draining atomic.Bool
-	inflight atomic.Int64
-	adapters adapterSet
+	cfg            *controlplane.Config
+	profile        *model.Profile
+	renderer       model.Renderer
+	backend        backend.Backend
+	backends       *backend.Registry
+	metrics        *telemetry.Metrics
+	tracer         *telemetry.Tracer
+	store          *storage.Store
+	auth           *security.Authenticator
+	limiter        *security.Limiter
+	gate           *security.Gate
+	log            *slog.Logger
+	hashKey        []byte
+	allowedUnknown map[string]bool
+	budgets        *reliability.BudgetTracker
+	draining       atomic.Bool
+	inflight       atomic.Int64
+	adapters       adapterSet
 }
 
 // adapterSet holds stateless protocol adapters. Reusing them avoids per-request
@@ -91,6 +92,12 @@ func New(opt Options) (*Gateway, error) {
 			return nil, err
 		}
 		g.backends = reg
+	}
+	if len(opt.Config.Security.AllowedUnknownRequestFields) > 0 {
+		g.allowedUnknown = make(map[string]bool, len(opt.Config.Security.AllowedUnknownRequestFields))
+		for _, f := range opt.Config.Security.AllowedUnknownRequestFields {
+			g.allowedUnknown[f] = true
+		}
 	}
 	if g.log == nil {
 		g.log = slog.Default()

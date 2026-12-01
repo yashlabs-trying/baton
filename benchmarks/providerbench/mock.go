@@ -17,6 +17,8 @@ func fixtureFamily(p compat.Protocol) string {
 	switch p {
 	case compat.ProtoOpenAIChat:
 		return "openai"
+	case compat.ProtoOpenAIResponses:
+		return "responses"
 	case compat.ProtoAnthropicMessages:
 		return "anthropic"
 	case compat.ProtoGeminiGenerateContent:
@@ -118,6 +120,19 @@ func checkContract(p *compat.Provider, sc string, body map[string]any, h http.He
 	}
 
 	switch p.Protocol {
+	case compat.ProtoOpenAIResponses:
+		add(strings.HasSuffix(path, "/responses"), "wrong Responses path "+path)
+		add(body["input"] != nil, "missing Responses input")
+		if tools {
+			tv, _ := body["tools"].([]any)
+			add(len(tv) > 0, "tools lost")
+		}
+		if structured {
+			add(body["text"] != nil, "structured text dropped")
+		}
+		if stream {
+			add(body["stream"] == true, "stream flag not set")
+		}
 	case compat.ProtoOpenAIChat:
 		add(body["model"] == "bench-model", fmt.Sprintf("model=%v want bench-model", body["model"]))
 		msgs, _ := body["messages"].([]any)
