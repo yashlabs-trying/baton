@@ -1,0 +1,11 @@
+{
+ "state": "NOT_TESTED",
+ "reason": "No GPU authorization.",
+ "planned_arms": [
+  "direct_native",
+  "litellm_native",
+  "baton_native",
+  "direct_raw",
+  "baton_raw"
+ ]
+}

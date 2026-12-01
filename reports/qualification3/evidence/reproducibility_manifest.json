@@ -1,0 +1,16 @@
+{
+ "os": "Windows 11 + WSL2 Ubuntu",
+ "go_windows": "go1.27.0 windows/amd64",
+ "go_linux": "go1.27.0 linux/amd64",
+ "cpu": "Intel Core i5-1155G7",
+ "litetllm": "1.111.1",
+ "litetllm_historical": "1.83.14",
+ "race_caveat": "x/sys v0.47.0 build-only substitution",
+ "gpu": "not provisioned",
+ "commands": [
+  "go test ./...",
+  "go test ./tests/providerconformance/ -count=1",
+  "go run ./benchmarks/providerbench -profile local",
+  "go run ./tools/qual3/registry_export"
+ ]
+}

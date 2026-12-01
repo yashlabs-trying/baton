@@ -1,0 +1,1 @@
+{"state":"NOT_AVAILABLE","reason":"Q2 persisted parsed tool calls and aggregate counts, not per-tool execution traces. Q3 GPU traces were not captured (no GPU authorization).","fields_required":["task_id","arm","turn","tool_name","arguments_sha256","result_sha256","success"]}

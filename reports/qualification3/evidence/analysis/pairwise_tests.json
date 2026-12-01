@@ -1,0 +1,58 @@
+{
+ "baton_native_minus_direct_native": {
+  "a_only": 0,
+  "b_only": 0,
+  "both": 52,
+  "neither": 108,
+  "delta_pp": 0.0,
+  "mcnemar_p": null
+ },
+ "litellm_native_minus_direct_native": {
+  "a_only": 33,
+  "b_only": 3,
+  "both": 49,
+  "neither": 75,
+  "delta_pp": 18.75,
+  "mcnemar_p": 2.2721360437572002e-07
+ },
+ "litellm_native_minus_baton_native": {
+  "a_only": 33,
+  "b_only": 3,
+  "both": 49,
+  "neither": 75,
+  "delta_pp": 18.75,
+  "mcnemar_p": 2.2721360437572002e-07
+ },
+ "baton_raw_noregen_minus_baton_native": {
+  "a_only": 26,
+  "b_only": 0,
+  "both": 52,
+  "neither": 82,
+  "delta_pp": 16.25,
+  "mcnemar_p": 2.9802322387695312e-08
+ },
+ "baton_raw_noregen_minus_direct_raw": {
+  "a_only": 27,
+  "b_only": 1,
+  "both": 51,
+  "neither": 81,
+  "delta_pp": 16.25,
+  "mcnemar_p": 2.1606683731079102e-07
+ },
+ "direct_raw_minus_direct_native": {
+  "a_only": 6,
+  "b_only": 6,
+  "both": 46,
+  "neither": 102,
+  "delta_pp": 0.0,
+  "mcnemar_p": 1.0
+ },
+ "baton_raw_repair_minus_baton_raw_noregen": {
+  "a_only": 0,
+  "b_only": 0,
+  "both": 78,
+  "neither": 82,
+  "delta_pp": 0.0,
+  "mcnemar_p": null
+ }
+}

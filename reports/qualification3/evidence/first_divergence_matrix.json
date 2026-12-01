@@ -1,0 +1,326 @@
+[
+ {
+  "task_id": "q2_add_026",
+  "first_divergence": "model_generation_or_verifier",
+  "causal_confidence": "UNRESOLVED",
+  "baton_success": true,
+  "litellm_success": false,
+  "baton_args_class": "normal",
+  "litellm_args_class": "normal"
+ },
+ {
+  "task_id": "q2_context_152",
+  "first_divergence": "model_generation_or_verifier",
+  "causal_confidence": "UNRESOLVED",
+  "baton_success": false,
+  "litellm_success": true,
+  "baton_args_class": "normal",
+  "litellm_args_class": "normal"
+ },
+ {
+  "task_id": "q2_context_153",
+  "first_divergence": "model_generation_or_verifier",
+  "causal_confidence": "UNRESOLVED",
+  "baton_success": false,
+  "litellm_success": true,
+  "baton_args_class": "normal",
+  "litellm_args_class": "normal"
+ },
+ {
+  "task_id": "q2_context_154",
+  "first_divergence": "model_generation:assistant_arguments_escaping",
+  "causal_confidence": "PLAUSIBLE (prompt rendered identical; no upstream capture)",
+  "baton_success": false,
+  "litellm_success": true,
+  "baton_args_class": "none",
+  "litellm_args_class": "normal"
+ },
+ {
+  "task_id": "q2_context_155",
+  "first_divergence": "model_generation_or_verifier",
+  "causal_confidence": "UNRESOLVED",
+  "baton_success": false,
+  "litellm_success": true,
+  "baton_args_class": "normal",
+  "litellm_args_class": "normal"
+ },
+ {
+  "task_id": "q2_context_156",
+  "first_divergence": "model_generation_or_verifier",
+  "causal_confidence": "UNRESOLVED",
+  "baton_success": false,
+  "litellm_success": true,
+  "baton_args_class": "normal",
+  "litellm_args_class": "normal"
+ },
+ {
+  "task_id": "q2_context_157",
+  "first_divergence": "model_generation_or_verifier",
+  "causal_confidence": "UNRESOLVED",
+  "baton_success": false,
+  "litellm_success": true,
+  "baton_args_class": "normal",
+  "litellm_args_class": "normal"
+ },
+ {
+  "task_id": "q2_create_001",
+  "first_divergence": "model_generation:assistant_arguments_escaping",
+  "causal_confidence": "PLAUSIBLE (prompt rendered identical; no upstream capture)",
+  "baton_success": false,
+  "litellm_success": true,
+  "baton_args_class": "double_escaped",
+  "litellm_args_class": "normal"
+ },
+ {
+  "task_id": "q2_create_005",
+  "first_divergence": "model_generation:assistant_arguments_escaping",
+  "causal_confidence": "PLAUSIBLE (prompt rendered identical; no upstream capture)",
+  "baton_success": false,
+  "litellm_success": true,
+  "baton_args_class": "double_escaped",
+  "litellm_args_class": "normal"
+ },
+ {
+  "task_id": "q2_create_006",
+  "first_divergence": "model_generation:assistant_arguments_escaping",
+  "causal_confidence": "PLAUSIBLE (prompt rendered identical; no upstream capture)",
+  "baton_success": false,
+  "litellm_success": true,
+  "baton_args_class": "double_escaped",
+  "litellm_args_class": "normal"
+ },
+ {
+  "task_id": "q2_create_007",
+  "first_divergence": "model_generation:assistant_arguments_escaping",
+  "causal_confidence": "PLAUSIBLE (prompt rendered identical; no upstream capture)",
+  "baton_success": false,
+  "litellm_success": true,
+  "baton_args_class": "double_escaped",
+  "litellm_args_class": "normal"
+ },
+ {
+  "task_id": "q2_create_010",
+  "first_divergence": "model_generation:assistant_arguments_escaping",
+  "causal_confidence": "PLAUSIBLE (prompt rendered identical; no upstream capture)",
+  "baton_success": false,
+  "litellm_success": true,
+  "baton_args_class": "double_escaped",
+  "litellm_args_class": "normal"
+ },
+ {
+  "task_id": "q2_create_013",
+  "first_divergence": "model_generation:assistant_arguments_escaping",
+  "causal_confidence": "PLAUSIBLE (prompt rendered identical; no upstream capture)",
+  "baton_success": false,
+  "litellm_success": true,
+  "baton_args_class": "double_escaped",
+  "litellm_args_class": "normal"
+ },
+ {
+  "task_id": "q2_create_014",
+  "first_divergence": "model_generation:assistant_arguments_escaping",
+  "causal_confidence": "PLAUSIBLE (prompt rendered identical; no upstream capture)",
+  "baton_success": false,
+  "litellm_success": true,
+  "baton_args_class": "double_escaped",
+  "litellm_args_class": "normal"
+ },
+ {
+  "task_id": "q2_create_015",
+  "first_divergence": "model_generation:assistant_arguments_escaping",
+  "causal_confidence": "PLAUSIBLE (prompt rendered identical; no upstream capture)",
+  "baton_success": false,
+  "litellm_success": true,
+  "baton_args_class": "double_escaped",
+  "litellm_args_class": "normal"
+ },
+ {
+  "task_id": "q2_create_019",
+  "first_divergence": "model_generation:assistant_arguments_escaping",
+  "causal_confidence": "PLAUSIBLE (prompt rendered identical; no upstream capture)",
+  "baton_success": false,
+  "litellm_success": true,
+  "baton_args_class": "double_escaped",
+  "litellm_args_class": "normal"
+ },
+ {
+  "task_id": "q2_create_020",
+  "first_divergence": "model_generation:assistant_arguments_escaping",
+  "causal_confidence": "PLAUSIBLE (prompt rendered identical; no upstream capture)",
+  "baton_success": false,
+  "litellm_success": true,
+  "baton_args_class": "double_escaped",
+  "litellm_args_class": "normal"
+ },
+ {
+  "task_id": "q2_create_021",
+  "first_divergence": "model_generation:assistant_arguments_escaping",
+  "causal_confidence": "PLAUSIBLE (prompt rendered identical; no upstream capture)",
+  "baton_success": false,
+  "litellm_success": true,
+  "baton_args_class": "double_escaped",
+  "litellm_args_class": "normal"
+ },
+ {
+  "task_id": "q2_create_022",
+  "first_divergence": "model_generation:assistant_arguments_escaping",
+  "causal_confidence": "PLAUSIBLE (prompt rendered identical; no upstream capture)",
+  "baton_success": false,
+  "litellm_success": true,
+  "baton_args_class": "double_escaped",
+  "litellm_args_class": "normal"
+ },
+ {
+  "task_id": "q2_create_023",
+  "first_divergence": "model_generation:assistant_arguments_escaping",
+  "causal_confidence": "PLAUSIBLE (prompt rendered identical; no upstream capture)",
+  "baton_success": false,
+  "litellm_success": true,
+  "baton_args_class": "double_escaped",
+  "litellm_args_class": "normal"
+ },
+ {
+  "task_id": "q2_create_024",
+  "first_divergence": "model_generation:assistant_arguments_escaping",
+  "causal_confidence": "PLAUSIBLE (prompt rendered identical; no upstream capture)",
+  "baton_success": false,
+  "litellm_success": true,
+  "baton_args_class": "double_escaped",
+  "litellm_args_class": "normal"
+ },
+ {
+  "task_id": "q2_create_025",
+  "first_divergence": "model_generation:assistant_arguments_escaping",
+  "causal_confidence": "PLAUSIBLE (prompt rendered identical; no upstream capture)",
+  "baton_success": false,
+  "litellm_success": true,
+  "baton_args_class": "double_escaped",
+  "litellm_args_class": "normal"
+ },
+ {
+  "task_id": "q2_fix_051",
+  "first_divergence": "model_generation:assistant_arguments_escaping",
+  "causal_confidence": "PLAUSIBLE (prompt rendered identical; no upstream capture)",
+  "baton_success": true,
+  "litellm_success": false,
+  "baton_args_class": "normal",
+  "litellm_args_class": "double_escaped"
+ },
+ {
+  "task_id": "q2_fix_052",
+  "first_divergence": "model_generation:assistant_arguments_escaping",
+  "causal_confidence": "PLAUSIBLE (prompt rendered identical; no upstream capture)",
+  "baton_success": true,
+  "litellm_success": false,
+  "baton_args_class": "normal",
+  "litellm_args_class": "double_escaped"
+ },
+ {
+  "task_id": "q2_fix_056",
+  "first_divergence": "model_generation_or_verifier",
+  "causal_confidence": "UNRESOLVED",
+  "baton_success": false,
+  "litellm_success": true,
+  "baton_args_class": "normal",
+  "litellm_args_class": "normal"
+ },
+ {
+  "task_id": "q2_fix_057",
+  "first_divergence": "model_generation:assistant_arguments_escaping",
+  "causal_confidence": "PLAUSIBLE (prompt rendered identical; no upstream capture)",
+  "baton_success": false,
+  "litellm_success": true,
+  "baton_args_class": "double_escaped",
+  "litellm_args_class": "normal"
+ },
+ {
+  "task_id": "q2_fix_058",
+  "first_divergence": "model_generation_or_verifier",
+  "causal_confidence": "UNRESOLVED",
+  "baton_success": false,
+  "litellm_success": true,
+  "baton_args_class": "normal",
+  "litellm_args_class": "normal"
+ },
+ {
+  "task_id": "q2_fix_059",
+  "first_divergence": "model_generation:assistant_arguments_escaping",
+  "causal_confidence": "PLAUSIBLE (prompt rendered identical; no upstream capture)",
+  "baton_success": false,
+  "litellm_success": true,
+  "baton_args_class": "double_escaped",
+  "litellm_args_class": "normal"
+ },
+ {
+  "task_id": "q2_fix_064",
+  "first_divergence": "model_generation:assistant_arguments_escaping",
+  "causal_confidence": "PLAUSIBLE (prompt rendered identical; no upstream capture)",
+  "baton_success": false,
+  "litellm_success": true,
+  "baton_args_class": "double_escaped",
+  "litellm_args_class": "normal"
+ },
+ {
+  "task_id": "q2_fix_066",
+  "first_divergence": "model_generation:assistant_arguments_escaping",
+  "causal_confidence": "PLAUSIBLE (prompt rendered identical; no upstream capture)",
+  "baton_success": false,
+  "litellm_success": true,
+  "baton_args_class": "double_escaped",
+  "litellm_args_class": "normal"
+ },
+ {
+  "task_id": "q2_fix_068",
+  "first_divergence": "model_generation:assistant_arguments_escaping",
+  "causal_confidence": "PLAUSIBLE (prompt rendered identical; no upstream capture)",
+  "baton_success": false,
+  "litellm_success": true,
+  "baton_args_class": "double_escaped",
+  "litellm_args_class": "normal"
+ },
+ {
+  "task_id": "q2_fix_069",
+  "first_divergence": "model_generation_or_verifier",
+  "causal_confidence": "UNRESOLVED",
+  "baton_success": false,
+  "litellm_success": true,
+  "baton_args_class": "normal",
+  "litellm_args_class": "normal"
+ },
+ {
+  "task_id": "q2_fix_071",
+  "first_divergence": "model_generation:assistant_arguments_escaping",
+  "causal_confidence": "PLAUSIBLE (prompt rendered identical; no upstream capture)",
+  "baton_success": false,
+  "litellm_success": true,
+  "baton_args_class": "double_escaped",
+  "litellm_args_class": "normal"
+ },
+ {
+  "task_id": "q2_fix_072",
+  "first_divergence": "model_generation:assistant_arguments_escaping",
+  "causal_confidence": "PLAUSIBLE (prompt rendered identical; no upstream capture)",
+  "baton_success": false,
+  "litellm_success": true,
+  "baton_args_class": "double_escaped",
+  "litellm_args_class": "normal"
+ },
+ {
+  "task_id": "q2_fix_076",
+  "first_divergence": "model_generation_or_verifier",
+  "causal_confidence": "UNRESOLVED",
+  "baton_success": false,
+  "litellm_success": true,
+  "baton_args_class": "normal",
+  "litellm_args_class": "normal"
+ },
+ {
+  "task_id": "q2_fix_077",
+  "first_divergence": "model_generation:assistant_arguments_escaping",
+  "causal_confidence": "PLAUSIBLE (prompt rendered identical; no upstream capture)",
+  "baton_success": false,
+  "litellm_success": true,
+  "baton_args_class": "double_escaped",
+  "litellm_args_class": "normal"
+ }
+]

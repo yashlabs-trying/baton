@@ -54,3 +54,12 @@ Race, fuzz, Stage C and LiteLLM probes: see `tools/qual3/*.sh` and
 
 **Local qualification: pass. Championship readiness: not ready.** See
 `CHAMPIONSHIP_READINESS.md`.
+
+## Deep intelligence pass (00?29)
+
+`00_EXECUTIVE_VERDICT.md` through `29_FINAL_QUALIFICATION_REPORT.md` extend the
+frozen Q3 artifacts with architecture, call graph, Q2 forensic analysis,
+first-divergence and failure taxonomy, efficiency/waste, security, root causes,
+opportunity map, roadmap and championship gates. They do not modify source or
+previous evidence. `29_FINAL_QUALIFICATION_REPORT.md` answers all 40 required
+questions; `evidence/analysis/` holds the derived matrices and pairs.

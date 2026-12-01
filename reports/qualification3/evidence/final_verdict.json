@@ -1,0 +1,27 @@
+{
+ "verdict": "local_qualified_championship_not_ready",
+ "live_verified_providers": 0,
+ "gpu_tasks_executed": 0,
+ "reasons": [
+  "no Q3 live/GPU evidence",
+  "Q2 LiteLLM cause unresolved",
+  "Q2 raw reliability defects",
+  "no 10% inference-efficiency support"
+ ],
+ "local_qualification": "PASS",
+ "championship_ready": false,
+ "paid_calls": 0,
+ "primary_blockers": [
+  "Q2 LiteLLM cause unresolved",
+  "no Q3 GPU/live evidence",
+  "Q2 raw reliability defects",
+  "10% inference-efficiency target unsupported"
+ ],
+ "evidence": {
+  "conformance_mismatches": 0,
+  "local_provider_failures": 0,
+  "fuzz_execs": 1184626,
+  "race_packages": 5,
+  "litetllm_1_111_1_escape_normalization_reproduced": false
+ }
+}
