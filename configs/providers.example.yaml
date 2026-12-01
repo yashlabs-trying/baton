@@ -48,3 +48,16 @@ routes:
   - model: local/qwen
     provider: local-vllm
     upstream_model: qwen2.5-7b-instruct
+
+# Experimental, disabled by default. Q2 showed some models emit literal
+# backslash-n inside file-content arguments. Only allowlisted tools/fields are
+# rewritten; ambiguous escapes abstain.
+# reliability:
+#   tool_argument_repair:
+#     enabled: true
+#     tools: ["write_file"]
+#     fields: ["content"]
+#
+# Raw-path history representation is a per-model profile option:
+#   history_tool_arguments: object   # default
+#   history_tool_arguments: encoded  # experimental; Q2 ablation arm

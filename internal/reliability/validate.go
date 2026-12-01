@@ -90,6 +90,9 @@ type Outcome struct {
 // Policy controls deterministic repair.
 type Policy struct {
 	Repair parser.RepairOptions
+	// DoubleEscape is nil unless the deployment explicitly enables the
+	// tool/field-scoped double-escaped break correction.
+	DoubleEscape *DoubleEscapePolicy
 }
 
 // DefaultPolicy is conservative: structure-only repair.
@@ -165,6 +168,13 @@ func validateOne(c Candidate, ts *ToolSet, pol Policy) CallResult {
 		r.Repairs = append(r.Repairs, rec)
 		r.Repaired = true
 		args = inner
+	}
+
+	// Opt-in, tool/field-scoped correction for literal backslash-n content.
+	if out, rec, ok := repairDoubleEscaped(c.Name, args, pol.DoubleEscape); ok {
+		r.Repairs = append(r.Repairs, *rec)
+		r.Repaired = true
+		args = out
 	}
 
 	if _, err := parser.DecodeStrict(args, 64); err != nil {

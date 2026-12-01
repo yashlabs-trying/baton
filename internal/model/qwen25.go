@@ -1,6 +1,7 @@
 package model
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"strings"
@@ -153,6 +154,17 @@ func (r *qwen25Renderer) encodeArguments(raw []byte) (string, error) {
 	if v.Kind == parser.VString {
 		// Double-encoded arguments: mirror the Python reference, which would
 		// receive a string and serialize it as a JSON string.
+	}
+	if r.profile.HistoryToolArguments == "encoded" {
+		var compact bytes.Buffer
+		if err := json.Compact(&compact, []byte(trimmed)); err != nil {
+			return "", err
+		}
+		b, err := json.Marshal(compact.String())
+		if err != nil {
+			return "", err
+		}
+		return string(b), nil
 	}
 	b, err := PyJSON(FromValue(v))
 	if err != nil {

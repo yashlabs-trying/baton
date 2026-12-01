@@ -25,6 +25,11 @@ type Profile struct {
 	ChatTemplate      string `yaml:"chat_template"`
 	ChatTemplateSHA   string `yaml:"chat_template_sha256"`
 	BackendModel      string `yaml:"backend_model,omitempty"`
+	// HistoryToolArguments controls raw-path assistant tool-call history: an
+	// object (default) or an encoded JSON string. It is experimental and
+	// must be selected per model profile; Q2 showed the representation can
+	// change model behaviour.
+	HistoryToolArguments string `yaml:"history_tool_arguments,omitempty"`
 
 	Capabilities ProfileCapabilities `yaml:"capabilities"`
 	Recovery     ProfileRecovery     `yaml:"recovery"`
@@ -111,6 +116,11 @@ func loadProfile(path string) (*Profile, error) {
 	var p Profile
 	if err := dec.Decode(&p); err != nil {
 		return nil, fmt.Errorf("%s: %w", path, err)
+	}
+	switch p.HistoryToolArguments {
+	case "", "object", "encoded":
+	default:
+		return nil, fmt.Errorf("%s: history_tool_arguments must be object or encoded", path)
 	}
 	p.dirSet(filepath.Dir(path))
 	return &p, nil

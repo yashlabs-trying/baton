@@ -77,7 +77,7 @@ func New(opt Options) (*Gateway, error) {
 		return nil, err
 	}
 	g := &Gateway{
-		cfg: opt.Config, profile: opt.Profile, renderer: opt.Renderer, backend: opt.Backend,
+		cfg: opt.Config, profile: opt.Profile, renderer: opt.Renderer,
 		metrics: opt.Metrics, tracer: opt.Tracer, store: opt.Store, auth: auth,
 		limiter: security.NewLimiter(opt.Config.Security.RateLimitRPS, opt.Config.Security.RateLimitBurst),
 		gate:    security.NewGate(opt.Config.Security.MaxConcurrent, opt.Config.Security.MaxConcurrentPerTenant),

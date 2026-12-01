@@ -149,15 +149,24 @@ type BackendCapabilitiesConfig struct {
 }
 
 type ReliabilityConfig struct {
-	Mode                  string             `yaml:"mode"` // strict|strict_full
-	MaxBufferBytes        int64              `yaml:"max_buffer_bytes"`
-	MaxToolCalls          int                `yaml:"max_tool_calls"`
-	MaxJSONDepth          int                `yaml:"max_json_depth"`
-	MaxTools              int                `yaml:"max_tools"`
-	Regeneration          RegenerationConfig `yaml:"regeneration"`
-	NativeContentRecovery bool               `yaml:"native_content_recovery"`
-	Repair                RepairConfig       `yaml:"repair"`
-	Budgets               BudgetsConfig      `yaml:"budgets"`
+	Mode                  string                   `yaml:"mode"` // strict|strict_full
+	MaxBufferBytes        int64                    `yaml:"max_buffer_bytes"`
+	MaxToolCalls          int                      `yaml:"max_tool_calls"`
+	MaxJSONDepth          int                      `yaml:"max_json_depth"`
+	MaxTools              int                      `yaml:"max_tools"`
+	Regeneration          RegenerationConfig       `yaml:"regeneration"`
+	NativeContentRecovery bool                     `yaml:"native_content_recovery"`
+	Repair                RepairConfig             `yaml:"repair"`
+	Budgets               BudgetsConfig            `yaml:"budgets"`
+	ToolArgumentRepair    ToolArgumentRepairConfig `yaml:"tool_argument_repair"`
+}
+
+// ToolArgumentRepairConfig enables the narrow, opt-in correction for models
+// that emit literal backslash-n inside allowlisted tool argument fields.
+type ToolArgumentRepairConfig struct {
+	Enabled bool     `yaml:"enabled"`
+	Tools   []string `yaml:"tools"`
+	Fields  []string `yaml:"fields"`
 }
 
 // BudgetsConfig bounds agent-session resource use. It is disabled by default
@@ -428,6 +437,21 @@ func (c *Config) Validate() error {
 	}
 	if err := c.Reliability.Budgets.validate(); err != nil {
 		return err
+	}
+	if r := c.Reliability.ToolArgumentRepair; r.Enabled {
+		if len(r.Tools) == 0 || len(r.Fields) == 0 {
+			return fmt.Errorf("reliability.tool_argument_repair requires explicit tools and fields")
+		}
+		for i, t := range r.Tools {
+			if strings.TrimSpace(t) == "" {
+				return fmt.Errorf("reliability.tool_argument_repair.tools[%d] is empty", i)
+			}
+		}
+		for i, f := range r.Fields {
+			if strings.TrimSpace(f) == "" {
+				return fmt.Errorf("reliability.tool_argument_repair.fields[%d] is empty", i)
+			}
+		}
 	}
 	if c.Auth.Required && len(c.Auth.Tokens) == 0 {
 		return fmt.Errorf("auth.required is true but no tokens are configured")

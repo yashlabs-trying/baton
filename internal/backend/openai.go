@@ -4,7 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"fmt"
 	"io"
 	"net/http"
 	"strings"
@@ -164,11 +163,7 @@ func (b *OpenAIBackend) ChatStream(ctx context.Context, req *protocol.Request, e
 	dec := protocol.NewSSEDecoder(resp.Body, 8<<20)
 	var usage protocol.Usage
 	finish := protocol.FinishStop
-	started := map[int]bool{}
-	toolIDs := map[int]string{}
-	slotByID := map[string]int{}
-	nextSlot := 0
-	lastSlot := -1
+	slots := newToolSlotTracker()
 	sawTerminal := false
 	for {
 		payload, err := dec.Next()
@@ -208,50 +203,14 @@ func (b *OpenAIBackend) ChatStream(ctx context.Context, req *protocol.Request, e
 				}
 			}
 			for _, tc := range d.ToolCalls {
-				idx := -1
-				switch {
-				case tc.Index != nil:
-					idx = *tc.Index
-					if tc.ID != "" {
-						slotByID[tc.ID] = idx
-					}
-				case tc.ID != "":
-					if existing, ok := slotByID[tc.ID]; ok {
-						idx = existing
-					} else {
-						idx = nextSlot
-						nextSlot++
-						slotByID[tc.ID] = idx
-					}
-				case lastSlot >= 0:
-					idx = lastSlot
-				default:
-					idx = nextSlot
-					nextSlot++
-				}
-				if idx >= nextSlot {
-					nextSlot = idx + 1
-				}
-				lastSlot = idx
-				if !started[idx] {
-					started[idx] = true
-					id := tc.ID
-					if id == "" {
-						id = toolIDs[idx]
-					}
-					if id == "" {
-						id = fmt.Sprintf("call_%d", idx)
-					}
-					toolIDs[idx] = id
-					if tc.ID != "" {
-						slotByID[tc.ID] = idx
-					}
+				idx, id, isNew := slots.assign(tc.Index, tc.ID)
+				if isNew {
 					if err := emit(protocol.StreamEvent{Type: protocol.EventToolCallStart, ToolCall: &protocol.ToolCallStream{Index: idx, ID: id, Name: tc.Function.Name}}); err != nil {
 						return nil, "", err
 					}
 				}
 				if tc.Function.Arguments != "" {
-					if err := emit(protocol.StreamEvent{Type: protocol.EventToolCallArgs, ToolCall: &protocol.ToolCallStream{Index: idx, ID: toolIDs[idx], ArgumentsDelta: tc.Function.Arguments}}); err != nil {
+					if err := emit(protocol.StreamEvent{Type: protocol.EventToolCallArgs, ToolCall: &protocol.ToolCallStream{Index: idx, ID: id, ArgumentsDelta: tc.Function.Arguments}}); err != nil {
 						return nil, "", err
 					}
 				}

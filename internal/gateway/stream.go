@@ -199,6 +199,16 @@ func (g *Gateway) policy() reliability.Policy {
 		p.Repair.RemoveTrailingComma = p.Repair.RemoveTrailingComma && rp.RemoveTrailingComma
 		p.Repair.CloseContainers = p.Repair.CloseContainers && rp.CloseContainers
 	}
+	if r := g.cfg.Reliability.ToolArgumentRepair; r.Enabled {
+		ds := &reliability.DoubleEscapePolicy{Tools: map[string]bool{}, Fields: map[string]bool{}}
+		for _, t := range r.Tools {
+			ds.Tools[t] = true
+		}
+		for _, f := range r.Fields {
+			ds.Fields[f] = true
+		}
+		p.DoubleEscape = ds
+	}
 	return p
 }
 

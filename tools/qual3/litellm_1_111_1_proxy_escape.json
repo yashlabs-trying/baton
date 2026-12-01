@@ -1,0 +1,7 @@
+{
+ "litellm_version": "1.111.1",
+ "config_shape": "hosted_vllm + LiteLLM proxy, Q2 shape",
+ "upstream_arguments": "{\"path\":\"a.py\",\"content\":\"def f():\\\\n    return 1\"}",
+ "proxy_arguments": "{\"path\":\"a.py\",\"content\":\"def f():\\\\n    return 1\"}",
+ "proxy_changed": false
+}

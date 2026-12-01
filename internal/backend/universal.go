@@ -4,7 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"fmt"
 	"io"
 	"net/http"
 
@@ -246,8 +245,7 @@ func (b *UniversalBackend) ChatStream(ctx context.Context, req *protocol.Request
 	var usage protocol.Usage
 	finish := protocol.FinishStop
 	sawTerminal := false
-	started := map[int]bool{}
-	toolIDs := map[int]string{}
+	slots := newToolSlotTracker()
 
 	chunkEmit := func(ch *compat.ChatChunk) error {
 		if ch.Usage != nil {
@@ -270,22 +268,14 @@ func (b *UniversalBackend) ChatStream(ctx context.Context, req *protocol.Request
 			}
 			for _, tc := range d.ToolCalls {
 				idx := tc.Index
-				id := tc.ID
-				if id == "" {
-					id = toolIDs[idx]
-				}
-				if id == "" {
-					id = fmt.Sprintf("call_%d", idx)
-				}
-				toolIDs[idx] = id
-				if !started[idx] {
-					started[idx] = true
-					if err := emit(protocol.StreamEvent{Type: protocol.EventToolCallStart, ToolCall: &protocol.ToolCallStream{Index: idx, ID: id, Name: tc.Function.Name}}); err != nil {
+				slot, id, isNew := slots.assign(&idx, tc.ID)
+				if isNew {
+					if err := emit(protocol.StreamEvent{Type: protocol.EventToolCallStart, ToolCall: &protocol.ToolCallStream{Index: slot, ID: id, Name: tc.Function.Name}}); err != nil {
 						return err
 					}
 				}
 				if tc.Function.Arguments != "" {
-					if err := emit(protocol.StreamEvent{Type: protocol.EventToolCallArgs, ToolCall: &protocol.ToolCallStream{Index: idx, ID: id, ArgumentsDelta: tc.Function.Arguments}}); err != nil {
+					if err := emit(protocol.StreamEvent{Type: protocol.EventToolCallArgs, ToolCall: &protocol.ToolCallStream{Index: slot, ID: id, ArgumentsDelta: tc.Function.Arguments}}); err != nil {
 						return err
 					}
 				}
