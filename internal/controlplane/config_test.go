@@ -187,3 +187,18 @@ func TestContextModeValidation(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestNativeContentRecoveryDefaultOff(t *testing.T) {
+	c := Default()
+	if c.Reliability.NativeContentRecovery {
+		t.Fatal("native content recovery must be opt-in")
+	}
+	cfg := minimalConfig("reliability:\n  native_content_recovery: true\n")
+	loaded, err := Load(writeTemp(t, cfg))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !loaded.Reliability.NativeContentRecovery {
+		t.Fatal("native content recovery not enabled")
+	}
+}

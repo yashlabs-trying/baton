@@ -1,0 +1,45 @@
+{
+ "arm": "mock",
+ "bytes": 4194304,
+ "result": {
+  "concurrency": 4,
+  "errors": {},
+  "finish": {
+   "stop": 1662
+  },
+  "label": "",
+  "lat_ms": {
+   "max": 205.275,
+   "mean": 47.91154091456082,
+   "p50": 45.179,
+   "p95": 97.287,
+   "p99": 137.97
+  },
+  "model": "ok",
+  "ok": 1662,
+  "ok_rps": 82.96469791013553,
+  "prompt_bytes": 4194304,
+  "rate": 0,
+  "request_bytes": 4194421,
+  "requests": 1662,
+  "saw_done": 0,
+  "status": {
+   "200": 1662
+  },
+  "stream": false,
+  "tool": {
+   "calls": 0,
+   "requests_with_invalid": 0,
+   "requests_with_tools": 0,
+   "valid": 0
+  },
+  "ttft_ms": {
+   "p50": 45.179,
+   "p95": 97.287,
+   "p99": 137.97
+  },
+  "url": "http://127.0.0.1:9000/m/ok/v1/chat/completions",
+  "wall_s": 20.032616786
+ },
+ "rss_peak": 60559360
+}

@@ -248,6 +248,7 @@ func (g *Gateway) handleChat(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	ir.ID = ad.reqID
+	ir.RawBody = ad.body
 	cc, sessionID, inferred, ok := g.prepare(w, r, ad, ir, a)
 	if !ok {
 		return

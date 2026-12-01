@@ -107,3 +107,21 @@ func TestRedact(t *testing.T) {
 }
 
 func hasSub(s, sub string) bool { return strings.Contains(s, sub) }
+
+func TestRedactUpstreamTopology(t *testing.T) {
+	cases := []string{
+		`Post "http://127.0.0.1:9000/v1/chat/completions": dial tcp 127.0.0.1:9000: connect: connection refused`,
+		`dial tcp 10.0.0.12:8000: i/o timeout`,
+		`lookup api.backend.internal: no such host`,
+		`x509: certificate is valid for api.internal, not 10.0.0.9`,
+		`proxyconnect tcp: dial tcp 192.168.1.2:3128: connect: connection reset by peer`,
+	}
+	for _, in := range cases {
+		out := RedactUpstream(in)
+		for _, bad := range []string{"127.0.0.1", "10.0.0.", "192.168.", "api.backend.internal", "api.internal", ":9000", ":8000"} {
+			if strings.Contains(out, bad) {
+				t.Fatalf("leaked %q in %q", bad, out)
+			}
+		}
+	}
+}

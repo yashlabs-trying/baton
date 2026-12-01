@@ -160,3 +160,79 @@ func TestAttemptHeaderOnNonStreaming(t *testing.T) {
 		t.Fatalf("attempts header=%q", got)
 	}
 }
+
+func TestNativeContentRecovery(t *testing.T) {
+	content := "<tool_call>\n{\"name\": \"write_file\", \"arguments\": {\"path\": \"a.txt\", \"content\": 'hi'}}\n</tool_call>"
+	mb := &mockBackend{name: "mock", caps: backend.Capabilities{NativeToolParsing: true},
+		chatFn: func(ctx context.Context, req *protocol.Request) (*protocol.Response, error) {
+			return &protocol.Response{ID: req.ID, Model: req.Model, Finish: protocol.FinishStop,
+				Message: protocol.Message{Role: protocol.RoleAssistant, Content: []protocol.ContentBlock{{Type: protocol.ContentText, Text: content}}}}, nil
+		}}
+	g := testGateway(t, mb, func(c *controlplane.Config) {
+		c.Reliability.NativeContentRecovery = true
+		c.Reliability.Regeneration.Enabled = false
+	})
+	srv := httptest.NewServer(g.Routes())
+	defer srv.Close()
+	code, raw := doJSON(t, srv.URL+"/v1/chat/completions", chatBody(false, writeFileTools), nil)
+	if code != 200 {
+		t.Fatalf("%d %s", code, raw)
+	}
+	var out struct {
+		Choices []struct {
+			Message struct {
+				Content   any `json:"content"`
+				ToolCalls []struct {
+					Function struct {
+						Name      string `json:"name"`
+						Arguments string `json:"arguments"`
+					} `json:"function"`
+				} `json:"tool_calls"`
+			} `json:"message"`
+		} `json:"choices"`
+	}
+	if err := json.Unmarshal(raw, &out); err != nil {
+		t.Fatal(err)
+	}
+	if len(out.Choices) != 1 || len(out.Choices[0].Message.ToolCalls) != 1 {
+		t.Fatalf("no recovered call: %s", raw)
+	}
+	if out.Choices[0].Message.ToolCalls[0].Function.Name != "write_file" {
+		t.Fatalf("name %q", out.Choices[0].Message.ToolCalls[0].Function.Name)
+	}
+}
+
+func TestNativeContentRecoveryRejectsProse(t *testing.T) {
+	content := "Example only: <tool_call>{\"name\": \"write_file\", \"arguments\": {\"path\":\"a\",\"content\":\"hi\"}}</tool_call>"
+	mb := &mockBackend{name: "mock", caps: backend.Capabilities{NativeToolParsing: true},
+		chatFn: func(ctx context.Context, req *protocol.Request) (*protocol.Response, error) {
+			return &protocol.Response{ID: req.ID, Model: req.Model, Finish: protocol.FinishStop,
+				Message: protocol.Message{Role: protocol.RoleAssistant, Content: []protocol.ContentBlock{{Type: protocol.ContentText, Text: content}}}}, nil
+		}}
+	g := testGateway(t, mb, func(c *controlplane.Config) {
+		c.Reliability.NativeContentRecovery = true
+		c.Reliability.Regeneration.Enabled = false
+	})
+	srv := httptest.NewServer(g.Routes())
+	defer srv.Close()
+	code, raw := doJSON(t, srv.URL+"/v1/chat/completions", chatBody(false, writeFileTools), nil)
+	if code != 200 || strings.Contains(string(raw), `"tool_calls"`) {
+		t.Fatalf("%d %s", code, raw)
+	}
+}
+
+func TestUsageSourceHeader(t *testing.T) {
+	mb := &mockBackend{name: "mock", caps: backend.Capabilities{NativeToolParsing: true},
+		chatFn: func(ctx context.Context, req *protocol.Request) (*protocol.Response, error) {
+			return &protocol.Response{ID: req.ID, Model: req.Model, Finish: protocol.FinishStop,
+				Message: protocol.Message{Role: protocol.RoleAssistant, Content: []protocol.ContentBlock{{Type: protocol.ContentText, Text: "ok"}}},
+				Usage:   protocol.Usage{PromptTokens: 10, CompletionTokens: 2, TotalTokens: 12, Source: "backend"}}, nil
+		}}
+	g := testGateway(t, mb, func(c *controlplane.Config) { c.Reliability.Regeneration.Enabled = false })
+	srv := httptest.NewServer(g.Routes())
+	defer srv.Close()
+	resp, _ := post(t, srv, chatBody(false, ""), nil)
+	if resp.Header.Get("X-Baton-Usage-Source") != "backend" || resp.Header.Get("X-Baton-Usage-Measured") != "true" {
+		t.Fatalf("headers: %v", resp.Header)
+	}
+}

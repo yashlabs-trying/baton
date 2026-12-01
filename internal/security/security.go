@@ -262,10 +262,23 @@ func Redact(s string) string {
 	return s
 }
 
-var reURL = regexp.MustCompile(`(?i)https?://[^\s"'<>]+`)
+var (
+	reURL    = regexp.MustCompile(`(?i)https?://[^\s"'<>]+`)
+	reDial   = regexp.MustCompile(`(?i)\bdial (?:tcp|udp) [^\s",;]+`)
+	reIPPort = regexp.MustCompile(`\b(?:\d{1,3}\.){3}\d{1,3}(?::\d+)?\b`)
+	reLookup = regexp.MustCompile(`(?i)\blookup [^\s",;]+`)
+	reX509   = regexp.MustCompile(`(?i)(certificate is valid for )[^:;]+`)
+)
 
-// RedactUpstream removes upstream URLs from client-visible errors. The backend
-// identity may appear in internal traces, never in a response body or header.
+// RedactUpstream removes upstream addresses and topology from client-visible
+// errors. The backend identity may appear in internal traces, never in a
+// response body or header. Status classes and Retry-After are handled
+// separately and are not removed here.
 func RedactUpstream(s string) string {
-	return reURL.ReplaceAllString(s, "[upstream]")
+	s = reURL.ReplaceAllString(s, "[upstream]")
+	s = reDial.ReplaceAllString(s, "dial [upstream]")
+	s = reIPPort.ReplaceAllString(s, "[upstream]")
+	s = reLookup.ReplaceAllString(s, "lookup [upstream]")
+	s = reX509.ReplaceAllString(s, "${1}[upstream]")
+	return s
 }

@@ -509,6 +509,20 @@ func (g *Gateway) handleStreaming(w http.ResponseWriter, cc *chatContext, sessio
 		} else {
 			cands = asm.rawCands
 		}
+		// Recovery is only possible while content is still buffered. In strict
+		// mode content may already have reached the client, so no rewrite is
+		// attempted there.
+		if len(cands) == 0 && strictFull && path == "native" && g.cfg.Reliability.NativeContentRecovery {
+			if name, args, rec, ok := parser.RecoverContentToolCall([]byte(asm.text.String()), g.cfg.Reliability.MaxJSONDepth); ok {
+				c := reliability.Candidate{Index: 0, ID: newCallID(), Name: name, Arguments: args, Source: "native-content"}
+				if rec != nil {
+					c.Repairs = []parser.RepairRecord{*rec}
+				}
+				cands = []reliability.Candidate{c}
+				asm.text.Reset()
+				asm.finish = protocol.FinishToolCalls
+			}
+		}
 		outcome := lastOutcome
 		if choiceErr := checkChoiceInvariants(ir, cands); choiceErr != nil {
 			outcome = reliability.Outcome{AllValid: false, Code: choiceErr.Code, Message: choiceErr.Message}

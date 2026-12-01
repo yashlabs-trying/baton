@@ -98,14 +98,15 @@ type BackendCapabilitiesConfig struct {
 }
 
 type ReliabilityConfig struct {
-	Mode           string             `yaml:"mode"` // strict|strict_full
-	MaxBufferBytes int64              `yaml:"max_buffer_bytes"`
-	MaxToolCalls   int                `yaml:"max_tool_calls"`
-	MaxJSONDepth   int                `yaml:"max_json_depth"`
-	MaxTools       int                `yaml:"max_tools"`
-	Regeneration   RegenerationConfig `yaml:"regeneration"`
-	Repair         RepairConfig       `yaml:"repair"`
-	Budgets        BudgetsConfig      `yaml:"budgets"`
+	Mode                  string             `yaml:"mode"` // strict|strict_full
+	MaxBufferBytes        int64              `yaml:"max_buffer_bytes"`
+	MaxToolCalls          int                `yaml:"max_tool_calls"`
+	MaxJSONDepth          int                `yaml:"max_json_depth"`
+	MaxTools              int                `yaml:"max_tools"`
+	Regeneration          RegenerationConfig `yaml:"regeneration"`
+	NativeContentRecovery bool               `yaml:"native_content_recovery"`
+	Repair                RepairConfig       `yaml:"repair"`
+	Budgets               BudgetsConfig      `yaml:"budgets"`
 }
 
 // BudgetsConfig bounds agent-session resource use. It is disabled by default

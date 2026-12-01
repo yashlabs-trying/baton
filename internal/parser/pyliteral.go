@@ -1,6 +1,7 @@
 package parser
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"strconv"
@@ -441,13 +442,25 @@ func (c *pyConverter) hexRune(n int) (rune, bool) {
 // restricted Python-literal conversion to the envelope and returns the
 // converted arguments only when the whole envelope is unambiguous.
 func RecoverToolEnvelope(envelope []byte, maxDepth int) (string, []byte, *RepairRecord, bool) {
+	if name, args, ok := ParseToolEnvelope(envelope, maxDepth); ok {
+		return name, args, nil, true
+	}
 	conv, recs, ok := ConvertPythonLiterals(envelope, maxDepth)
 	if !ok || len(recs) == 0 {
 		return "", nil, nil, false
 	}
-	v, err := DecodeStrict(conv, maxDepth)
-	if err != nil || v.Kind != VObject {
+	name, args, ok := ParseToolEnvelope(conv, maxDepth)
+	if !ok {
 		return "", nil, nil, false
+	}
+	return name, args, &recs[0], true
+}
+
+// ParseToolEnvelope parses an already-valid Hermes envelope object.
+func ParseToolEnvelope(envelope []byte, maxDepth int) (string, []byte, bool) {
+	v, err := DecodeStrict(envelope, maxDepth)
+	if err != nil || v.Kind != VObject {
+		return "", nil, false
 	}
 	name := ""
 	var args []byte
@@ -456,24 +469,39 @@ func RecoverToolEnvelope(envelope []byte, maxDepth int) (string, []byte, *Repair
 		switch m.Key {
 		case "name":
 			if seenName || m.Value.Kind != VString || m.Value.Str == "" {
-				return "", nil, nil, false
+				return "", nil, false
 			}
 			seenName = true
 			name = m.Value.Str
 		case "arguments", "parameters":
 			if seenArgs || (m.Value.Kind != VObject && m.Value.Kind != VArray) {
-				return "", nil, nil, false
+				return "", nil, false
 			}
 			seenArgs = true
 			args = append([]byte(nil), m.Value.Raw...)
 		default:
-			// The Hermes envelope has no other members. Abstain rather than
-			// guessing what an unknown member means.
-			return "", nil, nil, false
+			return "", nil, false
 		}
 	}
 	if !seenName || !seenArgs || len(args) == 0 {
+		return "", nil, false
+	}
+	return name, args, true
+}
+
+// RecoverContentToolCall extracts exactly one complete Hermes envelope when it
+// is the entire assistant content. Ordinary prose or multiple envelopes are
+// rejected; the caller must still validate the tool name and schema.
+func RecoverContentToolCall(content []byte, maxDepth int) (string, []byte, *RepairRecord, bool) {
+	s := bytes.TrimSpace(content)
+	const start = "<tool_call>"
+	const end = "</tool_call>"
+	if !bytes.HasPrefix(s, []byte(start)) || !bytes.HasSuffix(s, []byte(end)) {
 		return "", nil, nil, false
 	}
-	return name, args, &recs[0], true
+	body := bytes.TrimSpace(s[len(start) : len(s)-len(end)])
+	if len(body) == 0 || bytes.Contains(body, []byte(start)) || bytes.Contains(body, []byte(end)) {
+		return "", nil, nil, false
+	}
+	return RecoverToolEnvelope(body, maxDepth)
 }

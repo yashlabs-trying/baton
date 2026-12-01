@@ -73,9 +73,24 @@ func (g *Gateway) handleNonStreaming(w http.ResponseWriter, cc *chatContext, ses
 			return
 		}
 		tx.MarkValidating()
+		var contentRepairs []parser.RepairRecord
+		if path == "native" && g.cfg.Reliability.NativeContentRecovery && len(resp.Message.ToolCalls) == 0 {
+			if name, args, rec, ok := parser.RecoverContentToolCall([]byte(resp.Message.Text()), g.cfg.Reliability.MaxJSONDepth); ok {
+				resp.Message.ToolCalls = []protocol.ToolCall{{ID: newCallID(), Name: name, Arguments: args}}
+				resp.Message.Content = nil
+				resp.Finish = protocol.FinishToolCalls
+				if rec != nil {
+					contentRepairs = append(contentRepairs, *rec)
+				}
+			}
+		}
 		cands := make([]reliability.Candidate, 0, len(resp.Message.ToolCalls))
 		for i, tc := range resp.Message.ToolCalls {
-			cands = append(cands, reliability.Candidate{Index: i, ID: tc.ID, Name: tc.Name, Arguments: tc.Arguments, Source: path})
+			c := reliability.Candidate{Index: i, ID: tc.ID, Name: tc.Name, Arguments: tc.Arguments, Source: path}
+			if i == 0 && len(contentRepairs) > 0 {
+				c.Repairs = contentRepairs
+			}
+			cands = append(cands, c)
 		}
 		if len(cands) > g.cfg.Reliability.MaxToolCalls {
 			err = &protocol.StreamError{Code: "too_many_tool_calls", Message: "model produced more tool calls than allowed"}
@@ -197,6 +212,16 @@ func (g *Gateway) nonstreamCommit(w http.ResponseWriter, cc *chatContext, resp *
 	}
 	if final.CreatedAt.IsZero() {
 		final.CreatedAt = time.Now()
+	}
+	source := final.Usage.Source
+	if source == "" {
+		source = "unknown"
+	}
+	w.Header().Set("X-Baton-Usage-Source", source)
+	if source == "backend" {
+		w.Header().Set("X-Baton-Usage-Measured", "true")
+	} else {
+		w.Header().Set("X-Baton-Usage-Measured", "false")
 	}
 	tx.Commit(len(final.Message.ToolCalls))
 	tx.MarkCallsDelivered(len(final.Message.ToolCalls))

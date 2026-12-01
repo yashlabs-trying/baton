@@ -522,6 +522,7 @@ func UsageFromOpenAI(u *OpenAIUsage) Usage {
 		return Usage{}
 	}
 	out := Usage{
+		Source:           "backend",
 		PromptTokens:     u.PromptTokens,
 		CompletionTokens: u.CompletionTokens,
 		TotalTokens:      u.TotalTokens,

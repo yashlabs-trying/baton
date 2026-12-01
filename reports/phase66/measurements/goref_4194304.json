@@ -1,0 +1,45 @@
+{
+ "arm": "goref",
+ "bytes": 4194304,
+ "result": {
+  "concurrency": 4,
+  "errors": {},
+  "finish": {
+   "stop": 803
+  },
+  "label": "",
+  "lat_ms": {
+   "max": 402.773,
+   "mean": 99.43615940224176,
+   "p50": 93.503,
+   "p95": 160.1,
+   "p99": 287.727
+  },
+  "model": "ok",
+  "ok": 803,
+  "ok_rps": 40.04543106179235,
+  "prompt_bytes": 4194304,
+  "rate": 0,
+  "request_bytes": 4194421,
+  "requests": 803,
+  "saw_done": 0,
+  "status": {
+   "200": 803
+  },
+  "stream": false,
+  "tool": {
+   "calls": 0,
+   "requests_with_invalid": 0,
+   "requests_with_tools": 0,
+   "valid": 0
+  },
+  "ttft_ms": {
+   "p50": 93.503,
+   "p95": 160.1,
+   "p99": 287.727
+  },
+  "url": "http://127.0.0.1:4100/v1/chat/completions",
+  "wall_s": 20.052225153
+ },
+ "rss_peak": 100630528
+}

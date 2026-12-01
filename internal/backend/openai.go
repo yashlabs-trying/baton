@@ -130,6 +130,11 @@ func (b *OpenAIBackend) modelName(req *protocol.Request) string {
 }
 
 func (b *OpenAIBackend) buildChatBody(req *protocol.Request, stream bool) ([]byte, error) {
+	// Same-protocol fast path: the strict front door has already validated the
+	// bytes, and no model rewrite is needed. This avoids a large re-encode.
+	if len(req.RawBody) > 0 && b.modelOverride == "" && req.Model == b.model && req.Stream == stream {
+		return req.RawBody, nil
+	}
 	msgs, err := protocol.ToOpenAIMessages(req.Messages)
 	if err != nil {
 		return nil, err
@@ -312,7 +317,14 @@ func (b *OpenAIBackend) Chat(ctx context.Context, req *protocol.Request) (*proto
 	if err := json.Unmarshal(raw, &wire); err != nil {
 		return nil, &Error{Code: "backend_bad_json", Message: err.Error(), Cause: err}
 	}
-	return protocol.OpenAIResponseToAgentIR(&wire)
+	out, err := protocol.OpenAIResponseToAgentIR(&wire)
+	if err != nil {
+		return nil, err
+	}
+	if out.Usage.Source == "" {
+		out.Usage.Source = "unknown"
+	}
+	return out, nil
 }
 
 func (b *OpenAIBackend) ChatStream(ctx context.Context, req *protocol.Request, emit func(protocol.StreamEvent) error) (*protocol.Usage, protocol.FinishReason, error) {
@@ -435,6 +447,9 @@ func (b *OpenAIBackend) ChatStream(ctx context.Context, req *protocol.Request, e
 	if !sawTerminal {
 		return nil, "", &Error{Code: "backend_stream_incomplete", Message: "upstream stream ended without a finish reason or [DONE]", Retryable: false}
 	}
+	if usage.Source == "" {
+		usage.Source = "unknown"
+	}
 	if usage.TotalTokens == 0 {
 		usage.TotalTokens = usage.PromptTokens + usage.CompletionTokens
 	}
@@ -447,6 +462,7 @@ func (b *OpenAIBackend) RawCompletionStream(ctx context.Context, prompt string, 
 		"prompt": prompt,
 		"stream": true,
 	}
+	body["stream_options"] = map[string]bool{"include_usage": true}
 	if sampling.Temperature != nil {
 		body["temperature"] = *sampling.Temperature
 	}
@@ -526,6 +542,9 @@ func (b *OpenAIBackend) RawCompletionStream(ctx context.Context, prompt string, 
 	}
 	if !sawTerminal {
 		return nil, "", &Error{Code: "backend_stream_incomplete", Message: "upstream stream ended without a finish reason or [DONE]", Retryable: false}
+	}
+	if usage.Source == "" {
+		usage.Source = "unknown"
 	}
 	return &usage, finish, nil
 }

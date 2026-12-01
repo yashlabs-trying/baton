@@ -157,3 +157,23 @@ func TestRawCompletionStream(t *testing.T) {
 	}
 	_ = usage
 }
+
+func TestRawBodyFastPath(t *testing.T) {
+	req := &protocol.Request{Model: "m", Stream: true, Messages: []protocol.Message{{Role: protocol.RoleUser, Content: []protocol.ContentBlock{{Type: protocol.ContentText, Text: "hi"}}}}, RawBody: []byte(`{"model":"m","stream":true,"messages":[{"role":"user","content":"hi"}]}`)}
+	b, err := NewOpenAIBackend(OpenAIOptions{Name: "m", BaseURL: "http://127.0.0.1:1", Model: "m", Timeout: time.Second})
+	if err != nil {
+		t.Fatal(err)
+	}
+	got, err := b.buildChatBody(req, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(got) != string(req.RawBody) {
+		t.Fatalf("fast path not used: %s", got)
+	}
+	b2, _ := NewOpenAIBackend(OpenAIOptions{Name: "m", BaseURL: "http://127.0.0.1:1", Model: "m", ModelOverride: "other", Timeout: time.Second})
+	got, _ = b2.buildChatBody(req, true)
+	if string(got) == string(req.RawBody) {
+		t.Fatal("fast path used despite model override")
+	}
+}

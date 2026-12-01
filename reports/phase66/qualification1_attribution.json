@@ -1,0 +1,931 @@
+{
+ "tasks": [
+  {
+   "task": "add_021",
+   "domain": "coding",
+   "native_success": false,
+   "native_reason": "import/execution failed: Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\nAttributeError: module 'taskmod' has no attribute 'add_021'\n",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": true,
+   "native_only": false
+  },
+  {
+   "task": "add_022",
+   "domain": "coding",
+   "native_success": false,
+   "native_reason": "import/execution failed: Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\nAttributeError: module 'taskmod' has no attribute 'add_022'\n",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": true,
+   "native_only": false
+  },
+  {
+   "task": "add_023",
+   "domain": "coding",
+   "native_success": false,
+   "native_reason": "import/execution failed: Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\nAttributeError: module 'taskmod' has no attribute 'add_023'\n",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": true,
+   "native_only": false
+  },
+  {
+   "task": "add_024",
+   "domain": "coding",
+   "native_success": false,
+   "native_reason": "import/execution failed: Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\nAttributeError: module 'taskmod' has no attribute 'add_024'\n",
+   "raw_success": false,
+   "raw_reason": "import/execution failed: Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\nTypeError: 'dict' object is not callable\n",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "add_025",
+   "domain": "coding",
+   "native_success": false,
+   "native_reason": "import/execution failed: Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\nAttributeError: module 'taskmod' has no attribute 'add_025'\n",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": true,
+   "native_only": false
+  },
+  {
+   "task": "add_026",
+   "domain": "coding",
+   "native_success": false,
+   "native_reason": "import/execution failed: Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\nAttributeError: module 'taskmod' has no attribute 'add_026'\n",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": true,
+   "native_only": false
+  },
+  {
+   "task": "add_027",
+   "domain": "coding",
+   "native_success": false,
+   "native_reason": "import/execution failed: Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\nAttributeError: module 'taskmod' has no attribute 'add_027'\n",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": true,
+   "native_only": false
+  },
+  {
+   "task": "add_028",
+   "domain": "coding",
+   "native_success": false,
+   "native_reason": "import/execution failed: Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\nAttributeError: module 'taskmod' has no attribute 'add_028'\n",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": true,
+   "native_only": false
+  },
+  {
+   "task": "add_029",
+   "domain": "coding",
+   "native_success": false,
+   "native_reason": "import/execution failed: Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\nAttributeError: module 'taskmod' has no attribute 'add_029'\n",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": true,
+   "native_only": false
+  },
+  {
+   "task": "add_030",
+   "domain": "coding",
+   "native_success": false,
+   "native_reason": "import/execution failed: Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\nAttributeError: module 'taskmod' has no attribute 'add_030'\n",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": true,
+   "native_only": false
+  },
+  {
+   "task": "add_031",
+   "domain": "coding",
+   "native_success": false,
+   "native_reason": "import/execution failed: Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\nAttributeError: module 'taskmod' has no attribute 'add_031'\n",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": true,
+   "native_only": false
+  },
+  {
+   "task": "add_032",
+   "domain": "coding",
+   "native_success": false,
+   "native_reason": "import/execution failed: Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\nAttributeError: module 'taskmod' has no attribute 'add_032'\n",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": true,
+   "native_only": false
+  },
+  {
+   "task": "add_033",
+   "domain": "coding",
+   "native_success": false,
+   "native_reason": "import/execution failed: Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\nAttributeError: module 'taskmod' has no attribute 'add_033'\n",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": true,
+   "native_only": false
+  },
+  {
+   "task": "add_034",
+   "domain": "coding",
+   "native_success": false,
+   "native_reason": "import/execution failed: Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\nAttributeError: module 'taskmod' has no attribute 'add_034'\n",
+   "raw_success": false,
+   "raw_reason": "import/execution failed: Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\nTypeError: 'dict' object is not callable\n",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "add_035",
+   "domain": "coding",
+   "native_success": false,
+   "native_reason": "import/execution failed: Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\nAttributeError: module 'taskmod' has no attribute 'add_035'\n",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": true,
+   "native_only": false
+  },
+  {
+   "task": "config_046",
+   "domain": "structured",
+   "native_success": false,
+   "native_reason": "key value got 0 want 505",
+   "raw_success": true,
+   "raw_reason": "json subset matched",
+   "raw_only": true,
+   "native_only": false
+  },
+  {
+   "task": "config_047",
+   "domain": "structured",
+   "native_success": false,
+   "native_reason": "key value got 0 want 901",
+   "raw_success": true,
+   "raw_reason": "json subset matched",
+   "raw_only": true,
+   "native_only": false
+  },
+  {
+   "task": "config_048",
+   "domain": "structured",
+   "native_success": false,
+   "native_reason": "invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+   "raw_success": false,
+   "raw_reason": "invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "config_049",
+   "domain": "structured",
+   "native_success": true,
+   "native_reason": "json subset matched",
+   "raw_success": true,
+   "raw_reason": "json subset matched",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "config_050",
+   "domain": "structured",
+   "native_success": false,
+   "native_reason": "key value got 0 want 290",
+   "raw_success": true,
+   "raw_reason": "json subset matched",
+   "raw_only": true,
+   "native_only": false
+  },
+  {
+   "task": "config_051",
+   "domain": "structured",
+   "native_success": false,
+   "native_reason": "key value got 0 want 167",
+   "raw_success": true,
+   "raw_reason": "json subset matched",
+   "raw_only": true,
+   "native_only": false
+  },
+  {
+   "task": "config_052",
+   "domain": "structured",
+   "native_success": true,
+   "native_reason": "json subset matched",
+   "raw_success": true,
+   "raw_reason": "json subset matched",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "config_053",
+   "domain": "structured",
+   "native_success": false,
+   "native_reason": "key value got 0 want 320",
+   "raw_success": true,
+   "raw_reason": "json subset matched",
+   "raw_only": true,
+   "native_only": false
+  },
+  {
+   "task": "config_054",
+   "domain": "structured",
+   "native_success": false,
+   "native_reason": "key value got 0 want 304",
+   "raw_success": true,
+   "raw_reason": "json subset matched",
+   "raw_only": true,
+   "native_only": false
+  },
+  {
+   "task": "config_055",
+   "domain": "structured",
+   "native_success": false,
+   "native_reason": "key value got 0 want 453",
+   "raw_success": true,
+   "raw_reason": "json subset matched",
+   "raw_only": true,
+   "native_only": false
+  },
+  {
+   "task": "context_076",
+   "domain": "context",
+   "native_success": false,
+   "native_reason": "missing file context_076_count.json",
+   "raw_success": false,
+   "raw_reason": "missing file context_076_count.json",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "context_077",
+   "domain": "context",
+   "native_success": false,
+   "native_reason": "missing file context_077_count.json",
+   "raw_success": false,
+   "raw_reason": "missing file context_077_count.json",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "context_078",
+   "domain": "context",
+   "native_success": false,
+   "native_reason": "missing file context_078_count.json",
+   "raw_success": false,
+   "raw_reason": "missing file context_078_count.json",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "context_079",
+   "domain": "context",
+   "native_success": false,
+   "native_reason": "missing file context_079_count.json",
+   "raw_success": false,
+   "raw_reason": "missing file context_079_count.json",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "context_080",
+   "domain": "context",
+   "native_success": false,
+   "native_reason": "missing file context_080_count.json",
+   "raw_success": false,
+   "raw_reason": "missing file context_080_count.json",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "create_001",
+   "domain": "coding",
+   "native_success": true,
+   "native_reason": "functions matched",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "create_002",
+   "domain": "coding",
+   "native_success": true,
+   "native_reason": "functions matched",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "create_003",
+   "domain": "coding",
+   "native_success": true,
+   "native_reason": "functions matched",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "create_004",
+   "domain": "coding",
+   "native_success": true,
+   "native_reason": "functions matched",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "create_005",
+   "domain": "coding",
+   "native_success": true,
+   "native_reason": "functions matched",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "create_006",
+   "domain": "coding",
+   "native_success": true,
+   "native_reason": "functions matched",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "create_007",
+   "domain": "coding",
+   "native_success": true,
+   "native_reason": "functions matched",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "create_008",
+   "domain": "coding",
+   "native_success": true,
+   "native_reason": "functions matched",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "create_009",
+   "domain": "coding",
+   "native_success": true,
+   "native_reason": "functions matched",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "create_010",
+   "domain": "coding",
+   "native_success": false,
+   "native_reason": "import/execution failed:  in source_to_code\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/qual1-suite-tjaxohgo/qual1-wog_0kjx/create_010.py\", line 1\n    def create_010():\\n    return 102\n                      ^\nSyntaxError: unexpected character after line continuation character\n",
+   "raw_success": false,
+   "raw_reason": "import/execution failed:  in source_to_code\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/qual1-suite-8v1xd479/qual1-ejyiylvu/create_010.py\", line 1\n    def create_010():\\n    return 102\n                      ^\nSyntaxError: unexpected character after line continuation character\n",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "create_011",
+   "domain": "coding",
+   "native_success": true,
+   "native_reason": "functions matched",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "create_012",
+   "domain": "coding",
+   "native_success": true,
+   "native_reason": "functions matched",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "create_013",
+   "domain": "coding",
+   "native_success": true,
+   "native_reason": "functions matched",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "create_014",
+   "domain": "coding",
+   "native_success": true,
+   "native_reason": "functions matched",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "create_015",
+   "domain": "coding",
+   "native_success": true,
+   "native_reason": "functions matched",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "create_016",
+   "domain": "coding",
+   "native_success": true,
+   "native_reason": "functions matched",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "create_017",
+   "domain": "coding",
+   "native_success": false,
+   "native_reason": "import/execution failed:  in source_to_code\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/qual1-suite-tjaxohgo/qual1-vml9mz00/create_017.py\", line 1\n    def create_017():\\n    return 664\n                      ^\nSyntaxError: unexpected character after line continuation character\n",
+   "raw_success": false,
+   "raw_reason": "import/execution failed:  in source_to_code\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/qual1-suite-8v1xd479/qual1-b70l95vr/create_017.py\", line 1\n    def create_017():\\n    return 664\n                      ^\nSyntaxError: unexpected character after line continuation character\n",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "create_018",
+   "domain": "coding",
+   "native_success": true,
+   "native_reason": "functions matched",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "create_019",
+   "domain": "coding",
+   "native_success": true,
+   "native_reason": "functions matched",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "create_020",
+   "domain": "coding",
+   "native_success": true,
+   "native_reason": "functions matched",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "data_066",
+   "domain": "structured",
+   "native_success": true,
+   "native_reason": "json subset matched",
+   "raw_success": true,
+   "raw_reason": "json subset matched",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "data_067",
+   "domain": "structured",
+   "native_success": true,
+   "native_reason": "json subset matched",
+   "raw_success": true,
+   "raw_reason": "json subset matched",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "data_068",
+   "domain": "structured",
+   "native_success": false,
+   "native_reason": "key sum got 69 want 59",
+   "raw_success": false,
+   "raw_reason": "key sum got 69 want 59",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "data_069",
+   "domain": "structured",
+   "native_success": false,
+   "native_reason": "key sum got 59 want 49",
+   "raw_success": false,
+   "raw_reason": "key sum got 59 want 49",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "data_070",
+   "domain": "structured",
+   "native_success": true,
+   "native_reason": "json subset matched",
+   "raw_success": true,
+   "raw_reason": "json subset matched",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "data_071",
+   "domain": "structured",
+   "native_success": true,
+   "native_reason": "json subset matched",
+   "raw_success": true,
+   "raw_reason": "json subset matched",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "data_072",
+   "domain": "structured",
+   "native_success": true,
+   "native_reason": "json subset matched",
+   "raw_success": true,
+   "raw_reason": "json subset matched",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "data_073",
+   "domain": "structured",
+   "native_success": true,
+   "native_reason": "json subset matched",
+   "raw_success": true,
+   "raw_reason": "json subset matched",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "data_074",
+   "domain": "structured",
+   "native_success": false,
+   "native_reason": "key sum got 52 want 48",
+   "raw_success": false,
+   "raw_reason": "key sum got 52 want 48",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "data_075",
+   "domain": "structured",
+   "native_success": true,
+   "native_reason": "json subset matched",
+   "raw_success": true,
+   "raw_reason": "json subset matched",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "fix_036",
+   "domain": "coding",
+   "native_success": true,
+   "native_reason": "functions matched",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "fix_037",
+   "domain": "coding",
+   "native_success": false,
+   "native_reason": "import/execution failed: line 1059, in source_to_code\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/qual1-suite-tjaxohgo/qual1-_llp964h/fix_037.py\", line 1\n    def fix_037():\\n    return 43\n                   ^\nSyntaxError: unexpected character after line continuation character\n",
+   "raw_success": false,
+   "raw_reason": "import/execution failed: line 1059, in source_to_code\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/qual1-suite-8v1xd479/qual1-f_3thuzw/fix_037.py\", line 1\n    def fix_037():\\n    return 43\n                   ^\nSyntaxError: unexpected character after line continuation character\n",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "fix_038",
+   "domain": "coding",
+   "native_success": false,
+   "native_reason": "import/execution failed: line 1059, in source_to_code\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/qual1-suite-tjaxohgo/qual1-8a3vtmly/fix_038.py\", line 1\n    def fix_038():\\n    return 19\n                   ^\nSyntaxError: unexpected character after line continuation character\n",
+   "raw_success": false,
+   "raw_reason": "import/execution failed: line 1059, in source_to_code\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/qual1-suite-8v1xd479/qual1-j72zdq_8/fix_038.py\", line 1\n    def fix_038():\\n    return 19\n                   ^\nSyntaxError: unexpected character after line continuation character\n",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "fix_039",
+   "domain": "coding",
+   "native_success": true,
+   "native_reason": "functions matched",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "fix_040",
+   "domain": "coding",
+   "native_success": false,
+   "native_reason": "import/execution failed: line 1059, in source_to_code\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/qual1-suite-tjaxohgo/qual1-_ahgb4q3/fix_040.py\", line 1\n    def fix_040():\\n    return 75\n                   ^\nSyntaxError: unexpected character after line continuation character\n",
+   "raw_success": false,
+   "raw_reason": "import/execution failed: line 1059, in source_to_code\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/qual1-suite-8v1xd479/qual1-b0ly3w9a/fix_040.py\", line 1\n    def fix_040():\\n    return 75\n                   ^\nSyntaxError: unexpected character after line continuation character\n",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "fix_041",
+   "domain": "coding",
+   "native_success": true,
+   "native_reason": "functions matched",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "fix_042",
+   "domain": "coding",
+   "native_success": true,
+   "native_reason": "functions matched",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "fix_043",
+   "domain": "coding",
+   "native_success": true,
+   "native_reason": "functions matched",
+   "raw_success": true,
+   "raw_reason": "functions matched",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "fix_044",
+   "domain": "coding",
+   "native_success": false,
+   "native_reason": "import/execution failed: line 1059, in source_to_code\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/qual1-suite-tjaxohgo/qual1-gdeghr76/fix_044.py\", line 1\n    def fix_044():\\n    return 19\n                   ^\nSyntaxError: unexpected character after line continuation character\n",
+   "raw_success": false,
+   "raw_reason": "import/execution failed: line 1059, in source_to_code\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/qual1-suite-8v1xd479/qual1-i6udxygh/fix_044.py\", line 1\n    def fix_044():\\n    return 19\n                   ^\nSyntaxError: unexpected character after line continuation character\n",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "fix_045",
+   "domain": "coding",
+   "native_success": false,
+   "native_reason": "import/execution failed: line 1059, in source_to_code\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/qual1-suite-tjaxohgo/qual1-fds86ljl/fix_045.py\", line 1\n    def fix_045():\\n    return 35\n                   ^\nSyntaxError: unexpected character after line continuation character\n",
+   "raw_success": false,
+   "raw_reason": "import/execution failed: line 1059, in source_to_code\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/qual1-suite-8v1xd479/qual1-o8fo_jtz/fix_045.py\", line 1\n    def fix_045():\\n    return 35\n                   ^\nSyntaxError: unexpected character after line continuation character\n",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "multifile_086",
+   "domain": "coding",
+   "native_success": false,
+   "native_reason": "import/execution failed: 059, in source_to_code\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/qual1-suite-tjaxohgo/qual1-1mqg9lmy/multifile_086_one.py\", line 1\n    def one_0():\\n    return 18\n                 ^\nSyntaxError: unexpected character after line continuation character\n",
+   "raw_success": false,
+   "raw_reason": "import/execution failed: 059, in source_to_code\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/qual1-suite-8v1xd479/qual1-wuu9kz5t/multifile_086_one.py\", line 1\n    def one_0():\\n    return 18\n                 ^\nSyntaxError: unexpected character after line continuation character\n",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "multifile_087",
+   "domain": "coding",
+   "native_success": false,
+   "native_reason": "import/execution failed: 059, in source_to_code\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/qual1-suite-tjaxohgo/qual1-yzbsvdw6/multifile_087_one.py\", line 1\n    def one_1():\\n    return 45\n                 ^\nSyntaxError: unexpected character after line continuation character\n",
+   "raw_success": false,
+   "raw_reason": "import/execution failed: 059, in source_to_code\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/qual1-suite-8v1xd479/qual1-mpwk3d1k/multifile_087_one.py\", line 1\n    def one_1():\\n    return 45\n                 ^\nSyntaxError: unexpected character after line continuation character\n",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "multifile_088",
+   "domain": "coding",
+   "native_success": false,
+   "native_reason": "import/execution failed: 059, in source_to_code\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/qual1-suite-tjaxohgo/qual1-0ekyl198/multifile_088_one.py\", line 1\n    def one_2():\\n    return 16\n                 ^\nSyntaxError: unexpected character after line continuation character\n",
+   "raw_success": false,
+   "raw_reason": "import/execution failed: 059, in source_to_code\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/qual1-suite-8v1xd479/qual1-d1hsr2_v/multifile_088_one.py\", line 1\n    def one_2():\\n    return 16\n                 ^\nSyntaxError: unexpected character after line continuation character\n",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "multifile_089",
+   "domain": "coding",
+   "native_success": false,
+   "native_reason": "import/execution failed: 059, in source_to_code\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/qual1-suite-tjaxohgo/qual1-ldud4gr_/multifile_089_one.py\", line 1\n    def one_3():\\n    return 28\n                 ^\nSyntaxError: unexpected character after line continuation character\n",
+   "raw_success": false,
+   "raw_reason": "import/execution failed: 059, in source_to_code\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/qual1-suite-8v1xd479/qual1-098zj9sv/multifile_089_one.py\", line 1\n    def one_3():\\n    return 28\n                 ^\nSyntaxError: unexpected character after line continuation character\n",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "multifile_090",
+   "domain": "coding",
+   "native_success": false,
+   "native_reason": "import/execution failed: 059, in source_to_code\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/qual1-suite-tjaxohgo/qual1-flx7li5t/multifile_090_one.py\", line 1\n    def one_4():\\n    return 42\n                 ^\nSyntaxError: unexpected character after line continuation character\n",
+   "raw_success": false,
+   "raw_reason": "import/execution failed: 059, in source_to_code\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/tmp/qual1-suite-8v1xd479/qual1-hc6kq3cb/multifile_090_one.py\", line 1\n    def one_4():\\n    return 42\n                 ^\nSyntaxError: unexpected character after line continuation character\n",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "parallel_056",
+   "domain": "agent",
+   "native_success": true,
+   "native_reason": "files contained expected content",
+   "raw_success": true,
+   "raw_reason": "files contained expected content",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "parallel_057",
+   "domain": "agent",
+   "native_success": true,
+   "native_reason": "files contained expected content",
+   "raw_success": true,
+   "raw_reason": "files contained expected content",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "parallel_058",
+   "domain": "agent",
+   "native_success": true,
+   "native_reason": "files contained expected content",
+   "raw_success": true,
+   "raw_reason": "files contained expected content",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "parallel_059",
+   "domain": "agent",
+   "native_success": true,
+   "native_reason": "files contained expected content",
+   "raw_success": true,
+   "raw_reason": "files contained expected content",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "parallel_060",
+   "domain": "agent",
+   "native_success": true,
+   "native_reason": "files contained expected content",
+   "raw_success": true,
+   "raw_reason": "files contained expected content",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "parallel_061",
+   "domain": "agent",
+   "native_success": true,
+   "native_reason": "files contained expected content",
+   "raw_success": true,
+   "raw_reason": "files contained expected content",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "parallel_062",
+   "domain": "agent",
+   "native_success": true,
+   "native_reason": "files contained expected content",
+   "raw_success": true,
+   "raw_reason": "files contained expected content",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "parallel_063",
+   "domain": "agent",
+   "native_success": true,
+   "native_reason": "files contained expected content",
+   "raw_success": true,
+   "raw_reason": "files contained expected content",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "parallel_064",
+   "domain": "agent",
+   "native_success": true,
+   "native_reason": "files contained expected content",
+   "raw_success": true,
+   "raw_reason": "files contained expected content",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "parallel_065",
+   "domain": "agent",
+   "native_success": true,
+   "native_reason": "files contained expected content",
+   "raw_success": true,
+   "raw_reason": "files contained expected content",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "sequential_081",
+   "domain": "agent",
+   "native_success": false,
+   "native_reason": "missing file sequential_081_copy.json",
+   "raw_success": true,
+   "raw_reason": "json subset matched",
+   "raw_only": true,
+   "native_only": false
+  },
+  {
+   "task": "sequential_082",
+   "domain": "agent",
+   "native_success": false,
+   "native_reason": "missing file sequential_082_copy.json",
+   "raw_success": true,
+   "raw_reason": "json subset matched",
+   "raw_only": true,
+   "native_only": false
+  },
+  {
+   "task": "sequential_083",
+   "domain": "agent",
+   "native_success": false,
+   "native_reason": "missing file sequential_083_copy.json",
+   "raw_success": true,
+   "raw_reason": "json subset matched",
+   "raw_only": true,
+   "native_only": false
+  },
+  {
+   "task": "sequential_084",
+   "domain": "agent",
+   "native_success": true,
+   "native_reason": "json subset matched",
+   "raw_success": true,
+   "raw_reason": "json subset matched",
+   "raw_only": false,
+   "native_only": false
+  },
+  {
+   "task": "sequential_085",
+   "domain": "agent",
+   "native_success": true,
+   "native_reason": "json subset matched",
+   "raw_success": true,
+   "raw_reason": "json subset matched",
+   "raw_only": false,
+   "native_only": false
+  }
+ ],
+ "raw_only": 23,
+ "native_only": 0,
+ "raw_only_ids": [
+  "add_021",
+  "add_022",
+  "add_023",
+  "add_025",
+  "add_026",
+  "add_027",
+  "add_028",
+  "add_029",
+  "add_030",
+  "add_031",
+  "add_032",
+  "add_033",
+  "add_035",
+  "config_046",
+  "config_047",
+  "config_050",
+  "config_051",
+  "config_053",
+  "config_054",
+  "config_055",
+  "sequential_081",
+  "sequential_082",
+  "sequential_083"
+ ]
+}

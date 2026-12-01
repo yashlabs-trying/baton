@@ -1,0 +1,29 @@
+id: qwen2.5-7b-instruct-awq
+family: qwen2.5
+revision: "Qwen/qwen2.5-7b-instruct-awq"
+tokenizer_revision: "upstream tokenizer (native path does not use the gateway renderer)"
+context_limit: 32768
+tool_syntax: hermes
+parser: hermes
+chat_template: chat_template.jinja
+chat_template_sha256: cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f
+backend_model: qwen2.5-7b-instruct-awq
+capabilities:
+  native_tool_parsing: true
+  structured_output: true
+  raw_completion: true
+  parallel_tool_calls: true
+  reasoning: false
+  tokenize: false
+recovery:
+  allow_repair: true
+  allow_regeneration: true
+  max_regenerations: 1
+  repair:
+    escape_control_chars: true
+    remove_trailing_comma: true
+    close_containers: true
+    max_closers: 8
+notes:
+  - "Live-verified on GPU; the pinned Qwen2.5 template digest matches the 0.5B profile, enabling the raw path."
+  - "AWQ 4-bit checkpoint chosen to fit a 16 GB RTX 2000 Ada."

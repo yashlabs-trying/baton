@@ -111,3 +111,26 @@ func TestRecoverToolEnvelopeRejectsIncomplete(t *testing.T) {
 		}
 	}
 }
+
+func TestRecoverContentToolCall(t *testing.T) {
+	valid := []byte("<tool_call>{\"name\":\"write_file\",\"arguments\":{\"path\":\"a\",\"content\":\"hi\"}}</tool_call>")
+	name, args, rec, ok := RecoverContentToolCall(valid, 64)
+	if !ok || name != "write_file" || rec != nil || !json.Valid(args) {
+		t.Fatalf("valid: %q %q %v", name, args, rec)
+	}
+	single := []byte("<tool_call>\n{\"name\": \"write_file\", \"arguments\": {\"path\": \"a\", \"content\": 'hi'}}\n</tool_call>")
+	name, args, rec, ok = RecoverContentToolCall(single, 64)
+	if !ok || name != "write_file" || rec == nil || rec.Kind != "convert_python_literals" {
+		t.Fatalf("single: %q %q %+v", name, args, rec)
+	}
+	for _, bad := range [][]byte{
+		[]byte("Here is an example: <tool_call>{\"name\":\"x\",\"arguments\":{}}</tool_call>"),
+		[]byte("<tool_call>{\"name\":\"x\",\"arguments\":{}}</tool_call> trailing"),
+		[]byte("<tool_call>{\"name\":\"x\",\"arguments\":{}}</tool_call><tool_call>{\"name\":\"y\",\"arguments\":{}}</tool_call>"),
+		[]byte("<tool_call>{bad}</tool_call>"),
+	} {
+		if _, _, _, ok := RecoverContentToolCall(bad, 64); ok {
+			t.Fatalf("accepted %q", bad)
+		}
+	}
+}

@@ -202,6 +202,11 @@ type Request struct {
 
 	// Extensions preserves unmodelled protocol fields.
 	Extensions map[string]json.RawMessage `json:"extensions,omitempty"`
+
+	// RawBody is the original OpenAI Chat request bytes. It may be forwarded
+	// unchanged only when the backend model matches, avoiding a redundant
+	// decode/encode on large bodies. It is never persisted or logged.
+	RawBody []byte `json:"-"`
 }
 
 // Usage is canonical token accounting. CachedTokens is only set when the
@@ -214,6 +219,9 @@ type Usage struct {
 	ReasoningTokens  int  `json:"reasoning_tokens,omitempty"`
 	CachedTokens     int  `json:"cached_tokens,omitempty"`
 	CacheObserved    bool `json:"cache_observed,omitempty"`
+	// Source is backend, tokenizer, or unknown. It is internal evidence and is
+	// not emitted on the OpenAI wire.
+	Source string `json:"source,omitempty"`
 }
 
 // FinishReason is a canonical stop cause.

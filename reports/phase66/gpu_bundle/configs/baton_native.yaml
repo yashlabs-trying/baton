@@ -1,0 +1,69 @@
+server:
+  addr: "127.0.0.1:8100"
+  max_body_bytes: 8388608
+  read_header_timeout: 10s
+  read_timeout: 30s
+  write_timeout: 0s
+  request_timeout: 120s
+  max_header_bytes: 32768
+  profiles_dir: "/workspace/baton/profiles/models"
+auth:
+  required: true
+  tokens:
+    - token: "gputest"
+      id: gpu
+      tenant: gpu
+      tools: []
+model:
+  id: "qwen2.5-7b-instruct-awq"
+  execution: native
+  aliases: ["direct-model"]
+backend:
+  name: vllm
+  type: openai
+  base_url: "http://127.0.0.1:8000"
+  model: "qwen2.5-7b-instruct-awq"
+  timeout: 120s
+  max_response_bytes: 33554432
+  max_retries: 0
+  retry_backoff: 10ms
+  capabilities:
+    native_tool_parsing: true
+    structured_output: true
+    raw_completion: true
+    usage: true
+    cancellation: true
+reliability:
+  mode: strict
+  max_buffer_bytes: 8388608
+  max_tool_calls: 32
+  max_json_depth: 64
+  max_tools: 64
+  regeneration:
+    enabled: false
+    max_attempts: 0
+  repair:
+    escape_control_chars: true
+    remove_trailing_comma: true
+    close_containers: true
+    max_closers: 8
+  budgets:
+    enabled: false
+security:
+  max_concurrent: 128
+  max_concurrent_per_tenant: 64
+  rate_limit_rps: 0
+  rate_limit_burst: 0
+  allowed_backend_hosts: ["127.0.0.1"]
+  tool_allowlist: []
+  max_tool_schema_bytes: 262144
+  allow_prompt_persistence: false
+sessions:
+  enabled: false
+context:
+  mode: "observe"
+telemetry:
+  log_level: "info"
+  metrics: true
+  otlp_endpoint: ""
+  service_name: "baton-gpu-native"

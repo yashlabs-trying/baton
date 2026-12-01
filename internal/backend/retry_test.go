@@ -141,3 +141,22 @@ func TestIncompleteStreamIsRejected(t *testing.T) {
 		t.Fatalf("%+v", err)
 	}
 }
+
+func TestRawCompletionUsageIsMeasured(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/event-stream")
+		fmt.Fprint(w, "data: {\"choices\":[{\"text\":\"ok\"}]}\n\n")
+		fmt.Fprint(w, "data: {\"choices\":[],\"usage\":{\"prompt_tokens\":11,\"completion_tokens\":3,\"total_tokens\":14}}\n\n")
+		fmt.Fprint(w, "data: [DONE]\n\n")
+	}))
+	defer srv.Close()
+	b := newTestBackend(t, srv.URL, 0, time.Millisecond)
+	var out string
+	usage, _, err := b.RawCompletionStream(context.Background(), "p", protocol.Sampling{}, func(s string) error { out += s; return nil })
+	if err != nil {
+		t.Fatal(err)
+	}
+	if out != "ok" || usage == nil || usage.PromptTokens != 11 || usage.CompletionTokens != 3 || usage.Source != "backend" {
+		t.Fatalf("out=%q usage=%+v", out, usage)
+	}
+}
