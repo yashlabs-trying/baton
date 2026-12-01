@@ -1,0 +1,788 @@
+{
+ "protocol": {
+  "by_arm_family": {
+   "('direct', 'gemini')": {
+    "pass": 7,
+    "fail": 1
+   },
+   "('baton', 'gemini')": {
+    "pass": 7,
+    "fail": 1
+   },
+   "('litellm', 'gemini')": {
+    "pass": 7,
+    "fail": 1
+   },
+   "('direct', 'luna')": {
+    "pass": 6,
+    "fail": 0
+   },
+   "('baton', 'luna')": {
+    "pass": 6,
+    "fail": 0
+   },
+   "('litellm', 'luna')": {
+    "pass": 0,
+    "fail": 6
+   },
+   "('direct', 'haiku')": {
+    "pass": 6,
+    "fail": 2
+   },
+   "('baton', 'haiku')": {
+    "pass": 6,
+    "fail": 2
+   },
+   "('litellm', 'haiku')": {
+    "pass": 7,
+    "fail": 1
+   },
+   "('direct', 'deepseek')": {
+    "pass": 4,
+    "fail": 0
+   },
+   "('baton', 'deepseek')": {
+    "pass": 4,
+    "fail": 0
+   },
+   "('litellm', 'deepseek')": {
+    "pass": 4,
+    "fail": 0
+   },
+   "('direct', 'sonnet')": {
+    "pass": 4,
+    "fail": 0
+   },
+   "('baton', 'sonnet')": {
+    "pass": 4,
+    "fail": 0
+   },
+   "('litellm', 'sonnet')": {
+    "pass": 4,
+    "fail": 0
+   }
+  }
+ },
+ "agent_clean": [
+  {
+   "arm": "direct",
+   "family": "gemini",
+   "task": "T01_sum",
+   "success": true,
+   "turns": 3,
+   "tool_calls": 2,
+   "tokens": 770,
+   "cost_inr": 0.010425029369601001,
+   "errors": [],
+   "final": "The sum of the integer lines in numbers.txt is 42. The output has been written to out.json."
+  },
+  {
+   "arm": "baton",
+   "family": "gemini",
+   "task": "T01_sum",
+   "success": true,
+   "turns": 3,
+   "tool_calls": 2,
+   "tokens": 770,
+   "cost_inr": 0.0,
+   "errors": [],
+   "final": "The sum of the integer lines in numbers.txt is 42. The output has been written to out.json."
+  },
+  {
+   "arm": "litellm",
+   "family": "gemini",
+   "task": "T01_sum",
+   "success": true,
+   "turns": 3,
+   "tool_calls": 2,
+   "tokens": 770,
+   "cost_inr": 0.010425029369601001,
+   "errors": [],
+   "final": "The sum of the integer lines in numbers.txt is 42. The output has been written to out.json."
+  },
+  {
+   "arm": "direct",
+   "family": "gemini",
+   "task": "T02_copy",
+   "success": false,
+   "turns": 3,
+   "tool_calls": 2,
+   "tokens": 732,
+   "cost_inr": 0.009667427439978001,
+   "errors": [],
+   "final": "OK. I have copied the contents of secret.txt to copy.txt."
+  },
+  {
+   "arm": "baton",
+   "family": "gemini",
+   "task": "T02_copy",
+   "success": false,
+   "turns": 3,
+   "tool_calls": 2,
+   "tokens": 732,
+   "cost_inr": 0.0,
+   "errors": [],
+   "final": "OK. I have copied the contents of secret.txt to copy.txt."
+  },
+  {
+   "arm": "litellm",
+   "family": "gemini",
+   "task": "T02_copy",
+   "success": false,
+   "turns": 3,
+   "tool_calls": 2,
+   "tokens": 732,
+   "cost_inr": 0.009667427439978001,
+   "errors": [],
+   "final": "OK. I have copied the contents of secret.txt to copy.txt."
+  },
+  {
+   "arm": "direct",
+   "family": "gemini",
+   "task": "T03_lookup",
+   "success": true,
+   "turns": 4,
+   "tool_calls": 3,
+   "tokens": 1091,
+   "cost_inr": 0.013978289124030001,
+   "errors": [],
+   "final": "The file out.json has been created with the key and value."
+  },
+  {
+   "arm": "baton",
+   "family": "gemini",
+   "task": "T03_lookup",
+   "success": true,
+   "turns": 4,
+   "tool_calls": 3,
+   "tokens": 1091,
+   "cost_inr": 0.0,
+   "errors": [],
+   "final": "The file out.json has been created with the key and value."
+  },
+  {
+   "arm": "litellm",
+   "family": "gemini",
+   "task": "T03_lookup",
+   "success": true,
+   "turns": 4,
+   "tool_calls": 3,
+   "tokens": 1091,
+   "cost_inr": 0.013978289124030001,
+   "errors": [],
+   "final": "The file out.json has been created with the key and value."
+  },
+  {
+   "arm": "direct",
+   "family": "gemini",
+   "task": "T04_parallel",
+   "success": true,
+   "turns": 3,
+   "tool_calls": 3,
+   "tokens": 823,
+   "cost_inr": 0.011502744790614004,
+   "errors": [],
+   "final": "The sum of the integers in a.txt and b.txt is 12. The result has been written to sum.txt."
+  },
+  {
+   "arm": "baton",
+   "family": "gemini",
+   "task": "T04_parallel",
+   "success": true,
+   "turns": 3,
+   "tool_calls": 3,
+   "tokens": 823,
+   "cost_inr": 0.0,
+   "errors": [],
+   "final": "The sum of the integers in a.txt and b.txt is 12. The result has been written to sum.txt."
+  },
+  {
+   "arm": "litellm",
+   "family": "gemini",
+   "task": "T04_parallel",
+   "success": true,
+   "turns": 3,
+   "tool_calls": 3,
+   "tokens": 823,
+   "cost_inr": 0.011502744790614004,
+   "errors": [],
+   "final": "The sum of the integers in a.txt and b.txt is 12. The result has been written to sum.txt."
+  },
+  {
+   "arm": "direct",
+   "family": "gemini",
+   "task": "T05_missing",
+   "success": true,
+   "turns": 3,
+   "tool_calls": 2,
+   "tokens": 849,
+   "cost_inr": 0.010755813310704004,
+   "errors": [],
+   "final": "OK. I've written MISSING to status.txt."
+  },
+  {
+   "arm": "baton",
+   "family": "gemini",
+   "task": "T05_missing",
+   "success": true,
+   "turns": 3,
+   "tool_calls": 2,
+   "tokens": 850,
+   "cost_inr": 0.0,
+   "errors": [],
+   "final": "OK. I have written MISSING to status.txt."
+  },
+  {
+   "arm": "litellm",
+   "family": "gemini",
+   "task": "T05_missing",
+   "success": true,
+   "turns": 3,
+   "tool_calls": 2,
+   "tokens": 842,
+   "cost_inr": 0.010328995322184002,
+   "errors": [],
+   "final": "MISSING\n"
+  },
+  {
+   "arm": "direct",
+   "family": "gemini",
+   "task": "T06_count",
+   "success": true,
+   "turns": 3,
+   "tool_calls": 2,
+   "tokens": 872,
+   "cost_inr": 0.011129279050659,
+   "errors": [],
+   "final": "The file count.json has been written with the line count."
+  },
+  {
+   "arm": "baton",
+   "family": "gemini",
+   "task": "T06_count",
+   "success": true,
+   "turns": 3,
+   "tool_calls": 2,
+   "tokens": 872,
+   "cost_inr": 0.0,
+   "errors": [],
+   "final": "The file count.json has been written with the line count."
+  },
+  {
+   "arm": "litellm",
+   "family": "gemini",
+   "task": "T06_count",
+   "success": true,
+   "turns": 3,
+   "tool_calls": 2,
+   "tokens": 872,
+   "cost_inr": 0.011129279050659,
+   "errors": [],
+   "final": "The file count.json has been written with the line count."
+  },
+  {
+   "arm": "direct",
+   "family": "gemini",
+   "task": "T07_list",
+   "success": false,
+   "turns": 3,
+   "tool_calls": 3,
+   "tokens": 787,
+   "cost_inr": 0.010702461062139002,
+   "errors": [],
+   "final": "I have listed the workspace files, read the content of target.txt, and written it to copy.txt."
+  },
+  {
+   "arm": "baton",
+   "family": "gemini",
+   "task": "T07_list",
+   "success": false,
+   "turns": 3,
+   "tool_calls": 3,
+   "tokens": 787,
+   "cost_inr": 0.0,
+   "errors": [],
+   "final": "I have listed the workspace files, read the content of target.txt, and written it to copy.txt."
+  },
+  {
+   "arm": "litellm",
+   "family": "gemini",
+   "task": "T07_list",
+   "success": false,
+   "turns": 3,
+   "tool_calls": 3,
+   "tokens": 787,
+   "cost_inr": 0.010702461062139002,
+   "errors": [],
+   "final": "I have listed the workspace files, read the content of target.txt, and written it to copy.txt."
+  },
+  {
+   "arm": "direct",
+   "family": "gemini",
+   "task": "T08_plain",
+   "success": true,
+   "turns": 1,
+   "tool_calls": 0,
+   "tokens": 180,
+   "cost_inr": 0.001952692297479,
+   "errors": [],
+   "final": "FINISHED"
+  },
+  {
+   "arm": "baton",
+   "family": "gemini",
+   "task": "T08_plain",
+   "success": true,
+   "turns": 1,
+   "tool_calls": 0,
+   "tokens": 180,
+   "cost_inr": 0.0,
+   "errors": [],
+   "final": "FINISHED"
+  },
+  {
+   "arm": "litellm",
+   "family": "gemini",
+   "task": "T08_plain",
+   "success": true,
+   "turns": 1,
+   "tool_calls": 0,
+   "tokens": 180,
+   "cost_inr": 0.001952692297479,
+   "errors": [],
+   "final": "FINISHED"
+  },
+  {
+   "arm": "direct",
+   "family": "gemini",
+   "task": "T09_nested",
+   "success": true,
+   "turns": 4,
+   "tool_calls": 3,
+   "tokens": 1089,
+   "cost_inr": 0.014501141159967004,
+   "errors": [],
+   "final": "OK. I have read key.txt, looked up the key \"beta\" with get_number, and written the value 7 to value.json."
+  },
+  {
+   "arm": "baton",
+   "family": "gemini",
+   "task": "T09_nested",
+   "success": true,
+   "turns": 4,
+   "tool_calls": 3,
+   "tokens": 1089,
+   "cost_inr": 0.0,
+   "errors": [],
+   "final": "OK. I have read key.txt, looked up the key \"beta\" with get_number, and written the value 7 to value.json."
+  },
+  {
+   "arm": "litellm",
+   "family": "gemini",
+   "task": "T09_nested",
+   "success": true,
+   "turns": 4,
+   "tool_calls": 3,
+   "tokens": 1089,
+   "cost_inr": 0.014501141159967004,
+   "errors": [],
+   "final": "OK. I have read key.txt, looked up the key \"beta\" with get_number, and written the value 7 to value.json."
+  },
+  {
+   "arm": "direct",
+   "family": "gemini",
+   "task": "T10_total",
+   "success": true,
+   "turns": 3,
+   "tool_calls": 3,
+   "tokens": 818,
+   "cost_inr": 0.011385369843771002,
+   "errors": [],
+   "final": "The files a.txt and b.txt have been read, their contents summed, and the total written to total.txt."
+  },
+  {
+   "arm": "baton",
+   "family": "gemini",
+   "task": "T10_total",
+   "success": true,
+   "turns": 3,
+   "tool_calls": 3,
+   "tokens": 818,
+   "cost_inr": 0.0,
+   "errors": [],
+   "final": "The files a.txt and b.txt have been read, their contents summed, and the total written to total.txt."
+  },
+  {
+   "arm": "litellm",
+   "family": "gemini",
+   "task": "T10_total",
+   "success": true,
+   "turns": 3,
+   "tool_calls": 3,
+   "tokens": 818,
+   "cost_inr": 0.011385369843771002,
+   "errors": [],
+   "final": "The files a.txt and b.txt have been read, their contents summed, and the total written to total.txt."
+  },
+  {
+   "arm": "direct",
+   "family": "haiku",
+   "task": "T01_sum",
+   "success": true,
+   "turns": 3,
+   "tool_calls": 2,
+   "tokens": 2491,
+   "cost_inr": 0.038274903120531,
+   "errors": [],
+   "final": "I read `numbers.txt`, which contains 12 and 30, and wrote `out.json` with `{\"sum\": 42}`."
+  },
+  {
+   "arm": "baton",
+   "family": "haiku",
+   "task": "T01_sum",
+   "success": true,
+   "turns": 3,
+   "tool_calls": 2,
+   "tokens": 2564,
+   "cost_inr": 0.0,
+   "errors": [],
+   "final": "I read `numbers.txt`, which has two integer lines, 12 and 30, and wrote `out.json` containing `{\"sum\": 42}`."
+  },
+  {
+   "arm": "litellm",
+   "family": "haiku",
+   "task": "T01_sum",
+   "success": true,
+   "turns": 3,
+   "tool_calls": 2,
+   "tokens": 2514,
+   "cost_inr": 0.039544686636378,
+   "errors": [],
+   "final": "I read `numbers.txt`, which contains the integer lines 12 and 30, so the sum is 42. I wrote `{\"sum\": 42}` to `out.json`."
+  },
+  {
+   "arm": "direct",
+   "family": "haiku",
+   "task": "T02_copy",
+   "success": true,
+   "turns": 3,
+   "tool_calls": 2,
+   "tokens": 2355,
+   "cost_inr": 0.03264090567206701,
+   "errors": [],
+   "final": "I read secret.txt and wrote its exact contents to copy.txt. The file contains the single line `baton-secret`, and the copy matches it."
+  },
+  {
+   "arm": "baton",
+   "family": "haiku",
+   "task": "T02_copy",
+   "success": true,
+   "turns": 3,
+   "tool_calls": 2,
+   "tokens": 2355,
+   "cost_inr": 0.0,
+   "errors": [],
+   "final": "I read secret.txt and wrote its exact contents to copy.txt. The file contains the single line `baton-secret`, and the copy matches it."
+  },
+  {
+   "arm": "litellm",
+   "family": "haiku",
+   "task": "T02_copy",
+   "success": true,
+   "turns": 3,
+   "tool_calls": 2,
+   "tokens": 2368,
+   "cost_inr": 0.03333448490341201,
+   "errors": [],
+   "final": "I read secret.txt and wrote its exact contents to copy.txt. The file contains a single line, `baton-secret`, with a trailing newline, and I reproduced it unchanged."
+  },
+  {
+   "arm": "direct",
+   "family": "haiku",
+   "task": "T03_lookup",
+   "success": true,
+   "turns": 4,
+   "tool_calls": 3,
+   "tokens": 3364,
+   "cost_inr": 0.047974341909648006,
+   "errors": [],
+   "final": "I read the key `alpha` from id.txt, looked it up, and wrote `out.json` containing `{\"value\": 42}`."
+  },
+  {
+   "arm": "baton",
+   "family": "haiku",
+   "task": "T03_lookup",
+   "success": true,
+   "turns": 4,
+   "tool_calls": 3,
+   "tokens": 3378,
+   "cost_inr": 0.0,
+   "errors": [],
+   "final": "I read the key `alpha` from id.txt, looked it up, and wrote `{\"value\": 42}` to out.json."
+  },
+  {
+   "arm": "litellm",
+   "family": "haiku",
+   "task": "T03_lookup",
+   "success": true,
+   "turns": 4,
+   "tool_calls": 3,
+   "tokens": 3372,
+   "cost_inr": 0.04840115989816801,
+   "errors": [],
+   "final": "I read `alpha` from id.txt, looked it up, and wrote `{\"value\": 42}` to out.json."
+  },
+  {
+   "arm": "direct",
+   "family": "haiku",
+   "task": "T04_parallel",
+   "success": true,
+   "turns": 3,
+   "tool_calls": 3,
+   "tokens": 2578,
+   "cost_inr": 0.036428915320182,
+   "errors": [],
+   "final": "I read `a.txt` (3) and `b.txt` (9), and wrote `sum.txt` containing `12`."
+  },
+  {
+   "arm": "baton",
+   "family": "haiku",
+   "task": "T04_parallel",
+   "success": true,
+   "turns": 3,
+   "tool_calls": 3,
+   "tokens": 2578,
+   "cost_inr": 0.0,
+   "errors": [],
+   "final": "I read `a.txt` (3) and `b.txt` (9), and wrote `sum.txt` containing `12`."
+  },
+  {
+   "arm": "litellm",
+   "family": "haiku",
+   "task": "T04_parallel",
+   "success": true,
+   "turns": 3,
+   "tool_calls": 3,
+   "tokens": 2578,
+   "cost_inr": 0.036428915320182,
+   "errors": [],
+   "final": "I read `a.txt` (3) and `b.txt` (9), and wrote `sum.txt` containing `12`."
+  },
+  {
+   "arm": "direct",
+   "family": "haiku",
+   "task": "T05_missing",
+   "success": true,
+   "turns": 3,
+   "tool_calls": 2,
+   "tokens": 2562,
+   "cost_inr": 0.036215506325922006,
+   "errors": [],
+   "final": "I tried to read `missing.txt`, and it doesn't exist. I wrote `status.txt` containing exactly `MISSING`."
+  },
+  {
+   "arm": "baton",
+   "family": "haiku",
+   "task": "T05_missing",
+   "success": true,
+   "turns": 3,
+   "tool_calls": 2,
+   "tokens": 2582,
+   "cost_inr": 0.0,
+   "errors": [],
+   "final": "I tried to read `missing.txt`, and it does not exist, so I wrote `status.txt` containing exactly `MISSING`."
+  },
+  {
+   "arm": "litellm",
+   "family": "haiku",
+   "task": "T05_missing",
+   "success": true,
+   "turns": 3,
+   "tool_calls": 2,
+   "tokens": 2544,
+   "cost_inr": 0.035169802254048005,
+   "errors": [],
+   "final": "I tried to read `missing.txt`, and the read returned a FileNotFoundError, so the file doesn't exist. I then wrote `status.txt` containing exactly `MISSING`."
+  },
+  {
+   "arm": "direct",
+   "family": "haiku",
+   "task": "T06_count",
+   "success": true,
+   "turns": 3,
+   "tool_calls": 2,
+   "tokens": 2473,
+   "cost_inr": 0.035393881698021004,
+   "errors": [],
+   "final": "I counted 20 lines in lines.txt and wrote `count.json` containing `{\"lines\": 20}`."
+  },
+  {
+   "arm": "baton",
+   "family": "haiku",
+   "task": "T06_count",
+   "success": true,
+   "turns": 3,
+   "tool_calls": 2,
+   "tokens": 2476,
+   "cost_inr": 0.0,
+   "errors": [],
+   "final": "I read lines.txt, which contains 20 lines, and wrote `count.json` with `{\"lines\": 20}`."
+  },
+  {
+   "arm": "litellm",
+   "family": "haiku",
+   "task": "T06_count",
+   "success": true,
+   "turns": 3,
+   "tool_calls": 2,
+   "tokens": 2468,
+   "cost_inr": 0.035127120455196004,
+   "errors": [],
+   "final": "I counted 20 lines in lines.txt and wrote `count.json` containing `{\"lines\": 20}`."
+  },
+  {
+   "arm": "direct",
+   "family": "haiku",
+   "task": "T07_list",
+   "success": true,
+   "turns": 4,
+   "tool_calls": 3,
+   "tokens": 3124,
+   "cost_inr": 0.04178548107610801,
+   "errors": [],
+   "final": "The workspace contains one file, `target.txt`. I read it and wrote `copy.txt` with the same contents, which is the single line `hello`."
+  },
+  {
+   "arm": "baton",
+   "family": "haiku",
+   "task": "T07_list",
+   "success": true,
+   "turns": 4,
+   "tool_calls": 3,
+   "tokens": 3125,
+   "cost_inr": 0.0,
+   "errors": [],
+   "final": "The workspace contains one file, `target.txt`. I read it and wrote `copy.txt` with the same contents: `hello` followed by a newline."
+  },
+  {
+   "arm": "litellm",
+   "family": "haiku",
+   "task": "T07_list",
+   "success": true,
+   "turns": 3,
+   "tool_calls": 3,
+   "tokens": 2517,
+   "cost_inr": 0.035223154502613,
+   "errors": [],
+   "final": "The workspace contains one file, `target.txt`. I read it and wrote `copy.txt` with the same contents: `hello` followed by a newline."
+  },
+  {
+   "arm": "direct",
+   "family": "haiku",
+   "task": "T08_plain",
+   "success": true,
+   "turns": 1,
+   "tool_calls": 0,
+   "tokens": 656,
+   "cost_inr": 0.007298587603692001,
+   "errors": [],
+   "final": "FINISHED"
+  },
+  {
+   "arm": "baton",
+   "family": "haiku",
+   "task": "T08_plain",
+   "success": true,
+   "turns": 1,
+   "tool_calls": 0,
+   "tokens": 656,
+   "cost_inr": 0.0,
+   "errors": [],
+   "final": "FINISHED"
+  },
+  {
+   "arm": "litellm",
+   "family": "haiku",
+   "task": "T08_plain",
+   "success": true,
+   "turns": 1,
+   "tool_calls": 0,
+   "tokens": 656,
+   "cost_inr": 0.007298587603692001,
+   "errors": [],
+   "final": "FINISHED"
+  },
+  {
+   "arm": "direct",
+   "family": "haiku",
+   "task": "T09_nested",
+   "success": true,
+   "turns": 4,
+   "tool_calls": 3,
+   "tokens": 3278,
+   "cost_inr": 0.04428236630895001,
+   "errors": [],
+   "final": "I read `beta` from key.txt, looked it up with get_number, and wrote `value.json` containing `{\"value\": 7}`."
+  },
+  {
+   "arm": "baton",
+   "family": "haiku",
+   "task": "T09_nested",
+   "success": true,
+   "turns": 4,
+   "tool_calls": 3,
+   "tokens": 3278,
+   "cost_inr": 0.0,
+   "errors": [],
+   "final": "I read `beta` from key.txt, looked it up with get_number, and wrote `value.json` containing `{\"value\": 7}`."
+  },
+  {
+   "arm": "litellm",
+   "family": "haiku",
+   "task": "T09_nested",
+   "success": true,
+   "turns": 4,
+   "tool_calls": 3,
+   "tokens": 3278,
+   "cost_inr": 0.04428236630895001,
+   "errors": [],
+   "final": "I read `beta` from key.txt, looked it up with get_number, and wrote `value.json` containing `{\"value\": 7}`."
+  },
+  {
+   "arm": "direct",
+   "family": "haiku",
+   "task": "T10_total",
+   "success": true,
+   "turns": 3,
+   "tool_calls": 3,
+   "tokens": 2579,
+   "cost_inr": 0.036652994764155004,
+   "errors": [],
+   "final": "I read `a.txt` (4) and `b.txt` (6), computed the sum, and wrote `total.txt` containing only `10`."
+  },
+  {
+   "arm": "baton",
+   "family": "haiku",
+   "task": "T10_total",
+   "success": true,
+   "turns": 3,
+   "tool_calls": 3,
+   "tokens": 2583,
+   "cost_inr": 0.0,
+   "errors": [],
+   "final": "I read a.txt (4) and b.txt (6), summed them, and wrote total.txt containing just `10`."
+  },
+  {
+   "arm": "litellm",
+   "family": "haiku",
+   "task": "T10_total",
+   "success": true,
+   "turns": 3,
+   "tool_calls": 3,
+   "tokens": 2591,
+   "cost_inr": 0.037293221746935,
+   "errors": [],
+   "final": "I read `a.txt` (4) and `b.txt` (6), computed the sum, and wrote `total.txt` containing only `10`."
+  }
+ ]
+}

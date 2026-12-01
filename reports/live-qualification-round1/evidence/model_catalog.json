@@ -1,0 +1,238 @@
+{
+ "fetched": true,
+ "count": 560,
+ "models": [
+  {
+   "object": "model",
+   "created": 1700000000,
+   "owned_by": "aicredits",
+   "id": "anthropic/claude-haiku-5.5",
+   "name": "Anthropic: Claude Haiku 5.5",
+   "description": "Claude Haiku 5.5 is Anthropic's small, fast model for high-volume, cost-sensitive work such as summarization, subagents, and browser use. It succeeds Claude Haiku 4.5 with stronger coding, computer use, and...",
+   "input_cost_per_token": 1.0000000000000001e-07,
+   "output_cost_per_token": 5e-07,
+   "cached_input_cost_per_token": 1e-08,
+   "input_cost_per_token_inr": 9.70040883e-06,
+   "output_cost_per_token_inr": 4.850204415e-05,
+   "cached_input_cost_per_token_inr": 9.70040883e-07,
+   "exchange_rate": 92.384846,
+   "context_length": 1000000,
+   "is_active": true,
+   "last_updated": "2026-11-30T16:11:24Z",
+   "short_name": "Anthropic: Claude Haiku 5.5",
+   "input_modalities": [
+    "text",
+    "image",
+    "file"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "tags": [],
+   "is_free": false,
+   "mode": "chat",
+   "supported_apis": [
+    "chat_completions"
+   ],
+   "endpoints": [
+    "/v1/chat/completions",
+    "/v1/completions",
+    "/v1/messages",
+    "/v1/responses"
+   ]
+  },
+  {
+   "object": "model",
+   "created": 1700000000,
+   "owned_by": "aicredits",
+   "id": "anthropic/claude-sonnet-5.5",
+   "name": "Anthropic: Claude Sonnet 5.5",
+   "description": "Claude Sonnet 5.5 is Anthropic's Sonnet-class model for well-scoped everyday work, succeeding Claude Sonnet 5 as a direct upgrade. It is especially strong at building features, fixing bugs, and producing...",
+   "input_cost_per_token": 2e-06,
+   "output_cost_per_token": 1e-05,
+   "cached_input_cost_per_token": 2.0000000000000002e-07,
+   "input_cost_per_token_inr": 0.0001940081766,
+   "output_cost_per_token_inr": 0.0009700408830000001,
+   "cached_input_cost_per_token_inr": 1.940081766e-05,
+   "exchange_rate": 92.384846,
+   "context_length": 1000000,
+   "is_active": true,
+   "last_updated": "2026-11-30T16:11:24Z",
+   "short_name": "Anthropic: Claude Sonnet 5.5",
+   "input_modalities": [
+    "text",
+    "image",
+    "file"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "tags": [],
+   "is_free": false,
+   "mode": "chat",
+   "supported_apis": [
+    "chat_completions"
+   ],
+   "endpoints": [
+    "/v1/chat/completions",
+    "/v1/completions",
+    "/v1/messages",
+    "/v1/responses"
+   ]
+  },
+  {
+   "object": "model",
+   "created": 1700000000,
+   "owned_by": "aicredits",
+   "id": "deepseek/deepseek-v3.2",
+   "name": "DeepSeek: DeepSeek V3.2",
+   "description": "DeepSeek-V3.2 is a large language model designed to harmonize high computational efficiency with strong reasoning and agentic tool-use performance. It introduces DeepSeek Sparse Attention (DSA), a fine-grained sparse attention mechanism...",
+   "input_cost_per_token": 2.6900000000000004e-07,
+   "output_cost_per_token": 4.0000000000000003e-07,
+   "cached_input_cost_per_token": 1.3450000000000002e-07,
+   "input_cost_per_token_inr": 2.6094099752700005e-05,
+   "output_cost_per_token_inr": 3.880163532e-05,
+   "cached_input_cost_per_token_inr": 1.3047049876350002e-05,
+   "exchange_rate": 92.384846,
+   "context_length": 163840,
+   "is_active": true,
+   "last_updated": "2026-11-30T16:11:24Z",
+   "short_name": "DeepSeek: DeepSeek V3.2",
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "tags": [],
+   "is_free": false,
+   "mode": "chat",
+   "supported_apis": [
+    "chat_completions"
+   ],
+   "endpoints": [
+    "/v1/chat/completions",
+    "/v1/completions",
+    "/v1/messages",
+    "/v1/responses"
+   ]
+  },
+  {
+   "object": "model",
+   "created": 1700000000,
+   "owned_by": "aicredits",
+   "id": "google/gemini-2.5-flash-lite",
+   "name": "Google: Gemini 2.5 Flash Lite",
+   "description": "Gemini 2.5 Flash-Lite is a lightweight reasoning model in the Gemini 2.5 family, optimized for ultra-low latency and cost efficiency. It offers improved throughput, faster token generation, and better performance...",
+   "input_cost_per_token": 1.0000000000000001e-07,
+   "output_cost_per_token": 4.0000000000000003e-07,
+   "cached_input_cost_per_token": 1e-08,
+   "input_cost_per_token_inr": 9.70040883e-06,
+   "output_cost_per_token_inr": 3.880163532e-05,
+   "cached_input_cost_per_token_inr": 9.70040883e-07,
+   "exchange_rate": 92.384846,
+   "context_length": 1048576,
+   "is_active": true,
+   "last_updated": "2026-11-30T16:11:24Z",
+   "short_name": "Google: Gemini 2.5 Flash Lite",
+   "input_modalities": [
+    "text",
+    "image",
+    "file",
+    "audio",
+    "video"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "tags": [],
+   "is_free": false,
+   "mode": "chat",
+   "supported_apis": [
+    "chat_completions"
+   ],
+   "endpoints": [
+    "/v1/chat/completions",
+    "/v1/completions",
+    "/v1/messages",
+    "/v1/responses"
+   ]
+  },
+  {
+   "object": "model",
+   "created": 1700000000,
+   "owned_by": "aicredits",
+   "id": "mistralai/mistral-small-24b-instruct-2501",
+   "name": "Mistral: Mistral Small 3",
+   "description": "Mistral Small 3 is a 24B-parameter language model optimized for low-latency performance across common AI tasks. Released under the Apache 2.0 license, it features both pre-trained and instruction-tuned versions designed...",
+   "input_cost_per_token": 5.0000000000000004e-08,
+   "output_cost_per_token": 8e-08,
+   "cached_input_cost_per_token": 5e-09,
+   "input_cost_per_token_inr": 4.850204415e-06,
+   "output_cost_per_token_inr": 7.760327064e-06,
+   "cached_input_cost_per_token_inr": 4.850204415e-07,
+   "exchange_rate": 92.384846,
+   "context_length": 32768,
+   "is_active": true,
+   "last_updated": "2026-11-30T16:11:24Z",
+   "short_name": "Mistral: Mistral Small 3",
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "tags": [],
+   "is_free": false,
+   "mode": "chat",
+   "supported_apis": [
+    "chat_completions"
+   ],
+   "endpoints": [
+    "/v1/chat/completions",
+    "/v1/completions",
+    "/v1/messages",
+    "/v1/responses"
+   ]
+  },
+  {
+   "object": "model",
+   "created": 1700000000,
+   "owned_by": "aicredits",
+   "id": "openai/gpt-6-luna",
+   "name": "OpenAI: GPT-6 Luna",
+   "description": "GPT-6 Luna is the fast, cost-efficient model in OpenAI's GPT-6 series, positioned below GPT-6 Sol. It is suited for high-volume and latency-sensitive workloads such as chat, classification, and lightweight agentic...",
+   "input_cost_per_token": 1.0000000000000001e-07,
+   "output_cost_per_token": 5e-07,
+   "cached_input_cost_per_token": 1e-08,
+   "input_cost_per_token_inr": 9.70040883e-06,
+   "output_cost_per_token_inr": 4.850204415e-05,
+   "cached_input_cost_per_token_inr": 9.70040883e-07,
+   "exchange_rate": 92.384846,
+   "context_length": 1050000,
+   "is_active": true,
+   "last_updated": "2026-11-30T16:11:24Z",
+   "short_name": "OpenAI: GPT-6 Luna",
+   "input_modalities": [
+    "file",
+    "image",
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "tags": [],
+   "is_free": false,
+   "mode": "chat",
+   "supported_apis": [
+    "chat_completions"
+   ],
+   "endpoints": [
+    "/v1/chat/completions",
+    "/v1/completions",
+    "/v1/messages",
+    "/v1/responses"
+   ]
+  }
+ ]
+}

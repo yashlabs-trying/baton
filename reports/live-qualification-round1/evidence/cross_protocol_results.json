@@ -1,0 +1,115 @@
+{
+ "direct_anthropic": {
+  "status": 200,
+  "elapsed_s": 1.0805809497833252,
+  "body": {
+   "id": "gen-1796134154-Cfi8Z5lRosL0Gsxm9EGH",
+   "type": "message",
+   "role": "assistant",
+   "content": [
+    {
+     "type": "text",
+     "text": "OK"
+    }
+   ],
+   "model": "claude-haiku-5.5",
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 15,
+    "output_tokens": 4,
+    "cost": 0.000373465739955,
+    "latency_ms": 798,
+    "cost_details": {
+     "completion_cost_inr": 0.00021340899426000002,
+     "prompt_cost_inr": 0.00016005674569500003
+    }
+   }
+  }
+ },
+ "direct_gemini": {
+  "status": 200,
+  "elapsed_s": 1.538527488708496,
+  "body": {
+   "candidates": [
+    {
+     "content": {
+      "role": "model",
+      "parts": [
+       {
+        "text": "OK."
+       }
+      ]
+     },
+     "finishReason": "STOP",
+     "index": 0
+    }
+   ],
+   "usageMetadata": {
+    "promptTokenCount": 5,
+    "candidatesTokenCount": 2,
+    "totalTokenCount": 7,
+    "cost": 0.00013871584626900006,
+    "latency_ms": 626,
+    "cost_details": {
+     "completion_cost_inr": 8.536359770400001e-05,
+     "prompt_cost_inr": 5.335224856500001e-05
+    }
+   },
+   "modelVersion": "google/gemini-2.5-flash-lite",
+   "responseId": "gen-1796134156-XRxZfFoCf6k7DiW9GXp5"
+  }
+ },
+ "baton_anthropic_ingress": {
+  "status": 200,
+  "elapsed_s": 1.752842903137207,
+  "body": {
+   "id": "gen-1796134158-APtveFS0majlSCc7ZhIg",
+   "type": "message",
+   "role": "assistant",
+   "model": "qwen2.5-0.5b-instruct",
+   "content": [
+    {
+     "type": "text",
+     "text": "OK."
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 5,
+    "output_tokens": 2
+   }
+  }
+ },
+ "baton_responses_ingress": {
+  "status": 200,
+  "elapsed_s": 1.449451208114624,
+  "body": {
+   "id": "gen-1796134159-YAIIJQXHrD3YQNiJ9eKy",
+   "object": "response",
+   "created_at": 1796134157,
+   "status": "completed",
+   "model": "qwen2.5-0.5b-instruct",
+   "output": [
+    {
+     "type": "message",
+     "id": "gen-1796134159-YAIIJQXHrD3YQNiJ9eKy_msg",
+     "status": "completed",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "OK."
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "input_tokens": 5,
+    "output_tokens": 2,
+    "total_tokens": 7
+   }
+  }
+ }
+}

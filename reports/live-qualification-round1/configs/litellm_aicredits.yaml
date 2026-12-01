@@ -1,0 +1,38 @@
+model_list:
+  - model_name: aic/mistral-small
+    litellm_params:
+      model: openai/mistralai/mistral-small-24b-instruct-2501
+      api_base: https://api.aicredits.in/v1
+      api_key: os.environ/AICREDITS_API_KEY
+  - model_name: aic/gemini-flash-lite
+    litellm_params:
+      model: openai/google/gemini-2.5-flash-lite
+      api_base: https://api.aicredits.in/v1
+      api_key: os.environ/AICREDITS_API_KEY
+  - model_name: aic/deepseek-v3.2
+    litellm_params:
+      model: openai/deepseek/deepseek-v3.2
+      api_base: https://api.aicredits.in/v1
+      api_key: os.environ/AICREDITS_API_KEY
+  - model_name: aic/claude-haiku
+    litellm_params:
+      model: openai/anthropic/claude-haiku-5.5
+      api_base: https://api.aicredits.in/v1
+      api_key: os.environ/AICREDITS_API_KEY
+  - model_name: aic/gpt-luna
+    litellm_params:
+      model: openai/openai/gpt-6-luna
+      api_base: https://api.aicredits.in/v1
+      api_key: os.environ/AICREDITS_API_KEY
+  - model_name: aic/claude-sonnet
+    litellm_params:
+      model: openai/anthropic/claude-sonnet-5.5
+      api_base: https://api.aicredits.in/v1
+      api_key: os.environ/AICREDITS_API_KEY
+litellm_settings:
+  set_verbose: false
+  request_timeout: 120
+  num_retries: 0
+  telemetry: false
+general_settings:
+  master_key: sk-live-litellm-local

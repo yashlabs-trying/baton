@@ -1,0 +1,68 @@
+[
+ {
+  "provider": "openai",
+  "tools": 1000,
+  "preserved": 1000,
+  "missing": 0,
+  "required_changed": 0,
+  "properties_changed": 0,
+  "description_changed": 0,
+  "ref_lost": 0,
+  "union_lost": 0
+ },
+ {
+  "provider": "anthropic",
+  "tools": 1000,
+  "preserved": 1000,
+  "missing": 0,
+  "required_changed": 0,
+  "properties_changed": 0,
+  "description_changed": 0,
+  "ref_lost": 0,
+  "union_lost": 0
+ },
+ {
+  "provider": "gemini",
+  "tools": 1000,
+  "preserved": 1000,
+  "missing": 0,
+  "required_changed": 0,
+  "properties_changed": 0,
+  "description_changed": 0,
+  "ref_lost": 0,
+  "union_lost": 1
+ },
+ {
+  "provider": "cohere",
+  "tools": 1000,
+  "preserved": 1000,
+  "missing": 0,
+  "required_changed": 0,
+  "properties_changed": 0,
+  "description_changed": 0,
+  "ref_lost": 0,
+  "union_lost": 0
+ },
+ {
+  "provider": "ollama_chat",
+  "tools": 1000,
+  "preserved": 1000,
+  "missing": 0,
+  "required_changed": 0,
+  "properties_changed": 0,
+  "description_changed": 0,
+  "ref_lost": 0,
+  "union_lost": 0
+ },
+ {
+  "provider": "bedrock",
+  "tools": 1000,
+  "preserved": 1000,
+  "missing": 0,
+  "required_changed": 0,
+  "properties_changed": 0,
+  "description_changed": 0,
+  "ref_lost": 0,
+  "union_lost": 0
+ }
+]

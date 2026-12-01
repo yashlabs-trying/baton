@@ -1,0 +1,35 @@
+{
+ "unknown_direct": {
+  "status": 200,
+  "error": null,
+  "content": "OK."
+ },
+ "unknown_litellm": {
+  "status": 200,
+  "error": null,
+  "content": "OK."
+ },
+ "unknown_baton": {
+  "status": 400,
+  "error": {
+   "error": {
+    "message": "invalid OpenAI chat request: json: unknown field \"foo\"",
+    "type": "gateway_error",
+    "code": "invalid_request"
+   }
+  },
+  "content": null
+ },
+ "baton_noauth": {
+  "status": 401,
+  "body": "{\"error\":{\"message\":\"invalid or missing bearer token\",\"type\":\"gateway_error\",\"code\":\"invalid_api_key\"}}\n"
+ },
+ "baton_wrongkey": {
+  "status": 401,
+  "body": "{\"error\":{\"message\":\"invalid or missing bearer token\",\"type\":\"gateway_error\",\"code\":\"invalid_api_key\"}}\n"
+ },
+ "baton_unknown_model": {
+  "status": 400,
+  "body": "{\"error\":{\"message\":\"model \\\"does/not-exist\\\" is not available; served models: qwen2.5-0.5b-instruct\",\"type\":\"gateway_error\",\"code\":\"model_not_found\"}}\n"
+ }
+}

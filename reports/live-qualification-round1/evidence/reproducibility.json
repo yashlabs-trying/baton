@@ -1,0 +1,16 @@
+{
+ "commands": [
+  "/tools/live_round1/run_wsl.sh tools/live_round1/preflight.py",
+  ".../protocol_matrix.py",
+  ".../agent_clean.py",
+  ".../composio_inventory.py",
+  ".../schema_analysis.py"
+ ],
+ "no_secrets": true,
+ "not_executed": [
+  "GPU",
+  "paid retries beyond ledger",
+  "MCP protocol client",
+  "Composio external tools"
+ ]
+}

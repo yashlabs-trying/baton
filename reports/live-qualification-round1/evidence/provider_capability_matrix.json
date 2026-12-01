@@ -1,0 +1,125 @@
+{
+ "live_matrix": {
+  "direct/gemini": {
+   "cases": 8,
+   "http200": 8,
+   "tool_calls": 4,
+   "structured_ok": 1,
+   "parallel_ok": 1,
+   "stream_ok": 2
+  },
+  "baton/gemini": {
+   "cases": 8,
+   "http200": 8,
+   "tool_calls": 4,
+   "structured_ok": 1,
+   "parallel_ok": 1,
+   "stream_ok": 2
+  },
+  "litellm/gemini": {
+   "cases": 8,
+   "http200": 8,
+   "tool_calls": 4,
+   "structured_ok": 1,
+   "parallel_ok": 1,
+   "stream_ok": 2
+  },
+  "direct/luna": {
+   "cases": 6,
+   "http200": 6,
+   "tool_calls": 3,
+   "structured_ok": 1,
+   "parallel_ok": 1,
+   "stream_ok": 0
+  },
+  "baton/luna": {
+   "cases": 6,
+   "http200": 6,
+   "tool_calls": 3,
+   "structured_ok": 1,
+   "parallel_ok": 1,
+   "stream_ok": 0
+  },
+  "litellm/luna": {
+   "cases": 6,
+   "http200": 0,
+   "tool_calls": 0,
+   "structured_ok": 0,
+   "parallel_ok": 0,
+   "stream_ok": 0
+  },
+  "direct/haiku": {
+   "cases": 8,
+   "http200": 8,
+   "tool_calls": 4,
+   "structured_ok": 1,
+   "parallel_ok": 1,
+   "stream_ok": 2
+  },
+  "baton/haiku": {
+   "cases": 8,
+   "http200": 7,
+   "tool_calls": 3,
+   "structured_ok": 1,
+   "parallel_ok": 0,
+   "stream_ok": 2
+  },
+  "litellm/haiku": {
+   "cases": 8,
+   "http200": 8,
+   "tool_calls": 4,
+   "structured_ok": 1,
+   "parallel_ok": 1,
+   "stream_ok": 2
+  },
+  "direct/deepseek": {
+   "cases": 4,
+   "http200": 4,
+   "tool_calls": 1,
+   "structured_ok": 1,
+   "parallel_ok": 0,
+   "stream_ok": 0
+  },
+  "baton/deepseek": {
+   "cases": 4,
+   "http200": 4,
+   "tool_calls": 1,
+   "structured_ok": 1,
+   "parallel_ok": 0,
+   "stream_ok": 0
+  },
+  "litellm/deepseek": {
+   "cases": 4,
+   "http200": 4,
+   "tool_calls": 1,
+   "structured_ok": 1,
+   "parallel_ok": 0,
+   "stream_ok": 0
+  },
+  "direct/sonnet": {
+   "cases": 4,
+   "http200": 4,
+   "tool_calls": 1,
+   "structured_ok": 1,
+   "parallel_ok": 0,
+   "stream_ok": 0
+  },
+  "baton/sonnet": {
+   "cases": 4,
+   "http200": 4,
+   "tool_calls": 1,
+   "structured_ok": 1,
+   "parallel_ok": 0,
+   "stream_ok": 0
+  },
+  "litellm/sonnet": {
+   "cases": 4,
+   "http200": 4,
+   "tool_calls": 1,
+   "structured_ok": 1,
+   "parallel_ok": 0,
+   "stream_ok": 0
+  }
+ },
+ "note": "HTTP 200 is not sufficient; see reports."
+}

@@ -1,0 +1,32 @@
+[
+ {
+  "case": "litellm_luna",
+  "first": "LiteLLM parameter validation",
+  "confidence": "CONFIRMED",
+  "evidence": "400 temperature/reasoning"
+ },
+ {
+  "case": "baton_haiku_parallel",
+  "first": "tool schema validation",
+  "confidence": "CONFIRMED",
+  "evidence": "model omitted city"
+ },
+ {
+  "case": "unknown_field",
+  "first": "Baton ingress strict decode",
+  "confidence": "CONFIRMED",
+  "evidence": "400 unknown field"
+ },
+ {
+  "case": "gemini_copy",
+  "first": "model output/verifier",
+  "confidence": "CONFIRMED",
+  "evidence": "all arms fail exact bytes"
+ },
+ {
+  "case": "q2_escaping",
+  "first": "model generation/parser",
+  "confidence": "UNRESOLVED",
+  "evidence": "no capture"
+ }
+]

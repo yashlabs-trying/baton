@@ -1,0 +1,32 @@
+{
+ "implemented": [
+  "OpenAI Chat, Anthropic Messages, Responses client formats",
+  "six provider wire engines",
+  "strict tool validation",
+  "tenant auth",
+  "rate/concurrency limits",
+  "usage accounting",
+  "session store"
+ ],
+ "verified_local": [
+  "605 conformance 0 mismatch",
+  "798 ProviderBench 0 fail",
+  "127 tests, race, fuzz"
+ ],
+ "live_verified": [
+  "AICredits OpenAI-compatible chat/tool/stream/structured via Baton route",
+  "Baton Anthropic and Responses ingress -> OpenAI upstream",
+  "AICredits native Anthropic/Gemini direct"
+ ],
+ "partial": [
+  "Composio external tool execution (0 connected accounts)",
+  "MCP (no native Baton; session MCP not exercised)",
+  "37 providers uncaptured"
+ ],
+ "missing": [
+  "native MCP runtime",
+  "device OAuth/IAM",
+  "Anthropic/Bedrock structured output",
+  "GPU evidence"
+ ]
+}
