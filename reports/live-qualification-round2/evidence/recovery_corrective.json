@@ -1,0 +1,34 @@
+{
+ "status": 502,
+ "tool_calls": [],
+ "content": null,
+ "finish": null,
+ "elapsed_s": 1.3934626579284668,
+ "usage": {},
+ "error_body": {
+  "error": {
+   "message": "$.city: schema_required",
+   "type": "gateway_error",
+   "code": "schema_invalid",
+   "details": {
+    "calls": [
+     {
+      "index": 0,
+      "id": "toolu_01DjZaTdgehQkivXrjJCougd",
+      "name": "get_time",
+      "valid": false,
+      "code": "schema_invalid",
+      "detail": "$.city: schema_required",
+      "violations": [
+       {
+        "path": "$.city",
+        "code": "schema_required"
+       }
+      ],
+      "semantic_unverified": true
+     }
+    ]
+   }
+  }
+ }
+}

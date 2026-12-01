@@ -1,0 +1,7 @@
+{
+ "tool": "ABLY_PUBLISH_PUSH_NOTIFICATION",
+ "source": "additionalProperties schema containing anyOf at fcm/web/apns",
+ "baton_gemini": "additionalProperties removed by internal/compat/proto_gemini.go cleanSchema; union constraint lost",
+ "classification": "documented approximation / silent constraint loss",
+ "recommendation": "reject under strict policy or emit explicit warning; do not claim preservation"
+}

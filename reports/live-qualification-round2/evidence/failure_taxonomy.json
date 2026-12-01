@@ -1,0 +1,8 @@
+{
+ "litellm_luna_temperature": 6,
+ "anthropic_direct_openai_tool_schema": 1,
+ "gemini_native_tool_not_emitted": 2,
+ "baton_schema_rejection": 1,
+ "composio_no_connection": 1,
+ "unknown_field": 1
+}

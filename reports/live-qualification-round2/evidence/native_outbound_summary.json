@@ -1,0 +1,456 @@
+{
+ "native_results": [
+  {
+   "status": 200,
+   "content": "READY",
+   "tool_calls": [],
+   "usage": {
+    "input_tokens": 16,
+    "output_tokens": 4,
+    "cost": 0.0003841361896680001,
+    "latency_ms": 1151,
+    "cost_details": {
+     "completion_cost_inr": 0.00021340899426000002,
+     "prompt_cost_inr": 0.00017072719540800002
+    }
+   },
+   "finish": "end_turn",
+   "error_body": null,
+   "elapsed_s": 2.434997081756592,
+   "arm": "direct_anthropic",
+   "name": "anthropic_text_direct"
+  },
+  {
+   "status": 200,
+   "content": "READY",
+   "tool_calls": [],
+   "usage": {
+    "prompt_tokens": 16,
+    "completion_tokens": 4,
+    "total_tokens": 20
+   },
+   "finish": "stop",
+   "error_body": null,
+   "elapsed_s": 1.694547414779663,
+   "arm": "baton",
+   "name": "anthropic_text_baton"
+  },
+  {
+   "status": 400,
+   "content": "",
+   "tool_calls": [],
+   "usage": {},
+   "finish": null,
+   "error_body": {},
+   "elapsed_s": 1.5678081512451172,
+   "arm": "direct_anthropic",
+   "name": "anthropic_tool_direct"
+  },
+  {
+   "status": 200,
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "toolu_01BMSmtv8cgncUHyHQ3PC6wU",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\",\"units\":\"c\"}"
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 409,
+    "completion_tokens": 71,
+    "total_tokens": 480
+   },
+   "finish": "tool_calls",
+   "error_body": null,
+   "elapsed_s": 1.146521806716919,
+   "arm": "baton",
+   "name": "anthropic_tool_baton"
+  },
+  {
+   "status": 200,
+   "content": "OK",
+   "tool_calls": [],
+   "usage": {
+    "input_tokens": 15,
+    "output_tokens": 4,
+    "cost": 0.000373465739955,
+    "latency_ms": 932,
+    "cost_details": {
+     "completion_cost_inr": 0.00021340899426000002,
+     "prompt_cost_inr": 0.00016005674569500003
+    }
+   },
+   "events": 7,
+   "elapsed_s": 1.2738842964172363,
+   "arm": "direct_anthropic",
+   "name": "anthropic_stream_direct"
+  },
+  {
+   "status": 200,
+   "content": "OK",
+   "tool_calls": [],
+   "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 4,
+    "total_tokens": 4
+   },
+   "events": 3,
+   "elapsed_s": 1.016066551208496,
+   "arm": "baton",
+   "name": "anthropic_stream_baton"
+  },
+  {
+   "status": 400,
+   "content": "",
+   "tool_calls": [],
+   "usage": null,
+   "events": 0,
+   "elapsed_s": 1.2258667945861816,
+   "arm": "direct_anthropic",
+   "name": "anthropic_stream_tool_direct"
+  },
+  {
+   "status": 200,
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01T1X6ezrM3NwV2VqfsDxJbf",
+     "name": "get_weather",
+     "arguments": "{\"city\": \"Paris\"}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 50,
+    "total_tokens": 50
+   },
+   "events": 4,
+   "elapsed_s": 1.1586990356445312,
+   "arm": "baton",
+   "name": "anthropic_stream_tool_baton"
+  },
+  {
+   "status": 200,
+   "content": "READY",
+   "tool_calls": [],
+   "usage": {
+    "promptTokenCount": 6,
+    "candidatesTokenCount": 1,
+    "totalTokenCount": 7,
+    "cost": 0.00010670449713000002,
+    "latency_ms": 644,
+    "cost_details": {
+     "completion_cost_inr": 4.2681798852000006e-05,
+     "prompt_cost_inr": 6.402269827800002e-05
+    }
+   },
+   "finish": "STOP",
+   "error_body": null,
+   "elapsed_s": 1.6997005939483643,
+   "arm": "direct_gemini",
+   "name": "gemini_text_direct"
+  },
+  {
+   "status": 200,
+   "content": "I'm sorry, but I need more context to understand what you mean by \"status.\" Could you please provide more information? For example, are you asking about:\n\n*   **My status as an AI?** (e.g., \"I am a large language model, trained by Google.\")\n*   **The status of a specific task or request?** (e.g., \"What is the status of my previous question?\")\n*   **The status of something in the real world?** (e.g., \"What is the status of the weather in London?\")\n*   **A social media status?** (e.g., \"What's your status update?\")\n*   **A system status?** (e.g., \"What is the status of the server?\")\n\nOnce you provide more details, I can give you a more accurate and helpful answer.",
+   "tool_calls": [],
+   "usage": {
+    "prompt_tokens": 2,
+    "completion_tokens": 185,
+    "total_tokens": 187
+   },
+   "finish": "stop",
+   "error_body": null,
+   "elapsed_s": 2.1251060962677,
+   "arm": "baton",
+   "name": "gemini_text_baton"
+  },
+  {
+   "status": 200,
+   "content": "I can't directly call external functions like `get_weather`. My purpose is to provide information and complete tasks through text-based responses.\n\nHowever, I can **tell you how to get the weather for Paris in Celsius** if you have a way to call such a function.\n\n**If you have a programming environment where you can execute code, you would typically do something like this:**\n\n```python\n# Assuming you have a function named get_weather that takes",
+   "tool_calls": [],
+   "usage": {
+    "promptTokenCount": 10,
+    "candidatesTokenCount": 96,
+    "totalTokenCount": 106,
+    "cost": 0.0042041571869220005,
+    "latency_ms": 877,
+    "cost_details": {
+     "completion_cost_inr": 0.004097452689792001,
+     "prompt_cost_inr": 0.00010670449713000002
+    }
+   },
+   "finish": "MAX_TOKENS",
+   "error_body": null,
+   "elapsed_s": 1.7176806926727295,
+   "arm": "direct_gemini",
+   "name": "gemini_tool_direct"
+  },
+  {
+   "status": 200,
+   "content": "I can't directly call external functions like `get_weather`. My purpose is to provide information and complete tasks through text-based responses.\n\nHowever, I can **tell you how to get the weather for Paris in Celsius** if you have a way to call such a function.\n\n**If you have a programming environment where you can execute code, you would typically do something like this:**\n\n```python\n# Assuming you have a function named get_weather that takes location and unit as arguments\nweather_data = get_weather(\"Paris\", \"celsius\")\nprint(weather_data)\n```\n\n**If you're looking for the current weather for Paris in Celsius, you can ask me to look it up for you.**\n\n**Please tell me if you'd like me to try and find the current weather for Paris in Celsius for you.**",
+   "tool_calls": [],
+   "usage": {
+    "prompt_tokens": 10,
+    "completion_tokens": 177,
+    "total_tokens": 187
+   },
+   "finish": "stop",
+   "error_body": null,
+   "elapsed_s": 2.261463165283203,
+   "arm": "baton",
+   "name": "gemini_tool_baton"
+  },
+  {
+   "status": 200,
+   "content": "```python\n# Assuming you have functions named get_weather and get_time defined elsewhere.\n# For demonstration purposes, I'll create placeholder functions.\n\ndef get_weather(city):\n  \"\"\"\n  Placeholder function to simulate fetching weather data.\n  In a real application, this would make an API call.\n  \"\"\"\n  print(f\"Fetching weather for {city}...\")\n  # Simulate some weather data\n  if city.lower() == \"paris\":\n    return {\"temperature\": \"15\u00b0C\", \"condition\": \"Cloudy\"}\n  else:\n    return {\"",
+   "tool_calls": [],
+   "usage": {
+    "promptTokenCount": 14,
+    "candidatesTokenCount": 126,
+    "totalTokenCount": 140,
+    "cost": 0.005527292951334001,
+    "latency_ms": 890,
+    "cost_details": {
+     "completion_cost_inr": 0.005377906655352001,
+     "prompt_cost_inr": 0.00014938629598200003
+    }
+   },
+   "finish": "MAX_TOKENS",
+   "error_body": null,
+   "elapsed_s": 1.7627439498901367,
+   "arm": "direct_gemini",
+   "name": "gemini_parallel_direct"
+  },
+  {
+   "status": 200,
+   "content": "```python\n# Assuming you have functions named get_weather and get_time defined elsewhere.\n# For demonstration purposes, I'll create placeholder functions.\n\ndef get_weather(city):\n  \"\"\"\n  Placeholder function to simulate fetching weather data.\n  In a real application, this would make an API call.\n  \"\"\"\n  print(f\"Fetching weather for {city}...\")\n  # Simulate some weather data\n  if city.lower() == \"paris\":\n    return {\"temperature\": \"15\u00b0C\", \"condition\": \"Cloudy\"}\n  else:\n    return {\"temperature\": \"N/A\", \"condition\": \"Unknown\"}\n\ndef get_time(city):\n  \"\"\"\n  Placeholder function to simulate fetching time data.\n  In a real application, this would make an API call or use a timezone library.\n  \"\"\"\n  print(f\"Fetching time for {city}...\")\n  # Simulate some time data\n  if city.lower() == \"paris\":\n    return \"14:30\" # Example time\n  else:\n    return \"N/A\"\n\n# --- Main execution ---\n\ncity_name = \"Paris\"\n\n# Call get_weather for Paris\nparis_weather = get_weather(city_name)\nprint(f\"Weather in {city_name}: {paris_weather}\")\n\n# Call get_time for Paris\nparis_time = get_time(city_name)\nprint(f\"Time in {city_name}: {paris_time}\")\n```\n\n**Explanation:**\n\n1.  **Placeholder Functions (`get_weather`, `get_time`):**\n    *   I've created simple `get_weather` and `get_time` functions.\n    *   In a real-world scenario, these functions would contain the actual logic to interact with weather APIs (like OpenWeatherMap, AccuWeather) and time/timezone services.\n    *   They currently just print a message indicating they are being called and return some hardcoded sample data for \"Paris\".\n\n2.  **`city_name = \"Paris\"`:**\n    *   This line defines the city for which we want to retrieve information.\n\n3.  **`paris_weather = get_weather(city_name)`:**\n    *   This line calls the `get_weather` function, passing the `city_name` (\"Paris\") as an argument.\n    *   The return value (the weather data) is stored in the `paris_weather` variable.\n\n4.  **`print(f\"Weather in {city_name}: {paris_weather}\")`:**\n    *   This line prints the retrieved weather information in a user-friendly format.\n\n5.  **`paris_time = get_time(city_name)`:**\n    *   This line calls the `get_time` function, also passing `city_name` (\"Paris\").\n    *   The return value (the time data) is stored in the `paris_time` variable.\n\n6.  **`print(f\"Time in {city_name}: {paris_time}\")`:**\n    *   This line prints the retrieved time information.\n\n**To run this code:**\n\n1.  Save it as a Python file (e.g., `weather_time.py`).\n2.  Open a terminal or command prompt.\n3.  Navigate to the directory where you saved the file.\n4.  Run the command: `python weather_time.py`\n\nYou will see output similar to this:\n\n```\nFetching weather for Paris...\nWeather in Paris: {'temperature': '15\u00b0C', 'condition': 'Cloudy'}\nFetching time for Paris...\nTime in Paris: 14:30\n```",
+   "tool_calls": [],
+   "usage": {
+    "prompt_tokens": 14,
+    "completion_tokens": 812,
+    "total_tokens": 826
+   },
+   "finish": "stop",
+   "error_body": null,
+   "elapsed_s": 3.517601251602173,
+   "arm": "baton",
+   "name": "gemini_parallel_baton"
+  },
+  {
+   "status": 200,
+   "content": "OK.",
+   "tool_calls": [],
+   "usage": {
+    "promptTokenCount": 5,
+    "candidatesTokenCount": 2,
+    "totalTokenCount": 7,
+    "cost": 0.00013871584626900006,
+    "latency_ms": 639,
+    "cost_details": {
+     "completion_cost_inr": 8.536359770400001e-05,
+     "prompt_cost_inr": 5.335224856500001e-05
+    }
+   },
+   "events": 2,
+   "elapsed_s": 1.5812721252441406,
+   "arm": "direct_gemini",
+   "name": "gemini_stream_direct"
+  },
+  {
+   "status": 200,
+   "content": "OK.",
+   "tool_calls": [],
+   "usage": {
+    "prompt_tokens": 5,
+    "completion_tokens": 2,
+    "total_tokens": 7
+   },
+   "events": 3,
+   "elapsed_s": 1.645627498626709,
+   "arm": "baton",
+   "name": "gemini_stream_baton"
+  },
+  {
+   "status": 200,
+   "content": "I can't directly \"call\" functions like `get_weather` as I am a language model and don't have the ability to execute code or interact with external APIs in real-time.\n\nHowever, I can **simulate** what that call would do and provide you with the information you're looking for.\n\n**To get the weather for Paris, I need to know what kind of weather information you're interested in.** For example, are you looking",
+   "tool_calls": [],
+   "usage": {
+    "promptTokenCount": 8,
+    "candidatesTokenCount": 96,
+    "totalTokenCount": 104,
+    "cost": 0.004182816287496001,
+    "latency_ms": 830,
+    "cost_details": {
+     "completion_cost_inr": 0.004097452689792001,
+     "prompt_cost_inr": 8.536359770400001e-05
+    }
+   },
+   "events": 5,
+   "elapsed_s": 1.759434461593628,
+   "arm": "direct_gemini",
+   "name": "gemini_stream_tool_direct"
+  },
+  {
+   "status": 200,
+   "content": "I can't directly \"call\" functions like `get_weather` as I am a language model and don't have the ability to execute code or interact with external APIs in real-time.\n\nHowever, I can **simulate** what that call would do and provide you with the information you're looking for.\n\n**To get the weather for Paris, I need to know what kind of weather information you're interested in.** For example, are you looking for:\n\n*   **Current weather conditions?** (Temperature, description, wind, etc.)\n*   **A forecast?** (For today, tomorrow, the next few days?)\n*   **Specific details?** (Humidity, chance of rain, UV index?)\n\n**Please tell me what weather information you'd like for Paris, and I'll do my best to provide it!**",
+   "tool_calls": [],
+   "usage": {
+    "prompt_tokens": 8,
+    "completion_tokens": 180,
+    "total_tokens": 188
+   },
+   "events": 8,
+   "elapsed_s": 2.2640023231506348,
+   "arm": "baton",
+   "name": "gemini_stream_tool_baton"
+  },
+  {
+   "status": 200,
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "toolu_01LGqeB787v8aG2Ucwjxshsi",
+     "name": "get_weather",
+     "arguments": "{\"city\": \"Paris\", \"units\": \"c\"}"
+    }
+   ],
+   "usage": {
+    "input_tokens": 409,
+    "output_tokens": 71,
+    "cost": 0.008152223580732,
+    "latency_ms": 1155,
+    "cost_details": {
+     "completion_cost_inr": 0.0037880096481149998,
+     "prompt_cost_inr": 0.0043642139326170015
+    }
+   },
+   "finish": "tool_use",
+   "error_body": null,
+   "elapsed_s": 1.453571081161499,
+   "arm": "direct_anthropic",
+   "name": "anthropic_tool_direct2"
+  },
+  {
+   "status": 200,
+   "content": "I can't directly call external functions like `get_weather`. My purpose is to provide information and complete tasks through text-based responses.\n\nHowever, I can **tell you how to get the weather for Paris in Celsius** if you have a way to call such a function.\n\n**If you have a programming environment where you can execute code, you would typically do something like this:**\n\n```python\n# Assuming you have a function named get_weather that takes location and unit as arguments\nweather_data = get_weather(\"Paris\", \"celsius\")\nprint(weather_data)\n```\n\n**If you're looking for the current weather for Paris in Celsius, you can ask me to look it up for you.**\n\n**Please tell me if you'd like me to try and find the current weather for Paris in Celsius for you.**",
+   "tool_calls": [],
+   "usage": {
+    "promptTokenCount": 10,
+    "candidatesTokenCount": 177,
+    "totalTokenCount": 187,
+    "cost": 0.007661382893934,
+    "latency_ms": 1214,
+    "cost_details": {
+     "completion_cost_inr": 0.007554678396804001,
+     "prompt_cost_inr": 0.00010670449713000002
+    }
+   },
+   "finish": "STOP",
+   "error_body": null,
+   "elapsed_s": 2.169384241104126,
+   "arm": "direct_gemini",
+   "name": "gemini_tool_direct2"
+  },
+  {
+   "status": 200,
+   "content": "I can't directly call external functions like `get_weather`. My purpose is to provide information and complete tasks through text-based responses.\n\nHowever, I can **tell you how to get the weather for Paris in Celsius** if you have a way to call such a function.\n\n**If you have a programming environment where you can execute code, you would typically do something like this:**\n\n```python\n# Assuming you have a function named get_weather that takes location and unit as arguments\nweather_data = get_weather(\"Paris\", \"celsius\")\nprint(weather_data)\n```\n\n**If you're looking for the current weather for Paris in Celsius, you can ask me to look it up for you.**\n\n**Please tell me if you'd like me to try and find the current weather for Paris in Celsius for you.**",
+   "tool_calls": [],
+   "usage": {
+    "prompt_tokens": 10,
+    "completion_tokens": 177,
+    "total_tokens": 187
+   },
+   "finish": "stop",
+   "error_body": null,
+   "elapsed_s": 2.2958481311798096,
+   "arm": "baton",
+   "name": "gemini_tool_baton2"
+  },
+  {
+   "status": 200,
+   "content": "I can't directly \"call\" functions like `get_weather` as I am a language model and don't have the ability to execute code or interact with external APIs in real-time.\n\nHowever, I can **simulate** what that call would do and provide you with the information you're looking for.\n\n**To get the weather for Paris, I need to know what kind of weather information you're interested in.** For example, are you looking for:\n\n*   **Current weather conditions?** (Temperature, description, wind, etc.)\n*   **A forecast?** (For today, tomorrow, the next few days?)\n*   **Specific details?** (Humidity, chance of rain, UV index?)\n\n**Please tell me what weather information you'd like for Paris, and I'll do my best to provide it!**",
+   "tool_calls": [],
+   "usage": {
+    "promptTokenCount": 8,
+    "candidatesTokenCount": 180,
+    "totalTokenCount": 188,
+    "cost": 0.007768087391064001,
+    "latency_ms": 1214,
+    "cost_details": {
+     "completion_cost_inr": 0.007682723793360001,
+     "prompt_cost_inr": 8.536359770400001e-05
+    }
+   },
+   "events": 7,
+   "elapsed_s": 2.102118730545044,
+   "arm": "direct_gemini",
+   "name": "gemini_stream_tool_direct2"
+  },
+  {
+   "status": 200,
+   "content": "I can't directly \"call\" functions like `get_weather` as I am a language model and don't have the ability to execute code or interact with external APIs in real-time.\n\nHowever, I can **simulate** what that call would do and provide you with the information you're looking for.\n\n**To get the weather for Paris, I need to know what kind of weather information you're interested in.** For example, are you looking for:\n\n*   **Current weather conditions?** (Temperature, description, wind, etc.)\n*   **A forecast?** (For today, tomorrow, the next few days?)\n*   **Specific details?** (Humidity, chance of rain, UV index?)\n\n**Please tell me what weather information you'd like for Paris, and I'll do my best to provide it!**",
+   "tool_calls": [],
+   "usage": {
+    "prompt_tokens": 8,
+    "completion_tokens": 180,
+    "total_tokens": 188
+   },
+   "events": 8,
+   "elapsed_s": 2.330575704574585,
+   "arm": "baton",
+   "name": "gemini_stream_tool_baton2"
+  }
+ ],
+ "summary": {
+  "anthropic_text": {
+   "n": 2,
+   "pass": 2,
+   "fail": 0
+  },
+  "anthropic_tool": {
+   "n": 3,
+   "pass": 2,
+   "fail": 1
+  },
+  "anthropic_stream": {
+   "n": 2,
+   "pass": 2,
+   "fail": 0
+  },
+  "anthropic_stream_tool": {
+   "n": 2,
+   "pass": 1,
+   "fail": 1
+  },
+  "gemini_text": {
+   "n": 2,
+   "pass": 2,
+   "fail": 0
+  },
+  "gemini_tool": {
+   "n": 4,
+   "pass": 4,
+   "fail": 0
+  },
+  "gemini_parallel": {
+   "n": 2,
+   "pass": 2,
+   "fail": 0
+  },
+  "gemini_stream": {
+   "n": 2,
+   "pass": 2,
+   "fail": 0
+  },
+  "gemini_stream_tool": {
+   "n": 4,
+   "pass": 4,
+   "fail": 0
+  }
+ }
+}

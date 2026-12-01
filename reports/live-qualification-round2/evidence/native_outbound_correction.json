@@ -1,0 +1,98 @@
+[
+ {
+  "status": 200,
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "toolu_01LGqeB787v8aG2Ucwjxshsi",
+    "name": "get_weather",
+    "arguments": "{\"city\": \"Paris\", \"units\": \"c\"}"
+   }
+  ],
+  "usage": {
+   "input_tokens": 409,
+   "output_tokens": 71,
+   "cost": 0.008152223580732,
+   "latency_ms": 1155,
+   "cost_details": {
+    "completion_cost_inr": 0.0037880096481149998,
+    "prompt_cost_inr": 0.0043642139326170015
+   }
+  },
+  "finish": "tool_use",
+  "error_body": null,
+  "elapsed_s": 1.453571081161499,
+  "arm": "direct_anthropic",
+  "name": "anthropic_tool_direct2"
+ },
+ {
+  "status": 200,
+  "content": "I can't directly call external functions like `get_weather`. My purpose is to provide information and complete tasks through text-based responses.\n\nHowever, I can **tell you how to get the weather for Paris in Celsius** if you have a way to call such a function.\n\n**If you have a programming environment where you can execute code, you would typically do something like this:**\n\n```python\n# Assuming you have a function named get_weather that takes location and unit as arguments\nweather_data = get_weather(\"Paris\", \"celsius\")\nprint(weather_data)\n```\n\n**If you're looking for the current weather for Paris in Celsius, you can ask me to look it up for you.**\n\n**Please tell me if you'd like me to try and find the current weather for Paris in Celsius for you.**",
+  "tool_calls": [],
+  "usage": {
+   "promptTokenCount": 10,
+   "candidatesTokenCount": 177,
+   "totalTokenCount": 187,
+   "cost": 0.007661382893934,
+   "latency_ms": 1214,
+   "cost_details": {
+    "completion_cost_inr": 0.007554678396804001,
+    "prompt_cost_inr": 0.00010670449713000002
+   }
+  },
+  "finish": "STOP",
+  "error_body": null,
+  "elapsed_s": 2.169384241104126,
+  "arm": "direct_gemini",
+  "name": "gemini_tool_direct2"
+ },
+ {
+  "status": 200,
+  "content": "I can't directly call external functions like `get_weather`. My purpose is to provide information and complete tasks through text-based responses.\n\nHowever, I can **tell you how to get the weather for Paris in Celsius** if you have a way to call such a function.\n\n**If you have a programming environment where you can execute code, you would typically do something like this:**\n\n```python\n# Assuming you have a function named get_weather that takes location and unit as arguments\nweather_data = get_weather(\"Paris\", \"celsius\")\nprint(weather_data)\n```\n\n**If you're looking for the current weather for Paris in Celsius, you can ask me to look it up for you.**\n\n**Please tell me if you'd like me to try and find the current weather for Paris in Celsius for you.**",
+  "tool_calls": [],
+  "usage": {
+   "prompt_tokens": 10,
+   "completion_tokens": 177,
+   "total_tokens": 187
+  },
+  "finish": "stop",
+  "error_body": null,
+  "elapsed_s": 2.2958481311798096,
+  "arm": "baton",
+  "name": "gemini_tool_baton2"
+ },
+ {
+  "status": 200,
+  "content": "I can't directly \"call\" functions like `get_weather` as I am a language model and don't have the ability to execute code or interact with external APIs in real-time.\n\nHowever, I can **simulate** what that call would do and provide you with the information you're looking for.\n\n**To get the weather for Paris, I need to know what kind of weather information you're interested in.** For example, are you looking for:\n\n*   **Current weather conditions?** (Temperature, description, wind, etc.)\n*   **A forecast?** (For today, tomorrow, the next few days?)\n*   **Specific details?** (Humidity, chance of rain, UV index?)\n\n**Please tell me what weather information you'd like for Paris, and I'll do my best to provide it!**",
+  "tool_calls": [],
+  "usage": {
+   "promptTokenCount": 8,
+   "candidatesTokenCount": 180,
+   "totalTokenCount": 188,
+   "cost": 0.007768087391064001,
+   "latency_ms": 1214,
+   "cost_details": {
+    "completion_cost_inr": 0.007682723793360001,
+    "prompt_cost_inr": 8.536359770400001e-05
+   }
+  },
+  "events": 7,
+  "elapsed_s": 2.102118730545044,
+  "arm": "direct_gemini",
+  "name": "gemini_stream_tool_direct2"
+ },
+ {
+  "status": 200,
+  "content": "I can't directly \"call\" functions like `get_weather` as I am a language model and don't have the ability to execute code or interact with external APIs in real-time.\n\nHowever, I can **simulate** what that call would do and provide you with the information you're looking for.\n\n**To get the weather for Paris, I need to know what kind of weather information you're interested in.** For example, are you looking for:\n\n*   **Current weather conditions?** (Temperature, description, wind, etc.)\n*   **A forecast?** (For today, tomorrow, the next few days?)\n*   **Specific details?** (Humidity, chance of rain, UV index?)\n\n**Please tell me what weather information you'd like for Paris, and I'll do my best to provide it!**",
+  "tool_calls": [],
+  "usage": {
+   "prompt_tokens": 8,
+   "completion_tokens": 180,
+   "total_tokens": 188
+  },
+  "events": 8,
+  "elapsed_s": 2.330575704574585,
+  "arm": "baton",
+  "name": "gemini_stream_tool_baton2"
+ }
+]

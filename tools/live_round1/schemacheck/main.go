@@ -58,7 +58,7 @@ func main() {
    if !sameStringSet(orig["required"],d.required) { r.RequiredChanged++; r.Failures=append(r.Failures,"required changed "+t.Name) }
    if len(orig["properties"].(map[string]any)) != len(d.properties) { r.PropsChanged++; r.Failures=append(r.Failures,"properties changed "+t.Name) }
    raw,_:=json.Marshal(orig); if strings.Contains(string(raw),"$ref") && !strings.Contains(d.raw,"$ref") { r.RefLost++ }
-   if (strings.Contains(string(raw),"oneOf")||strings.Contains(string(raw),"anyOf")||strings.Contains(string(raw),"allOf")) && !(strings.Contains(d.raw,"oneOf")||strings.Contains(d.raw,"anyOf")||strings.Contains(d.raw,"allOf")) { r.UnionLost++ }
+   if (strings.Contains(string(raw),"oneOf")||strings.Contains(string(raw),"anyOf")||strings.Contains(string(raw),"allOf")) && !(strings.Contains(d.raw,"oneOf")||strings.Contains(d.raw,"anyOf")||strings.Contains(d.raw,"allOf")) { r.UnionLost++; r.Failures=append(r.Failures,"union lost "+t.Name) }
   }
   if len(r.Failures)>10 { r.Failures=r.Failures[:10] }
   all=append(all,r)
@@ -91,4 +91,5 @@ func toStrings(v any) []string { var out []string; for _,x:=range toList(v){ if 
 func str(v any) string { s,_:=v.(string); return s }
 func sameStringSet(v any, b []string) bool { a:=toStrings(v); if len(a)!=len(b){return false}; for i:=range a{if a[i]!=b[i]{return false}}; return true }
 var _ = fmt.Sprint
+
 

@@ -1,0 +1,32 @@
+[
+ {
+  "id": "RC-R2-1",
+  "issue": "Gemini additionalProperties+anyOf loss",
+  "confidence": "CONFIRMED",
+  "cause": "cleanSchema removes additionalProperties"
+ },
+ {
+  "id": "RC-R2-2",
+  "issue": "Baton unknown top-level rejection",
+  "confidence": "CONFIRMED",
+  "cause": "DisallowUnknownFields"
+ },
+ {
+  "id": "RC-R2-3",
+  "issue": "Baton invalid parallel call 502",
+  "confidence": "CONFIRMED",
+  "cause": "schema validation; model omitted city"
+ },
+ {
+  "id": "RC-R2-4",
+  "issue": "LiteLLM Luna 400",
+  "confidence": "CONFIRMED",
+  "cause": "LiteLLM temperature/reasoning rule"
+ },
+ {
+  "id": "RC-R2-5",
+  "issue": "Composio external execution",
+  "confidence": "CONFIRMED",
+  "cause": "0 connected accounts"
+ }
+]
