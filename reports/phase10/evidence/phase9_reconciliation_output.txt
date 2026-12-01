@@ -1,0 +1,22 @@
+$ python3 diff_arms.py
+{'direct': 16, 'litellm': 16, 'c30n': 16, 'p8n': 16}
+('litellm', 'raw', '-additionalProperties') 48
+direct AP locations: [('/tools[0]/function/parameters', False), ('/tools[1]/function/parameters', False), ('/tools[2]/function/parameters', False)]
+litellm AP locations: [] keys: ['max_tokens', 'messages', 'model', 'seed', 'temperature', 'tool_choice', 'tools']
+direct keys: ['max_tokens', 'messages', 'model', 'seed', 'temperature', 'tool_choice', 'tools']
+any 'strict' key: False
+tool_choice values: Counter({'auto': 195})
+byte-identical direct vs c30n vs p8n first turns: 16
+
+$ python3 order_and_outputs.py
+first-turn: direct-with-AP-stripped == litellm (order-preserving, compact): 0 / 16
+bytes direct 1010 litellm 990
+litellm raw request head: {"model": "qwen2.5-7b-instruct-awq", "messages": [{"role": "system", "content": "You are a coding agent. Use the provided tools to modify the workspace. Verify 
+direct first-turn arg classes: {('literal_bs_n',): 15, ('no_multiline_string',): 1} prompt_tokens range 323 328
+litellm first-turn arg classes: {('real_nl',): 15, ('no_multiline_string',): 1} prompt_tokens range 308 313
+direct all-turn responses w/ class: {'literal_bs_n': 23, 'real_nl': 1} n= 49
+litellm all-turn responses w/ class: {'real_nl': 23} n= 48
+p8n all-turn responses w/ class: {'literal_bs_n': 23, 'real_nl': 1} n= 49
+
+$ python3 order_diff.py
+ORDER / ['model', 'messages', 'max_tokens', 'seed', 'temperature', 'tool_choice', 'tools'] vs ['model', 'messages', 'temperature', 'max_tokens', 'seed', 'tool_choice', 'tools']

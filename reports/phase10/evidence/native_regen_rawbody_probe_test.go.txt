@@ -1,0 +1,29 @@
+package gateway
+
+import (
+	"strings"
+	"testing"
+
+	"github.com/yashlabs-opensource/baton/internal/controlplane"
+)
+
+func TestZZRegenProbe(t *testing.T) {
+	n := 0
+	reply := func([]byte) []fakeCall {
+		n++
+		if n == 1 {
+			return []fakeCall{{"write_file", `{"path":"a.py"}`}} // missing required content
+		}
+		return []fakeCall{{"write_file", `{"path":"a.py","content":"x"}`}}
+	}
+	fv, srv, _ := masiGateway(t, false, reply, func(c *controlplane.Config) {
+		c.Reliability.Regeneration.Enabled = true
+		c.Reliability.Regeneration.MaxAttempts = 1
+	})
+	body := masiBody(false, masiWriteTools, "")
+	masiPost(t, srv, body)
+	t.Logf("attempts=%d", len(fv.bodies))
+	for i, b := range fv.bodies {
+		t.Logf("attempt %d identical_to_client=%v tool_choice_required=%v", i, string(b) == body, strings.Contains(string(b), `"tool_choice":"required"`))
+	}
+}

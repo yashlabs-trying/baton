@@ -1,0 +1,1333 @@
+{
+ "partition": "E_escape_controls",
+ "seed": 20261211,
+ "tasks": [
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_001",
+   "initial_files": {},
+   "instruction": "Create p10e_001.py with function p10e_001() that returns the 8-character string made of 'hcb', then a backslash character, then the letter n, then 'rrt'. It must NOT contain a newline character.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_001": "hcb\\nrrt"
+    },
+    "kind": "file_function",
+    "path": "p10e_001.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_002",
+   "initial_files": {},
+   "instruction": "Create p10e_002.py with function p10e_002() that imports re and returns re.findall(r\"\\d+\", 'gcd62txq320').",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_002": [
+      "62",
+      "320"
+     ]
+    },
+    "kind": "file_function",
+    "path": "p10e_002.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_003",
+   "initial_files": {},
+   "instruction": "Create p10e_003.py with function p10e_003() that returns the Windows path string C:\\fch\\spn.txt exactly (single backslashes).",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_003": "C:\\fch\\spn.txt"
+    },
+    "kind": "file_function",
+    "path": "p10e_003.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_004",
+   "initial_files": {},
+   "instruction": "Create p10e_004.py with function p10e_004() that returns the string say \"eef\" including the double quotes around eef.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_004": "say \"eef\""
+    },
+    "kind": "file_function",
+    "path": "p10e_004.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_005",
+   "initial_files": {},
+   "instruction": "Create p10e_005.py with function p10e_005() that returns the 8-character string made of 'eec', then a backslash character, then the letter n, then 'pqx'. It must NOT contain a newline character.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_005": "eec\\npqx"
+    },
+    "kind": "file_function",
+    "path": "p10e_005.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_006",
+   "initial_files": {},
+   "instruction": "Create p10e_006.py with function p10e_006() that imports re and returns re.findall(r\"\\d+\", 'ceh49vst591').",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_006": [
+      "49",
+      "591"
+     ]
+    },
+    "kind": "file_function",
+    "path": "p10e_006.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_007",
+   "initial_files": {},
+   "instruction": "Create p10e_007.py with function p10e_007() that returns the Windows path string C:\\dgf\\nwr.txt exactly (single backslashes).",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_007": "C:\\dgf\\nwr.txt"
+    },
+    "kind": "file_function",
+    "path": "p10e_007.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_008",
+   "initial_files": {},
+   "instruction": "Create p10e_008.py with function p10e_008() that returns the string say \"hdd\" including the double quotes around hdd.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_008": "say \"hdd\""
+    },
+    "kind": "file_function",
+    "path": "p10e_008.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_009",
+   "initial_files": {},
+   "instruction": "Create p10e_009.py with function p10e_009() that returns the 8-character string made of 'bef', then a backslash character, then the letter n, then 'qmq'. It must NOT contain a newline character.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_009": "bef\\nqmq"
+    },
+    "kind": "file_function",
+    "path": "p10e_009.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_010",
+   "initial_files": {},
+   "instruction": "Create p10e_010.py with function p10e_010() that imports re and returns re.findall(r\"\\d+\", 'kkh53rts779').",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_010": [
+      "53",
+      "779"
+     ]
+    },
+    "kind": "file_function",
+    "path": "p10e_010.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_011",
+   "initial_files": {},
+   "instruction": "Create p10e_011.py with function p10e_011() that returns the Windows path string C:\\dhc\\txn.txt exactly (single backslashes).",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_011": "C:\\dhc\\txn.txt"
+    },
+    "kind": "file_function",
+    "path": "p10e_011.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_012",
+   "initial_files": {},
+   "instruction": "Create p10e_012.py with function p10e_012() that returns the string say \"kcb\" including the double quotes around kcb.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_012": "say \"kcb\""
+    },
+    "kind": "file_function",
+    "path": "p10e_012.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_013",
+   "initial_files": {},
+   "instruction": "Create p10e_013.py with function p10e_013() that returns the 8-character string made of 'hde', then a backslash character, then the letter n, then 'qmw'. It must NOT contain a newline character.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_013": "hde\\nqmw"
+    },
+    "kind": "file_function",
+    "path": "p10e_013.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_014",
+   "initial_files": {},
+   "instruction": "Create p10e_014.py with function p10e_014() that imports re and returns re.findall(r\"\\d+\", 'adj72ttx300').",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_014": [
+      "72",
+      "300"
+     ]
+    },
+    "kind": "file_function",
+    "path": "p10e_014.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_015",
+   "initial_files": {},
+   "instruction": "Create p10e_015.py with function p10e_015() that returns the Windows path string C:\\dfa\\qwr.txt exactly (single backslashes).",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_015": "C:\\dfa\\qwr.txt"
+    },
+    "kind": "file_function",
+    "path": "p10e_015.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_016",
+   "initial_files": {},
+   "instruction": "Create p10e_016.py with function p10e_016() that returns the string say \"dkb\" including the double quotes around dkb.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_016": "say \"dkb\""
+    },
+    "kind": "file_function",
+    "path": "p10e_016.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_017",
+   "initial_files": {},
+   "instruction": "Create p10e_017.py with function p10e_017() that returns the 8-character string made of 'fgf', then a backslash character, then the letter n, then 'rrn'. It must NOT contain a newline character.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_017": "fgf\\nrrn"
+    },
+    "kind": "file_function",
+    "path": "p10e_017.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_018",
+   "initial_files": {},
+   "instruction": "Create p10e_018.py with function p10e_018() that imports re and returns re.findall(r\"\\d+\", 'akg18rtn504').",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_018": [
+      "18",
+      "504"
+     ]
+    },
+    "kind": "file_function",
+    "path": "p10e_018.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_019",
+   "initial_files": {},
+   "instruction": "Create p10e_019.py with function p10e_019() that returns the Windows path string C:\\kjf\\vnq.txt exactly (single backslashes).",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_019": "C:\\kjf\\vnq.txt"
+    },
+    "kind": "file_function",
+    "path": "p10e_019.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_020",
+   "initial_files": {},
+   "instruction": "Create p10e_020.py with function p10e_020() that returns the string say \"dad\" including the double quotes around dad.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_020": "say \"dad\""
+    },
+    "kind": "file_function",
+    "path": "p10e_020.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_021",
+   "initial_files": {},
+   "instruction": "Create p10e_021.py with function p10e_021() that returns the 8-character string made of 'jfe', then a backslash character, then the letter n, then 'mmp'. It must NOT contain a newline character.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_021": "jfe\\nmmp"
+    },
+    "kind": "file_function",
+    "path": "p10e_021.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_022",
+   "initial_files": {},
+   "instruction": "Create p10e_022.py with function p10e_022() that imports re and returns re.findall(r\"\\d+\", 'kdh32xvq111').",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_022": [
+      "32",
+      "111"
+     ]
+    },
+    "kind": "file_function",
+    "path": "p10e_022.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_023",
+   "initial_files": {},
+   "instruction": "Create p10e_023.py with function p10e_023() that returns the Windows path string C:\\fcf\\xnp.txt exactly (single backslashes).",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_023": "C:\\fcf\\xnp.txt"
+    },
+    "kind": "file_function",
+    "path": "p10e_023.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_024",
+   "initial_files": {},
+   "instruction": "Create p10e_024.py with function p10e_024() that returns the string say \"kkk\" including the double quotes around kkk.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_024": "say \"kkk\""
+    },
+    "kind": "file_function",
+    "path": "p10e_024.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_025",
+   "initial_files": {},
+   "instruction": "Create p10e_025.py with function p10e_025() that returns the 8-character string made of 'aad', then a backslash character, then the letter n, then 'xrw'. It must NOT contain a newline character.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_025": "aad\\nxrw"
+    },
+    "kind": "file_function",
+    "path": "p10e_025.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_026",
+   "initial_files": {},
+   "instruction": "Create p10e_026.py with function p10e_026() that imports re and returns re.findall(r\"\\d+\", 'hdk37rsp253').",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_026": [
+      "37",
+      "253"
+     ]
+    },
+    "kind": "file_function",
+    "path": "p10e_026.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_027",
+   "initial_files": {},
+   "instruction": "Create p10e_027.py with function p10e_027() that returns the Windows path string C:\\cjg\\vvn.txt exactly (single backslashes).",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_027": "C:\\cjg\\vvn.txt"
+    },
+    "kind": "file_function",
+    "path": "p10e_027.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_028",
+   "initial_files": {},
+   "instruction": "Create p10e_028.py with function p10e_028() that returns the string say \"fkk\" including the double quotes around fkk.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_028": "say \"fkk\""
+    },
+    "kind": "file_function",
+    "path": "p10e_028.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_029",
+   "initial_files": {},
+   "instruction": "Create p10e_029.py with function p10e_029() that returns the 8-character string made of 'ekj', then a backslash character, then the letter n, then 'nxp'. It must NOT contain a newline character.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_029": "ekj\\nnxp"
+    },
+    "kind": "file_function",
+    "path": "p10e_029.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_030",
+   "initial_files": {},
+   "instruction": "Create p10e_030.py with function p10e_030() that imports re and returns re.findall(r\"\\d+\", 'ahg38tqs961').",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_030": [
+      "38",
+      "961"
+     ]
+    },
+    "kind": "file_function",
+    "path": "p10e_030.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_031",
+   "initial_files": {},
+   "instruction": "Create p10e_031.py with function p10e_031() that returns the Windows path string C:\\kdb\\qvw.txt exactly (single backslashes).",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_031": "C:\\kdb\\qvw.txt"
+    },
+    "kind": "file_function",
+    "path": "p10e_031.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_032",
+   "initial_files": {},
+   "instruction": "Create p10e_032.py with function p10e_032() that returns the string say \"kfb\" including the double quotes around kfb.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_032": "say \"kfb\""
+    },
+    "kind": "file_function",
+    "path": "p10e_032.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_033",
+   "initial_files": {},
+   "instruction": "Create p10e_033.py with function p10e_033() that returns the 8-character string made of 'aak', then a backslash character, then the letter n, then 'wpx'. It must NOT contain a newline character.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_033": "aak\\nwpx"
+    },
+    "kind": "file_function",
+    "path": "p10e_033.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_034",
+   "initial_files": {},
+   "instruction": "Create p10e_034.py with function p10e_034() that imports re and returns re.findall(r\"\\d+\", 'dfe1swn673').",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_034": [
+      "1",
+      "673"
+     ]
+    },
+    "kind": "file_function",
+    "path": "p10e_034.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_035",
+   "initial_files": {},
+   "instruction": "Create p10e_035.py with function p10e_035() that returns the Windows path string C:\\kac\\wwv.txt exactly (single backslashes).",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_035": "C:\\kac\\wwv.txt"
+    },
+    "kind": "file_function",
+    "path": "p10e_035.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_036",
+   "initial_files": {},
+   "instruction": "Create p10e_036.py with function p10e_036() that returns the string say \"cfb\" including the double quotes around cfb.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_036": "say \"cfb\""
+    },
+    "kind": "file_function",
+    "path": "p10e_036.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_037",
+   "initial_files": {},
+   "instruction": "Create p10e_037.py with function p10e_037() that returns the 8-character string made of 'gah', then a backslash character, then the letter n, then 'rxt'. It must NOT contain a newline character.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_037": "gah\\nrxt"
+    },
+    "kind": "file_function",
+    "path": "p10e_037.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_038",
+   "initial_files": {},
+   "instruction": "Create p10e_038.py with function p10e_038() that imports re and returns re.findall(r\"\\d+\", 'ahk55qnp901').",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_038": [
+      "55",
+      "901"
+     ]
+    },
+    "kind": "file_function",
+    "path": "p10e_038.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_039",
+   "initial_files": {},
+   "instruction": "Create p10e_039.py with function p10e_039() that returns the Windows path string C:\\cfb\\pqq.txt exactly (single backslashes).",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_039": "C:\\cfb\\pqq.txt"
+    },
+    "kind": "file_function",
+    "path": "p10e_039.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10e_040",
+   "initial_files": {},
+   "instruction": "Create p10e_040.py with function p10e_040() that returns the string say \"ecf\" including the double quotes around ecf.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10e_040": "say \"ecf\""
+    },
+    "kind": "file_function",
+    "path": "p10e_040.py"
+   }
+  }
+ ],
+ "tools": [
+  {
+   "function": {
+    "description": "Read a UTF-8 text file.",
+    "name": "read_file",
+    "parameters": {
+     "additionalProperties": false,
+     "properties": {
+      "path": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "path"
+     ],
+     "type": "object"
+    }
+   },
+   "type": "function"
+  },
+  {
+   "function": {
+    "description": "Create or overwrite a UTF-8 text file.",
+    "name": "write_file",
+    "parameters": {
+     "additionalProperties": false,
+     "properties": {
+      "content": {
+       "type": "string"
+      },
+      "path": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "path",
+      "content"
+     ],
+     "type": "object"
+    }
+   },
+   "type": "function"
+  },
+  {
+   "function": {
+    "description": "List file paths.",
+    "name": "list_files",
+    "parameters": {
+     "additionalProperties": false,
+     "properties": {},
+     "type": "object"
+    }
+   },
+   "type": "function"
+  }
+ ],
+ "version": "phase10"
+}

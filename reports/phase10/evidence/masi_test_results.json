@@ -1,0 +1,96 @@
+{
+ "command": "go test -json -count=1 ./internal/schemaintel/ ./internal/gateway/ -run <MASI tests>  (sandbox: -modfile with go.sum-verified yaml.v3, -overlay without sqlite driver)",
+ "totals": {
+  "pass": 52
+ },
+ "by_category": {
+  "transformation": {
+   "TestPhase9FixtureMatchesLiteLLMDifference": "pass",
+   "TestMemberPositions": "pass",
+   "TestOnlyRootFalseIsRemoved": "pass",
+   "TestIdempotent": "pass",
+   "TestRegistryImmutable": "pass",
+   "FuzzApply": "pass"
+  },
+  "abstention": {
+   "TestAbstentions": "pass",
+   "TestMASIAbstainsAndForwardsOriginal": "pass",
+   "TestMASIConfigRejectsUnverifiedSetups": "pass"
+  },
+  "original_contract": {
+   "TestRelaxationIsSupersetAndOriginalStillRejects": "pass",
+   "TestMASIExtraPropertyRejectedByOriginalContract": "pass",
+   "TestMASIAppliedUpstreamBytesAndOriginalEnforcement": "pass"
+  },
+  "streaming": {
+   "TestMASIAppliedUpstreamBytesAndOriginalEnforcement/stream=true": "pass",
+   "TestMASIExtraPropertyRejectedByOriginalContract/stream=true": "pass",
+   "TestMASIParallelBatchOneInvalidDeliversNothing/stream=true": "pass"
+  },
+  "parallel_calls": {
+   "TestMASIParallelBatchOneInvalidDeliversNothing": "pass"
+  },
+  "escape_preservation": {
+   "TestEscapesPreserved": "pass",
+   "TestMASIDoesNotRewriteModelEscapes": "pass"
+  },
+  "security_isolation": {
+   "TestMASIConcurrentRequestsIsolated": "pass",
+   "TestMASIOffForwardsClientBytesUnchanged": "pass"
+  }
+ },
+ "all": {
+  "gateway/TestMASIAbstainsAndForwardsOriginal": "pass",
+  "gateway/TestMASIAbstainsAndForwardsOriginal/response_format": "pass",
+  "gateway/TestMASIAbstainsAndForwardsOriginal/strict": "pass",
+  "gateway/TestMASIAbstainsAndForwardsOriginal/tool_choice_required": "pass",
+  "gateway/TestMASIAppliedUpstreamBytesAndOriginalEnforcement": "pass",
+  "gateway/TestMASIAppliedUpstreamBytesAndOriginalEnforcement/stream=false": "pass",
+  "gateway/TestMASIAppliedUpstreamBytesAndOriginalEnforcement/stream=true": "pass",
+  "gateway/TestMASIConcurrentRequestsIsolated": "pass",
+  "gateway/TestMASIConfigRejectsUnverifiedSetups": "pass",
+  "gateway/TestMASIDoesNotRewriteModelEscapes": "pass",
+  "gateway/TestMASIExtraPropertyRejectedByOriginalContract": "pass",
+  "gateway/TestMASIExtraPropertyRejectedByOriginalContract/stream=false": "pass",
+  "gateway/TestMASIExtraPropertyRejectedByOriginalContract/stream=true": "pass",
+  "gateway/TestMASIOffForwardsClientBytesUnchanged": "pass",
+  "gateway/TestMASIParallelBatchOneInvalidDeliversNothing": "pass",
+  "gateway/TestMASIParallelBatchOneInvalidDeliversNothing/stream=false": "pass",
+  "gateway/TestMASIParallelBatchOneInvalidDeliversNothing/stream=true": "pass",
+  "schemaintel/FuzzApply": "pass",
+  "schemaintel/FuzzApply/seed#0": "pass",
+  "schemaintel/FuzzApply/seed#1": "pass",
+  "schemaintel/FuzzApply/seed#2": "pass",
+  "schemaintel/FuzzApply/seed#3": "pass",
+  "schemaintel/FuzzApply/seed#4": "pass",
+  "schemaintel/TestAbstentions": "pass",
+  "schemaintel/TestAbstentions/chat_template_kwargs": "pass",
+  "schemaintel/TestAbstentions/custom_tool": "pass",
+  "schemaintel/TestAbstentions/guided_json": "pass",
+  "schemaintel/TestAbstentions/no_tools": "pass",
+  "schemaintel/TestAbstentions/one_tool_incomplete_abstains_whole_request": "pass",
+  "schemaintel/TestAbstentions/params_not_object": "pass",
+  "schemaintel/TestAbstentions/response_format": "pass",
+  "schemaintel/TestAbstentions/root_ref": "pass",
+  "schemaintel/TestAbstentions/strict_null": "pass",
+  "schemaintel/TestAbstentions/strict_true": "pass",
+  "schemaintel/TestAbstentions/tool_choice_named": "pass",
+  "schemaintel/TestAbstentions/tool_choice_none": "pass",
+  "schemaintel/TestAbstentions/tool_choice_required": "pass",
+  "schemaintel/TestAbstentions/unenforced_keyword": "pass",
+  "schemaintel/TestAbstentions/untyped_root": "pass",
+  "schemaintel/TestEscapesPreserved": "pass",
+  "schemaintel/TestIdempotent": "pass",
+  "schemaintel/TestMemberPositions": "pass",
+  "schemaintel/TestMemberPositions/escaped-key": "pass",
+  "schemaintel/TestMemberPositions/first": "pass",
+  "schemaintel/TestMemberPositions/first-spaced": "pass",
+  "schemaintel/TestMemberPositions/last": "pass",
+  "schemaintel/TestMemberPositions/middle": "pass",
+  "schemaintel/TestMemberPositions/spaced": "pass",
+  "schemaintel/TestOnlyRootFalseIsRemoved": "pass",
+  "schemaintel/TestPhase9FixtureMatchesLiteLLMDifference": "pass",
+  "schemaintel/TestRegistryImmutable": "pass",
+  "schemaintel/TestRelaxationIsSupersetAndOriginalStillRejects": "pass"
+ }
+}

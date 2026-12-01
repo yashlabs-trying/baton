@@ -1,0 +1,10 @@
+ok  	github.com/yashlabs-opensource/baton/internal/schemaintel	1.022s
+--- FAIL: TestGatewaySessionSignal (0.00s)
+FAIL
+FAIL	github.com/yashlabs-opensource/baton/internal/gateway	0.828s
+ok  	github.com/yashlabs-opensource/baton/internal/schema	1.012s
+ok  	github.com/yashlabs-opensource/baton/internal/reliability	3.502s
+ok  	github.com/yashlabs-opensource/baton/internal/backend	9.196s
+ok  	github.com/yashlabs-opensource/baton/internal/controlplane	1.049s
+FAIL
+ok  	github.com/yashlabs-opensource/baton/internal/gateway	3.385s

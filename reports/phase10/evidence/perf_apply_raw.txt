@@ -1,0 +1,10 @@
+BenchmarkApplyPhase9-2   	   46011	     28569 ns/op	   23314 B/op	     392 allocs/op
+BenchmarkApplyPhase9-2   	   47344	     28609 ns/op	   23314 B/op	     392 allocs/op
+BenchmarkApplyPhase9-2   	   43596	     28554 ns/op	   23314 B/op	     392 allocs/op
+BenchmarkApplyPhase9-2   	   46435	     28459 ns/op	   23314 B/op	     392 allocs/op
+BenchmarkApplyPhase9-2   	   48346	     28784 ns/op	   23314 B/op	     392 allocs/op
+BenchmarkApplyPhase9-2   	   45225	     24806 ns/op	   23314 B/op	     392 allocs/op
+BenchmarkApplyPhase9-2   	   46021	     26450 ns/op	   23314 B/op	     392 allocs/op
+BenchmarkApplyPhase9-2   	   47438	     26720 ns/op	   23314 B/op	     392 allocs/op
+BenchmarkApplyPhase9-2   	   44408	     26074 ns/op	   23314 B/op	     392 allocs/op
+BenchmarkApplyPhase9-2   	   47035	     26306 ns/op	   23314 B/op	     392 allocs/op

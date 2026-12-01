@@ -1,0 +1,22 @@
+ok  	github.com/yashlabs-opensource/baton/internal/backend	1.462s
+ok  	github.com/yashlabs-opensource/baton/internal/compat	(cached)
+ok  	github.com/yashlabs-opensource/baton/internal/controlplane	0.023s
+--- FAIL: TestGatewaySessionSignal (0.00s)
+FAIL
+FAIL	github.com/yashlabs-opensource/baton/internal/gateway	0.636s
+ok  	github.com/yashlabs-opensource/baton/internal/model	(cached)
+ok  	github.com/yashlabs-opensource/baton/internal/parser	(cached)
+ok  	github.com/yashlabs-opensource/baton/internal/protocol	(cached)
+ok  	github.com/yashlabs-opensource/baton/internal/reliability	0.650s
+ok  	github.com/yashlabs-opensource/baton/internal/schema	0.002s
+ok  	github.com/yashlabs-opensource/baton/internal/schemaintel	(cached)
+ok  	github.com/yashlabs-opensource/baton/internal/security	(cached)
+--- FAIL: TestRecordTurnAndSignals (0.00s)
+--- FAIL: TestDifferentArgsNoSignal (0.00s)
+panic: runtime error: invalid memory address or nil pointer dereference
+panic({0x56bd60?, 0x6d6a30?})
+panic({0x56bd60?, 0x6d6a30?})
+FAIL	github.com/yashlabs-opensource/baton/internal/storage	0.006s
+ok  	github.com/yashlabs-opensource/baton/internal/telemetry	(cached)
+ok  	github.com/yashlabs-opensource/baton/tests/providerconformance	(cached)
+FAIL
