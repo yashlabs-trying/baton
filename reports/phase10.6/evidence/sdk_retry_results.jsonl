@@ -1,0 +1,1 @@
+{"results": [{"error": "InternalServerError", "max_retries": 2, "physical_requests": 3, "x_should_retry": null}, {"error": "InternalServerError", "max_retries": 2, "physical_requests": 1, "x_should_retry": "false"}, {"error": "InternalServerError", "max_retries": 2, "physical_requests": 3, "x_should_retry": "true"}], "sdk": "openai-python 3.19.2"}
