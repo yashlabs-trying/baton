@@ -1,0 +1,12 @@
+{
+ "cpu": "2 vCPU Intel Xeon @ 2.30GHz (sha_ni, avx2)",
+ "memory_gib": 8,
+ "go": "go1.24.7 linux/amd64",
+ "python_tools": {
+  "litellm": "1.112.0",
+  "jsonschema": "4.26.0",
+  "hypothesis-jsonschema": "0.23.2"
+ },
+ "network": "loopback only for measurements",
+ "gpu": null
+}

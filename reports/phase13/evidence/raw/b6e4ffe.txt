@@ -1,0 +1,22 @@
+goos: linux
+goarch: amd64
+pkg: github.com/yashlabs-opensource/baton/internal/gateway
+cpu: Intel(R) Xeon(R) Processor @ 2.30GHz
+BenchmarkP13Handler/1KiB/nostore-2         	   23410	     51479 ns/op	  23.43 MB/s	   43231 B/op	     474 allocs/op
+BenchmarkP13Handler/1KiB/nostore-2         	   23054	     54629 ns/op	  22.08 MB/s	   43231 B/op	     474 allocs/op
+BenchmarkP13Handler/1KiB/nostore-2         	   21891	     50916 ns/op	  23.69 MB/s	   43231 B/op	     474 allocs/op
+BenchmarkP13Handler/1KiB/nostore-2         	   23122	     52243 ns/op	  23.08 MB/s	   43231 B/op	     474 allocs/op
+BenchmarkP13Handler/100KiB/nostore-2       	    1251	    983019 ns/op	 104.04 MB/s	  865719 B/op	    6983 allocs/op
+BenchmarkP13Handler/100KiB/nostore-2       	    1340	    909622 ns/op	 112.44 MB/s	  865718 B/op	    6983 allocs/op
+BenchmarkP13Handler/100KiB/nostore-2       	    1368	    991019 ns/op	 103.20 MB/s	  865719 B/op	    6983 allocs/op
+BenchmarkP13Handler/100KiB/nostore-2       	    1184	   1016725 ns/op	 100.59 MB/s	  865720 B/op	    6983 allocs/op
+BenchmarkP13Handler/1MiB/nostore-2         	     188	   6229463 ns/op	 168.34 MB/s	 5620119 B/op	   17456 allocs/op
+BenchmarkP13Handler/1MiB/nostore-2         	     195	   6198799 ns/op	 169.17 MB/s	 5620135 B/op	   17456 allocs/op
+BenchmarkP13Handler/1MiB/nostore-2         	     194	   6717081 ns/op	 156.12 MB/s	 5620051 B/op	   17456 allocs/op
+BenchmarkP13Handler/1MiB/nostore-2         	     171	   6729326 ns/op	 155.83 MB/s	 5620072 B/op	   17456 allocs/op
+BenchmarkP13Handler/8MiB/nostore-2         	      28	  41796621 ns/op	 200.70 MB/s	34613098 B/op	   98144 allocs/op
+BenchmarkP13Handler/8MiB/nostore-2         	      36	  37289080 ns/op	 224.96 MB/s	34613065 B/op	   98144 allocs/op
+BenchmarkP13Handler/8MiB/nostore-2         	      30	  38587459 ns/op	 217.39 MB/s	34613062 B/op	   98143 allocs/op
+BenchmarkP13Handler/8MiB/nostore-2         	      32	  42007243 ns/op	 199.69 MB/s	34613102 B/op	   98144 allocs/op
+PASS
+ok  	github.com/yashlabs-opensource/baton/internal/gateway	25.273s

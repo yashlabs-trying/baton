@@ -1,0 +1,87 @@
+2026/12/02 21:59:52 direct   1KiB    c=1    n=42203 err=0    p50=    0.08ms p95=    0.16ms peakRSS=  15.4MiB
+2026/12/02 21:59:59 baton_prev 1KiB    c=1    n=8438  err=0    p50=    0.41ms p95=    0.81ms peakRSS=  48.2MiB
+2026/12/02 22:00:06 baton_p13_final 1KiB    c=1    n=9015  err=0    p50=    0.41ms p95=    0.63ms peakRSS=  18.8MiB
+2026/12/02 22:00:13 direct   1KiB    c=8    n=102176 err=0    p50=    0.19ms p95=    0.94ms peakRSS=  16.4MiB
+2026/12/02 22:00:20 baton_prev 1KiB    c=8    n=17969 err=0    p50=    1.40ms p95=    4.36ms peakRSS=  48.8MiB
+2026/12/02 22:00:27 baton_p13_final 1KiB    c=8    n=19790 err=0    p50=    1.33ms p95=    3.67ms peakRSS=  18.9MiB
+2026/12/02 22:00:34 direct   1KiB    c=64   n=114630 err=0    p50=    1.58ms p95=    6.54ms peakRSS=  17.4MiB
+2026/12/02 22:00:41 baton_prev 1KiB    c=64   n=22439 err=0    p50=   10.25ms p95=   25.56ms peakRSS=  54.8MiB
+2026/12/02 22:00:48 baton_p13_final 1KiB    c=64   n=21259 err=0    p50=   10.23ms p95=   28.49ms peakRSS=  23.0MiB
+2026/12/02 22:00:55 direct   1KiB    c=256  n=132308 err=0    p50=    6.45ms p95=   18.11ms peakRSS=  24.7MiB
+2026/12/02 22:01:02 baton_prev 1KiB    c=256  n=14944 err=0    p50=   63.18ms p95=  133.73ms peakRSS=  75.3MiB
+2026/12/02 22:01:10 baton_p13_final 1KiB    c=256  n=17557 err=0    p50=   53.83ms p95=  119.98ms peakRSS=  43.9MiB
+2026/12/02 22:01:17 direct   1KiB    c=1000 n=90557 err=0    p50=   42.76ms p95=   70.69ms peakRSS=  44.2MiB
+2026/12/02 22:01:24 baton_prev 1KiB    c=1000 n=12982 err=0    p50=  312.51ms p95=  541.67ms peakRSS= 159.7MiB
+2026/12/02 22:01:32 baton_p13_final 1KiB    c=1000 n=14268 err=0    p50=  294.85ms p95=  466.78ms peakRSS= 125.4MiB
+2026/12/02 22:01:39 direct   10KiB   c=1    n=31732 err=0    p50=    0.10ms p95=    0.22ms peakRSS=  48.5MiB
+2026/12/02 22:01:46 baton_prev 10KiB   c=1    n=4964  err=0    p50=    0.64ms p95=    1.91ms peakRSS= 135.1MiB
+2026/12/02 22:01:53 baton_p13_final 10KiB   c=1    n=6810  err=0    p50=    0.49ms p95=    1.03ms peakRSS= 125.4MiB
+2026/12/02 22:02:00 direct   10KiB   c=8    n=81598 err=0    p50=    0.21ms p95=    1.33ms peakRSS=  16.9MiB
+2026/12/02 22:02:07 baton_prev 10KiB   c=8    n=9906  err=0    p50=    2.77ms p95=    7.27ms peakRSS=  54.7MiB
+2026/12/02 22:02:14 baton_p13_final 10KiB   c=8    n=13096 err=0    p50=    1.92ms p95=    5.91ms peakRSS=  30.0MiB
+2026/12/02 22:02:21 direct   10KiB   c=64   n=90995 err=0    p50=    1.92ms p95=    8.25ms peakRSS=  17.6MiB
+2026/12/02 22:02:28 baton_prev 10KiB   c=64   n=9816  err=0    p50=   22.98ms p95=   59.62ms peakRSS=  60.1MiB
+2026/12/02 22:02:35 baton_p13_final 10KiB   c=64   n=14366 err=0    p50=   15.51ms p95=   41.81ms peakRSS=  33.0MiB
+2026/12/02 22:02:42 direct   10KiB   c=256  n=85280 err=0    p50=   10.16ms p95=   27.51ms peakRSS=  24.4MiB
+2026/12/02 22:02:49 baton_prev 10KiB   c=256  n=9026  err=0    p50=  104.74ms p95=  239.72ms peakRSS=  90.2MiB
+2026/12/02 22:02:56 baton_p13_final 10KiB   c=256  n=13696 err=0    p50=   69.04ms p95=  160.64ms peakRSS=  59.5MiB
+2026/12/02 22:03:04 direct   10KiB   c=1000 n=69890 err=0    p50=   52.88ms p95=  103.97ms peakRSS=  57.6MiB
+2026/12/02 22:03:11 baton_prev 10KiB   c=1000 n=9255  err=0    p50=  438.84ms p95=  745.29ms peakRSS= 218.6MiB
+2026/12/02 22:03:19 baton_p13_final 10KiB   c=1000 n=13737 err=0    p50=  310.12ms p95=  474.24ms peakRSS= 152.7MiB
+2026/12/02 22:03:26 direct   100KiB  c=1    n=21350 err=0    p50=    0.14ms p95=    0.33ms peakRSS=  50.2MiB
+2026/12/02 22:03:33 baton_prev 100KiB  c=1    n=1208  err=0    p50=    3.10ms p95=    5.60ms peakRSS= 192.7MiB
+2026/12/02 22:03:40 baton_p13_final 100KiB  c=1    n=2455  err=0    p50=    1.22ms p95=    3.44ms peakRSS= 152.8MiB
+2026/12/02 22:03:47 direct   100KiB  c=8    n=43042 err=0    p50=    0.45ms p95=    2.35ms peakRSS=  18.6MiB
+2026/12/02 22:03:54 baton_prev 100KiB  c=8    n=2006  err=0    p50=   13.78ms p95=   35.18ms peakRSS=  60.1MiB
+2026/12/02 22:04:01 baton_p13_final 100KiB  c=8    n=3965  err=0    p50=    7.51ms p95=   16.36ms peakRSS=  39.4MiB
+2026/12/02 22:04:08 direct   100KiB  c=64   n=46464 err=0    p50=    4.51ms p95=   14.08ms peakRSS=  19.4MiB
+2026/12/02 22:04:15 baton_prev 100KiB  c=64   n=2355  err=0    p50=   97.91ms p95=  235.72ms peakRSS= 116.8MiB
+2026/12/02 22:04:22 baton_p13_final 100KiB  c=64   n=4473  err=0    p50=   49.89ms p95=  129.60ms peakRSS=  61.1MiB
+2026/12/02 22:04:29 direct   100KiB  c=256  n=41392 err=0    p50=   19.89ms p95=   61.98ms peakRSS=  24.4MiB
+2026/12/02 22:04:37 baton_prev 100KiB  c=256  n=2441  err=0    p50=  382.15ms p95=  922.00ms peakRSS= 326.5MiB
+2026/12/02 22:04:44 baton_p13_final 100KiB  c=256  n=4786  err=0    p50=  207.79ms p95=  423.39ms peakRSS= 158.9MiB
+2026/12/02 22:04:52 direct   100KiB  c=1000 n=38367 err=0    p50=  103.36ms p95=  230.30ms peakRSS=  46.8MiB
+2026/12/02 22:05:02 baton_prev 100KiB  c=1000 n=2806  err=0    p50= 1809.53ms p95= 2456.54ms peakRSS= 996.6MiB
+2026/12/02 22:05:10 baton_p13_final 100KiB  c=1000 n=4559  err=0    p50=  968.95ms p95= 1411.21ms peakRSS= 563.5MiB
+2026/12/02 22:05:17 direct   1MiB    c=1    n=6546  err=0    p50=    0.55ms p95=    0.96ms peakRSS=  44.6MiB
+2026/12/02 22:05:24 baton_prev 1MiB    c=1    n=158   err=0    p50=   23.51ms p95=   38.20ms peakRSS= 734.5MiB
+2026/12/02 22:05:31 baton_p13_final 1MiB    c=1    n=530   err=0    p50=    7.21ms p95=   10.89ms peakRSS= 484.5MiB
+2026/12/02 22:05:38 direct   1MiB    c=8    n=10033 err=0    p50=    2.55ms p95=    7.66ms peakRSS=  43.1MiB
+2026/12/02 22:05:45 baton_prev 1MiB    c=8    n=320   err=0    p50=   93.57ms p95=  186.35ms peakRSS= 119.9MiB
+2026/12/02 22:05:52 baton_p13_final 1MiB    c=8    n=755   err=0    p50=   38.01ms p95=   93.63ms peakRSS=  84.8MiB
+2026/12/02 22:06:00 direct   1MiB    c=64   n=10133 err=0    p50=   22.71ms p95=   55.15ms peakRSS=  19.8MiB
+2026/12/02 22:06:07 baton_prev 1MiB    c=64   n=391   err=0    p50=  651.46ms p95= 1356.54ms peakRSS= 408.0MiB
+2026/12/02 22:06:15 baton_p13_final 1MiB    c=64   n=965   err=0    p50=  246.05ms p95=  551.78ms peakRSS= 284.0MiB
+2026/12/02 22:06:22 direct   1MiB    c=256  n=9230  err=0    p50=   97.68ms p95=  237.29ms peakRSS=  28.5MiB
+2026/12/02 22:06:32 baton_prev 1MiB    c=256  n=439   err=20   p50= 2231.86ms p95= 4516.53ms peakRSS=1135.7MiB
+2026/12/02 22:06:41 baton_p13_final 1MiB    c=256  n=1359  err=0    p50=  766.51ms p95= 1444.34ms peakRSS=1045.3MiB
+2026/12/02 22:06:48 direct   4MiB    c=1    n=1954  err=0    p50=    1.93ms p95=    3.47ms peakRSS=  22.1MiB
+2026/12/02 22:06:55 baton_prev 4MiB    c=1    n=51    err=0    p50=   77.00ms p95=   94.90ms peakRSS=1200.4MiB
+2026/12/02 22:07:02 baton_p13_final 4MiB    c=1    n=164   err=0    p50=   23.34ms p95=   31.49ms peakRSS= 805.8MiB
+2026/12/02 22:07:09 direct   4MiB    c=8    n=2507  err=0    p50=   11.44ms p95=   26.58ms peakRSS=  19.6MiB
+2026/12/02 22:07:16 baton_prev 4MiB    c=8    n=109   err=0    p50=  289.33ms p95=  449.53ms peakRSS= 289.9MiB
+2026/12/02 22:07:23 baton_p13_final 4MiB    c=8    n=327   err=0    p50=   89.72ms p95=  186.69ms peakRSS= 170.5MiB
+2026/12/02 22:07:31 direct   4MiB    c=64   n=2846  err=0    p50=   83.97ms p95=  185.79ms peakRSS=  17.9MiB
+2026/12/02 22:07:41 baton_prev 4MiB    c=64   n=143   err=0    p50= 1934.26ms p95= 3226.03ms peakRSS=1362.9MiB
+2026/12/02 22:07:49 baton_p13_final 4MiB    c=64   n=366   err=0    p50=  706.19ms p95= 1387.85ms peakRSS= 868.5MiB
+2026/12/02 22:07:56 direct   8MiB    c=1    n=1139  err=0    p50=    3.23ms p95=    5.82ms peakRSS=  17.9MiB
+2026/12/02 22:08:03 baton_prev 8MiB    c=1    n=24    err=0    p50=  162.30ms p95=  203.29ms peakRSS= 793.6MiB
+2026/12/02 22:08:10 baton_p13_final 8MiB    c=1    n=96    err=0    p50=   41.13ms p95=   55.12ms peakRSS= 870.1MiB
+2026/12/02 22:08:17 direct   8MiB    c=8    n=1319  err=0    p50=   21.98ms p95=   48.26ms peakRSS=  16.7MiB
+2026/12/02 22:08:25 baton_prev 8MiB    c=8    n=59    err=0    p50=  561.74ms p95=  896.99ms peakRSS= 500.1MiB
+2026/12/02 22:08:33 baton_p13_final 8MiB    c=8    n=177   err=0    p50=  177.72ms p95=  301.20ms peakRSS= 281.4MiB
+2026/12/02 22:08:40 direct   8MiB    c=64   n=1565  err=0    p50=  156.65ms p95=  260.87ms peakRSS=  18.0MiB
+2026/12/02 22:08:53 baton_prev 8MiB    c=64   n=76    err=0    p50= 4346.71ms p95= 4764.42ms peakRSS=2728.6MiB
+2026/12/02 22:09:02 baton_p13_final 8MiB    c=64   n=180   err=0    p50= 1582.74ms p95= 2296.03ms peakRSS=1672.7MiB
+2026/12/02 22:09:09 direct   16MiB   c=1    n=626   err=0    p50=    5.70ms p95=   10.54ms peakRSS=  17.1MiB
+2026/12/02 22:09:18 baton_prev 16MiB   c=1    n=20    err=0    p50=  287.46ms p95=  345.51ms peakRSS=1615.9MiB
+2026/12/02 22:09:25 baton_p13_final 16MiB   c=1    n=46    err=0    p50=   83.80ms p95=  110.76ms peakRSS=1706.8MiB
+2026/12/02 22:09:32 direct   16MiB   c=8    n=749   err=0    p50=   38.98ms p95=   80.46ms peakRSS=  17.0MiB
+2026/12/02 22:09:42 baton_prev 16MiB   c=8    n=32    err=0    p50= 1189.47ms p95= 1501.27ms peakRSS=1186.0MiB
+2026/12/02 22:09:49 baton_p13_final 16MiB   c=8    n=83    err=0    p50=  386.40ms p95=  520.55ms peakRSS= 526.2MiB
+2026/12/02 22:09:57 direct   32MiB   c=1    n=303   err=0    p50=   12.00ms p95=   22.14ms peakRSS=  17.0MiB
+2026/12/02 22:10:13 baton_prev 32MiB   c=1    n=18    err=0    p50=  705.27ms p95=  900.10ms peakRSS= 770.9MiB
+2026/12/02 22:10:20 baton_p13_final 32MiB   c=1    n=23    err=0    p50=  172.15ms p95=  208.20ms peakRSS= 303.7MiB
+2026/12/02 22:10:28 direct   32MiB   c=8    n=358   err=0    p50=   87.23ms p95=  156.40ms peakRSS=  15.8MiB
+2026/12/02 22:10:40 baton_prev 32MiB   c=8    n=20    err=0    p50= 2313.80ms p95= 2638.40ms peakRSS=2075.3MiB
+2026/12/02 22:10:48 baton_p13_final 32MiB   c=8    n=46    err=0    p50=  750.43ms p95=  917.56ms peakRSS=1005.5MiB

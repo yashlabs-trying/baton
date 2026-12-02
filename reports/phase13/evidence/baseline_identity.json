@@ -1,0 +1,12 @@
+{
+ "archive": "baton-qual7-ultimate5h-2026-12-02_1.zip",
+ "archive_sha256": "9b305727fad8b7bc05aba902eed5068894d907e0274a5a2c2c05e81a75350e49",
+ "baseline_commit": "5e36c6ad6f6545be0615b4b87704b39fcfa70fc4",
+ "note": "archive had no git history; baseline commit is a verbatim snapshot",
+ "go": "go version go1.24.7 linux/amd64",
+ "module": "github.com/yashlabs-opensource/baton",
+ "go_mod_verify": "all modules verified",
+ "go_sum_sha256": "7845f60bf6594205f8f7fb61c6bf1518bf0f5e0f0a7040bcd64aa2ee00f7f79a",
+ "dependency_sourcing": "module hosts blocked by sandbox egress policy (403); modules restored from public mirrors into a local file GOPROXY and verified against go.sum h1 hashes; no replace directives",
+ "phase12_latency_harness": "not present in the archive; Phase 13 built tools/phase13/loadharness"
+}

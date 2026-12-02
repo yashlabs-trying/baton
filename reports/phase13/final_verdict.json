@@ -1,0 +1,144 @@
+{
+ "candidate": "357b142",
+ "baseline": "5e36c6a",
+ "headline_gateway_added_c1": {
+  "1KiB": {
+   "prev_added_ms": 0.331,
+   "p13_added_ms": 0.323,
+   "reduction_pct": 2.4
+  },
+  "10KiB": {
+   "prev_added_ms": 0.536,
+   "p13_added_ms": 0.393,
+   "reduction_pct": 26.7
+  },
+  "100KiB": {
+   "prev_added_ms": 2.95,
+   "p13_added_ms": 1.075,
+   "reduction_pct": 63.6
+  },
+  "1MiB": {
+   "prev_added_ms": 22.958,
+   "p13_added_ms": 6.654,
+   "reduction_pct": 71.0
+  },
+  "4MiB": {
+   "prev_added_ms": 75.066,
+   "p13_added_ms": 21.413,
+   "reduction_pct": 71.5
+  },
+  "8MiB": {
+   "prev_added_ms": 159.078,
+   "p13_added_ms": 37.907,
+   "reduction_pct": 76.2
+  },
+  "16MiB": {
+   "prev_added_ms": 281.757,
+   "p13_added_ms": 78.096,
+   "reduction_pct": 72.3
+  },
+  "32MiB": {
+   "prev_added_ms": 693.274,
+   "p13_added_ms": 160.156,
+   "reduction_pct": 76.9
+  }
+ },
+ "large_request_target_70pct": {
+  "met_from": "4MiB",
+  "1MiB_pct": 71.0
+ },
+ "small_request_regression": {
+  "1KiB_nostore_pct": -4.2,
+  "1KiB_store_pct": -4.4,
+  "limit_pct": 5
+ },
+ "schema": {
+  "old_rejected": 317,
+  "exact_recovered_from_old_rejection": 13,
+  "closed_objects_recovered_from_old_rejection": 190
+ },
+ "oracle": {
+  "agree": 277,
+  "schemas": 277,
+  "instances": 289245,
+  "negative_control_caught": "11/12"
+ },
+ "categories": [
+  {
+   "category": "Large-request performance",
+   "verdict": "PASS (local)",
+   "basis": "gateway-added reductions 1MiB 71.0%, 4MiB 71.5%, 8MiB 76.2%, 16MiB 72.3%, 32MiB 76.9%; 100 KiB 63.6%"
+  },
+  {
+   "category": "Small-request overhead",
+   "verdict": "PASS",
+   "basis": "interleaved A/B 1 KiB -4.2% / -4.4%"
+  },
+  {
+   "category": "Memory boundedness",
+   "verdict": "PASS",
+   "basis": "growth bounded by received bytes; optional body budget; bounded caches"
+  },
+  {
+   "category": "Concurrency and throughput",
+   "verdict": "PASS (local)",
+   "basis": "throughput higher in 19/19 cells; errors 20 -> 0"
+  },
+  {
+   "category": "Parser correctness",
+   "verdict": "PASS",
+   "basis": "differential fuzz; one pre-existing bug fixed"
+  },
+  {
+   "category": "Schema compatibility coverage",
+   "verdict": "PARTIAL",
+   "basis": "default +13, opt-in +190 of 317"
+  },
+  {
+   "category": "Schema exactness / zero silent loss",
+   "verdict": "PASS",
+   "basis": "oracle 277/277; negative control 11/12 (the miss is a no-op corruption)"
+  },
+  {
+   "category": "Model-specific tool intelligence",
+   "verdict": "PARTIAL",
+   "basis": "compiled-schema reuse implemented; no live model evidence"
+  },
+  {
+   "category": "Cache intelligence",
+   "verdict": "NOT ADVANCED (prepared)",
+   "basis": "existing observed accounting; KV events prepared"
+  },
+  {
+   "category": "Backend awareness and recovery",
+   "verdict": "PARTIAL",
+   "basis": "memory admission added; capability probe deferred"
+  },
+  {
+   "category": "Waste and token optimization",
+   "verdict": "PARTIAL",
+   "basis": "gateway-side waste removed; no token-side change"
+  },
+  {
+   "category": "Security and tenant isolation",
+   "verdict": "PASS",
+   "basis": "tenant-partitioned cache; no remote fetch; bounded allocation"
+  },
+  {
+   "category": "Regression and reliability",
+   "verdict": "PASS",
+   "basis": "full -race suite green; behaviour preserved"
+  },
+  {
+   "category": "Competitive position vs LiteLLM (local)",
+   "verdict": "PASS (local)",
+   "basis": "lower p50 in 29/29 cells; lower cumulative peak RSS in 27/29 (indicative only)"
+  },
+  {
+   "category": "Live / production evidence",
+   "verdict": "NOT TESTED",
+   "basis": "no paid or GPU work authorized"
+  }
+ ],
+ "live_evidence": "none (not authorized)"
+}

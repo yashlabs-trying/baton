@@ -1,0 +1,2 @@
+{"mechanism": "compiled_schema_cache", "catalog": "agent24", "compile_us": 193.986, "cached_us": 11.289, "compile_bytes": 275796, "cached_bytes": 7184}
+{"mechanism": "compiled_schema_cache", "catalog": "composio64", "compile_us": 757.827, "cached_us": 48.121, "compile_bytes": 817468, "cached_bytes": 30992}

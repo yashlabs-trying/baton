@@ -1,0 +1,100 @@
+goos: linux
+goarch: amd64
+pkg: github.com/yashlabs-opensource/baton/internal/gateway
+cpu: Intel(R) Xeon(R) Processor @ 2.30GHz
+BenchmarkP13Stage/1KiB/12_decode_request-2         	   39787	     26697 ns/op	  45.17 MB/s	   16720 B/op	     236 allocs/op
+BenchmarkP13Handler/1KiB/nostore-2                 	   22401	     58974 ns/op	  20.45 MB/s	   43231 B/op	     474 allocs/op
+BenchmarkP13Handler/10KiB/nostore-2                	   10336	    116698 ns/op	  87.93 MB/s	   88364 B/op	     775 allocs/op
+BenchmarkP13Handler/1KiB/store-2                   	   12259	    101076 ns/op	  11.93 MB/s	   46635 B/op	     539 allocs/op
+BenchmarkP13Handler/10KiB/store-2                  	    5684	    233460 ns/op	  43.95 MB/s	   92487 B/op	     840 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/yashlabs-opensource/baton/internal/gateway
+cpu: Intel(R) Xeon(R) Processor @ 2.30GHz
+BenchmarkP13Stage/1KiB/12_decode_request-2         	   45140	     27371 ns/op	  44.06 MB/s	   16720 B/op	     236 allocs/op
+BenchmarkP13Handler/1KiB/nostore-2                 	   20876	     60048 ns/op	  20.08 MB/s	   43231 B/op	     474 allocs/op
+BenchmarkP13Handler/10KiB/nostore-2                	    9262	    115988 ns/op	  88.47 MB/s	   88364 B/op	     775 allocs/op
+BenchmarkP13Handler/1KiB/store-2                   	   10000	    116481 ns/op	  10.35 MB/s	   46641 B/op	     539 allocs/op
+BenchmarkP13Handler/10KiB/store-2                  	    6133	    204607 ns/op	  50.15 MB/s	   92401 B/op	     840 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/yashlabs-opensource/baton/internal/gateway
+cpu: Intel(R) Xeon(R) Processor @ 2.30GHz
+BenchmarkP13Stage/1KiB/12_decode_request-2         	   43728	     30658 ns/op	  39.34 MB/s	   16720 B/op	     236 allocs/op
+BenchmarkP13Handler/1KiB/nostore-2                 	   20954	     58983 ns/op	  20.45 MB/s	   43231 B/op	     474 allocs/op
+BenchmarkP13Handler/10KiB/nostore-2                	   10000	    113766 ns/op	  90.19 MB/s	   88364 B/op	     775 allocs/op
+BenchmarkP13Handler/1KiB/store-2                   	   10000	    104773 ns/op	  11.51 MB/s	   46638 B/op	     539 allocs/op
+BenchmarkP13Handler/10KiB/store-2                  	    6757	    205574 ns/op	  49.91 MB/s	   92415 B/op	     840 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/yashlabs-opensource/baton/internal/gateway
+cpu: Intel(R) Xeon(R) Processor @ 2.30GHz
+BenchmarkP13Stage/1KiB/12_decode_request-2         	   42477	     27973 ns/op	  43.11 MB/s	   16720 B/op	     236 allocs/op
+BenchmarkP13Handler/1KiB/nostore-2                 	   21904	     54981 ns/op	  21.93 MB/s	   43231 B/op	     474 allocs/op
+BenchmarkP13Handler/10KiB/nostore-2                	    8971	    118938 ns/op	  86.27 MB/s	   88365 B/op	     775 allocs/op
+BenchmarkP13Handler/1KiB/store-2                   	   10000	    115164 ns/op	  10.47 MB/s	   46643 B/op	     539 allocs/op
+BenchmarkP13Handler/10KiB/store-2                  	    6866	    194177 ns/op	  52.84 MB/s	   92459 B/op	     840 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/yashlabs-opensource/baton/internal/gateway
+cpu: Intel(R) Xeon(R) Processor @ 2.30GHz
+BenchmarkP13Stage/1KiB/12_decode_request-2         	   44857	     24279 ns/op	  49.67 MB/s	   16720 B/op	     236 allocs/op
+BenchmarkP13Handler/1KiB/nostore-2                 	   22398	     55239 ns/op	  21.83 MB/s	   43231 B/op	     474 allocs/op
+BenchmarkP13Handler/10KiB/nostore-2                	    9722	    126687 ns/op	  81.00 MB/s	   88363 B/op	     775 allocs/op
+BenchmarkP13Handler/1KiB/store-2                   	   10921	    137752 ns/op	   8.75 MB/s	   46638 B/op	     539 allocs/op
+BenchmarkP13Handler/10KiB/store-2                  	    5808	    220860 ns/op	  46.46 MB/s	   92444 B/op	     840 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/yashlabs-opensource/baton/internal/gateway
+cpu: Intel(R) Xeon(R) Processor @ 2.30GHz
+BenchmarkP13Stage/1KiB/12_decode_request-2         	   49299	     26421 ns/op	  45.65 MB/s	   16720 B/op	     236 allocs/op
+BenchmarkP13Handler/1KiB/nostore-2                 	   20421	     53291 ns/op	  22.63 MB/s	   43231 B/op	     474 allocs/op
+BenchmarkP13Handler/10KiB/nostore-2                	   10730	    115415 ns/op	  88.91 MB/s	   88364 B/op	     775 allocs/op
+BenchmarkP13Handler/1KiB/store-2                   	   10000	    114721 ns/op	  10.51 MB/s	   46641 B/op	     539 allocs/op
+BenchmarkP13Handler/10KiB/store-2                  	    6158	    200998 ns/op	  51.05 MB/s	   92529 B/op	     840 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/yashlabs-opensource/baton/internal/gateway
+cpu: Intel(R) Xeon(R) Processor @ 2.30GHz
+BenchmarkP13Stage/1KiB/12_decode_request-2         	   40254	     26466 ns/op	  45.57 MB/s	   16720 B/op	     236 allocs/op
+BenchmarkP13Handler/1KiB/nostore-2                 	   21625	     56574 ns/op	  21.32 MB/s	   43231 B/op	     474 allocs/op
+BenchmarkP13Handler/10KiB/nostore-2                	   10000	    110808 ns/op	  92.60 MB/s	   88365 B/op	     775 allocs/op
+BenchmarkP13Handler/1KiB/store-2                   	    9950	    124002 ns/op	   9.73 MB/s	   46638 B/op	     539 allocs/op
+BenchmarkP13Handler/10KiB/store-2                  	    3718	    282623 ns/op	  36.31 MB/s	   92486 B/op	     840 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/yashlabs-opensource/baton/internal/gateway
+cpu: Intel(R) Xeon(R) Processor @ 2.30GHz
+BenchmarkP13Stage/1KiB/12_decode_request-2         	   40243	     35787 ns/op	  33.70 MB/s	   16720 B/op	     236 allocs/op
+BenchmarkP13Handler/1KiB/nostore-2                 	   18598	     60832 ns/op	  19.82 MB/s	   43231 B/op	     474 allocs/op
+BenchmarkP13Handler/10KiB/nostore-2                	   10000	    104694 ns/op	  98.01 MB/s	   88364 B/op	     775 allocs/op
+BenchmarkP13Handler/1KiB/store-2                   	   10000	    114960 ns/op	  10.49 MB/s	   46638 B/op	     539 allocs/op
+BenchmarkP13Handler/10KiB/store-2                  	    6458	    214987 ns/op	  47.73 MB/s	   92401 B/op	     840 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/yashlabs-opensource/baton/internal/gateway
+cpu: Intel(R) Xeon(R) Processor @ 2.30GHz
+BenchmarkP13Stage/1KiB/12_decode_request-2         	   40429	     30896 ns/op	  39.03 MB/s	   16720 B/op	     236 allocs/op
+BenchmarkP13Handler/1KiB/nostore-2                 	   18590	     65464 ns/op	  18.42 MB/s	   43231 B/op	     474 allocs/op
+BenchmarkP13Handler/10KiB/nostore-2                	    7389	    161548 ns/op	  63.52 MB/s	   88365 B/op	     775 allocs/op
+BenchmarkP13Handler/1KiB/store-2                   	   10000	    175142 ns/op	   6.89 MB/s	   46640 B/op	     539 allocs/op
+BenchmarkP13Handler/10KiB/store-2                  	    3909	    354495 ns/op	  28.95 MB/s	   92436 B/op	     840 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/yashlabs-opensource/baton/internal/gateway
+cpu: Intel(R) Xeon(R) Processor @ 2.30GHz
+BenchmarkP13Stage/1KiB/12_decode_request-2         	   47118	     25329 ns/op	  47.61 MB/s	   16720 B/op	     236 allocs/op
+BenchmarkP13Handler/1KiB/nostore-2                 	   22078	     55083 ns/op	  21.89 MB/s	   43231 B/op	     474 allocs/op
+BenchmarkP13Handler/10KiB/nostore-2                	   10000	    114017 ns/op	  89.99 MB/s	   88364 B/op	     775 allocs/op
+BenchmarkP13Handler/1KiB/store-2                   	   10000	    122254 ns/op	   9.86 MB/s	   46639 B/op	     539 allocs/op
+BenchmarkP13Handler/10KiB/store-2                  	    6206	    228207 ns/op	  44.96 MB/s	   92498 B/op	     840 allocs/op
+PASS

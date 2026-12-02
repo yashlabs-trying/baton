@@ -1,0 +1,46 @@
+{
+ "branch": "feature/phase13-extreme-inference-optimization",
+ "baseline": "5e36c6a",
+ "candidate": "357b142",
+ "commits": [
+  "357b142 fix(compat): inline any local JSON Pointer $ref; bound schema expansion",
+  "c2d46e0 perf(reliability): bounded per-tenant cache of compiled tool schemas",
+  "b59e1db feat(compat): opt-in closed_objects schema relaxation; corpus and oracle tooling",
+  "706b335 feat(compat): keyword-aware Gemini schema translation with exact rewrites",
+  "81edcdd test(phase13): shared agent payload, stage/handler benchmarks, load harness",
+  "f42ecd5 perf(gateway): 4x body growth that snaps to the declared length",
+  "b6e4ffe perf(parser): eight-byte plain-run skip in scanner strings and UnquoteString",
+  "f1e11d8 style(protocol): gofmt Phase 13 decode files",
+  "c77cd3d perf(gateway): stream the prompt-hash encoding into the HMAC",
+  "f21404e perf(gateway): bounded body read sized by Content-Length; opt-in body-bytes budget",
+  "9c4fc0b perf(parser): UnquoteString in one pass with bulk run copies",
+  "e4e30df perf(protocol): one pass for string content and tool-call arguments in ToAgentIR",
+  "69f1b0d perf(protocol): single strict pass plus skeleton decode for Chat requests",
+  "6cf88b7 perf(parser): string fast path in strict scanner; validating UnquoteString",
+  "516a4b5 fix(parser): reject UTF-8 sequences split across Feed calls before '\"'"
+ ],
+ "binaries": {
+  "baton-base": {
+   "sha256": "9e9d9dcc89aa09e6aab002f8fe866752e31b2d22e1b509e2296b3120be8fe68e",
+   "built_from": "5e36c6a",
+   "role": "previous build in all comparisons"
+  },
+  "baton-final": {
+   "sha256": "29a0e17180ed9e5dcd9f49c4ab14cd5691cc4281e644e787a79919804e7d86c8",
+   "built_from": "c2d46e0",
+   "role": "Phase 13 build measured in the final sweep and memory runs"
+  },
+  "baton-head": {
+   "sha256": "46a10e1b3e83cc6f690abfe7785fec2b147aeb2afa2bc3a6a46f36817565d2dc",
+   "built_from": "357b142",
+   "role": "candidate head; differs from c2d46e0 only in the Gemini compat adapter (357b142), which the OpenAI raw path measured here does not execute"
+  },
+  "note": "binaries are build products of this workspace (go1.24.7 linux/amd64) and are not shipped; rebuild from the bundle"
+ },
+ "config_keys": [
+  "server.max_inflight_body_bytes (default 0 = off)",
+  "reliability.schema_cache_entries (default 512)",
+  "reliability.schema_cache_bytes (default 2 MiB)",
+  "providers[].schema_relaxation (none | closed_objects; default none)"
+ ]
+}

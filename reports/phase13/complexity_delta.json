@@ -1,0 +1,75 @@
+{
+ "baseline": "5e36c6a",
+ "candidate": "357b142",
+ "lines": {
+  "other": {
+   "added": 2,
+   "removed": 0
+  },
+  "prod": {
+   "added": 1652,
+   "removed": 54
+  },
+  "prod:cmd/gateway": {
+   "added": 5,
+   "removed": 1
+  },
+  "prod:internal/agentpayload": {
+   "added": 59,
+   "removed": 0
+  },
+  "prod:internal/backend": {
+   "added": 4,
+   "removed": 1
+  },
+  "prod:internal/compat": {
+   "added": 828,
+   "removed": 2
+  },
+  "prod:internal/controlplane": {
+   "added": 34,
+   "removed": 4
+  },
+  "prod:internal/gateway": {
+   "added": 239,
+   "removed": 12
+  },
+  "prod:internal/parser": {
+   "added": 153,
+   "removed": 0
+  },
+  "prod:internal/protocol": {
+   "added": 214,
+   "removed": 33
+  },
+  "prod:internal/reliability": {
+   "added": 116,
+   "removed": 1
+  },
+  "test": {
+   "added": 1740,
+   "removed": 0
+  },
+  "tools": {
+   "added": 518,
+   "removed": 0
+  }
+ },
+ "dependency_changes": 0,
+ "new_config_keys": [
+  "server.max_inflight_body_bytes (default 0 = off)",
+  "reliability.schema_cache_entries (default 512)",
+  "reliability.schema_cache_bytes (default 2 MiB)",
+  "providers[].schema_relaxation (none | closed_objects; default none)"
+ ],
+ "new_services": [],
+ "new_transports": [],
+ "new_caches": [
+  {
+   "name": "compiled tool-schema cache",
+   "bounded": "entries and bytes",
+   "partition": "tenant"
+  }
+ ],
+ "new_background_goroutines": 0
+}

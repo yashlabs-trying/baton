@@ -1,0 +1,50 @@
+[
+ {
+  "id": "H-13-01",
+  "claim": "Gemini accepts parametersJsonSchema for the 128 Composio schemas that closed_objects still refuses (non-null anyOf, oneOf, map additionalProperties, type unions).",
+  "why_unverified": "requires paid Gemini calls",
+  "test": "send each tool once with tool_choice none through the Gemini adapter using parametersJsonSchema; record HTTP status and error per schema",
+  "cost": "one small request per schema",
+  "promotion_rule": "promote per model only if every schema in a sample of >= 100 is accepted"
+ },
+ {
+  "id": "H-13-02",
+  "claim": "Gemini honours a closed_objects-relaxed schema well enough that strict validation rarely fails (models seldom emit undeclared properties).",
+  "why_unverified": "requires live tool-calling runs",
+  "test": "replay 200 Composio tasks with closed_objects on; count validation failures due to additional properties",
+  "cost": "~200 tasks",
+  "promotion_rule": "default-on only if additional-property violations < 0.5% and no accuracy loss vs exact-only"
+ },
+ {
+  "id": "H-13-03",
+  "claim": "Gemini's handling of OpenAPI nullable inside these schemas produces nulls that Baton then rejects.",
+  "why_unverified": "requires live calls",
+  "test": "targeted prompts on the 142 nullable-bearing schemas; count null emissions and validation outcomes",
+  "cost": "~142 requests",
+  "promotion_rule": "decide authoritative dialect with the owner"
+ },
+ {
+  "id": "H-13-04",
+  "claim": "vLLM KV events give exact prefix residency and improve routed TTFT over Baton's observed-cache affinity.",
+  "why_unverified": "requires GPUs and a ZMQ subscriber",
+  "test": "2 vLLM replicas with enable_kv_cache_events; compare affinity vs event-driven residency on the Phase 11 agent trace",
+  "cost": "GPU hours",
+  "promotion_rule": "only as an optional component, never a mandatory transport"
+ },
+ {
+  "id": "H-13-05",
+  "claim": "Gateway-added latency reductions hold on a real network and with a real vLLM backend.",
+  "why_unverified": "local loopback only",
+  "test": "repeat the size sweep against a vLLM pod with the same payloads",
+  "cost": "GPU hours",
+  "promotion_rule": "report as measured"
+ },
+ {
+  "id": "H-13-06",
+  "claim": "Flushing the response before session recording reduces client latency for store-enabled deployments without affecting loop detection in practice.",
+  "why_unverified": "semantic trade-off",
+  "test": "A/B with concurrent-turn agents; compare repeated-call signal counts",
+  "cost": "local",
+  "promotion_rule": "owner decision"
+ }
+]

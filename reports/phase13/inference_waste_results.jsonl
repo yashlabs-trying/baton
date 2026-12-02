@@ -1,0 +1,3 @@
+{"waste": "per-request tool schema recompilation", "measured_us_per_request": 193.986, "after_us": 11.289, "unit": "gateway CPU"}
+{"waste": "redundant body passes (1 MiB handler)", "before_ms": 20.952, "after_ms": 5.994, "unit": "gateway CPU"}
+{"waste": "token-side", "measured": false, "reason": "no live inference"}

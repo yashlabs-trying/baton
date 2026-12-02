@@ -1,0 +1,177 @@
+{
+ "go_test": {
+  "command": "go test -race -json ./... -count=1",
+  "packages": {
+   "skip": 19,
+   "pass": 15
+  },
+  "tests": {
+   "pass": 923,
+   "skip": 8
+  },
+  "failures": [],
+  "summary": "15 packages pass, 0 fail, 19 without tests; 923 tests/subtests pass, 0 fail, 8 skipped"
+ },
+ "fuzz": {
+  "note": "Fuzz campaigns run during Phase 13 on go1.24.7, 2 vCPU. Durations and exec counts are copied from go test -fuzz output in the session log; null means the count was not printed.",
+  "campaigns": [
+   {
+    "fuzzer": "internal/parser FuzzScannerMatchesIndependentOracle",
+    "seconds": 300,
+    "execs": null,
+    "result": "pass (after fixing the split UTF-8 bug and teaching the oracle the 128-byte scalar limit)",
+    "phase": "before SWAR"
+   },
+   {
+    "fuzzer": "internal/parser FuzzScannerMatchesIndependentOracle",
+    "seconds": 180,
+    "execs": null,
+    "result": "pass",
+    "phase": "after SWAR"
+   },
+   {
+    "fuzzer": "internal/parser FuzzUnquoteStringMatchesEncodingJSON",
+    "seconds": 120,
+    "execs": null,
+    "result": "pass",
+    "phase": "first UnquoteString"
+   },
+   {
+    "fuzzer": "internal/parser FuzzUnquoteStringMatchesEncodingJSON",
+    "seconds": 180,
+    "execs": null,
+    "result": "pass",
+    "phase": "one-pass UnquoteString"
+   },
+   {
+    "fuzzer": "internal/parser FuzzUnquoteStringMatchesEncodingJSON",
+    "seconds": 120,
+    "execs": null,
+    "result": "pass",
+    "phase": "after SWAR"
+   },
+   {
+    "fuzzer": "internal/parser FuzzPlainRun",
+    "seconds": 45,
+    "execs": null,
+    "result": "pass"
+   },
+   {
+    "fuzzer": "internal/protocol FuzzSinglePassDecodeMatchesReference",
+    "seconds": 240,
+    "execs": 4842010,
+    "result": "pass"
+   },
+   {
+    "fuzzer": "internal/protocol FuzzSinglePassStructured",
+    "seconds": 240,
+    "execs": 4351025,
+    "result": "pass"
+   },
+   {
+    "fuzzer": "internal/protocol FuzzSinglePassStructured",
+    "seconds": 120,
+    "execs": null,
+    "result": "pass",
+    "phase": "after SWAR"
+   },
+   {
+    "fuzzer": "internal/protocol FuzzCompactRejectsExactlyInvalid",
+    "seconds": 60,
+    "execs": 1710431,
+    "result": "pass"
+   },
+   {
+    "fuzzer": "internal/gateway FuzzReadBody",
+    "seconds": 120,
+    "execs": 876985,
+    "result": "pass"
+   },
+   {
+    "fuzzer": "internal/gateway FuzzReadBody",
+    "seconds": 60,
+    "execs": null,
+    "result": "pass",
+    "phase": "4x growth schedule"
+   },
+   {
+    "fuzzer": "internal/gateway FuzzPromptHashUnchanged",
+    "seconds": 90,
+    "execs": null,
+    "result": "pass (coverage-limited: random args rarely valid JSON)"
+   },
+   {
+    "fuzzer": "internal/gateway FuzzPromptHashUnchanged",
+    "seconds": 90,
+    "execs": null,
+    "result": "pass",
+    "phase": "args made valid"
+   }
+  ],
+  "bugs_found": [
+   {
+    "where": "internal/parser feedString",
+    "what": "UTF-8 sequence split across Feed calls followed by a closing quote was accepted",
+    "fixed_in": "516a4b5",
+    "found_by": "FuzzScannerMatchesIndependentOracle (chunked vs whole)"
+   }
+  ]
+ },
+ "interleaved_small_ab": [
+  {
+   "name": "BenchmarkP13Stage/1KiB/12_decode_request",
+   "old_ns": 26624.5,
+   "new_ns": 27034.0,
+   "old_B": 15760.0,
+   "new_B": 16720.0,
+   "old_allocs": 233.0,
+   "new_allocs": 236.0,
+   "samples": 10,
+   "delta_pct": 1.5
+  },
+  {
+   "name": "BenchmarkP13Handler/1KiB/nostore",
+   "old_ns": 60323.5,
+   "new_ns": 57774.0,
+   "old_B": 44335.0,
+   "new_B": 43231.0,
+   "old_allocs": 479.0,
+   "new_allocs": 474.0,
+   "samples": 10,
+   "delta_pct": -4.2
+  },
+  {
+   "name": "BenchmarkP13Handler/10KiB/nostore",
+   "old_ns": 255163.5,
+   "new_ns": 115701.5,
+   "old_B": 162650.0,
+   "new_B": 88364.0,
+   "old_allocs": 792.0,
+   "new_allocs": 775.0,
+   "samples": 10,
+   "delta_pct": -54.7
+  },
+  {
+   "name": "BenchmarkP13Handler/1KiB/store",
+   "old_ns": 121094.5,
+   "new_ns": 115822.5,
+   "old_B": 48295.0,
+   "new_B": 46638.5,
+   "old_allocs": 544.0,
+   "new_allocs": 539.0,
+   "samples": 10,
+   "delta_pct": -4.4
+  },
+  {
+   "name": "BenchmarkP13Handler/10KiB/store",
+   "old_ns": 362053.0,
+   "new_ns": 217923.5,
+   "old_B": 177398.5,
+   "new_B": 92451.5,
+   "old_allocs": 858.0,
+   "new_allocs": 840.0,
+   "samples": 10,
+   "delta_pct": -39.8
+  }
+ ]
+}
