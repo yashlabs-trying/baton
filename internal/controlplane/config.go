@@ -72,6 +72,10 @@ type ProviderConfig struct {
 	SecretKeyEnv     string `yaml:"secret_key_env"`
 	SessionTokenEnv  string `yaml:"session_token_env"`
 	CapabilityPolicy string `yaml:"capability_policy"` // allow_unknown|strict
+	// SchemaRelaxation: "" or "none" (exact tool-schema translations only)
+	// or "closed_objects" (also drop additionalProperties:false from the
+	// generation schema; the gateway still enforces it on every call).
+	SchemaRelaxation string `yaml:"schema_relaxation"`
 	// Tenants scopes credentials to authenticated tenant ids. When any tenant
 	// is configured, an unlisted tenant is rejected rather than falling back.
 	Tenants map[string]TenantProviderConfig `yaml:"tenants"`
@@ -714,6 +718,11 @@ func (c *Config) validateProviders() error {
 		case "", "allow_unknown", "strict":
 		default:
 			return fmt.Errorf("providers[%d].capability_policy must be allow_unknown or strict", i)
+		}
+		switch p.SchemaRelaxation {
+		case "", "none", "closed_objects":
+		default:
+			return fmt.Errorf("providers[%d].schema_relaxation must be none or closed_objects", i)
 		}
 		for tenant, tc := range p.Tenants {
 			if strings.TrimSpace(tenant) == "" {
