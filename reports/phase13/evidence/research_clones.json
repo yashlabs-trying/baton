@@ -1,0 +1,128 @@
+[
+ {
+  "repo": "aider",
+  "commit": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
+  "commit_date": "2026-05-22",
+  "remote": "https://github.com/Aider-AI/aider.git"
+ },
+ {
+  "repo": "bifrost",
+  "commit": "dbea386548ba84387e44bf74b065cd0a2a484398",
+  "commit_date": "2026-12-01",
+  "remote": "https://github.com/maximhq/bifrost.git"
+ },
+ {
+  "repo": "codex",
+  "commit": "d62166e0c83029d2be914c8debbaa9b9a2b37833",
+  "commit_date": "2026-12-02",
+  "remote": "https://github.com/openai/codex.git"
+ },
+ {
+  "repo": "complexity-trap",
+  "commit": "bf15b5fb7d279679035a007ac9a81084d6b9a89a",
+  "commit_date": "2025-11-18",
+  "remote": "https://github.com/JetBrains-Research/the-complexity-trap.git"
+ },
+ {
+  "repo": "dynamo",
+  "commit": "a65403d1133e02a2bb9415fab0ff8a35dc94568b",
+  "commit_date": "2026-12-02",
+  "remote": "https://github.com/ai-dynamo/dynamo.git"
+ },
+ {
+  "repo": "envoy-aigw",
+  "commit": "ed9813a2ada7e8e5f5342a4c49a43ea1df7f37a0",
+  "commit_date": "2026-12-01",
+  "remote": "https://github.com/envoyproxy/ai-gateway.git"
+ },
+ {
+  "repo": "giex",
+  "commit": "f6274684049e1fdda587d8adfe6d7f07032c083e",
+  "commit_date": "2026-11-24",
+  "remote": "https://github.com/kubernetes-sigs/gateway-api-inference-extension.git"
+ },
+ {
+  "repo": "litellm",
+  "commit": "b75475d2b6c60a94a4075d987c1e15a8e415729f",
+  "commit_date": "2026-12-02",
+  "remote": "https://github.com/BerriAI/litellm.git"
+ },
+ {
+  "repo": "llmd-kvcm",
+  "commit": "d9e2df2dc9a99dd1f9d2f1167370cb704a7a2b79",
+  "commit_date": "2026-11-25",
+  "remote": "https://github.com/llm-d/llm-d-kv-cache-manager.git"
+ },
+ {
+  "repo": "llmd-sched",
+  "commit": "51738cb4f64415f39554bcc8a8a509f1216d6715",
+  "commit_date": "2026-12-02",
+  "remote": "https://github.com/llm-d/llm-d-inference-scheduler.git"
+ },
+ {
+  "repo": "lmcache",
+  "commit": "0a69f5ed9b714edcee26e66cb41add9b93f820e4",
+  "commit_date": "2026-12-02",
+  "remote": "https://github.com/LMCache/LMCache.git"
+ },
+ {
+  "repo": "mini-swe",
+  "commit": "04d809ceab9df28f9adaed044884180159172930",
+  "commit_date": "2026-09-03",
+  "remote": "https://github.com/SWE-agent/mini-swe-agent.git"
+ },
+ {
+  "repo": "mooncake",
+  "commit": "deaebdfb6667c96496894e8cf9340148a7facdf7",
+  "commit_date": "2026-12-02",
+  "remote": "https://github.com/kvcache-ai/Mooncake.git"
+ },
+ {
+  "repo": "opencode",
+  "commit": "8b3bb7dda472f62f0d5f5feca9db6d4799eca669",
+  "commit_date": "2026-12-02",
+  "remote": "https://github.com/sst/opencode.git"
+ },
+ {
+  "repo": "openhands",
+  "commit": "6bb06afaee41ed868f64cae8638209885d501882",
+  "commit_date": "2026-12-02",
+  "remote": "https://github.com/All-Hands-AI/OpenHands.git"
+ },
+ {
+  "repo": "portkey",
+  "commit": "669825cbe89ee51569918b8f78a9db486fd69dd4",
+  "commit_date": "2026-05-25",
+  "remote": "https://github.com/Portkey-AI/gateway.git"
+ },
+ {
+  "repo": "prodstack",
+  "commit": "405a2fa79992754d31f754c31b1eabb7183a540e",
+  "commit_date": "2026-11-06",
+  "remote": "https://github.com/vllm-project/production-stack.git"
+ },
+ {
+  "repo": "sglang",
+  "commit": "80cd98f56c750cad53a4235bf4bb30bf326db36c",
+  "commit_date": "2026-12-02",
+  "remote": "https://github.com/sgl-project/sglang.git"
+ },
+ {
+  "repo": "swe-agent",
+  "commit": "3ea751c087f32b16e039a2233dd6eefecef325d5",
+  "commit_date": "2026-07-16",
+  "remote": "https://github.com/SWE-agent/SWE-agent.git"
+ },
+ {
+  "repo": "tgi",
+  "commit": "b4adbf2f6e2e721280bd0ea5f91d70f7d033f5ed",
+  "commit_date": "2026-03-21",
+  "remote": "https://github.com/huggingface/text-generation-inference.git"
+ },
+ {
+  "repo": "vllm",
+  "commit": "db3dae1d79fce222be98641d680ae67ce85011d2",
+  "commit_date": "2026-12-02",
+  "remote": "https://github.com/vllm-project/vllm.git"
+ }
+]

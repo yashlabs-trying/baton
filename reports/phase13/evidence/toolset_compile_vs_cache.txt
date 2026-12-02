@@ -1,0 +1,26 @@
+goos: linux
+goarch: amd64
+pkg: github.com/yashlabs-opensource/baton/internal/reliability
+cpu: Intel(R) Xeon(R) Processor @ 2.30GHz
+BenchmarkP13BuildToolSet/agent24/compile-2         	    5574	    187850 ns/op	  275796 B/op	    3303 allocs/op
+BenchmarkP13BuildToolSet/agent24/compile-2         	    6331	    193986 ns/op	  275797 B/op	    3303 allocs/op
+BenchmarkP13BuildToolSet/agent24/compile-2         	    5964	    190863 ns/op	  275796 B/op	    3303 allocs/op
+BenchmarkP13BuildToolSet/agent24/compile-2         	    5869	    206804 ns/op	  275796 B/op	    3303 allocs/op
+BenchmarkP13BuildToolSet/agent24/compile-2         	    5954	    221238 ns/op	  275796 B/op	    3303 allocs/op
+BenchmarkP13BuildToolSet/agent24/cached-2          	  107166	     11103 ns/op	    7184 B/op	      15 allocs/op
+BenchmarkP13BuildToolSet/agent24/cached-2          	  105939	     11189 ns/op	    7184 B/op	      15 allocs/op
+BenchmarkP13BuildToolSet/agent24/cached-2          	  107275	     11289 ns/op	    7184 B/op	      15 allocs/op
+BenchmarkP13BuildToolSet/agent24/cached-2          	  101270	     11289 ns/op	    7184 B/op	      15 allocs/op
+BenchmarkP13BuildToolSet/agent24/cached-2          	  102087	     11588 ns/op	    7184 B/op	      15 allocs/op
+BenchmarkP13BuildToolSet/composio64/compile-2      	    1411	    788764 ns/op	  817471 B/op	    9505 allocs/op
+BenchmarkP13BuildToolSet/composio64/compile-2      	    1440	    757827 ns/op	  817470 B/op	    9505 allocs/op
+BenchmarkP13BuildToolSet/composio64/compile-2      	    1483	    762194 ns/op	  817468 B/op	    9505 allocs/op
+BenchmarkP13BuildToolSet/composio64/compile-2      	    1910	    731158 ns/op	  817466 B/op	    9505 allocs/op
+BenchmarkP13BuildToolSet/composio64/compile-2      	    1432	    743427 ns/op	  817468 B/op	    9505 allocs/op
+BenchmarkP13BuildToolSet/composio64/cached-2       	   25566	     48249 ns/op	   30992 B/op	      23 allocs/op
+BenchmarkP13BuildToolSet/composio64/cached-2       	   25915	     46078 ns/op	   30992 B/op	      23 allocs/op
+BenchmarkP13BuildToolSet/composio64/cached-2       	   26912	     48121 ns/op	   30992 B/op	      23 allocs/op
+BenchmarkP13BuildToolSet/composio64/cached-2       	   23848	     49107 ns/op	   30992 B/op	      23 allocs/op
+BenchmarkP13BuildToolSet/composio64/cached-2       	   25232	     47752 ns/op	   30992 B/op	      23 allocs/op
+PASS
+ok  	github.com/yashlabs-opensource/baton/internal/reliability	27.296s

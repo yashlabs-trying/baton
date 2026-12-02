@@ -1,0 +1,70 @@
+server:
+  addr: "127.0.0.1:18095"
+  max_body_bytes: 67108864
+  read_header_timeout: 10s
+  idle_timeout: 120s
+  shutdown_timeout: 15s
+  profiles_dir: "/home/claude/p13/src/profiles/models"
+
+auth:
+  required: false
+  tokens:
+    - token: "gputest"
+      id: gpu
+      tenant: gpu
+      tools: []
+
+model:
+  id: qwen2.5-7b-instruct-awq
+  execution: native
+
+backend:
+  name: vllm
+  type: openai
+  base_url: "http://127.0.0.1:18000"
+  model: qwen2.5-7b-instruct-awq
+  timeout: 600s
+  capabilities:
+    native_tool_parsing: true
+    structured_output: true
+    raw_completion: true
+    usage: true
+    cancellation: true
+
+reliability:
+  mode: strict
+  max_buffer_bytes: 67108864
+  max_tool_calls: 32
+  max_json_depth: 64
+  max_tools: 128
+  regeneration:
+    enabled: false
+    max_attempts: 0
+  repair:
+    escape_control_chars: true
+    remove_trailing_comma: true
+    close_containers: true
+    max_closers: 8
+
+security:
+  max_concurrent: 1024
+  max_concurrent_per_tenant: 1024
+  rate_limit_rps: 100000
+  rate_limit_burst: 100000
+  allowed_backend_hosts:
+    - 127.0.0.1
+    - localhost
+  tool_allowlist: []
+  max_tool_schema_bytes: 524288
+  allow_prompt_persistence: false
+
+sessions:
+  enabled: false
+  sqlite_path: "/home/claude/p13/harness/sessions.db"
+  infer_sessions: false
+
+telemetry:
+  log_level: "warn"
+  metrics: true
+  otlp_endpoint: ""
+  service_name: "baton-gpu-7b"

@@ -1,0 +1,5 @@
+{"name": "BenchmarkP13Stage/1KiB/12_decode_request", "old_ns": 26624.5, "new_ns": 27034.0, "old_B": 15760.0, "new_B": 16720.0, "old_allocs": 233.0, "new_allocs": 236.0, "samples": 10, "delta_pct": 1.5}
+{"name": "BenchmarkP13Handler/1KiB/nostore", "old_ns": 60323.5, "new_ns": 57774.0, "old_B": 44335.0, "new_B": 43231.0, "old_allocs": 479.0, "new_allocs": 474.0, "samples": 10, "delta_pct": -4.2}
+{"name": "BenchmarkP13Handler/10KiB/nostore", "old_ns": 255163.5, "new_ns": 115701.5, "old_B": 162650.0, "new_B": 88364.0, "old_allocs": 792.0, "new_allocs": 775.0, "samples": 10, "delta_pct": -54.7}
+{"name": "BenchmarkP13Handler/1KiB/store", "old_ns": 121094.5, "new_ns": 115822.5, "old_B": 48295.0, "new_B": 46638.5, "old_allocs": 544.0, "new_allocs": 539.0, "samples": 10, "delta_pct": -4.4}
+{"name": "BenchmarkP13Handler/10KiB/store", "old_ns": 362053.0, "new_ns": 217923.5, "old_B": 177398.5, "new_B": 92451.5, "old_allocs": 858.0, "new_allocs": 840.0, "samples": 10, "delta_pct": -39.8}

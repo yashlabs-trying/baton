@@ -1,0 +1,44 @@
+{"commit": "5e36c6a", "mechanism": "baseline", "benchmark": "BenchmarkP13Handler/1KiB/nostore", "bytes_per_op": 44335.5, "allocs_per_op": 479.0}
+{"commit": "5e36c6a", "mechanism": "baseline", "benchmark": "BenchmarkP13Handler/100KiB/nostore", "bytes_per_op": 1548987.5, "allocs_per_op": 7073.0}
+{"commit": "5e36c6a", "mechanism": "baseline", "benchmark": "BenchmarkP13Handler/1MiB/nostore", "bytes_per_op": 13716403.5, "allocs_per_op": 18332.0}
+{"commit": "5e36c6a", "mechanism": "baseline", "benchmark": "BenchmarkP13Handler/8MiB/nostore", "bytes_per_op": 107385266.0, "allocs_per_op": 105115.0}
+{"commit": "516a4b5", "mechanism": "fix: split UTF-8", "benchmark": "BenchmarkP13Handler/1KiB/nostore", "bytes_per_op": 44336.0, "allocs_per_op": 479.0}
+{"commit": "516a4b5", "mechanism": "fix: split UTF-8", "benchmark": "BenchmarkP13Handler/100KiB/nostore", "bytes_per_op": 1548981.0, "allocs_per_op": 7073.0}
+{"commit": "516a4b5", "mechanism": "fix: split UTF-8", "benchmark": "BenchmarkP13Handler/1MiB/nostore", "bytes_per_op": 13716398.5, "allocs_per_op": 18332.0}
+{"commit": "516a4b5", "mechanism": "fix: split UTF-8", "benchmark": "BenchmarkP13Handler/8MiB/nostore", "bytes_per_op": 107385218.0, "allocs_per_op": 105114.0}
+{"commit": "6cf88b7", "mechanism": "scanner fast path + UnquoteString", "benchmark": "BenchmarkP13Handler/1KiB/nostore", "bytes_per_op": 44335.5, "allocs_per_op": 479.0}
+{"commit": "6cf88b7", "mechanism": "scanner fast path + UnquoteString", "benchmark": "BenchmarkP13Handler/100KiB/nostore", "bytes_per_op": 1548981.5, "allocs_per_op": 7073.0}
+{"commit": "6cf88b7", "mechanism": "scanner fast path + UnquoteString", "benchmark": "BenchmarkP13Handler/1MiB/nostore", "bytes_per_op": 13716404.0, "allocs_per_op": 18332.5}
+{"commit": "6cf88b7", "mechanism": "scanner fast path + UnquoteString", "benchmark": "BenchmarkP13Handler/8MiB/nostore", "bytes_per_op": 107385260.5, "allocs_per_op": 105115.0}
+{"commit": "69f1b0d", "mechanism": "single pass + skeleton decode", "benchmark": "BenchmarkP13Handler/1KiB/nostore", "bytes_per_op": 45312.0, "allocs_per_op": 482.0}
+{"commit": "69f1b0d", "mechanism": "single pass + skeleton decode", "benchmark": "BenchmarkP13Handler/100KiB/nostore", "bytes_per_op": 1283856.0, "allocs_per_op": 7059.0}
+{"commit": "69f1b0d", "mechanism": "single pass + skeleton decode", "benchmark": "BenchmarkP13Handler/1MiB/nostore", "bytes_per_op": 8684401.5, "allocs_per_op": 18125.0}
+{"commit": "69f1b0d", "mechanism": "single pass + skeleton decode", "benchmark": "BenchmarkP13Handler/8MiB/nostore", "bytes_per_op": 66994409.5, "allocs_per_op": 103386.0}
+{"commit": "e4e30df", "mechanism": "ToAgentIR unquote, no json.Valid", "benchmark": "BenchmarkP13Handler/1KiB/nostore", "bytes_per_op": 44767.5, "allocs_per_op": 475.0}
+{"commit": "e4e30df", "mechanism": "ToAgentIR unquote, no json.Valid", "benchmark": "BenchmarkP13Handler/100KiB/nostore", "bytes_per_op": 1208288.0, "allocs_per_op": 7000.0}
+{"commit": "e4e30df", "mechanism": "ToAgentIR unquote, no json.Valid", "benchmark": "BenchmarkP13Handler/1MiB/nostore", "bytes_per_op": 7772929.0, "allocs_per_op": 17474.5}
+{"commit": "e4e30df", "mechanism": "ToAgentIR unquote, no json.Valid", "benchmark": "BenchmarkP13Handler/8MiB/nostore", "bytes_per_op": 59605372.0, "allocs_per_op": 98169.5}
+{"commit": "9c4fc0b", "mechanism": "UnquoteString one pass", "benchmark": "BenchmarkP13Handler/1KiB/nostore", "bytes_per_op": 44767.0, "allocs_per_op": 475.0}
+{"commit": "9c4fc0b", "mechanism": "UnquoteString one pass", "benchmark": "BenchmarkP13Handler/100KiB/nostore", "bytes_per_op": 1208286.0, "allocs_per_op": 7000.0}
+{"commit": "9c4fc0b", "mechanism": "UnquoteString one pass", "benchmark": "BenchmarkP13Handler/1MiB/nostore", "bytes_per_op": 7772930.5, "allocs_per_op": 17475.0}
+{"commit": "9c4fc0b", "mechanism": "UnquoteString one pass", "benchmark": "BenchmarkP13Handler/8MiB/nostore", "bytes_per_op": 59605287.0, "allocs_per_op": 98169.0}
+{"commit": "f21404e", "mechanism": "Content-Length body read + budget", "benchmark": "BenchmarkP13Handler/1KiB/nostore", "bytes_per_op": 43231.0, "allocs_per_op": 474.0}
+{"commit": "f21404e", "mechanism": "Content-Length body read + budget", "benchmark": "BenchmarkP13Handler/100KiB/nostore", "bytes_per_op": 865702.0, "allocs_per_op": 6983.0}
+{"commit": "f21404e", "mechanism": "Content-Length body read + budget", "benchmark": "BenchmarkP13Handler/1MiB/nostore", "bytes_per_op": 5620046.0, "allocs_per_op": 17455.5}
+{"commit": "f21404e", "mechanism": "Content-Length body read + budget", "benchmark": "BenchmarkP13Handler/8MiB/nostore", "bytes_per_op": 34613093.0, "allocs_per_op": 98144.0}
+{"commit": "c77cd3d", "mechanism": "streamed prompt hash (store only)", "benchmark": "BenchmarkP13Handler/1KiB/nostore", "bytes_per_op": 43231.0, "allocs_per_op": 474.0}
+{"commit": "c77cd3d", "mechanism": "streamed prompt hash (store only)", "benchmark": "BenchmarkP13Handler/100KiB/nostore", "bytes_per_op": 865710.5, "allocs_per_op": 6983.0}
+{"commit": "c77cd3d", "mechanism": "streamed prompt hash (store only)", "benchmark": "BenchmarkP13Handler/1MiB/nostore", "bytes_per_op": 5620058.0, "allocs_per_op": 17455.5}
+{"commit": "c77cd3d", "mechanism": "streamed prompt hash (store only)", "benchmark": "BenchmarkP13Handler/8MiB/nostore", "bytes_per_op": 34613079.0, "allocs_per_op": 98144.0}
+{"commit": "b6e4ffe", "mechanism": "SWAR plain-run", "benchmark": "BenchmarkP13Handler/1KiB/nostore", "bytes_per_op": 43231.0, "allocs_per_op": 474.0}
+{"commit": "b6e4ffe", "mechanism": "SWAR plain-run", "benchmark": "BenchmarkP13Handler/100KiB/nostore", "bytes_per_op": 865719.0, "allocs_per_op": 6983.0}
+{"commit": "b6e4ffe", "mechanism": "SWAR plain-run", "benchmark": "BenchmarkP13Handler/1MiB/nostore", "bytes_per_op": 5620095.5, "allocs_per_op": 17456.0}
+{"commit": "b6e4ffe", "mechanism": "SWAR plain-run", "benchmark": "BenchmarkP13Handler/8MiB/nostore", "bytes_per_op": 34613081.5, "allocs_per_op": 98144.0}
+{"commit": "f42ecd5", "mechanism": "4x body growth snap", "benchmark": "BenchmarkP13Handler/1KiB/nostore", "bytes_per_op": 43231.0, "allocs_per_op": 474.0}
+{"commit": "f42ecd5", "mechanism": "4x body growth snap", "benchmark": "BenchmarkP13Handler/100KiB/nostore", "bytes_per_op": 865724.0, "allocs_per_op": 6983.0}
+{"commit": "f42ecd5", "mechanism": "4x body growth snap", "benchmark": "BenchmarkP13Handler/1MiB/nostore", "bytes_per_op": 3915882.5, "allocs_per_op": 17446.0}
+{"commit": "f42ecd5", "mechanism": "4x body growth snap", "benchmark": "BenchmarkP13Handler/8MiB/nostore", "bytes_per_op": 27665982.0, "allocs_per_op": 98131.0}
+{"commit": "c2d46e0", "mechanism": "compiled-schema cache", "benchmark": "BenchmarkP13Handler/1KiB/nostore", "bytes_per_op": 32035.0, "allocs_per_op": 337.0}
+{"commit": "c2d46e0", "mechanism": "compiled-schema cache", "benchmark": "BenchmarkP13Handler/100KiB/nostore", "bytes_per_op": 596969.0, "allocs_per_op": 3694.0}
+{"commit": "c2d46e0", "mechanism": "compiled-schema cache", "benchmark": "BenchmarkP13Handler/1MiB/nostore", "bytes_per_op": 3647272.5, "allocs_per_op": 14158.0}
+{"commit": "c2d46e0", "mechanism": "compiled-schema cache", "benchmark": "BenchmarkP13Handler/8MiB/nostore", "bytes_per_op": 27397380.5, "allocs_per_op": 94843.0}

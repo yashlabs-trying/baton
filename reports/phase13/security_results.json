@@ -1,0 +1,22 @@
+{
+ "tests": [
+  "TestSchemaCacheTenantPartitionAndHits",
+  "TestReadBodyDoesNotTrustDeclaredLength",
+  "TestReadBodyLimits",
+  "TestBodyBudgetAccounting",
+  "TestHandlerBodyLimitsAndBudget",
+  "FuzzReadBody",
+  "TestGeminiTranslateRelaxRecordsEveryLoss (remote $ref refused)",
+  "TestGeminiTranslateBoundsExponentialExpansion",
+  "TestSinglePassDecodeMatchesReference (fold aliases)",
+  "FuzzPromptHashUnchanged"
+ ],
+ "properties": [
+  "no cross-tenant cache sharing",
+  "allocation bounded by received bytes",
+  "no remote schema fetch",
+  "no silent schema weakening",
+  "strict JSON contract preserved"
+ ],
+ "status": "pass"
+}

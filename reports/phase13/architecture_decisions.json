@@ -1,0 +1,54 @@
+[
+ {
+  "id": "ADR-13-01",
+  "title": "Keep encoding/json; remove passes instead of swapping parsers",
+  "decision": "Single strict scan with span recording plus skeleton decode; no third-party JSON library.",
+  "alternatives": [
+   "bytedance/sonic (used by Bifrost, Envoy AI Gateway)",
+   "goccy/go-json",
+   "simdjson-go",
+   "encoding/json/v2"
+  ],
+  "why": "Strict duplicate-key and UTF-8 semantics are Baton's contract; the measured cost was the number of passes, not the decoder's speed. Zero dependency changes.",
+  "evidence": "ablation 69f1b0d; differential fuzz vs former decoder"
+ },
+ {
+  "id": "ADR-13-02",
+  "title": "Body read grows with received bytes, not declared length",
+  "decision": "4x growth snapping to Content-Length, never beyond 8x bytes received; optional global body-bytes budget.",
+  "alternatives": [
+   "io.ReadAll",
+   "allocate Content-Length up front"
+  ],
+  "why": "Up-front allocation lets a stalled client commit max_body_bytes per connection; ReadAll allocates ~5x.",
+  "evidence": "TestReadBodyDoesNotTrustDeclaredLength, FuzzReadBody, memory runs"
+ },
+ {
+  "id": "ADR-13-03",
+  "title": "Prompt hash semantics are frozen",
+  "decision": "Stream the same bytes into the HMAC; do not hash wire bytes.",
+  "why": "Stored prompt_hash values must keep their meaning across releases and protocols.",
+  "evidence": "FuzzPromptHashUnchanged"
+ },
+ {
+  "id": "ADR-13-04",
+  "title": "Compiled-schema cache is partitioned by tenant",
+  "decision": "Key = (tenant, SHA-256 of exact schema bytes); bounded LRU; errors not cached.",
+  "why": "A shared cache leaks schema usage across tenants through hit timing.",
+  "evidence": "TestSchemaCacheTenantPartitionAndHits"
+ },
+ {
+  "id": "ADR-13-05",
+  "title": "Exact Gemini translations by default; relaxation only opt-in and only closed objects",
+  "decision": "Default policy rewrites only draft-independent equivalences; closed_objects is the single configurable relaxation; broader relaxation is library-only.",
+  "why": "Zero silent semantic loss: the gateway enforces the authoritative schema on every call, and every relaxation is recorded and counted.",
+  "evidence": "oracle 277/277; negative control 11/11"
+ },
+ {
+  "id": "ADR-13-06",
+  "title": "No new transports or services",
+  "decision": "KV-event subscription and native Gemini JSON Schema stay prepared live tests.",
+  "why": "Constraints forbid mandatory external services, second transports and unverified promotions.",
+  "evidence": "future_live_hypotheses.json"
+ }
+]

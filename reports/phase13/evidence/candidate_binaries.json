@@ -1,0 +1,18 @@
+{
+ "baton-base": {
+  "sha256": "9e9d9dcc89aa09e6aab002f8fe866752e31b2d22e1b509e2296b3120be8fe68e",
+  "built_from": "5e36c6a",
+  "role": "previous build in all comparisons"
+ },
+ "baton-final": {
+  "sha256": "29a0e17180ed9e5dcd9f49c4ab14cd5691cc4281e644e787a79919804e7d86c8",
+  "built_from": "c2d46e0",
+  "role": "Phase 13 build measured in the final sweep and memory runs"
+ },
+ "baton-head": {
+  "sha256": "46a10e1b3e83cc6f690abfe7785fec2b147aeb2afa2bc3a6a46f36817565d2dc",
+  "built_from": "357b142",
+  "role": "candidate head; differs from c2d46e0 only in the Gemini compat adapter (357b142), which the OpenAI raw path measured here does not execute"
+ },
+ "note": "binaries are build products of this workspace (go1.24.7 linux/amd64) and are not shipped; rebuild from the bundle"
+}

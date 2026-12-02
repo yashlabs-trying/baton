@@ -1,0 +1,13 @@
+{
+ "command": "go test -race -json ./... -count=1",
+ "packages": {
+  "skip": 19,
+  "pass": 15
+ },
+ "tests": {
+  "pass": 923,
+  "skip": 8
+ },
+ "failures": [],
+ "summary": "15 packages pass, 0 fail, 19 without tests; 923 tests/subtests pass, 0 fail, 8 skipped"
+}
