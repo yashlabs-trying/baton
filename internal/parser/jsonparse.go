@@ -514,6 +514,13 @@ func (s *Scanner) feedString(c byte, chunk []byte, i int) (int, error) {
 			}
 			continue
 		}
+		// A pending multi-byte UTF-8 sequence must be continued before any
+		// other byte is interpreted. Checking it after the quote, backslash
+		// and control cases let a sequence split across Feed calls be
+		// terminated by '"' (or '\\') and accepted as valid.
+		if s.utf8need > 0 && c < utf8.RuneSelf {
+			return 0, scanErr("invalid_utf8", s.pos, "truncated UTF-8 sequence")
+		}
 		switch {
 		case c == '\\':
 			if s.strKey {
