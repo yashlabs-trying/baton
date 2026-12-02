@@ -1,0 +1,14 @@
+{
+  "schema": {
+    "target": "FuzzPhase106Compile",
+    "seconds": 21.04,
+    "executions": 966265,
+    "failures": 0
+  },
+  "masi": {
+    "target": "FuzzApply",
+    "seconds": 21.13,
+    "executions": 1284875,
+    "failures": 0
+  }
+}

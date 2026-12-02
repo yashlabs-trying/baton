@@ -1,0 +1,1 @@
+{"note": "Local, noisy machine; compare within run, not as a precise cross-candidate delta.", "phase10_6_apply_allocs": 392, "phase10_6_apply_median_us": 39409, "phase10_6_corpus_apply_p50_ns": 8501, "phase10_6_corpus_compile_p50_ns": 7028, "phase10_6_gateway_applied_median_us": 138680, "phase10_6_gateway_disabled_median_us": 114771, "type": "summary"}

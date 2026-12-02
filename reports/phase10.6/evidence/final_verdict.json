@@ -1,0 +1,11 @@
+{
+  "validator": "PASS WITH EXPLICIT LIMITATIONS",
+  "masi_safety": "PASS WITH CONDITIONS",
+  "regeneration": "CORRECTED - LIVE USEFULNESS UNVERIFIED",
+  "sdk_retry": "PARTIALLY MITIGATED - OPENAI 3.19.2",
+  "performance": "NO MATERIAL DISABLED-PATH REGRESSION OBSERVED",
+  "qualification_readiness": "READY FOR CONTROLLED GPU QUALIFICATION",
+  "profile_promotion": "REMAIN DISABLED",
+  "gpu_used": false,
+  "hosted_spend_inr": 0.0
+}

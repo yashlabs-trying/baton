@@ -1,0 +1,20 @@
+{
+  "base": "da4e28a45e94d41d9ca5e2ff3489bac8ae509f8e",
+  "candidate_after_code_fixes": "a81b6f5879ca1413c9763d0cb6bb4f2e1314402d",
+  "production_code": {
+    "schema": "a8fb076efc39e07b20b04ded3a923db4ae3ae4cf",
+    "masi_binding": "a5f2e8581bf3946b270430484283fc8cdbe459f8",
+    "gateway": "58bdca967ff9263cdd2d54d1e785aa2f4fd0e1a8"
+  },
+  "source_hashes": {
+    "internal/schema/schema.go": "3b6743e9f74dc64a469fc4dc4d96e48b57ffb45e344ecd7efdea6f7d8f820ccb",
+    "internal/gateway/schemaintel.go": "c93ce00b53be1123c334cca2f12db38bdd82c2cf128fd06cc565217dc11c03f0",
+    "internal/gateway/stream.go": "33fd3adb206ee15a298bd7a978c2a9caaee2fb6e9241b4b7183fb5f66290e3b3",
+    "internal/schema/phase106_test.go": "031bd118695a50305203265d460af3bfd5ecbf77412ee1a6f407b619cb743699",
+    "internal/schema/phase106_fuzz_test.go": "c0ff1ccd0f2c07f7b3c1a2ca6defed6211c7c2f7bdb42a138bf0e870a394ca98",
+    "internal/schemaintel/phase106_test.go": "2bb0c213aba3119b373906688dff671e5e69a800f410531536143702accca090",
+    "internal/gateway/phase106_test.go": "c331ad26e17e7a7a703059f0aeba3c1f2faddaad5763ebeec8940ce43f255356",
+    "internal/gateway/phase106_retry_test.go": "785301a09a00debfc7689fb90e008e7b7aecfce309cda12fd08aca8000889436"
+  },
+  "reports_commit": "assigned after report commit"
+}

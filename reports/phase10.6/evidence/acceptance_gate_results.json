@@ -1,0 +1,8 @@
+{
+  "A_validator_correctness": "PASS WITH EXPLICIT LIMITATIONS",
+  "B_masi_safety": "PASS WITH CONDITIONS (local; runtime identity still operator-asserted)",
+  "C_regeneration": "PASS (corrected body; live usefulness unverified)",
+  "D_sdk_retry": "PARTIALLY MITIGATED (OpenAI 3.19.2 verified)",
+  "E_experimental_integrity": "PASS for proxy self-tests; GPU not run",
+  "F_local_engineering": "PASS (730 pass, 0 fail, 6 skips; race pass)"
+}

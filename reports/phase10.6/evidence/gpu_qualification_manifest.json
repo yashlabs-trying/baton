@@ -1,0 +1,21 @@
+{
+  "status": "NOT AUTHORIZED / NOT RUN",
+  "window_minutes": 90,
+  "arms": [
+    "A direct original",
+    "B LiteLLM ordinary",
+    "C Phase 8",
+    "D P10.6 MASI off",
+    "E P10.6 MASI on",
+    "F direct exact transform",
+    "G LiteLLM restored"
+  ],
+  "partition_source": "reports/phase10/evidence/partition_index.json",
+  "required_preflight": [
+    "runtime identity",
+    "corrected capture proxy self-test",
+    "P0 regression",
+    "smoke intervention equality"
+  ],
+  "notes": "Use safe_capture_proxy.py; no GPU was rented in this phase."
+}

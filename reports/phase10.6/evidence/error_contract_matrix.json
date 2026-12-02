@@ -1,0 +1,46 @@
+{
+  "INVALID_CLIENT_REQUEST": {
+    "status": 400,
+    "retryable": false,
+    "upstream": false
+  },
+  "UNSUPPORTED_CAPABILITY": {
+    "status": 422,
+    "retryable": false,
+    "upstream": false
+  },
+  "MODEL_GENERATED_INVALID_TOOL_CALL": {
+    "status": 502,
+    "retryable": false,
+    "header": "X-Should-Retry: false",
+    "upstream": true,
+    "delivered": false
+  },
+  "UPSTREAM_TRANSIENT_FAILURE": {
+    "status": "429/500/503/504",
+    "retryable": true,
+    "upstream": "may have occurred"
+  },
+  "UPSTREAM_PROTOCOL_FAILURE": {
+    "status": 502,
+    "retryable": false,
+    "upstream": true
+  },
+  "GATEWAY_INTERNAL_FAILURE": {
+    "status": 500,
+    "retryable": false
+  },
+  "BUDGET_EXHAUSTED": {
+    "status": 429,
+    "retryable": false
+  },
+  "STREAM_INTERRUPTED": {
+    "protocol": "SSE error",
+    "http_status": "already committed"
+  },
+  "AMBIGUOUS_EXECUTION": {
+    "status": 502,
+    "retryable": false,
+    "note": "SSE error once bytes delivered"
+  }
+}

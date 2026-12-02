@@ -1,0 +1,8 @@
+{
+  "remote_refs_fetched": false,
+  "unsupported_refs_warn_and_abstain": true,
+  "cross_tenant_schema_state": "per-request compiled tool set; no shared mutable contract",
+  "p0_before": "nested ref siblings/defs collision could bypass original contract",
+  "p0_after": "supported semantics enforced; unsupported semantics abstain/fail closed",
+  "live_security": "NOT TESTED"
+}

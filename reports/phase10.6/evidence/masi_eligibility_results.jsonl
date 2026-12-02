@@ -1,0 +1,1 @@
+{"lost": ["0XARCHIVE_MCP_RESOLVE_MARKET_DATA", "0XARCHIVE_MCP_RETRIEVE_HISTORICAL_DATA"], "new_applied": 452, "new_root_candidates": 455, "new_validation_incomplete": 3, "old_applied": 454, "old_root_candidates": 455, "old_validation_incomplete": 1, "reason": "$ref to #/properties/... is now an explicit unsupported warning"}

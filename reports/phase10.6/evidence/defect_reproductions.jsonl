@@ -1,0 +1,6 @@
+{"after": {"baton": [false, false], "oracle": [false, false]}, "before": {"baton": [true, true], "oracle": [false, false]}, "id": "P0-REF-AP", "schema": "nested_ref_sibling_additionalProperties_2020_12", "status": "FIXED"}
+{"after": {"baton": [true, false], "oracle": [true, false]}, "before": {"baton": [true, true], "oracle": [true, false]}, "id": "P0-REF-REQ", "schema": "nested_ref_sibling_required_2020_12", "status": "FIXED"}
+{"after": {"baton": [false, false], "oracle": [false, false]}, "before": {"baton": [false, true], "oracle": [false, false]}, "id": "P0-REF-TYPE", "schema": "nested_ref_sibling_type_2020_12", "status": "FIXED"}
+{"after": {"baton": [true, false], "oracle": [true, false]}, "before": {"baton": [false, true], "oracle": [true, false]}, "id": "P0-DEFS-COLLISION", "schema": "nested_defs_collision_order_first", "status": "FIXED"}
+{"after": {"baton": [false, false], "oracle": [false, false]}, "before": {"baton": [true, true], "oracle": [false, false]}, "id": "P0-ROOT-REF", "schema": "root_ref_sibling_masi_abstains", "status": "FIXED; MASI still abstains on root refs"}
+{"after": {"baton": "compile warning; MASI abstains; validation fails closed"}, "before": {"baton": "silently unresolved at delivery", "oracle": "unsupported"}, "id": "P0-REMOTE-REF", "schema": "remote reference", "status": "EXPLICITLY UNSUPPORTED"}

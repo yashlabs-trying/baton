@@ -1,0 +1,9 @@
+{"field": "model profile id", "mechanism": "model profile id equality at startup", "verified": true}
+{"field": "chat template digest", "mechanism": "loaded model profile pinned digest equality; not observed from serving process", "verified": true}
+{"field": "backend name", "mechanism": "selected backend Name must equal profile Runtime.Backend; new check", "verified": true}
+{"field": "backend version", "mechanism": "operator YAML assertion only", "verified": false}
+{"field": "tool parser", "mechanism": "operator YAML assertion only", "verified": false}
+{"field": "model revision", "mechanism": "recorded only; not matched", "verified": false}
+{"field": "actual template bytes", "mechanism": "not read from serving process", "verified": false}
+{"field": "protocol", "mechanism": "OpenAI adapter + raw body forwarding", "verified": true}
+{"field": "route", "mechanism": "backend/model match; no failover or provider identity probe", "verified": false}

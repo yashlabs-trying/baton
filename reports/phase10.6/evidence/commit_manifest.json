@@ -1,0 +1,27 @@
+{
+  "commits": [
+    {
+      "commit": "a8fb076efc39e07b20b04ded3a923db4ae3ae4cf",
+      "subject": "fix(schema): enforce ref siblings and scope root definitions"
+    },
+    {
+      "commit": "a5f2e8581bf3946b270430484283fc8cdbe459f8",
+      "subject": "fix(masi): bind profile to selected backend"
+    },
+    {
+      "commit": "58bdca967ff9263cdd2d54d1e785aa2f4fd0e1a8",
+      "subject": "fix(gateway): rebuild regenerated bodies and mark model-tool errors non-retryable"
+    },
+    {
+      "commit": "a81b6f5879ca1413c9763d0cb6bb4f2e1314402d",
+      "subject": "test(phase10.6): add corrected capture proxy and schema audit probes"
+    }
+  ],
+  "production_diff_from_da4e28a": {
+    "files": 3,
+    "added_lines": 96,
+    "deleted_lines": 9,
+    "test_files_added": 5
+  },
+  "frozen_candidate": "a81b6f5879ca1413c9763d0cb6bb4f2e1314402d"
+}

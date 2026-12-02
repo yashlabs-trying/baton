@@ -1,0 +1,15 @@
+{
+  "cases": 1000,
+  "applied": 700,
+  "abstained": 300,
+  "failures": null,
+  "by_category": {
+    "abstain_request": 100,
+    "abstain_schema": 100,
+    "escapes_unicode": 100,
+    "multi_tool": 100,
+    "nested_preserved": 100,
+    "no_change": 100,
+    "root_transform": 400
+  }
+}
