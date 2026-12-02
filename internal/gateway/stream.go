@@ -499,7 +499,7 @@ func (g *Gateway) handleStreaming(w http.ResponseWriter, cc *chatContext, sessio
 				g.finishTurn(cc, sessionID, inferred, tx, asm, lastOutcome, path, err)
 				return
 			}
-			if attempt < maxAttempts-1 && tx.MayRegenerate() && cc.ctx.Err() == nil && retryableTransport(err) {
+			if attempt < maxAttempts-1 && tx.MayRegenerate() && cc.ctx.Err() == nil && retryableTransport(err) && g.gatewayTransportRetry() {
 				g.metrics.Inc("baton_recovery_total", telemetry.Labels{"level": "R3_transport", "outcome": "retry"})
 				continue
 			}
@@ -637,6 +637,7 @@ func (g *Gateway) commitStream(cc *chatContext, s *sink, calls []reliability.Cal
 	// If no bytes have been sent yet, the attempt count is still settable.
 	if !s.asm.textSent && !s.strictFull {
 		s.w.Header().Set("X-Baton-Attempts", fmt.Sprint(cc.attempts))
+		cc.setPhysicalAttempts(s.w)
 	}
 	if s.strictFull {
 		if s.asm.reasoning.Len() > 0 {
@@ -926,6 +927,9 @@ func (g *Gateway) finishTurn(cc *chatContext, sessionID string, inferred bool, t
 		finish = "error"
 	}
 	g.metrics.Observe("baton_attempts_per_request", float64(cc.attempts), nil)
+	if n := cc.physical.Load(); n > 0 {
+		g.metrics.Observe("baton_physical_attempts_per_request", float64(n), nil)
+	}
 	cc.span.SetAttr("backend", cc.backend.Name())
 	g.metrics.Add("baton_tool_calls_validated_total", float64(len(outcome.Calls)), nil)
 	if runErr != nil {

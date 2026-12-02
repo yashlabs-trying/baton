@@ -15,6 +15,7 @@ import (
 	"log/slog"
 	"net/http"
 	"regexp"
+	"strconv"
 
 	"strings"
 	"sync/atomic"
@@ -260,6 +261,22 @@ type chatContext struct {
 	toolSet *reliability.ToolSet
 	// exec holds Phase 11 shape, session-key and placement state.
 	exec execInfo
+	// physical counts upstream HTTP dispatches (transport retries, gateway
+	// attempts and replicas included).
+	physical *backend.AttemptCounter
+}
+
+// setPhysicalAttempts reports physical dispatches while headers are open.
+func (cc *chatContext) setPhysicalAttempts(w http.ResponseWriter) {
+	if n := cc.physical.Load(); n > 0 {
+		w.Header().Set("X-Baton-Physical-Attempts", strconv.Itoa(n))
+	}
+	// A failover may have moved the request after admission; report the
+	// replica that served the final attempt.
+	if cc.exec.routed && cc.exec.route.Name != "" {
+		w.Header().Set("X-Baton-Replica", cc.exec.route.Name)
+		w.Header().Set("X-Baton-Route", cc.exec.route.Reason)
+	}
 }
 
 func (cc *chatContext) adapterOr() *protocolAdapter {
@@ -270,8 +287,15 @@ func (cc *chatContext) adapterOr() *protocolAdapter {
 }
 
 func (cc *chatContext) writeErr(w http.ResponseWriter, status int, e protocol.StreamError) {
+	cc.setPhysicalAttempts(w)
 	cc.adapterOr().writeError(w, status, e)
 }
+
+// gatewayTransportRetry reports whether the gateway's attempt loop may retry
+// a transport-level failure. When the transport has its own pre-header retry
+// budget it has already spent it on this failure; retrying again here would
+// multiply physical requests (budget x attempts). Exactly one layer retries.
+func (g *Gateway) gatewayTransportRetry() bool { return g.cfg.Backend.MaxRetries == 0 }
 
 func (g *Gateway) handleChat(w http.ResponseWriter, r *http.Request) {
 	a := g.adapters.openai

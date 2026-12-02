@@ -129,6 +129,9 @@ func (t *Transport) postOnce(ctx context.Context, rawURL string, header http.Hea
 	if err != nil {
 		return nil, err
 	}
+	if a := attemptsFrom(ctx); a != nil {
+		a.n.Add(1)
+	}
 	req.Header = header.Clone()
 	if req.Header.Get("Content-Type") == "" {
 		req.Header.Set("Content-Type", "application/json")

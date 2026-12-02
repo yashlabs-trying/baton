@@ -61,7 +61,7 @@ func (g *Gateway) handleNonStreaming(w http.ResponseWriter, cc *chatContext, ses
 		g.metrics.Observe("baton_upstream_ms", float64(backendEnd.Sub(backendStart).Microseconds())/1000.0, telemetry.Labels{"path": path})
 		if err != nil {
 			lastErr = err
-			if attempt < maxAttempts-1 && tx.MayRegenerate() && cc.ctx.Err() == nil && retryableTransport(err) {
+			if attempt < maxAttempts-1 && tx.MayRegenerate() && cc.ctx.Err() == nil && retryableTransport(err) && g.gatewayTransportRetry() {
 				g.metrics.Inc("baton_recovery_total", telemetry.Labels{"level": "R3_transport", "outcome": "retry"})
 				continue
 			}
@@ -121,6 +121,7 @@ func (g *Gateway) handleNonStreaming(w http.ResponseWriter, cc *chatContext, ses
 		lastOutcome = outcome
 		if outcome.AllValid {
 			w.Header().Set("X-Baton-Attempts", strconv.Itoa(cc.attempts))
+			cc.setPhysicalAttempts(w)
 			g.nonstreamCommit(w, cc, resp, outcome, tx, sessionID, inferred, path, backendStart, backendEnd)
 			return
 		}

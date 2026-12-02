@@ -17,6 +17,8 @@ import (
 )
 
 type admission struct {
+	// physical counts upstream HTTP dispatches for this request.
+	physical backend.AttemptCounter
 	ctx      context.Context
 	span     *telemetry.Span
 	reqID    string
@@ -66,8 +68,10 @@ func (g *Gateway) admit(w http.ResponseWriter, r *http.Request, a *protocolAdapt
 		a.writeError(w, http.StatusUnauthorized, protocol.StreamError{Code: "invalid_api_key", Message: "invalid or missing bearer token"})
 		return nil, false
 	}
-	// Tenant identity must follow the request into credential selection.
-	ctx = backend.WithTenant(ctx, identity.Tenant)
+	// Tenant identity must follow the request into credential selection; the
+	// physical-attempt counter rides in the same context value.
+	ad := &admission{}
+	ctx = backend.WithRequest(ctx, identity.Tenant, &ad.physical)
 	if !g.limiter.Allow(identity.Tenant) {
 		if cancel != nil {
 			cancel()
@@ -118,7 +122,8 @@ func (g *Gateway) admit(w http.ResponseWriter, r *http.Request, a *protocolAdapt
 		fail(http.StatusBadRequest, protocol.StreamError{Code: "invalid_request", Message: "empty request body"})
 		return nil, false
 	}
-	return &admission{ctx: ctx, span: span, reqID: reqID, identity: identity, body: body, start: start, release: done, cancel: cancel}, true
+	ad.ctx, ad.span, ad.reqID, ad.identity, ad.body, ad.start, ad.release, ad.cancel = ctx, span, reqID, identity, body, start, done, cancel
+	return ad, true
 }
 
 func (a *admission) close() {
@@ -185,7 +190,7 @@ func (g *Gateway) prepare(w http.ResponseWriter, r *http.Request, ad *admission,
 		}
 	}
 	g.observeContext(w, ir)
-	cc := &chatContext{ctx: ad.ctx, span: ad.span, reqID: ad.reqID, identity: ad.identity, ir: ir, backend: selected, start: ad.start, adapter: a}
+	cc := &chatContext{ctx: ad.ctx, span: ad.span, reqID: ad.reqID, identity: ad.identity, ir: ir, backend: selected, start: ad.start, adapter: a, physical: &ad.physical}
 	g.observeExecution(w, cc, sessionID, inferred)
 	if g.masi != nil {
 		g.applySchemaIntelligence(w, cc, a)

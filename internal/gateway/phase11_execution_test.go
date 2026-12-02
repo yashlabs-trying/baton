@@ -348,3 +348,34 @@ func TestCacheIsolationConfigGuards(t *testing.T) {
 		t.Fatal("unknown isolation mode accepted")
 	}
 }
+
+func TestPoolFailoverUsesTheSingleRetryBudget(t *testing.T) {
+	reps := []*fakeReplica{newFakeReplica(t, "a"), newFakeReplica(t, "b")}
+	h := poolGateway(t, reps, func(c *controlplane.Config) {
+		c.Reliability.Regeneration = controlplane.RegenerationConfig{Enabled: true, MaxAttempts: 1}
+	})
+	hdr := map[string]string{"X-Session-Id": "ses_failover"}
+	first := send(t, h, turnBody("sys", "task", 0), hdr).Header().Get("X-Baton-Replica")
+	for _, r := range reps {
+		if r.name == first {
+			r.mu.Lock()
+			r.down = true
+			r.mu.Unlock()
+		}
+	}
+	rec := send(t, h, turnBody("sys", "task", 1), hdr)
+	if rec.Header().Get("X-Baton-Physical-Attempts") != "2" {
+		t.Fatalf("physical attempts %q, want 2 (failed replica + failover)", rec.Header().Get("X-Baton-Physical-Attempts"))
+	}
+	if rec.Header().Get("X-Baton-Attempts") != "2" {
+		t.Fatalf("gateway attempts %q", rec.Header().Get("X-Baton-Attempts"))
+	}
+	if rec.Header().Get("X-Baton-Replica") == first {
+		t.Fatal("X-Baton-Replica reports the failed replica, not the one that served the request")
+	}
+	// The next turn sticks to the replica that actually holds the new prefix.
+	next := send(t, h, turnBody("sys", "task", 2), hdr)
+	if next.Header().Get("X-Baton-Replica") != rec.Header().Get("X-Baton-Replica") || next.Header().Get("X-Baton-Route") != "sticky" {
+		t.Fatalf("after failover: replica=%s route=%s", next.Header().Get("X-Baton-Replica"), next.Header().Get("X-Baton-Route"))
+	}
+}
