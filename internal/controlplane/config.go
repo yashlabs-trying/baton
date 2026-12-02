@@ -114,10 +114,16 @@ type ContextConfig struct {
 }
 
 type ServerConfig struct {
-	Addr              string        `yaml:"addr"`
-	MaxBodyBytes      int64         `yaml:"max_body_bytes"`
-	ReadHeaderTimeout time.Duration `yaml:"read_header_timeout"`
-	ReadTimeout       time.Duration `yaml:"read_timeout"`
+	Addr         string `yaml:"addr"`
+	MaxBodyBytes int64  `yaml:"max_body_bytes"`
+	// MaxInflightBodyBytes bounds the request-body bytes held by all
+	// in-flight requests together. A request whose body would exceed the
+	// budget is refused with 503 overloaded. Bodies up to 64 KiB are not
+	// counted, so small requests are never starved by large ones. Zero
+	// disables the budget (max_concurrent x max_body_bytes still bounds it).
+	MaxInflightBodyBytes int64         `yaml:"max_inflight_body_bytes"`
+	ReadHeaderTimeout    time.Duration `yaml:"read_header_timeout"`
+	ReadTimeout          time.Duration `yaml:"read_timeout"`
 	// WriteTimeout bounds the whole response including streamed bodies. It is
 	// disabled by default because agent turns can legitimately stream for
 	// minutes; set it only for non-streaming deployments.
@@ -448,6 +454,12 @@ func (c *Config) Validate() error {
 	}
 	if c.Server.MaxBodyBytes <= 0 {
 		return fmt.Errorf("server.max_body_bytes must be positive")
+	}
+	if c.Server.MaxInflightBodyBytes < 0 {
+		return fmt.Errorf("server.max_inflight_body_bytes must not be negative")
+	}
+	if c.Server.MaxInflightBodyBytes > 0 && c.Server.MaxInflightBodyBytes < c.Server.MaxBodyBytes {
+		return fmt.Errorf("server.max_inflight_body_bytes must be at least server.max_body_bytes")
 	}
 	if c.Server.MaxHeaderBytes <= 0 {
 		return fmt.Errorf("server.max_header_bytes must be positive")

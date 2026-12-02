@@ -3,7 +3,6 @@ package gateway
 import (
 	"context"
 	"errors"
-	"io"
 	"net/http"
 	"strconv"
 	"strings"
@@ -108,11 +107,22 @@ func (g *Gateway) admit(w http.ResponseWriter, r *http.Request, a *protocolAdapt
 		a.writeError(w, status, e)
 	}
 	limited := http.MaxBytesReader(w, r.Body, g.cfg.Server.MaxBodyBytes)
-	body, err := io.ReadAll(limited)
+	body, charged, err := readBody(limited, r.ContentLength, g.cfg.Server.MaxBodyBytes, g.bodyBudget)
+	if charged > 0 {
+		inner := done
+		done = func() {
+			g.bodyBudget.release(charged)
+			inner()
+		}
+	}
 	if err != nil {
 		var maxErr *http.MaxBytesError
-		if errors.As(err, &maxErr) {
+		if errors.As(err, &maxErr) || errors.Is(err, errBodyTooLarge) {
 			fail(http.StatusRequestEntityTooLarge, protocol.StreamError{Code: "request_too_large", Message: "request body exceeds limit"})
+		} else if errors.Is(err, errBodyBudget) {
+			g.metrics.Inc("baton_body_budget_rejected_total", telemetry.Labels{"tenant": identity.Tenant})
+			w.Header().Set("Retry-After", "1")
+			fail(http.StatusServiceUnavailable, protocol.StreamError{Code: "overloaded", Message: "too many large request bodies in flight", Retryable: true})
 		} else {
 			fail(http.StatusBadRequest, protocol.StreamError{Code: "invalid_request", Message: "could not read request body"})
 		}
