@@ -108,8 +108,17 @@ func (b *OpenAIBackend) modelName(req *protocol.Request) string {
 // ForwardsRawBody reports whether this backend will send req.RawBody upstream
 // byte for byte. Model-aware schema intelligence edits only RawBody, so it
 // applies only when this holds; otherwise the change would be silently lost.
+//
+// The identity check is unchanged: the client must name exactly the model
+// this backend serves. A configured override does not by itself force a
+// re-encode: when the override equals that requested name, rebuilding would
+// only rewrite "model" to the value the raw bytes already carry. Any other
+// override (an alias or a different upstream name) still re-encodes.
 func (b *OpenAIBackend) ForwardsRawBody(req *protocol.Request) bool {
-	return len(req.RawBody) > 0 && b.modelOverride == "" && req.Model == b.model
+	if len(req.RawBody) == 0 || req.Model != b.model {
+		return false
+	}
+	return b.modelOverride == "" || b.modelOverride == req.Model
 }
 
 func (b *OpenAIBackend) buildChatBody(req *protocol.Request, stream bool) ([]byte, error) {

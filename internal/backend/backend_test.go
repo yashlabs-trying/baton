@@ -177,3 +177,58 @@ func TestRawBodyFastPath(t *testing.T) {
 		t.Fatal("fast path used despite model override")
 	}
 }
+
+// TestRawBodyForwardingWithIdentityOverride is the Phase 11 regression test
+// for the production MASI activation defect: the production model profile
+// sets backend_model, which main.go passes as ModelOverride. When the client
+// already names exactly that served model, the raw bytes are correct and
+// must be forwarded unchanged.
+func TestRawBodyForwardingWithIdentityOverride(t *testing.T) {
+	raw := []byte(`{"model":"m","stream":true,"messages":[{"role":"user","content":"hi"}]}`)
+	mk := func(model, override string) *OpenAIBackend {
+		b, err := NewOpenAIBackend(OpenAIOptions{Name: "vllm", BaseURL: "http://127.0.0.1:1", Model: model, ModelOverride: override, Timeout: time.Second})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return b
+	}
+	req := func(model string, body []byte) *protocol.Request {
+		return &protocol.Request{Model: model, Stream: true, Messages: []protocol.Message{{Role: protocol.RoleUser, Content: []protocol.ContentBlock{{Type: protocol.ContentText, Text: "hi"}}}}, RawBody: body}
+	}
+	cases := []struct {
+		name             string
+		served, override string
+		reqModel         string
+		body             []byte
+		want             bool
+	}{
+		{"no override, exact", "m", "", "m", raw, true},
+		{"override equals served and requested", "m", "m", "m", raw, true},
+		{"override differs from requested", "m", "other", "m", raw, false},
+		{"alias request with override", "m", "m", "default", raw, false},
+		{"requested differs from served", "m", "", "x", raw, false},
+		{"override equals request but not served model", "m", "x", "x", raw, false},
+		{"empty raw body", "m", "m", "m", nil, false},
+	}
+	for _, c := range cases {
+		b := mk(c.served, c.override)
+		r := req(c.reqModel, c.body)
+		if got := b.ForwardsRawBody(r); got != c.want {
+			t.Errorf("%s: ForwardsRawBody=%v want %v", c.name, got, c.want)
+		}
+		got, err := b.buildChatBody(r, true)
+		if err != nil {
+			t.Fatalf("%s: %v", c.name, err)
+		}
+		if same := string(got) == string(c.body) && len(c.body) > 0; same != c.want {
+			t.Errorf("%s: raw bytes forwarded=%v want %v", c.name, same, c.want)
+		}
+		if !c.want {
+			// Re-encoded bodies must carry the effective upstream model.
+			var m struct{ Model string }
+			if err := json.Unmarshal(got, &m); err != nil || m.Model != b.modelName(r) {
+				t.Errorf("%s: re-encoded model %q want %q", c.name, m.Model, b.modelName(r))
+			}
+		}
+	}
+}
