@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"sync"
 	"sync/atomic"
 	"time"
 
@@ -17,6 +18,12 @@ const (
 	PolicyLeastLoaded = "least_loaded"
 	PolicySession     = "session"    // affinity only, no load guard
 	PolicyCacheLoad   = "cache_load" // affinity with a bounded-load guard
+	// PolicyCompletion (Phase 13.5) minimises an estimate of completion
+	// work: replica backlog (local placements, or fresh backend telemetry
+	// when it shows more) plus this request's uncached work there, where the
+	// gateway has already discounted the warm estimate by cache-evidence
+	// confidence and restart epochs.
+	PolicyCompletion = "expected_completion"
 )
 
 // Route reasons reported in RouteResult.Reason. A closed set (metric label).
@@ -24,10 +31,11 @@ const (
 	RouteRoundRobin  = "round_robin"
 	RouteLeastLoaded = "least_loaded"
 	RouteNoKey       = "no_key"
-	RouteSticky      = "sticky"   // replica of the session's previous turn
-	RouteAffinity    = "affinity" // rendezvous-hash owner of the key
-	RouteOverflow    = "overflow" // affinity target over the load bound
-	RouteAllDown     = "all_down" // every replica cooling down; fail open
+	RouteSticky      = "sticky"     // replica of the session's previous turn
+	RouteAffinity    = "affinity"   // rendezvous-hash owner of the key
+	RouteOverflow    = "overflow"   // affinity target over the load bound
+	RouteAllDown     = "all_down"   // every replica cooling down; fail open
+	RouteCompletion  = "completion" // expected_completion picked a non-warm replica
 )
 
 const maxReplicas = 64
@@ -107,6 +115,15 @@ type replica struct {
 	load      atomic.Int64 // estimated in-flight tokens placed by this gateway
 	active    atomic.Int64 // in-flight requests placed by this gateway
 	downUntil atomic.Int64 // unix nanos; 0 = healthy
+	// epoch counts suspected engine restarts. Cache evidence recorded under
+	// an older epoch is void.
+	epoch atomic.Uint32
+	// unreachable is set when the replica failed at transport level; the
+	// next success bumps the epoch (a process that refused connections has
+	// likely restarted and lost its prefix cache).
+	unreachable atomic.Bool
+	teleMu      sync.Mutex
+	tele        atomic.Pointer[Telemetry]
 }
 
 // PoolOptions configures a replica pool.
@@ -139,6 +156,8 @@ type Pool struct {
 	rr       atomic.Uint64
 	onSelect func(string, string)
 	now      func() time.Time
+	// staleAfter bounds how old telemetry may be and still be used.
+	staleAfter time.Duration
 }
 
 // NewPool validates options and builds a pool.
@@ -155,7 +174,7 @@ func NewPool(o PoolOptions) (*Pool, error) {
 	switch o.Policy {
 	case "":
 		o.Policy = PolicyCacheLoad
-	case PolicyRoundRobin, PolicyLeastLoaded, PolicySession, PolicyCacheLoad:
+	case PolicyRoundRobin, PolicyLeastLoaded, PolicySession, PolicyCacheLoad, PolicyCompletion:
 	default:
 		return nil, fmt.Errorf("pool: unknown policy %q", o.Policy)
 	}
@@ -328,6 +347,9 @@ func (p *Pool) selectFrom(cands []int, h RouteHint) (int, string) {
 		}
 		return order[0], RouteAffinity
 	}
+	if p.policy == PolicyCompletion {
+		return p.selectCompletion(order[:m], h, pref)
+	}
 	// cache_load: estimated completion cost. Each replica's in-flight load
 	// is the new work (uncached prefill + reserved decode) this gateway has
 	// placed there; this request adds its warm cost on the affinity target
@@ -359,10 +381,61 @@ func (p *Pool) selectFrom(cands []int, h RouteHint) (int, string) {
 	return target, reason
 }
 
+// selectCompletion scores every healthy replica as backlog + this request's
+// work there. Backlog is the larger of this gateway's own in-flight estimate
+// and the backlog visible in fresh backend telemetry (which includes other
+// gateways' traffic). Work is the warm cost on the preferred replica (the
+// gateway sets Preferred only when the cache evidence is in the current
+// epoch) and the cold cost elsewhere. The preferred replica keeps the
+// request unless another is better by more than the switch margin.
+func (p *Pool) selectCompletion(order []int, h RouteHint, pref int) (int, string) {
+	warm := h.WarmCost
+	if warm <= 0 || warm > h.Cost {
+		warm = h.Cost
+	}
+	score := func(i int) int64 {
+		b := p.replicas[i].load.Load()
+		if tb := p.telemetryBacklog(i, float64(h.Cost)); tb > float64(b) {
+			b = int64(tb)
+		}
+		if i == pref {
+			return b + warm
+		}
+		return b + h.Cost
+	}
+	best, bestScore := -1, int64(0)
+	for _, i := range order { // rendezvous order breaks ties stably by key
+		if s := score(i); best < 0 || s < bestScore {
+			best, bestScore = i, s
+		}
+	}
+	if pref >= 0 && best != pref && score(pref) <= bestScore+p.margin {
+		return pref, RouteSticky
+	}
+	if best == pref {
+		return best, RouteSticky
+	}
+	if best == order[0] && pref < 0 {
+		return best, RouteAffinity
+	}
+	return best, RouteCompletion
+}
+
+// Epoch returns replica i's restart epoch.
+func (p *Pool) Epoch(i int) uint32 { return p.replicas[i].epoch.Load() }
+
+// Policy returns the pool's routing policy.
+func (p *Pool) Policy() string { return p.policy }
+
 // chargeFor returns the work charged to replica i for hint h: the warm cost
 // on the affinity target, the cold cost elsewhere.
 func (p *Pool) chargeFor(h RouteHint, i int, reason string) int64 {
 	c := h.Cost
+	if p.policy == PolicyCompletion && reason == RouteAffinity {
+		// expected_completion credits warmth only to the evidence-backed
+		// preferred replica (RouteSticky).
+		return max(c, 1)
+	}
 	if h.WarmCost > 0 && h.WarmCost < c && (reason == RouteSticky || reason == RouteAffinity) {
 		c = h.WarmCost
 	}
@@ -407,6 +480,9 @@ func (p *Pool) release(r *replica, cost int64, err error) {
 		if r.downUntil.Load() != 0 {
 			r.downUntil.Store(0)
 		}
+		if r.unreachable.CompareAndSwap(true, false) {
+			r.epoch.Add(1)
+		}
 		return
 	}
 	var be *Error
@@ -415,6 +491,9 @@ func (p *Pool) release(r *replica, cost int64, err error) {
 		// overloaded; client cancellation and request errors do not count.
 		if be.Code == "backend_unreachable" || be.Status == 429 || be.Status == 503 || be.Status == 502 {
 			r.downUntil.Store(p.now().Add(p.cooldown).UnixNano())
+		}
+		if be.Code == "backend_unreachable" {
+			r.unreachable.Store(true)
 		}
 	}
 }

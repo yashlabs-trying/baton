@@ -77,6 +77,26 @@ func NewOpenAIBackend(opt OpenAIOptions) (*OpenAIBackend, error) {
 func (b *OpenAIBackend) Name() string               { return b.name }
 func (b *OpenAIBackend) Capabilities() Capabilities { return b.caps }
 
+// ScrapeMetrics fetches the engine's Prometheus endpoint (bounded to 1 MiB)
+// with the backend's client and credentials. Used by the telemetry poller.
+func (b *OpenAIBackend) ScrapeMetrics(ctx context.Context, path string) ([]byte, error) {
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, b.baseURL+path, nil)
+	if err != nil {
+		return nil, err
+	}
+	b.auth(req.Header)
+	resp, err := b.tr.Client().Do(req)
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		io.Copy(io.Discard, io.LimitReader(resp.Body, 64<<10))
+		return nil, &Error{Code: "metrics_unavailable", Status: resp.StatusCode, Message: "metrics endpoint returned non-200"}
+	}
+	return io.ReadAll(io.LimitReader(resp.Body, 1<<20))
+}
+
 func (b *OpenAIBackend) Health(ctx context.Context) error {
 	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
 	defer cancel()

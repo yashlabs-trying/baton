@@ -200,6 +200,19 @@ type RoutingConfig struct {
 	// tokens of work before a session moves.
 	SwitchMarginTokens int64         `yaml:"switch_margin_tokens"`
 	Cooldown           time.Duration `yaml:"cooldown"`
+	// WarmHorizon bounds how long placement knowledge counts as cache
+	// evidence (confidence decays linearly to zero over it). Default 10m.
+	WarmHorizon time.Duration `yaml:"warm_horizon"`
+	// Telemetry polls each replica's Prometheus endpoint on a fixed period
+	// (never per request) for queue depth, KV utilisation and restarts.
+	Telemetry RoutingTelemetryConfig `yaml:"telemetry"`
+}
+
+type RoutingTelemetryConfig struct {
+	Enabled    bool          `yaml:"enabled"`
+	Interval   time.Duration `yaml:"interval"`    // default 2s
+	Path       string        `yaml:"path"`        // default /metrics
+	StaleAfter time.Duration `yaml:"stale_after"` // default 3 x interval
 }
 
 type CacheIsolationConfig struct {
@@ -698,11 +711,12 @@ func (b BackendConfig) validateReplicas(allowed []string) error {
 		}
 	}
 	switch b.Routing.Policy {
-	case "", "cache_load", "session", "least_loaded", "round_robin":
+	case "", "cache_load", "session", "least_loaded", "round_robin", "expected_completion":
 	default:
 		return fmt.Errorf("backend.routing.policy %q is not supported", b.Routing.Policy)
 	}
-	if b.Routing.SwitchMarginTokens < 0 || b.Routing.Cooldown < 0 {
+	if b.Routing.SwitchMarginTokens < 0 || b.Routing.Cooldown < 0 || b.Routing.WarmHorizon < 0 ||
+		b.Routing.Telemetry.Interval < 0 || b.Routing.Telemetry.StaleAfter < 0 {
 		return fmt.Errorf("backend.routing: negative values are not allowed")
 	}
 	return nil

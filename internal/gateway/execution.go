@@ -22,6 +22,11 @@ type execInfo struct {
 	routed    bool
 	route     backend.RouteResult
 	seq       uint64
+	// Phase 13.5 cache evidence: the replica the evidence refers to and the
+	// full reusable prefix (previous prompt tokens) a warm placement expects.
+	evidence    affinity.Evidence
+	evidenceRep int
+	reusable    int64
 }
 
 // observeExecution computes the request shape once, resolves the session or
@@ -105,13 +110,37 @@ func (g *Gateway) observeExecution(w http.ResponseWriter, cc *chatContext, sessi
 		// A changed tool catalog or leading system/developer message breaks
 		// the reusable prefix; do not claim a warm placement for it.
 		var warm int64
-		if prefixStable && e.ObservedPromptTokens > 0 && pref >= 0 {
+		x.evidenceRep = -1
+		if known && e.LastReplica >= 0 {
+			v := pool.CacheView(int(e.LastReplica))
+			reuse := affinity.AssessReuse(e, known, prefixStable, g.now(), g.cfg.Backend.Routing.WarmHorizon,
+				affinity.CacheView{Epoch: v.Epoch, TelemetryFresh: v.TelemetryFresh, KVUsage: v.KVUsage})
+			x.evidence = reuse.Level
+			if reuse.Level > affinity.EvidenceUnknown {
+				x.evidenceRep, x.reusable = int(e.LastReplica), int64(e.ObservedPromptTokens)
+			}
+			if pool.Policy() == backend.PolicyCompletion {
+				// Warmth is credited only with evidence in the replica's
+				// current epoch, discounted by confidence.
+				pref = -1
+				if reuse.Level > affinity.EvidenceUnknown {
+					pref = int(e.LastReplica)
+					warm = cost - reuse.Tokens
+					if warm < out {
+						warm = out
+					}
+				}
+			}
+		}
+		if pool.Policy() != backend.PolicyCompletion && prefixStable && e.ObservedPromptTokens > 0 && pref >= 0 {
 			if d := int64(est) - int64(e.ObservedPromptTokens); d > 0 {
 				warm = d + out
 			} else {
 				warm = out
 			}
 		}
+		w.Header().Set("X-Baton-Cache-Evidence", x.evidence.String())
+		g.metrics.Inc("baton_cache_evidence_total", telemetry.Labels{"level": x.evidence.String()})
 		hint, placed := pool.Place(backend.RouteHint{Key: x.key.Route64(), Cost: cost, WarmCost: warm, Preferred: pref, Pinned: -1})
 		x.route = placed
 		x.routed = true
@@ -140,18 +169,35 @@ func (g *Gateway) recordExecution(cc *chatContext, u *protocol.Usage) {
 	}
 	bytes := x.shape.InputBytes
 	routed, replica := x.routed, x.route.Replica
+	var epoch uint32
+	if pool, ok := cc.backend.(*backend.Pool); ok && routed {
+		epoch = pool.Epoch(replica)
+	}
+	now := g.now().UnixNano()
+	evicted := false
 	g.sessions.Update(x.key, func(e *affinity.Entry) {
 		if x.seq <= e.LastCompletedSeq {
 			return
 		}
 		e.LastCompletedSeq = x.seq
-		if u != nil && u.Source == "backend" && u.PromptTokens > 0 {
+		backendUsage := u != nil && u.Source == "backend" && u.PromptTokens > 0
+		if backendUsage && routed && replica == x.evidenceRep && x.reusable > 0 {
+			evicted = affinity.ObserveReuse(e, x.reusable, u.CachedTokens, u.CacheObserved)
+		} else if routed && replica != int(e.LastReplica) {
+			e.EvictionSuspected = false // new replica: earlier suspicion is moot
+		}
+		if backendUsage {
 			affinity.Observe(e, bytes, u.PromptTokens, u.CachedTokens, u.CacheObserved)
 		}
 		if routed {
 			e.LastReplica = int16(replica)
+			e.ReplicaEpoch = epoch
+			e.LastCompletedAt = now
 		}
 	})
+	if evicted {
+		g.metrics.Inc("baton_cache_eviction_suspected_total", telemetry.Labels{"replica": x.route.Name})
+	}
 	if u != nil && u.Source == "backend" && u.CacheObserved && u.PromptTokens > 0 {
 		lbl := telemetry.Labels{"replica": x.route.Name}
 		g.metrics.Add("baton_backend_cached_prompt_tokens_total", float64(u.CachedTokens), lbl)
