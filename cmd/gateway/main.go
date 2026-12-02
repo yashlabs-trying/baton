@@ -180,13 +180,17 @@ func run() error {
 // compatible server, or a replica pool of identically configured servers
 // sharing one transport. It returns nil when only universal routes exist.
 func buildDefaultBackend(cfg *controlplane.Config, profile *model.Profile, tr *backend.Transport, metrics *telemetry.Metrics) (backend.Backend, error) {
+	var salt func(string) string
+	if cfg.Backend.CacheIsolation.Mode == "tenant" {
+		salt = backend.TenantCacheSalt([]byte(os.Getenv(cfg.Backend.CacheIsolation.KeyEnv)))
+	}
 	one := func(baseURL string) (*backend.OpenAIBackend, error) {
 		return backend.NewOpenAIBackend(backend.OpenAIOptions{
 			Name: cfg.Backend.Name, BaseURL: baseURL, APIKey: cfg.Backend.APIKey,
 			Timeout: cfg.Backend.Timeout, Caps: cfg.BackendCaps(), Model: cfg.Backend.Model,
 			ModelOverride: profile.BackendModel, MaxResponseBytes: cfg.Backend.MaxResponseBytes,
 			Retries: cfg.Backend.MaxRetries, RetryBackoff: cfg.Backend.RetryBackoff,
-			Transport: tr,
+			Transport: tr, CacheSalt: salt,
 		})
 	}
 	if len(cfg.Backend.Replicas) == 0 {

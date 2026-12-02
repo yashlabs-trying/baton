@@ -267,3 +267,84 @@ func TestExecutionSignalsOffByDefault(t *testing.T) {
 		}
 	}
 }
+
+func TestTenantCacheIsolationEndToEnd(t *testing.T) {
+	rep := newFakeReplica(t, "a")
+	cfg := controlplane.Default()
+	cfg.Model.ID = "qwen2.5-7b-instruct-awq"
+	cfg.Model.Execution = "native"
+	cfg.Auth.Required = true
+	cfg.Auth.Tokens = []controlplane.AuthToken{{Token: "tok-one", ID: "1", Tenant: "t1"}, {Token: "tok-two", ID: "2", Tenant: "t2"}}
+	cfg.Sessions.Enabled = false
+	cfg.Security.RateLimitRPS = 0
+	cfg.Backend.Model = "qwen2.5-7b-instruct-awq"
+	cfg.SchemaIntelligence.Mode = schemaintel.ModeExperimental
+	cfg.SchemaIntelligence.Profile = "qwen25-7b-awq.vllm-0.10.2.hermes.drop-root-ap-false"
+	prof := &model.Profile{ID: cfg.Model.ID, Family: "qwen2.5", BackendModel: cfg.Model.ID, ContextLimit: 32768,
+		ChatTemplateSHA: "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f"}
+	salt := backend.TenantCacheSalt([]byte("0123456789abcdef0123456789abcdef"))
+	b, _ := backend.NewOpenAIBackend(backend.OpenAIOptions{Name: "vllm", BaseURL: rep.srv.URL, Model: cfg.Backend.Model,
+		ModelOverride: prof.BackendModel, Timeout: 5 * time.Second, CacheSalt: salt,
+		Caps: backend.Capabilities{NativeToolParsing: true, StructuredOutput: true, Usage: true}})
+	g, err := New(Options{Config: cfg, Profile: prof, Backend: b, Metrics: telemetry.NewMetrics()})
+	if err != nil {
+		t.Fatal(err)
+	}
+	h := g.Routes()
+	body := masiFixture(t)
+	wantMASI, _ := schemaintel.Apply(mustProfile(t), body, compiledFor(t, body))
+	got := map[string]string{}
+	for _, tok := range []string{"tok-one", "tok-two", "tok-one"} {
+		rec := send(t, h, body, map[string]string{"Authorization": "Bearer " + tok})
+		if rec.Header().Get("X-Baton-Schema-Outcome") != "applied" {
+			t.Fatalf("MASI must still apply with isolation: %v", rec.Header())
+		}
+		rep.mu.Lock()
+		wire := append([]byte(nil), rep.last...)
+		rep.mu.Unlock()
+		// Every model-facing byte is the MASI output; the salt is appended last.
+		if !bytes.HasPrefix(wire, wantMASI[:len(wantMASI)-1]) {
+			t.Fatalf("model-facing bytes changed by isolation:\n%s", wire)
+		}
+		var m map[string]any
+		if err := json.Unmarshal(wire, &m); err != nil {
+			t.Fatal(err)
+		}
+		s, _ := m["cache_salt"].(string)
+		if prev, ok := got[tok]; ok && prev != s {
+			t.Fatal("salt not stable for a tenant")
+		}
+		got[tok] = s
+	}
+	if got["tok-one"] == "" || got["tok-one"] == got["tok-two"] {
+		t.Fatalf("tenants share a cache salt: %v", got)
+	}
+}
+
+func TestCacheIsolationConfigGuards(t *testing.T) {
+	base := func() *controlplane.Config {
+		c := controlplane.Default()
+		c.Model.ID = "m"
+		c.Backend.BaseURL = "http://127.0.0.1:8000"
+		c.Backend.CacheIsolation = controlplane.CacheIsolationConfig{Mode: "tenant", KeyEnv: "BATON_TEST_SALT_KEY"}
+		return c
+	}
+	t.Setenv("BATON_TEST_SALT_KEY", "short")
+	if err := base().Validate(); err == nil {
+		t.Fatal("weak salt key accepted")
+	}
+	t.Setenv("BATON_TEST_SALT_KEY", "0123456789abcdef0123456789abcdef")
+	if err := base().Validate(); err != nil {
+		t.Fatalf("valid isolation config rejected: %v", err)
+	}
+	c := base()
+	c.Security.AllowedUnknownRequestFields = []string{"cache_salt"}
+	if err := c.Validate(); err == nil {
+		t.Fatal("client-controlled cache_salt accepted with tenant isolation")
+	}
+	c = base()
+	c.Backend.CacheIsolation.Mode = "global"
+	if err := c.Validate(); err == nil {
+		t.Fatal("unknown isolation mode accepted")
+	}
+}

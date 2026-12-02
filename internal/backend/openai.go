@@ -24,6 +24,9 @@ type OpenAIBackend struct {
 	// remains whatever the client requested.
 	modelOverride string
 	model         string
+	// cacheSalt returns the backend prefix-cache salt for a tenant; nil
+	// disables isolation.
+	cacheSalt func(tenant string) string
 }
 
 type OpenAIOptions struct {
@@ -43,6 +46,9 @@ type OpenAIOptions struct {
 	// Transport optionally shares one pool/retry controller with other
 	// backends. Nil creates a transport from the fields above.
 	Transport *Transport
+	// CacheSalt, when set, adds a per-tenant cache_salt (vLLM) to every chat
+	// request so prefix-cache blocks are never shared across tenants.
+	CacheSalt func(tenant string) string
 }
 
 func NewOpenAIBackend(opt OpenAIOptions) (*OpenAIBackend, error) {
@@ -64,6 +70,7 @@ func NewOpenAIBackend(opt OpenAIOptions) (*OpenAIBackend, error) {
 		name:          opt.Name,
 		modelOverride: opt.ModelOverride,
 		model:         opt.Model,
+		cacheSalt:     opt.CacheSalt,
 	}, nil
 }
 
@@ -130,6 +137,57 @@ func (b *OpenAIBackend) buildChatBody(req *protocol.Request, stream bool) ([]byt
 	return protocol.BuildOpenAIChatBody(req, stream, b.modelName(req), b.caps.StructuredOutput)
 }
 
+// chatBody is buildChatBody plus tenant cache isolation. The salt is
+// appended as the final top-level member, after any model-facing transform,
+// so every byte the model sees is unchanged and the salt is constant per
+// tenant (prefix reuse within a tenant is preserved). The client's bytes are
+// never modified in place.
+func (b *OpenAIBackend) chatBody(ctx context.Context, req *protocol.Request, stream bool) ([]byte, error) {
+	body, err := b.buildChatBody(req, stream)
+	if err != nil || b.cacheSalt == nil {
+		return body, err
+	}
+	return appendTopLevelString(body, "cache_salt", b.cacheSalt(TenantFromContext(ctx)))
+}
+
+// appendTopLevelString returns a copy of a JSON object with one string member
+// appended. value must not need JSON escaping (callers pass base64url).
+func appendTopLevelString(obj []byte, key, value string) ([]byte, error) {
+	end := len(obj) - 1
+	for end >= 0 && (obj[end] == ' ' || obj[end] == '\n' || obj[end] == '\r' || obj[end] == '\t') {
+		end--
+	}
+	if end < 1 || obj[end] != '}' {
+		return nil, &Error{Code: "internal_error", Message: "request body is not a JSON object"}
+	}
+	for i := 0; i < len(value); i++ {
+		if c := value[i]; c < 0x20 || c == '"' || c == '\\' {
+			return nil, &Error{Code: "internal_error", Message: "unescaped cache salt"}
+		}
+	}
+	empty := true
+	for i := end - 1; i >= 0; i-- {
+		c := obj[i]
+		if c == ' ' || c == '\n' || c == '\r' || c == '\t' {
+			continue
+		}
+		empty = c == '{'
+		break
+	}
+	out := make([]byte, 0, len(obj)+len(key)+len(value)+6)
+	out = append(out, obj[:end]...)
+	if !empty {
+		out = append(out, ',')
+	}
+	out = append(out, '"')
+	out = append(out, key...)
+	out = append(out, '"', ':', '"')
+	out = append(out, value...)
+	out = append(out, '"')
+	out = append(out, obj[end:]...)
+	return out, nil
+}
+
 func (b *OpenAIBackend) post(ctx context.Context, path string, body []byte) (*http.Response, error) {
 	h := make(http.Header, 2)
 	h.Set("Content-Type", "application/json")
@@ -138,7 +196,7 @@ func (b *OpenAIBackend) post(ctx context.Context, path string, body []byte) (*ht
 }
 
 func (b *OpenAIBackend) Chat(ctx context.Context, req *protocol.Request) (*protocol.Response, error) {
-	body, err := b.buildChatBody(req, false)
+	body, err := b.chatBody(ctx, req, false)
 	if err != nil {
 		return nil, err
 	}
@@ -166,7 +224,7 @@ func (b *OpenAIBackend) Chat(ctx context.Context, req *protocol.Request) (*proto
 }
 
 func (b *OpenAIBackend) ChatStream(ctx context.Context, req *protocol.Request, emit func(protocol.StreamEvent) error) (*protocol.Usage, protocol.FinishReason, error) {
-	body, err := b.buildChatBody(req, true)
+	body, err := b.chatBody(ctx, req, true)
 	if err != nil {
 		return nil, "", err
 	}
@@ -259,6 +317,9 @@ func (b *OpenAIBackend) RawCompletionStream(ctx context.Context, prompt string, 
 		"stream": true,
 	}
 	body["stream_options"] = map[string]bool{"include_usage": true}
+	if b.cacheSalt != nil {
+		body["cache_salt"] = b.cacheSalt(TenantFromContext(ctx))
+	}
 	if sampling.Temperature != nil {
 		body["temperature"] = *sampling.Temperature
 	}
