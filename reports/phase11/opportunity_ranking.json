@@ -21,7 +21,7 @@
    "rank": 2,
    "title": "Cache-aware replica placement (cost model + switch margin)",
    "category": "cache/routing",
-   "expected_benefit": "SIMULATED: 93% vs 44-53% prefix reuse; p95 latency 7.5s vs 15-52s (S1-S2)",
+   "expected_benefit": "SIMULATED: 93% vs 44-53% prefix reuse and p95 latency 7.5 s vs 15-52 s (S1); 7.5 s vs 100-279 s at high load (S2)",
    "evidence_confidence": "medium (simulated)",
    "affected_workloads": "multi-replica self-hosted engines",
    "implementation_complexity": "medium",

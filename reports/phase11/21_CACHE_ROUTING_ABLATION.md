@@ -97,9 +97,9 @@ Columns: simulated prefix-reuse ratio; computed prefill tokens (millions); mean/
 
 ## Findings (simulated)
 
-1. Cache_load (E) is best or tied-best in every scenario that has reuse, and never collapses.
+1. The cache_load family (E and its margin variants E0/E4) is best or tied-best in every scenario that has reuse, and never collapses; which margin wins a given cell is within seed noise.
 2. Pure affinity (C) matches E when load is even (S1, S5) but degrades sharply when load is uneven: S2 p95 26.6 s vs 7.5 s; S3 123 s vs 13.6 s; S4 41.8 s vs 9.2 s.
-3. Load-only policies (A, B, B2, G) waste 7–10× the prefill tokens of E in S1–S5.
+3. Load-only policies (A, B, B2, G) compute 7–10× the prefill tokens of E in S1, S2, S3 and S5, and ~3× in S4.
 4. The prefix trie without a load term (D) herds every session onto the replica that first cached the shared system prefix (imbalance 4.0 of 4).
 5. Where affinity should lose — S6, no reuse — round-robin has the best p95 TTFT (0.55 s vs 0.81 s for E); E's cost is small but real.
 6. Switch margin 0 / 1,024 / 4,096 makes little difference; default kept at 1,024.
