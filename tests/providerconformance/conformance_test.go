@@ -662,6 +662,11 @@ func writeReports() {
 		ver[name] = pv{Status: st, Counts: c}
 	}
 	rep, _ := json.MarshalIndent(map[string]any{"summary_by_suite": summary, "results": results}, "", " ")
+	// Frozen Phase 7 evidence is rewritten only on explicit request; an
+	// ordinary `go test ./...` must not mutate tracked historical reports.
+	if os.Getenv("BATON_WRITE_EVIDENCE") != "1" {
+		return
+	}
 	_ = os.WriteFile("../../reports/phase7/conformance_report.json", rep, 0o644)
 	vb, _ := json.MarshalIndent(map[string]any{
 		"note":      "locally_verified = every captured LiteLLM case for this provider matched Baton (exactly or with a documented deviation) against deterministic local fixtures. Not live-verified.",
