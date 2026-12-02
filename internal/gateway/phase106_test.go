@@ -48,3 +48,19 @@ func TestPhase106RegenerationSendsEscalatedBody(t *testing.T) {
 		t.Fatalf("regeneration did not apply the intended wire change: %s", fv.bodies[1])
 	}
 }
+
+func TestPhase106RawFieldPatchPreservesUnrelatedBytes(t *testing.T) {
+	raw := []byte(`{"model":"m","user":"tenant-a","tools":[],"tool_choice":"auto"}`)
+	out, ok := setTopLevelField(raw, "tool_choice", []byte(`"required"`))
+	if !ok {
+		t.Fatal("patch failed")
+	}
+	want := `{"model":"m","user":"tenant-a","tools":[],"tool_choice":"required"}`
+	if string(out) != want {
+		t.Fatalf("got %s", out)
+	}
+	out, ok = setTopLevelField([]byte(`{"model":"m","user":"tenant-a"}`), "tool_choice", []byte(`"required"`))
+	if !ok || string(out) != `{"model":"m","user":"tenant-a","tool_choice":"required"}` {
+		t.Fatalf("insert got %s ok=%v", out, ok)
+	}
+}

@@ -714,11 +714,17 @@ func (g *Gateway) regenRequest(ir *protocol.Request, outcome reliability.Outcome
 		if len(outcome.Calls) > 1 {
 			f := false
 			cp.ParallelToolCalls = &f
+			if patched, ok := setTopLevelField(cp.RawBody, "parallel_tool_calls", []byte("false")); ok {
+				cp.RawBody = patched
+			} else {
+				cp.RawBody = nil
+			}
 		}
-		// The native fast path forwards RawBody byte-for-byte. The semantic
-		// change above makes that body stale, so force the backend to rebuild
-		// the wire request from the modified IR.
-		cp.RawBody = nil
+		if patched, ok := setTopLevelField(cp.RawBody, "tool_choice", []byte(`"required"`)); ok {
+			cp.RawBody = patched
+		} else {
+			cp.RawBody = nil
+		}
 		return &cp
 	}
 	msgs := append([]protocol.Message(nil), ir.Messages...)
@@ -728,6 +734,44 @@ func (g *Gateway) regenRequest(ir *protocol.Request, outcome reliability.Outcome
 	})
 	cp.Messages = msgs
 	return &cp
+}
+
+// setTopLevelField changes one top-level JSON object member in place while
+// preserving every unrelated byte. It is used for a semantic correction on
+// the native raw-body path; if the body is not a JSON object, the caller must
+// fall back to rebuilding from the IR.
+func setTopLevelField(raw []byte, key string, value []byte) ([]byte, bool) {
+	if len(raw) == 0 {
+		return nil, false
+	}
+	root, err := parser.DecodeStrict(raw, 128)
+	if err != nil || root.Kind != parser.VObject {
+		return nil, false
+	}
+	for _, m := range root.Obj {
+		if m.Key == key {
+			out := make([]byte, 0, len(raw)-(m.Value.End-m.Value.Start)+len(value))
+			out = append(out, raw[:m.Value.Start]...)
+			out = append(out, value...)
+			out = append(out, raw[m.Value.End:]...)
+			return out, true
+		}
+	}
+	pos := root.End - 1
+	if pos < 0 || pos >= len(raw) || raw[pos] != '}' {
+		return nil, false
+	}
+	out := make([]byte, 0, len(raw)+len(key)+len(value)+4)
+	out = append(out, raw[:pos]...)
+	if len(root.Obj) > 0 {
+		out = append(out, ',')
+	}
+	out = append(out, '"')
+	out = append(out, key...)
+	out = append(out, '"', ':')
+	out = append(out, value...)
+	out = append(out, raw[pos:]...)
+	return out, true
 }
 
 // recoveryInstruction is the validated generic instruction used in the
