@@ -1,0 +1,18 @@
+{
+  "requests": 354,
+  "sessions": 166,
+  "byte_heuristic": {
+    "n": 166,
+    "mae_pct": 54.15
+  },
+  "session_anchored": {
+    "n": 159,
+    "mae_pct": 8.5
+  },
+  "session_calibrated": {
+    "n": 29,
+    "mae_pct": 2.75
+  },
+  "lower_bound_violations": 0,
+  "evidence": "context_accuracy_results.jsonl"
+}

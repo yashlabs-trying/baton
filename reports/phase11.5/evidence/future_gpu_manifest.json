@@ -1,0 +1,25 @@
+{
+  "status": "NOT AUTHORIZED",
+  "replicas": 2,
+  "model": "Qwen2.5-7B-Instruct-AWQ",
+  "backend": "vLLM 0.10.2 + prefix caching + prompt token details",
+  "window_hours": "3-4",
+  "arms": [
+    "single caching off",
+    "single caching on",
+    "round-robin",
+    "least-loaded",
+    "session affinity",
+    "cache_load"
+  ],
+  "metrics": [
+    "prefix cache hits/queries",
+    "cached_tokens",
+    "TTFT",
+    "ITL",
+    "p95 latency",
+    "goodput",
+    "GPU-seconds per success"
+  ],
+  "notes": "A/B separates engine-native caching from Baton placement; secure local sandbox alternative retained if host bwrap denied"
+}

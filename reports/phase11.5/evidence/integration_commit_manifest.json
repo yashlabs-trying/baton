@@ -1,0 +1,24 @@
+{
+  "claude_original_14": [
+    "555b403 fix(backend): forward raw body when model override equals requested model",
+    "ee5fb15 stop test rewriting frozen Phase 7 evidence",
+    "f32aeea record backend usage for non-streaming native turns",
+    "77b34ec accept agent-native session identity headers",
+    "9ec7405 bounded session-state table and request shape fingerprints",
+    "5edf16f replica pool with bounded-load cache affinity",
+    "96b82df session context signals and admission-time placement",
+    "889944b tenant-scoped backend prefix-cache isolation",
+    "459269f unified physical-attempt accounting; one retry layer",
+    "b7ca462 cost-model placement; estimator moves to affinity",
+    "3979735 replay, simulation and benchmark tooling",
+    "3b12602 opt-in long-session and memory soak",
+    "fec7753 research, engineering and verification reports",
+    "1e8e304 correct overstated simulation summaries"
+  ],
+  "our_corrections": [
+    "8abe40c remove pycache from candidate tree",
+    "ac9281b deterministic affinity keys, conservative prefix warmth, model-scoped sessions, completion ordering"
+  ],
+  "final_code": "ac9281b",
+  "frozen_tag_later": "phase11.5-integrated-candidate-frozen"
+}

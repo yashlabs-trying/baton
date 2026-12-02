@@ -1,0 +1,2 @@
+{"candidates": ["fragmentation", "parallel calls", "truncation", "cancellation"], "result": "PASS", "test": "stream suite"}
+{"live": "NOT TESTED"}

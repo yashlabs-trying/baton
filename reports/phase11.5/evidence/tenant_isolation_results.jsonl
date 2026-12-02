@@ -1,0 +1,3 @@
+{"result": "PASS", "test": "tenant cache salt stable per tenant and distinct across tenants"}
+{"result": "PASS", "test": "client cache_salt rejected when gateway owns it"}
+{"result": "NOT TESTED", "test": "backend runtime enforcement"}

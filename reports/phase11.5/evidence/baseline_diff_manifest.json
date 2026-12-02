@@ -1,0 +1,27 @@
+{
+  "claude_snapshot": "3c363a7",
+  "our_preintegration": "49bc1ec",
+  "source_identical_except": [
+    "benchmarks/agent/__pycache__/gpu_agent_eval.cpython-313.pyc",
+    "benchmarks/agent/__pycache__/sealed_tasks.cpython-313.pyc"
+  ],
+  "reports_identical": true,
+  "integration_patch_baseline": "3c363a7 (tree equivalent to our 49bc1ec for production source)",
+  "integrated_code": "ac9281b",
+  "integrated_tree": "a2c0af4f8a4e1943cac1f81fa67437f9c7959311",
+  "claude_final": "292a69e",
+  "claude_final_tree": "15e3afb6cf9c3b65891dbf41d18ec90b750bf5ff",
+  "source_diff_vs_claude_final": [
+    "internal/affinity/fingerprint.go",
+    "internal/affinity/table.go",
+    "internal/affinity/table_test.go",
+    "internal/gateway/execution.go",
+    "internal/gateway/gateway.go",
+    "internal/gateway/gateway_test.go",
+    "internal/gateway/phase11_execution_test.go",
+    "internal/gateway/phase11_usage_test.go",
+    "internal/gateway/protocol_http.go",
+    "tools/phase11_5/keyprobe/main.go",
+    "removed pycache"
+  ]
+}

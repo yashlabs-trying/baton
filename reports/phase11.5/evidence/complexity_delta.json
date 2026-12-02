@@ -1,0 +1,13 @@
+{
+  "production_files_changed": 15,
+  "production_lines_added": 1564,
+  "production_lines_deleted": 36,
+  "net_production_lines": 1528,
+  "claude_reported_net": 1486,
+  "our_additional_correction_net": 42,
+  "new_packages": [
+    "internal/affinity",
+    "internal/backend/pool.go additions"
+  ],
+  "new_dependencies": 0
+}

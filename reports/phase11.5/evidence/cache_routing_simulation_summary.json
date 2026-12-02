@@ -1,0 +1,18 @@
+{
+  "source": "cache_routing_results.jsonl",
+  "rows": 315,
+  "label": "SIMULATED",
+  "example_S1": {
+    "round_robin_p95_s": 38.19,
+    "cache_load_p95_s": 7.45,
+    "round_robin_hit": 0.5,
+    "cache_load_hit": 0.931
+  },
+  "example_S7": {
+    "round_robin_p95_s": 110.21,
+    "cache_load_p95_s": 40.41,
+    "round_robin_hit": 0.223,
+    "cache_load_hit": 0.435
+  },
+  "caveat": "simulator assumptions control absolute values"
+}

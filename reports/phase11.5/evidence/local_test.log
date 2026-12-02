@@ -1,0 +1,32 @@
+?   	github.com/yashlabs-opensource/baton/benchmarks/mockvllm	[no test files]
+?   	github.com/yashlabs-opensource/baton/benchmarks/providerbench	[no test files]
+?   	github.com/yashlabs-opensource/baton/cmd/gateway	[no test files]
+?   	github.com/yashlabs-opensource/baton/cmd/gatewayctl	[no test files]
+ok  	github.com/yashlabs-opensource/baton/internal/affinity	(cached)
+ok  	github.com/yashlabs-opensource/baton/internal/backend	(cached)
+ok  	github.com/yashlabs-opensource/baton/internal/compat	(cached)
+ok  	github.com/yashlabs-opensource/baton/internal/controlplane	(cached)
+ok  	github.com/yashlabs-opensource/baton/internal/gateway	(cached)
+ok  	github.com/yashlabs-opensource/baton/internal/model	(cached)
+ok  	github.com/yashlabs-opensource/baton/internal/parser	(cached)
+ok  	github.com/yashlabs-opensource/baton/internal/protocol	(cached)
+ok  	github.com/yashlabs-opensource/baton/internal/reliability	(cached)
+ok  	github.com/yashlabs-opensource/baton/internal/schema	(cached)
+ok  	github.com/yashlabs-opensource/baton/internal/schemaintel	(cached)
+ok  	github.com/yashlabs-opensource/baton/internal/security	(cached)
+ok  	github.com/yashlabs-opensource/baton/internal/storage	(cached)
+ok  	github.com/yashlabs-opensource/baton/internal/telemetry	(cached)
+?   	github.com/yashlabs-opensource/baton/internal/version	[no test files]
+ok  	github.com/yashlabs-opensource/baton/tests/providerconformance	(cached)
+?   	github.com/yashlabs-opensource/baton/tools/live_round1/schemacheck	[no test files]
+?   	github.com/yashlabs-opensource/baton/tools/phase10/masi_corpus	[no test files]
+?   	github.com/yashlabs-opensource/baton/tools/phase10/masi_registry	[no test files]
+?   	github.com/yashlabs-opensource/baton/tools/phase10_5/masi_gate_probe	[no test files]
+?   	github.com/yashlabs-opensource/baton/tools/phase10_5/transformation_sweep	[no test files]
+?   	github.com/yashlabs-opensource/baton/tools/phase10_5/validator_probe	[no test files]
+?   	github.com/yashlabs-opensource/baton/tools/phase11/context_accuracy	[no test files]
+?   	github.com/yashlabs-opensource/baton/tools/phase11/masi_binding_replay	[no test files]
+?   	github.com/yashlabs-opensource/baton/tools/phase11/routesim	[no test files]
+?   	github.com/yashlabs-opensource/baton/tools/phase11_5/keyprobe	[no test files]
+?   	github.com/yashlabs-opensource/baton/tools/phase8/schema_audit	[no test files]
+?   	github.com/yashlabs-opensource/baton/tools/qual3/registry_export	[no test files]

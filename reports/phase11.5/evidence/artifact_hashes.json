@@ -1,0 +1,24 @@
+{
+  "bundle": {
+    "path": "C:/Users/yashs/Downloads/baton-phase11 (1).bundle",
+    "sha256": "2689cf5b81220234c7f6211544cc73cf55bf25f62df46c6517f99838d9148e8e",
+    "match": true
+  },
+  "patches": {
+    "path": "C:/Users/yashs/Downloads/baton-phase11-patches.zip",
+    "sha256": "7e52535d88988b17ee6c495c9e7b338c63154aa7d0a30198ad54cc3c082d2a53",
+    "match": true
+  },
+  "reports": {
+    "path": "C:/Users/yashs/Downloads/baton-phase11-reports.zip",
+    "sha256": "3f56ab577ad563fe812e49ea65498d4e27fabe7b917ac4088e9dd32978c0ad5a",
+    "match": true
+  },
+  "checks": {
+    "bundle_verify": "ok",
+    "bundle_heads": [
+      "292a69ebd7854677ca08d69c37128d3374115eff refs/heads/feature/phase11-adaptive-inference-intelligence"
+    ],
+    "reports_vs_worktree": "72 archive files vs 72 worktree files, 0 differing"
+  }
+}

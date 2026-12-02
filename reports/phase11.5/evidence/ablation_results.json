@@ -1,0 +1,6 @@
+{
+  "full_7_arm_ablation": "NOT RUN",
+  "implemented": "disabled/enabled unit and pool tests",
+  "simulation": "cache_load vs round_robin/least-loaded/session/random in routesim",
+  "conclusion": "cache-load direction supported in simulation only"
+}

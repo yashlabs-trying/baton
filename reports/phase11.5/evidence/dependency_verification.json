@@ -1,0 +1,8 @@
+{
+  "go_version": "go1.24.7 linux/amd64",
+  "go_mod_verify": "pass",
+  "go_build": "pass",
+  "go_vet": "pass",
+  "go_sum_verify": "pass",
+  "new_dependencies": 0
+}

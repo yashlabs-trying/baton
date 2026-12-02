@@ -1,0 +1,3 @@
+{"reported_case": "6 -> 3 physical requests", "result": "PASS", "test": "TestTransportFailureIsNotRetriedByTwoLayers"}
+{"result": "PASS", "test": "TestPoolFailoverUsesTheSingleRetryBudget"}
+{"live": "NOT TESTED"}
