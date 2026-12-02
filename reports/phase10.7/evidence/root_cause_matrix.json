@@ -1,0 +1,16 @@
+{
+  "local_preflight": {
+    "validator": "PASS WITH LIMITATIONS",
+    "masi_binding": "PASS WITH CONDITIONS",
+    "regeneration": "PASS LOCAL",
+    "sdk_retry": "PASS OPENAI 3.19.2",
+    "capture_proxy": "PASS LOCAL"
+  },
+  "live": {
+    "causal": "NOT RUN",
+    "fresh": "NOT RUN",
+    "general": "NOT RUN",
+    "efficiency": "NOT RUN"
+  },
+  "sandbox": "BLOCKED"
+}

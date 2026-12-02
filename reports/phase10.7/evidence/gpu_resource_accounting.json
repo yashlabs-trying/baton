@@ -1,0 +1,8 @@
+{
+  "gpu_rented": false,
+  "provider": null,
+  "instance": null,
+  "duration_minutes": 0,
+  "cost_inr": 0,
+  "termination": "N/A - no instance"
+}

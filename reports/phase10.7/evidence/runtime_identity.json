@@ -1,0 +1,14 @@
+{
+  "status": "NOT VERIFIED - NO GPU",
+  "expected": {
+    "model": "Qwen2.5-7B-Instruct-AWQ",
+    "backend": "vLLM 0.10.2",
+    "parser": "hermes",
+    "template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+    "context": 16384,
+    "temperature": 0,
+    "seed": 123,
+    "max_tokens": 1024
+  },
+  "actual": "none: no serving instance was authorized or contacted"
+}

@@ -1,0 +1,15 @@
+{
+  "tag": "ff891ed",
+  "code_candidate": "31b8a5e",
+  "tag_tree": "8f675f4a62ec836e9266c516e224ab5475c2ffad",
+  "code_tree": "3b849c437dfac2bdf9afb0949abc2b8c7a9102a5",
+  "source_diff_tag_vs_code": "none; only reports/evidence/test aliases and docs differ",
+  "binary": "bin/baton_p10.7_linux_amd64",
+  "binary_sha256": "ec32c454000d1fc02e55cac024d023b7cb692749de170a6588bb6b4b37a65f30",
+  "capture_proxy_sha256": "448060823d4dddd5ad60726962ff8da1e383ba65f5f27667d0e9958978613e54",
+  "configs": {
+    "baton_p10_masi_off.yaml": "53ec5fd1fe03919e33538df180dcb657f5e086b004e4d2fcd1b9077c58222ca6",
+    "baton_p10_masi_on.yaml": "2d6a68a31043519312bcbe9df7e83a11f66e8e6aad11ceb76b7082be54306a2f",
+    "baton_p8_native.yaml": "f7d2353ab704bc3e9529eca8f282c3a49ec3555d5170d0deb7f9ed9ef841b842"
+  }
+}

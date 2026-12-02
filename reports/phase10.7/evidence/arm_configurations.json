@@ -1,0 +1,42 @@
+{
+  "arms": {
+    "A": {
+      "mode": "direct original",
+      "capture": "8130/none"
+    },
+    "B": {
+      "mode": "LiteLLM 1.111.1 ordinary",
+      "capture": "8131/none"
+    },
+    "C": {
+      "mode": "Baton Phase 8",
+      "capture": "8133/none",
+      "binary": "baton_p8"
+    },
+    "D": {
+      "mode": "Baton P10.7 MASI off",
+      "capture": "8136/none",
+      "config": "arms/baton_p10_masi_off.yaml",
+      "sha256": "53ec5fd1fe03919e33538df180dcb657f5e086b004e4d2fcd1b9077c58222ca6"
+    },
+    "E": {
+      "mode": "Baton P10.7 MASI on",
+      "capture": "8137/none",
+      "config": "arms/baton_p10_masi_on.yaml",
+      "sha256": "2d6a68a31043519312bcbe9df7e83a11f66e8e6aad11ceb76b7082be54306a2f"
+    },
+    "F": {
+      "mode": "direct exact drop",
+      "capture": "8138/drop_root_ap_false"
+    },
+    "G": {
+      "mode": "LiteLLM restored",
+      "capture": "8139/restore_root_ap_false"
+    }
+  },
+  "route_failover": "disabled for experiment",
+  "automatic_profile": "disabled",
+  "regeneration": "disabled for primary MASI",
+  "hosted_spend_inr": 0,
+  "gpu_authorized": false
+}

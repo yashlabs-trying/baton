@@ -1,0 +1,28 @@
+{
+  "none": {
+    "status": 200,
+    "upstream_body": "{\"model\": \"m\", \"messages\": [], \"tools\": [{\"type\": \"function\", \"function\": {\"name\": \"f\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"additionalProperties\": false}}}]}",
+    "capture_exact": true,
+    "decision": "none"
+  },
+  "drop_root_ap_false": {
+    "status": 200,
+    "upstream_body": "{\"model\":\"m\",\"messages\":[],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"f\",\"parameters\":{\"type\":\"object\",\"properties\":{}}}}]}",
+    "capture_exact": true,
+    "decision": "applied"
+  },
+  "restore": {
+    "restored_equals_manifest": true,
+    "key_order": [
+      "additionalProperties",
+      "type",
+      "properties"
+    ],
+    "decision": "applied"
+  },
+  "large": {
+    "request_bytes": 2100061,
+    "captured_b64_bytes": 2800084,
+    "exact": true
+  }
+}

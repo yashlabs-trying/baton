@@ -1,0 +1,15 @@
+{
+  "causal": "BLOCKED / NOT RUN",
+  "intelligence": "INCONCLUSIVE",
+  "efficiency": "INCONCLUSIVE",
+  "safety": "PASS WITH CONDITIONS LOCALLY; LIVE BLOCKED",
+  "profile_promotion": "REMAIN DISABLED",
+  "championship": "DO NOT INITIATE",
+  "gpu_used": false,
+  "hosted_spend_inr": 0.0,
+  "live_blockers": [
+    "no explicit GPU authorization",
+    "generated-code verifier sandbox",
+    "actual runtime identity not verified"
+  ]
+}

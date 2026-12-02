@@ -1,0 +1,16 @@
+{
+  "status": "BLOCKED",
+  "runner": "benchmarks/claude_harness/qual2/agent_runner.py",
+  "verifier": "benchmarks/claude_harness/qual2/verifier.py",
+  "findings": [
+    "verifier executes generated Python via subprocess.run with inherited environment",
+    "no network namespace or egress block",
+    "no memory or CPU limit beyond the 15 second wall timeout",
+    "generated code can read host environment variables, including credentials",
+    "workspace path traversal is blocked by realpath checks for tool operations, but generated code can still open arbitrary absolute paths from its own process",
+    "no container or user namespace isolation"
+  ],
+  "local_safe_fixture": "not executed",
+  "live_generated_code": "MUST NOT RUN until sandboxed with container/bwrap/firejail, sanitized environment, no network, and CPU/memory/pids limits",
+  "required_fix": "run verifier in an isolated container or bwrap with empty env, read-only host, no network, temporary workspace, and explicit resource limits"
+}
