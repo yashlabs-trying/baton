@@ -40,4 +40,3 @@ func decodeOpenAIChatRequestReference(body []byte) (*OpenAIChatRequest, error) {
 	}
 	return &req, nil
 }
-

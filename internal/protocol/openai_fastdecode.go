@@ -30,7 +30,7 @@ type requestSpans struct {
 	// field names case-insensitively, so such a body could bind a different
 	// member than the one recorded; the decoder then takes the full path.
 	foldAlias bool
-	messages [2]int64 // byte span of the top-level "messages" value; 0,0 if absent
+	messages  [2]int64 // byte span of the top-level "messages" value; 0,0 if absent
 }
 
 // scanChatRequest validates body with the strict scanner (syntax, UTF-8,
