@@ -1,5 +1,5 @@
 # Real agent intelligence
 
-Historical selected diagnostic partition: A 2/16, D 2/16, E 15/16, F 15/16. This confirms the narrow Qwen schema-generation effect and Baton's production reproduction of it. It does **not** establish broad intelligence: the historical tasks were selected for the failure mechanism.
+Historical selected 16: A 2/16, D 2/16, E 15/16, F 15/16. A/F and D/E: 14 wins, 1 loss, 1 tie-success. This confirms the narrow schema-generation mechanism, not broad intelligence.
 
-Fresh partition (first 16): D 7/16 (43.75%), E 8/16 (50%); E +2 wins, D +1 win, 6 ties-success, 7 ties-failure; difference +6.25 pp, not statistically meaningful. Escape and general subsets were 0/16 both; floor-limited.
+Fresh first 16: D 7/16 vs E 8/16; E +2 wins, D +1, 6 ties-success, 7 ties-failure. Difference +6.25 pp, not statistically meaningful. Escape 0/16 both; general 0/16 both. Hosted agent tasks: 24/24 across Gemini, Mistral and Qwen, Direct and Baton; exact success on four tasks each per model.

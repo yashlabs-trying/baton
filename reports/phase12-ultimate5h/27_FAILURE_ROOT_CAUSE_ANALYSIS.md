@@ -1,3 +1,3 @@
 # Failure root-cause analysis
 
-Confirmed: A/D strict-schema generation produced literal-backslash syntax failures; a direct schema removal and production MASI both yielded 15/16. E/F effective inputs matched. Fresh failures were dominated by invented undeclared tools and task/model limitations; escape/general were floor-limited. Cache-routing and LiteLLM remain unresolved because the experiment was single-backend and LiteLLM was unavailable.
+Confirmed: strict-schema Qwen generation produced literal-backslash failures; direct transformation and production MASI both reached 15/16. Fresh failures were model/task-limited; escape/general floors prevented non-inferiority measurement. Gateway advantage is Python LiteLLM proxy overhead vs native Go Baton. Cache-routing and external tools remain unresolved because there was one backend and zero connected Composio accounts.

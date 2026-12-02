@@ -1,3 +1,3 @@
 # Independent ablation results
 
-Partial: A vs F and D vs E establish the schema intervention on the historical partition; E vs F establishes Baton's reproduction of the direct transformation. B/G reversal, cache-routing fleet ablation, regeneration and LiteLLM ablation are NOT RUN. Fresh D/E is a small paired subset, not a general ablation.
+A vs F and D vs E establish the MASI schema intervention on the historical partition; E/F establishes Baton reproduction. Gateway head-to-head establishes local Baton-vs-LiteLLM overhead. Multi-replica routing, regeneration, cancellation and agent LiteLLM ablations are NOT RUN.

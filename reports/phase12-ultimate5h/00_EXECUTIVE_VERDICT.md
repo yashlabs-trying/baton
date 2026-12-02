@@ -1,18 +1,13 @@
 # Executive verdict
 
-**Causal: BIDIRECTIONAL CAUSAL MECHANISM CONFIRMED for the historical Qwen runtime. Intelligence: NARROW TASK-SPECIFIC IMPROVEMENT. Efficiency: strong historical, fresh inconclusive. Safety: PASS WITH CONDITIONS. Competitive: INCONCLUSIVE. Profile: REMAIN DISABLED. Championship: DO NOT INITIATE.**
+**Causal: BIDIRECTIONAL CAUSAL MECHANISM CONFIRMED for the tested historical Qwen runtime. Intelligence: NARROW TASK-SPECIFIC IMPROVEMENT. Efficiency: strong historical, fresh inconclusive. Gateway: BATON ADVANTAGE in local HTTP measurements. Competitive: agent head-to-head INCONCLUSIVE. Profile: REMAIN DISABLED. Championship: DO NOT INITIATE.**
 
-Live GPU results on the frozen 16 historical tasks:
+Live GPU historical 16: A 2/16, D 2/16, E 15/16, F 15/16. A/F and D/E each had 14 transformed wins, 1 loss, 1 tie-success. Production MASI activated 16/16 without a qualification workaround; E/F normalized inputs equal 16/16. Fresh 16: D 7/16, E 8/16 (E +2 wins, D +1, 6 ties-success, 7 ties-failure; not significant). Escape/general: 0/16 both.
 
-| Arm | Success | Tokens | Turns | Wall |
-|---|---:|---:|---:|---:|
-| A direct original | 2/16 | 13,275 | 33 | 77.0 s |
-| D Baton MASI off | 2/16 | 13,275 | 33 | 59.0 s |
-| E Baton MASI on | 15/16 | 12,320 | 32 | 56.0 s |
-| F direct transformed | 15/16 | 12,320 | 32 | 51.8 s |
+Native prefix caching: 1,760/1,773 cached tokens on a repeated prompt; 2.33 s ? 0.82 s. Baton preserved 1,216 cached tokens on a repeated prefix. No multi-replica routing test.
 
-A vs F: F wins 14, A wins 1, one tie-success; +81.25 pp. D vs E: E wins 14, D wins 1, one tie-success; +81.25 pp. E and F both 15/16; normalized first-turn inputs equal 16/16. Production MASI now applies without the old backend_model workaround (16/16 applied). Fresh 16: D 7/16, E 8/16 (E +2 wins, D +1 win, 6 both-success, 7 both-failure; not significant). Escape and general subsets: 0/16 both arms.
+Local head-to-head with a deterministic upstream: at 1 KiB, direct 0.89 ms p50, Baton 1.34 ms, LiteLLM 18.32 ms; at 1 MiB, 9.85 / 23.74 / 29.40 ms. At 500 concurrency: Baton 687 rps p95 111 ms vs LiteLLM 65 rps p95 6.86 s. Baton RSS ~18 MB vs LiteLLM ~587 MB. This is a local Python LiteLLM proxy, not a universal production comparison.
 
-Actual cache: with vLLM prefix caching, a repeated 1,773-token prompt used 1,760 cached tokens and dropped from 2.33 s to 0.82 s. Baton preserved a repeated prefix (1,216 cached tokens) while adding 2 prompt tokens; direct had 1,220 prompt tokens. No multi-replica routing test was possible.
+Hosted AICredits: 5 models, 15/15 exact Direct/Baton tool-call pairs; 24/24 hosted agent tasks across 3 models, Direct and Baton. Composio: 1,000 schemas, 82,261 tools, **0 connected accounts**; real external workflows BLOCKED. Actual hosted account delta ?1.4155; no paid Composio.
 
-The GPU host was a 24 GB RTX A5000. Generated code ran in the local WSL bwrap sandbox; inference crossed an SSH tunnel. No LiteLLM or Bifrost comparator was available. No hosted spend beyond the AICredits tool matrix (actual account delta ₹0.301566). The GPU pod is still billing unless the user terminates it.
+GPU: RTX A5000 24 GB, vLLM 0.10.2, Qwen2.5-7B-AWQ, template matched; measured 34.12 min, GPU memory stopped at 1 MiB. Provider billing is not exposed. **Pod termination is not confirmed ? user must terminate.**

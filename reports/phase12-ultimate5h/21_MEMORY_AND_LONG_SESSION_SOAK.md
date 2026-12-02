@@ -1,3 +1,3 @@
 # Memory and long-session soak
 
-**NOT RUN.** The opt-in `BATON_SOAK` suite was not executed. Bounded affinity/session structures are source-verified; no 10/50/100/500-turn or thousands-of-session RSS result is claimed.
+**NOT RUN.** The opt-in soak was not executed. Local gateway RSS was measured only during the short benchmark. No 10/50/100/500-turn or thousands-of-session growth result is claimed.

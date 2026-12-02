@@ -1,3 +1,3 @@
 # Universal tool calling
 
-Five models x three prompts: multiline file creation, weather selection, and no-tool text. All 30 requests returned HTTP 200; 15/15 direct/Baton tool-call pairs matched exactly. All multiline outputs decoded to actual newline characters. No tool was executed externally; this measures generation/protocol behavior, not task execution.
+Five models ? three prompts: all 30 HTTP 200; 15/15 Direct/Baton pairs identical in tool name and arguments. Multiline arguments decoded to actual newlines on all five. No external tool executed; generated source was verified locally for the hosted agent subset.

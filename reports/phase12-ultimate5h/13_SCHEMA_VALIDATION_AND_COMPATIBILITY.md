@@ -1,3 +1,3 @@
 # Schema validation and compatibility
 
-Composio v3 first 1,000 tools: **1,000 compiled**, 847 with no unenforced keyword; MASI applied **221**; Gemini strict rejected **317**; unsupported keywords included `nullable` (142) and `propertyNames` (11). Local structural result only.
+Composio v3 first 1,000 tools: **1,000 compile**; 847 with no unenforced keyword; MASI applied **221**; strict Gemini rejected **317**; `nullable` 142, `propertyNames` 11. Local structural result only.

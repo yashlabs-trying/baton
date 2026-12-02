@@ -1,13 +1,13 @@
 {
-  "aicredits_usage_after": 5.970266,
-  "aicredits_credits_inr": 194.17631969125802,
-  "authorized_cap_inr": 70.0,
-  "remaining_cap_inr": 64.029734,
-  "hosted_recorded_cost_inr": 0.101523,
-  "composio_connected_accounts": 0,
-  "gpu_rented": false,
   "aicredits_usage_before_known": 5.6687,
-  "total_hosted_delta_inr": 0.301566,
-  "latest_30_call_recorded_inr": 0.101523,
-  "credits_inr": 194.02971924553935
+  "aicredits_usage_after": 7.084197,
+  "total_hosted_delta_inr": 1.415497,
+  "credits_inr": 192.9157879291071,
+  "authorized_cap_inr": 70.0,
+  "remaining_cap_inr": 63.0,
+  "gpu_rented": true,
+  "gpu_duration_min": 34.12,
+  "gpu_cost_inr": null,
+  "composio_connected_accounts": 0,
+  "composio_paid_tools": 0
 }

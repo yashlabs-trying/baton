@@ -1,1 +1,3 @@
-{"note": "Phase 11.5 streaming/tool tests; live GPU not run", "status": "LOCAL_PASS"}
+{"test": "streaming", "arm": "direct", "n": 20, "ttft_p50_ms": 1.04, "mean_total_s": 0.001}
+{"test": "streaming", "arm": "baton", "n": 20, "ttft_p50_ms": 1.38, "mean_total_s": 0.002}
+{"test": "streaming", "arm": "litellm", "n": 20, "ttft_p50_ms": 17.83, "mean_total_s": 0.025}

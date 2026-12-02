@@ -1,39 +1,22 @@
 {
+  "gateway": {
+    "direct_p50_ms_1k": 0.89,
+    "baton_p50_ms_1k": 1.34,
+    "litellm_p50_ms_1k": 18.32,
+    "baton_rps_1k": 649.78,
+    "litellm_rps_1k": 53.18,
+    "baton_rss_kb": 18124,
+    "litellm_rss_kb": 587428
+  },
   "historical": {
-    "A": {
-      "success": 2,
-      "tokens": 13275,
-      "turns": 33,
-      "wall_s": 77.1
-    },
-    "D": {
-      "success": 2,
-      "tokens": 13275,
-      "turns": 33,
-      "wall_s": 59.0
-    },
-    "E": {
-      "success": 15,
-      "tokens": 12320,
-      "turns": 32,
-      "wall_s": 56.0
-    },
-    "F": {
-      "success": 15,
-      "tokens": 12320,
-      "turns": 32,
-      "wall_s": 51.8
-    }
+    "A": 2,
+    "D": 2,
+    "E": 15,
+    "F": 15
   },
   "fresh": {
-    "D": {
-      "success": 7,
-      "tokens": 16866
-    },
-    "E": {
-      "success": 8,
-      "tokens": 18139
-    }
+    "D": 7,
+    "E": 8
   },
   "escape": {
     "D": 0,
@@ -43,16 +26,20 @@
     "D": 0,
     "E": 0
   },
-  "cache": {
-    "direct_repeat_cached_tokens": 1760,
-    "baton_repeat_cached_tokens": 1216
-  },
-  "hosted": {
+  "hosted_tool_pairs": {
     "pairs": 15,
-    "exact": 15,
-    "models": 5
+    "exact": 15
   },
-  "competitive": "LiteLLM/Bifrost NOT TESTED; no superiority claim",
-  "gpu": "REAL GPU MEASUREMENT",
-  "hosted_class": "REAL HOSTED"
+  "hosted_agent": {
+    "tasks": 24,
+    "success": 24
+  },
+  "cache": {
+    "direct_cached": 1760,
+    "baton_cached": 1216
+  },
+  "competitive": "LiteLLM gateway advantage Baton; agent competitive comparison NOT TESTED",
+  "gpu": "REAL GPU",
+  "hosted": "REAL HOSTED",
+  "composio": "CATALOG ONLY"
 }

@@ -1,9 +1,9 @@
 # Final qualification verdict
 
-**Causal: BIDIRECTIONAL CAUSAL MECHANISM CONFIRMED for the tested Qwen/vLLM historical runtime. Intelligence: NARROW TASK-SPECIFIC IMPROVEMENT. Efficiency: clear historical gain, fresh inconclusive. Safety: PASS WITH CONDITIONS. Competitive: INCONCLUSIVE. Profile: REMAIN DISABLED. Championship: DO NOT INITIATE.**
+**Causal: BIDIRECTIONAL CAUSAL MECHANISM CONFIRMED for the tested historical Qwen runtime. Intelligence: NARROW TASK-SPECIFIC IMPROVEMENT. Efficiency: strong historical, fresh inconclusive. Gateway: BATON ADVANTAGE locally. Competitive agent: INCONCLUSIVE. Profile: REMAIN DISABLED. Championship: DO NOT INITIATE.**
 
-Live historical: A 2/16, D 2/16, E 15/16, F 15/16. A/F and D/E each +81.25 pp on paired tasks; E/F normalized inputs equal 16/16 and outcomes both 15/16. Production MASI applied 16/16 without a workaround. Fresh first 16: D 7/16 vs E 8/16; not significant. Escape/general 0/16 both.
+Historical A 2/16, D 2/16, E 15/16, F 15/16. A/F and D/E each 14 wins/1 loss/1 tie-success. Production MASI applied 16/16; E/F effective inputs equal 16/16. Fresh D 7/16 vs E 8/16. Escape/general 0/16 both.
 
-Native prefix caching: 1,760/1,773 cached tokens on a repeated prompt; 2.33 s → 0.82 s. Baton preserved 1,216 cached tokens on a repeated prefix. Real multi-replica routing was NOT TESTED. Hosted Direct/Baton tool calls: 15/15 exact pairs across five models. Composio: 1,000 schemas, 0 connected accounts; external workflows BLOCKED.
+Native cache: 1,760/1,773 cached tokens on repeat; 2.33 ? 0.82 s. Hosted: 15/15 Direct/Baton tool-call pairs and 24/24 hosted agent tasks. Gateway local: Baton 1.34 ms p50/687 rps at 500 vs LiteLLM 18.32 ms/64.7 rps; RSS ~18 MB vs ~587 MB. Composio external workflows blocked (0 accounts).
 
-GPU observed 34.12 min; service memory stopped at 1 MiB; **pod termination not confirmed**. AICredits actual delta ₹0.301566; no paid Composio. GPU provider cost is not available. No LiteLLM/Bifrost comparison, concurrency, soak or live cache-salt enforcement was completed. The candidate is not ready for the championship.
+GPU 34.12 min; services stopped; **pod termination not confirmed**. Hosted actual delta ?1.4155; no paid Composio. Missing: LiteLLM agent comparison, multi-replica routing, concurrency soak, live cache-salt, MCP/external tools. Not championship-ready.

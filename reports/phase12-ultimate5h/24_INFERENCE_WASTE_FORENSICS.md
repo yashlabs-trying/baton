@@ -1,3 +1,3 @@
 # Inference waste forensics
 
-Historical failed trajectories dominate A/D expenditure: 14/16 failures for both; E/F had one failure each. Fresh D/E each had two gateway rejections from model-invented undeclared tool names; these were not delivered. Escape/general both failed 16/16. Exact failed-token percentage is not separately instrumented; token totals are reported whole.
+Historical A/D failed 14/16; E/F failed 1/16. Fresh D/E had 9/8 failures; two gateway errors per arm were model-invented undeclared tool names. Escape/general 16/16 failures both. Hosted tool/agent batches had zero HTTP failures. Exact failed-token percentage requires per-task usage-level attribution; not separately instrumented.
