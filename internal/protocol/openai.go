@@ -6,6 +6,8 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+
+	"github.com/yashlabs-opensource/baton/internal/parser"
 )
 
 // OpenAI Chat Completions wire types. These are intentionally close to the
@@ -307,9 +309,8 @@ func (m *OpenAIChatMessage) toAgentIR() (Message, error) {
 		if strings.TrimSpace(args) == "" {
 			args = "{}"
 		}
-		if !json.Valid([]byte(args)) {
-			return msg, errors.New("assistant tool_call.function.arguments is not valid JSON")
-		}
+		// json.Compact validates as it compacts; a separate json.Valid pass
+		// over the same bytes was redundant.
 		var compact bytes.Buffer
 		if err := json.Compact(&compact, []byte(args)); err != nil {
 			return msg, errors.New("assistant tool_call.function.arguments is not valid JSON")
@@ -334,8 +335,8 @@ func decodeOpenAIContent(raw json.RawMessage) ([]ContentBlock, error) {
 		return nil, nil
 	}
 	if raw[0] == '"' {
-		var s string
-		if err := json.Unmarshal(raw, &s); err != nil {
+		s, err := parser.UnquoteString(raw)
+		if err != nil {
 			return nil, err
 		}
 		if s == "" {
