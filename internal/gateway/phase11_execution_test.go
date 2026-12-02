@@ -17,6 +17,7 @@ import (
 	"github.com/yashlabs-opensource/baton/internal/backend"
 	"github.com/yashlabs-opensource/baton/internal/controlplane"
 	"github.com/yashlabs-opensource/baton/internal/model"
+	"github.com/yashlabs-opensource/baton/internal/protocol"
 	"github.com/yashlabs-opensource/baton/internal/schemaintel"
 	"github.com/yashlabs-opensource/baton/internal/telemetry"
 )
@@ -378,5 +379,45 @@ func TestPoolFailoverUsesTheSingleRetryBudget(t *testing.T) {
 	next := send(t, h, turnBody("sys", "task", 2), hdr)
 	if next.Header().Get("X-Baton-Replica") != rec.Header().Get("X-Baton-Replica") || next.Header().Get("X-Baton-Route") != "sticky" {
 		t.Fatalf("after failover: replica=%s route=%s", next.Header().Get("X-Baton-Replica"), next.Header().Get("X-Baton-Route"))
+	}
+}
+
+func TestChangedPrefixDoesNotClaimStickyWarmPlacement(t *testing.T) {
+	reps := []*fakeReplica{newFakeReplica(t, "a"), newFakeReplica(t, "b")}
+	h := poolGateway(t, reps, nil)
+	hdr := map[string]string{"X-Session-Id": "ses_prefix"}
+	first := send(t, h, turnBody("system A", "task", 0), hdr)
+	if first.Header().Get("X-Baton-Prefix-Stable") != "unknown" {
+		t.Fatalf("first prefix state: %v", first.Header())
+	}
+	changed := send(t, h, turnBody("system B", "task", 1), hdr)
+	if changed.Header().Get("X-Baton-Prefix-Stable") != "false" {
+		t.Fatalf("changed prefix not reported: %v", changed.Header())
+	}
+	if changed.Header().Get("X-Baton-Route") == "sticky" {
+		t.Fatalf("changed prefix was routed as sticky: %v", changed.Header())
+	}
+}
+
+func TestSessionScopeIncludesModel(t *testing.T) {
+	g := &Gateway{}
+	if g.scopeSessionModel("tenant", "model-a", "same") == g.scopeSessionModel("tenant", "model-b", "same") {
+		t.Fatal("session scope ignored model identity")
+	}
+	if g.scopeSessionModel("tenant", "model-a", "same") != g.scopeSessionModel("tenant", "model-a", "same") {
+		t.Fatal("session scope is not deterministic")
+	}
+}
+
+func TestOlderCompletionDoesNotOverwriteNewerSessionState(t *testing.T) {
+	g := &Gateway{sessions: affinity.NewTable(16, time.Hour)}
+	key := affinity.SessionKey("s")
+	newer := &chatContext{exec: execInfo{active: true, key: key, seq: 2, shape: affinity.Shape{InputBytes: 100}}}
+	g.recordExecution(newer, &protocol.Usage{PromptTokens: 100, Source: "backend"})
+	older := &chatContext{exec: execInfo{active: true, key: key, seq: 1, shape: affinity.Shape{InputBytes: 50}}}
+	g.recordExecution(older, &protocol.Usage{PromptTokens: 50, Source: "backend"})
+	e, ok := g.sessions.Get(key)
+	if !ok || e.ObservedPromptTokens != 100 {
+		t.Fatalf("older completion overwrote newer state: %+v ok=%v", e, ok)
 	}
 }

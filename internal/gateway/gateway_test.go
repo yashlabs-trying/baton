@@ -556,7 +556,7 @@ func TestGatewaySessionSignal(t *testing.T) {
 			t.Fatalf("session header %q", resp.Header.Get("X-Baton-Session-Id"))
 		}
 	}
-	n, err := store.SignalCount(context.Background(), g.scopeSession("anonymous", "sess-1"), "repeated_tool_call")
+	n, err := store.SignalCount(context.Background(), g.scopeSessionModel("anonymous", g.profile.ID, "sess-1"), "repeated_tool_call")
 	if err != nil {
 		t.Fatal(err)
 	}

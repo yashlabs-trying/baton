@@ -173,7 +173,7 @@ func (g *Gateway) prepare(w http.ResponseWriter, r *http.Request, ad *admission,
 	if sessionID != "" {
 		if !inferred {
 			w.Header().Set("X-Baton-Session-Id", sessionID)
-			sessionID = g.scopeSession(ad.identity.Tenant, sessionID)
+			sessionID = g.scopeSessionModel(ad.identity.Tenant, ir.Model, sessionID)
 		} else {
 			w.Header().Set("X-Baton-Session-Id", sessionID)
 		}

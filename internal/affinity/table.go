@@ -44,7 +44,10 @@ type Entry struct {
 	LastInputBytes int32
 	LastPrefix     uint64
 	LastPrefixTool uint64
-	lastSeen       int64
+	// LastCompletedSeq is the admission sequence of the latest completion
+	// applied. Older completions must not overwrite newer state.
+	LastCompletedSeq uint64
+	lastSeen         int64
 }
 
 const shardCount = 16

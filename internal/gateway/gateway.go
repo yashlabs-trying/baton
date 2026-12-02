@@ -59,6 +59,8 @@ type Gateway struct {
 	// sessions is the bounded per-session execution state; nil when neither
 	// context observation nor a replica pool is configured.
 	sessions *affinity.Table
+	// seq orders admission and completion updates for the session table.
+	seq atomic.Uint64
 }
 
 // adapterSet holds stateless protocol adapters. Reusing them avoids per-request
@@ -391,10 +393,12 @@ func (g *Gateway) resolveSession(r *http.Request, ir *protocol.Request, id secur
 	if !g.cfg.Sessions.InferSessions {
 		return "", false
 	}
-	// Conservative inferred session: tenant + first system/user text. It is
-	// labeled inferred and never treated as a verified identity.
+	// Conservative inferred session: tenant + model + first system/user text.
+	// It is labeled inferred and never treated as a verified identity.
 	var seed strings.Builder
 	seed.WriteString(id.Tenant)
+	seed.WriteString("\x00")
+	seed.WriteString(ir.Model)
 	for _, m := range ir.Messages {
 		if m.Role == protocol.RoleSystem || m.Role == protocol.RoleUser {
 			seed.WriteString("\x00")
@@ -410,11 +414,20 @@ func (g *Gateway) resolveSession(r *http.Request, ir *protocol.Request, id secur
 // the client's session header. The same header under two tenants never aliases
 // the same budget or storage row. The client keeps its own opaque header value.
 func (g *Gateway) scopeSession(tenant, sessionID string) string {
+	return g.scopeSessionModel(tenant, "", sessionID)
+}
+
+// scopeSessionModel additionally binds the session identity to the selected
+// model. Reusing one client session header across two models must not share
+// cache placement, calibration or budget state.
+func (g *Gateway) scopeSessionModel(tenant, model, sessionID string) string {
 	if sessionID == "" {
 		return ""
 	}
 	mac := hmac.New(sha256.New, g.hashKey)
 	mac.Write([]byte(tenant))
+	mac.Write([]byte{0})
+	mac.Write([]byte(model))
 	mac.Write([]byte{0})
 	mac.Write([]byte(sessionID))
 	return "s_" + hex.EncodeToString(mac.Sum(nil)[:16])

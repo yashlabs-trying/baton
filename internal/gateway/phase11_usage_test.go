@@ -36,7 +36,7 @@ func TestNonStreamingTurnRecordsBackendUsage(t *testing.T) {
 			t.Fatalf("request %d: status %d want %d: %s", i, code, want, raw)
 		}
 	}
-	_, tokens, _, ok := g.budgets.Usage(g.scopeSession("anonymous", "s1"))
+	_, tokens, _, ok := g.budgets.Usage(g.scopeSessionModel("anonymous", g.profile.ID, "s1"))
 	if !ok || tokens != 2000 {
 		t.Fatalf("recorded tokens=%d ok=%v, want 2000", tokens, ok)
 	}

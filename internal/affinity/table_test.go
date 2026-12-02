@@ -162,8 +162,8 @@ func TestShapeAndKeys(t *testing.T) {
 	r2 := &protocol.Request{Tools: tools, Messages: []protocol.Message{sys, user("task A"), {Role: protocol.RoleAssistant, Content: []protocol.ContentBlock{{Type: protocol.ContentText, Text: "ok"}}}, user("more")}}
 	r3 := &protocol.Request{Tools: tools, Messages: []protocol.Message{sys, user("task B")}}
 	s1, s2, s3 := ShapeOf(r1), ShapeOf(r2), ShapeOf(r3)
-	if s1.PrefixHash != s2.PrefixHash || s1.PrefixHash != s3.PrefixHash {
-		t.Fatal("stable prefix hash must ignore conversation turns")
+	if s1.PrefixHash != s2.PrefixHash || s1.PrefixHash == s3.PrefixHash {
+		t.Fatal("prefix hash must ignore appended turns but distinguish the first task")
 	}
 	if s2.InputBytes <= s1.InputBytes || s1.ToolBytes == 0 {
 		t.Fatalf("byte accounting: %+v %+v", s1, s2)

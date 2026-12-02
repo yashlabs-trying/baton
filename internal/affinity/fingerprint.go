@@ -1,18 +1,15 @@
 package affinity
 
 import (
-	"hash/maphash"
-
 	"github.com/yashlabs-opensource/baton/internal/protocol"
 )
 
-// Process-local seeds. Fingerprints are routing and diagnostic keys only:
-// they are never persisted, never cross a process boundary and never decide
-// authorization, so a fast non-cryptographic hash with a random per-process
-// seed is sufficient and resists offline collision precomputation.
-var (
-	seedA = maphash.MakeSeed()
-	seedB = maphash.MakeSeed()
+// Fingerprints are routing and diagnostic keys only. They are deterministic
+// across processes so independent gateways make the same placement decision
+// for the same tenant/session/model. They are not authorization tokens.
+const (
+	fnvOffset = uint64(14695981039346656037)
+	fnvPrime  = uint64(1099511628211)
 )
 
 // Shape summarizes the parts of a request that determine prefix reuse. It is
@@ -26,48 +23,64 @@ type Shape struct {
 	ToolBytes int
 	// ToolsHash covers tool names, descriptions and parameter bytes in order.
 	ToolsHash uint64
-	// PrefixHash covers the tool catalog plus every leading system/developer
-	// message: the content agents intend to keep stable across turns.
+	// PrefixHash covers the tool catalog, every leading system/developer
+	// message, and the first non-system message: the content agents intend to
+	// keep stable across turns.
 	PrefixHash uint64
 	// Messages is the message count.
 	Messages int
 }
 
-func writeStr(h *maphash.Hash, s string) {
+func hashStr(h uint64, s string) uint64 {
 	var n [4]byte
 	l := len(s)
 	n[0], n[1], n[2], n[3] = byte(l), byte(l>>8), byte(l>>16), byte(l>>24)
-	h.Write(n[:])
-	h.WriteString(s)
+	for _, c := range n {
+		h ^= uint64(c)
+		h *= fnvPrime
+	}
+	for i := 0; i < len(s); i++ {
+		h ^= uint64(s[i])
+		h *= fnvPrime
+	}
+	return h
 }
 
-func writeBytes(h *maphash.Hash, b []byte) {
+func hashBytes(h uint64, b []byte) uint64 {
 	var n [4]byte
 	l := len(b)
 	n[0], n[1], n[2], n[3] = byte(l), byte(l>>8), byte(l>>16), byte(l>>24)
-	h.Write(n[:])
-	h.Write(b)
+	for _, c := range n {
+		h ^= uint64(c)
+		h *= fnvPrime
+	}
+	for _, c := range b {
+		h ^= uint64(c)
+		h *= fnvPrime
+	}
+	return h
+}
+
+func hashU64(h uint64, v uint64) uint64 {
+	for i := 0; i < 8; i++ {
+		h ^= (v >> (8 * i)) & 0xff
+		h *= fnvPrime
+	}
+	return h
 }
 
 // ShapeOf computes the request shape.
 func ShapeOf(ir *protocol.Request) Shape {
 	var sh Shape
-	var th maphash.Hash
-	th.SetSeed(seedA)
+	th := fnvOffset
 	for _, t := range ir.Tools {
-		writeStr(&th, t.Name)
-		writeStr(&th, t.Description)
-		writeBytes(&th, t.Parameters)
+		th = hashStr(th, t.Name)
+		th = hashStr(th, t.Description)
+		th = hashBytes(th, t.Parameters)
 		sh.ToolBytes += len(t.Name) + len(t.Description) + len(t.Parameters)
 	}
-	sh.ToolsHash = th.Sum64()
-	var ph maphash.Hash
-	ph.SetSeed(seedA)
-	var tb [8]byte
-	for i := 0; i < 8; i++ {
-		tb[i] = byte(sh.ToolsHash >> (8 * i))
-	}
-	ph.Write(tb[:])
+	sh.ToolsHash = th
+	ph := hashU64(fnvOffset, sh.ToolsHash)
 	leading := true
 	for _, m := range ir.Messages {
 		n := len(m.Role) + len(m.ToolCallID)
@@ -79,16 +92,25 @@ func ShapeOf(ir *protocol.Request) Shape {
 		}
 		sh.InputBytes += n
 		if leading && (m.Role == protocol.RoleSystem || m.Role == protocol.RoleDeveloper) {
-			writeStr(&ph, string(m.Role))
+			ph = hashStr(ph, string(m.Role))
 			for _, c := range m.Content {
-				writeStr(&ph, c.Text)
+				ph = hashStr(ph, c.Text)
 			}
+		} else if leading {
+			// The first non-system message is part of the reusable prefix
+			// boundary. Changing it changes the task, not just append-only
+			// conversation history.
+			ph = hashStr(ph, string(m.Role))
+			for _, c := range m.Content {
+				ph = hashStr(ph, c.Text)
+			}
+			leading = false
 		} else {
 			leading = false
 		}
 	}
 	sh.InputBytes += sh.ToolBytes
-	sh.PrefixHash = ph.Sum64()
+	sh.PrefixHash = ph
 	sh.Messages = len(ir.Messages)
 	return sh
 }
@@ -104,34 +126,29 @@ func SessionKey(scopedID string) Key {
 // one agent task share it; different tasks with the same system prompt do
 // not. It is an estimate of session identity and is labeled as such.
 func PrefixGroupKey(tenant, model string, sh Shape, ir *protocol.Request) Key {
-	var h maphash.Hash
-	h.SetSeed(seedA)
-	writeStr(&h, tenant)
-	writeStr(&h, model)
+	h := hashStr(fnvOffset, tenant)
+	h = hashStr(h, model)
 	for _, m := range ir.Messages {
 		if m.Role == protocol.RoleSystem || m.Role == protocol.RoleDeveloper {
 			continue
 		}
-		writeStr(&h, string(m.Role))
+		h = hashStr(h, string(m.Role))
 		for _, c := range m.Content {
-			writeStr(&h, c.Text)
+			h = hashStr(h, c.Text)
 		}
 		break
 	}
-	return key128("p", tenant+"\x00"+model, h.Sum64()^sh.PrefixHash)
+	return key128("p", tenant+"\x00"+model, h^sh.PrefixHash)
 }
 
 func key128(kind, s string, extra uint64) Key {
 	var k Key
-	var h maphash.Hash
-	h.SetSeed(seedA)
-	h.WriteString(kind)
-	writeStr(&h, s)
-	a := h.Sum64() ^ extra
-	h.SetSeed(seedB)
-	h.WriteString(kind)
-	writeStr(&h, s)
-	b := h.Sum64() ^ (extra * 0x9e3779b97f4a7c15)
+	a := hashStr(fnvOffset, kind)
+	a = hashStr(a, s)
+	a ^= extra
+	b := hashStr(fnvOffset^0x9e3779b97f4a7c15, kind)
+	b = hashStr(b, s)
+	b ^= extra * 0x9e3779b97f4a7c15
 	for i := 0; i < 8; i++ {
 		k[i] = byte(a >> (8 * i))
 		k[8+i] = byte(b >> (8 * i))

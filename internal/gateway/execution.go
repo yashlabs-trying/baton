@@ -21,6 +21,7 @@ type execInfo struct {
 	shape     affinity.Shape
 	routed    bool
 	route     backend.RouteResult
+	seq       uint64
 }
 
 // observeExecution computes the request shape once, resolves the session or
@@ -35,6 +36,7 @@ func (g *Gateway) observeExecution(w http.ResponseWriter, cc *chatContext, sessi
 	ir := cc.ir
 	x := &cc.exec
 	x.active = true
+	x.seq = g.seq.Add(1)
 	x.shape = affinity.ShapeOf(ir)
 	switch {
 	case sessionID != "" && !inferred:
@@ -89,7 +91,8 @@ func (g *Gateway) observeExecution(w http.ResponseWriter, cc *chatContext, sessi
 
 	if pool != nil {
 		pref := -1
-		if known {
+		prefixStable := known && e.Turns > 0 && e.LastPrefix == x.shape.PrefixHash && e.LastPrefixTool == x.shape.ToolsHash && x.shape.InputBytes >= int(e.LastInputBytes)
+		if known && prefixStable {
 			pref = int(e.LastReplica)
 		}
 		out := int64(reserve)
@@ -99,8 +102,10 @@ func (g *Gateway) observeExecution(w http.ResponseWriter, cc *chatContext, sessi
 		cost := int64(est) + out
 		// Warm cost: only the input added since the session's last
 		// backend-observed turn is new work where that prefix is cached.
+		// A changed tool catalog or leading system/developer message breaks
+		// the reusable prefix; do not claim a warm placement for it.
 		var warm int64
-		if known && e.ObservedPromptTokens > 0 && pref >= 0 {
+		if prefixStable && e.ObservedPromptTokens > 0 && pref >= 0 {
 			if d := int64(est) - int64(e.ObservedPromptTokens); d > 0 {
 				warm = d + out
 			} else {
@@ -136,6 +141,10 @@ func (g *Gateway) recordExecution(cc *chatContext, u *protocol.Usage) {
 	bytes := x.shape.InputBytes
 	routed, replica := x.routed, x.route.Replica
 	g.sessions.Update(x.key, func(e *affinity.Entry) {
+		if x.seq <= e.LastCompletedSeq {
+			return
+		}
+		e.LastCompletedSeq = x.seq
 		if u != nil && u.Source == "backend" && u.PromptTokens > 0 {
 			affinity.Observe(e, bytes, u.PromptTokens, u.CachedTokens, u.CacheObserved)
 		}
