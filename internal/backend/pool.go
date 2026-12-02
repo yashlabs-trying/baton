@@ -541,3 +541,7 @@ func (p *Pool) MarkDown(i int, d time.Duration) {
 
 // SetClock replaces the pool clock (simulator and tests).
 func (p *Pool) SetClock(now func() time.Time) { p.now = now }
+
+// BumpEpoch marks replica i as restarted (simulator and tests; production
+// learns restarts from telemetry counter resets or unreachable recovery).
+func (p *Pool) BumpEpoch(i int) { p.replicas[i].epoch.Add(1) }

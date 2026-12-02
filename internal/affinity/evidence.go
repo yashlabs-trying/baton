@@ -58,7 +58,8 @@ const (
 type Reuse struct {
 	Level      Evidence
 	Confidence float64
-	// Tokens is the expected reusable prompt tokens (confidence-weighted).
+	// Tokens is the reusable prompt tokens credited to routing (see the
+	// note in AssessReuse); Confidence is reported, not routed on.
 	Tokens int64
 }
 
@@ -97,7 +98,17 @@ func AssessReuse(e Entry, known, prefixStable bool, now time.Time, horizon time.
 	if age > 0 {
 		conf *= 1 - float64(age)/float64(horizon)
 	}
-	return Reuse{Level: level, Confidence: conf, Tokens: int64(conf * float64(e.ObservedPromptTokens))}
+	// Routing credit. Evidence invalidates; it does not discount. Scaling
+	// warm credit by confidence made sticky placements look expensive and
+	// lost caches in every cachesim scenario (Phase 13.5, report 05), so
+	// valid evidence credits the whole previous prompt, as Phase 11 did.
+	// Confidence is reported, not routed on.
+	//
+	// A suspected eviction lowers confidence (reported) but not the credit:
+	// the turn that observed the eviction recomputed and re-cached the whole
+	// prompt on this replica, while every other replica is cold. Reducing
+	// the credit lost caches under pressure (cachesim S7).
+	return Reuse{Level: level, Confidence: conf, Tokens: int64(e.ObservedPromptTokens)}
 }
 
 // ObserveReuse updates eviction suspicion after a turn that was placed for
