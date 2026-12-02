@@ -50,7 +50,7 @@ func (g *Gateway) applySchemaIntelligence(w http.ResponseWriter, cc *chatContext
 	d := schemaintel.Decision{ProfileID: g.masi.ID}
 	fwd, ok := cc.backend.(rawBodyForwarder)
 	switch {
-	case a != g.adapters.openai || len(ir.RawBody) == 0 || !ok || !fwd.ForwardsRawBody(ir):
+	case a != g.adapters.openai || len(ir.RawBody) == 0 || !ok || !fwd.ForwardsRawBody(ir) || cc.backend.Name() != g.masi.Runtime.Backend:
 		d.Reason = schemaintel.ReasonNotPassthrough
 	case len(ir.Tools) == 0:
 		d.Reason = schemaintel.ReasonNoTools
