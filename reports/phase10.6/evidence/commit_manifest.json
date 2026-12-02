@@ -23,5 +23,6 @@
     "deleted_lines": 9,
     "test_files_added": 5
   },
-  "frozen_candidate": "a81b6f5879ca1413c9763d0cb6bb4f2e1314402d"
+  "frozen_candidate": "a81b6f5879ca1413c9763d0cb6bb4f2e1314402d",
+  "reports_commit": "210640d"
 }

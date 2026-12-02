@@ -16,5 +16,5 @@
     "internal/gateway/phase106_test.go": "c331ad26e17e7a7a703059f0aeba3c1f2faddaad5763ebeec8940ce43f255356",
     "internal/gateway/phase106_retry_test.go": "785301a09a00debfc7689fb90e008e7b7aecfce309cda12fd08aca8000889436"
   },
-  "reports_commit": "assigned after report commit"
+  "reports_commit": "210640d"
 }
