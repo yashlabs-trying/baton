@@ -37,6 +37,9 @@ type PrepareStats struct {
 	Translated   bool
 	Dropped      []string
 	RequestBytes int
+	// SchemaChanges are the provider tool-schema translations and recorded
+	// relaxations applied to this request.
+	SchemaChanges []compat.SchemaChange
 }
 
 type UniversalOptions struct {
@@ -159,7 +162,7 @@ func (b *UniversalBackend) prepare(ctx context.Context, req *protocol.Request, s
 	if b.onPrepare != nil {
 		b.onPrepare(PrepareStats{
 			Provider: b.provider.Name, Passthrough: out.Passthrough, Translated: out.Translated,
-			Dropped: out.DroppedParams, RequestBytes: len(body),
+			Dropped: out.DroppedParams, RequestBytes: len(body), SchemaChanges: out.SchemaChanges,
 		})
 	}
 	return out, nil

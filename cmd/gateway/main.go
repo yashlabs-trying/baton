@@ -11,6 +11,7 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
+	"strconv"
 	"syscall"
 
 	"github.com/yashlabs-opensource/baton/internal/backend"
@@ -268,7 +269,7 @@ func buildBackends(cfg *controlplane.Config, def backend.Backend, tr *backend.Tr
 			return tenantCredentials(tc), true
 		}
 		ub, err := backend.NewUniversalBackend(backend.UniversalOptions{
-			Name: pc.Name + ":" + upstream, Provider: prov, Engine: compat.New(cat.Registry, compat.Options{TrustedIngress: true}),
+			Name: pc.Name + ":" + upstream, Provider: prov, Engine: compat.New(cat.Registry, compat.Options{TrustedIngress: true, SchemaRelaxation: pc.SchemaRelaxation}),
 			Upstream:             upstream,
 			Creds:                defaultCreds,
 			CredentialsForTenant: resolver,
@@ -284,6 +285,9 @@ func buildBackends(cfg *controlplane.Config, def backend.Backend, tr *backend.Tr
 				metrics.Inc("baton_compat_requests_total", telemetry.Labels{"provider": s.Provider, "path": path})
 				for _, p := range s.Dropped {
 					metrics.Inc("baton_compat_dropped_params_total", telemetry.Labels{"provider": s.Provider, "param": p})
+				}
+				for _, c := range s.SchemaChanges {
+					metrics.Inc("baton_compat_schema_changes_total", telemetry.Labels{"provider": s.Provider, "kind": c.Kind, "exact": strconv.FormatBool(c.Exact)})
 				}
 			},
 		})
