@@ -8,6 +8,7 @@ Production commits:
 - `a5f2e85` — MASI selected-backend binding.
 - `58bdca9` — regeneration rebuild and retry guidance.
 - `a81b6f5` — corrected capture proxy and audit probes.
+- 31b8a5e - preserve unrelated raw bytes during regeneration.
 
 No historical candidate or Phase 10.5 evidence was overwritten. Production diff from `da4e28a`: 3 files, +140/−9 lines. Test additions: 5 files, 192 lines. No dependency or module change.
 
