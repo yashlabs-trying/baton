@@ -7,7 +7,7 @@ Results:
 - `go mod verify`: pass;
 - `go build ./...`: pass;
 - `go vet ./...`: pass;
-- `go test ./...`: **730 pass, 0 fail, 6 benchmark-gated skips**;
+- `go test ./...`: **731 pass, 0 fail, 6 benchmark-gated skips**;
 - `go test -race ./...`: pass;
 - ProviderBench LOCAL: 115 providers, 805 cases, 803 pass, 0 fail, 2 unsupported, 106 unique;
 - historical conformance: pass.

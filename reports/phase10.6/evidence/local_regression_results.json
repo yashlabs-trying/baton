@@ -8,12 +8,12 @@
     "go test -race ./..."
   ],
   "test_events": {
-    "run": 736,
-    "output": 1492,
-    "pass": 730,
+    "run": 737,
+    "output": 1494,
+    "pass": 731,
     "skip": 6
   },
-  "distinct_tests": 736,
+  "distinct_tests": 737,
   "failures": [],
   "skips": [
     [

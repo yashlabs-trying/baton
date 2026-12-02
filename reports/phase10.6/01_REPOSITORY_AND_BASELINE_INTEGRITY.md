@@ -9,6 +9,6 @@ Production commits:
 - `58bdca9` — regeneration rebuild and retry guidance.
 - `a81b6f5` — corrected capture proxy and audit probes.
 
-No historical candidate or Phase 10.5 evidence was overwritten. Production diff from `da4e28a`: 3 files, +96/−9 lines. Test additions: 5 files, 176 lines. No dependency or module change.
+No historical candidate or Phase 10.5 evidence was overwritten. Production diff from `da4e28a`: 3 files, +140/−9 lines. Test additions: 5 files, 192 lines. No dependency or module change.
 
 The Phase 10.5 worktree remains the source of the audit fixtures and evidence; this worktree is an isolated development branch.

@@ -15,14 +15,19 @@
     {
       "commit": "a81b6f5879ca1413c9763d0cb6bb4f2e1314402d",
       "subject": "test(phase10.6): add corrected capture proxy and schema audit probes"
+    },
+    {
+      "commit": "31b8a5e",
+      "subject": "fix(gateway): preserve unrelated raw bytes on regeneration"
     }
   ],
   "production_diff_from_da4e28a": {
     "files": 3,
-    "added_lines": 96,
+    "added_lines": 140,
     "deleted_lines": 9,
-    "test_files_added": 5
+    "test_files_added": 5,
+    "test_lines_added": 192
   },
-  "frozen_candidate": "a81b6f5879ca1413c9763d0cb6bb4f2e1314402d",
+  "frozen_candidate": "31b8a5e",
   "reports_commit": "210640d"
 }

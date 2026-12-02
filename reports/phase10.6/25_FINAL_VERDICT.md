@@ -13,7 +13,7 @@ Answers to the 50 executive questions:
 15-20. Model ID/template/backend name are checked; version/parser/template bytes/revision remain assertions; route failover is untested; no per-request probe; automatic selection remains blocked.
 21-24. Regeneration was stale `RawBody`; it is corrected, the intended body now reaches the wire, and ineffective dispatch is prevented by rebuilding; live usefulness unverified.
 25-30. Tested SDK 502 goes 3→1 requests; only openai-python 3.19.2 is verified; transient 429/5xx behavior preserved; waste reduction is demonstrated for this case only; no extra inference or network hop added.
-31-40. +96/−9 production lines, no dependency change, disabled-path allocation parity, validation/transform overhead ~39 µs, runtime binding one branch; remaining blockers are live evidence and actual runtime attestation.
+31-40. +140/−9 production lines, no dependency change, disabled-path allocation parity, validation/transform overhead ~39 µs, runtime binding one branch; remaining blockers are live evidence and actual runtime attestation.
 41-46. Capture-only preserves bytes; drop and restore self-tests pass (restore preserves manifest order and a 2.1 MB capture); GPU plan is prepared but not authorized; manifests are frozen; verifier correctness remains a live prerequisite.
 47-50. Unresolved: fresh/general/escape behavior, cross-model sensitivity, live SDK coverage, actual runtime identity. MASI is safe enough for controlled live qualification after the external attestation; Baton is ready for Phase 10.7, not production.
 

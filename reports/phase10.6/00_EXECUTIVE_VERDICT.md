@@ -10,6 +10,6 @@ Runtime binding is stronger but not complete: the selected backend name must mat
 
 Native regeneration now clears stale `RawBody` and rebuilds from the modified IR; a two-attempt capture contains `"tool_choice":"required"` on the second request. Model-tool-call 502s now carry `X-Should-Retry: false`; openai-python 3.19.2 drops from 3 physical requests to 1 for that tested case. Other clients may not honor the header.
 
-Local status: 730 passed, 0 failed, 6 benchmark-gated skips; race pass; ProviderBench 803/805 with 2 explicit unsupported; 1,000 transformation cases pass; 2,000 oracle cases pass; fuzz 966,265 schema + 1,284,875 MASI executions pass. No GPU, hosted API, Composio or paid resource was used.
+Local status: 731 passed, 0 failed, 6 benchmark-gated skips; race pass; ProviderBench 803/805 with 2 explicit unsupported; 1,000 transformation cases pass; 2,000 oracle cases pass; fuzz 966,265 schema + 1,284,875 MASI executions pass. No GPU, hosted API, Composio or paid resource was used.
 
 **Proceed to Phase 10.7 only with the corrected proxy, an external runtime attestation and this frozen candidate. Do not claim broad MASI intelligence or LiteLLM superiority.**

@@ -2,3 +2,4 @@
 {"attempt": 1, "body": "rebuilt from modified IR", "required": true}
 {"result": "PASS", "test": "TestPhase106RegenerationSendsEscalatedBody"}
 {"live_usefulness": "NOT TESTED"}
+{"result": "PASS", "source": "TestPhase106RawFieldPatchPreservesUnrelatedBytes", "test": "unrelated raw field preservation"}
