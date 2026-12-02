@@ -715,6 +715,10 @@ func (g *Gateway) regenRequest(ir *protocol.Request, outcome reliability.Outcome
 			f := false
 			cp.ParallelToolCalls = &f
 		}
+		// The native fast path forwards RawBody byte-for-byte. The semantic
+		// change above makes that body stale, so force the backend to rebuild
+		// the wire request from the modified IR.
+		cp.RawBody = nil
 		return &cp
 	}
 	msgs := append([]protocol.Message(nil), ir.Messages...)
@@ -817,6 +821,11 @@ func setToolOutcomeHeaders(w http.ResponseWriter, o reliability.Outcome) {
 	w.Header().Set("X-Baton-Error-Category", "model_tool_call")
 	w.Header().Set("X-Baton-Tool-Call-Executed", "false")
 	w.Header().Set("X-Baton-Corrective-Inference", "allowed")
+	// A model-generated invalid call is deterministic for the same request.
+	// Keep the actionable 502 contract, but tell SDKs that honor this
+	// non-standard header not to retry it. Clients without support may still
+	// retry; this is not a universal retry-prevention mechanism.
+	w.Header().Set("X-Should-Retry", "false")
 	if o.Code != "" {
 		w.Header().Set("X-Baton-Error-Code", o.Code)
 	}
