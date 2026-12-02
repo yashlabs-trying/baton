@@ -157,8 +157,17 @@ func (g *Gateway) pathFor(ir *protocol.Request, b backend.Backend) (string, erro
 	}
 }
 
-func (g *Gateway) buildToolSet(ir *protocol.Request) (*reliability.ToolSet, error) {
-	return reliability.BuildToolSet(ir.Tools)
+func (g *Gateway) buildToolSet(cc *chatContext) (*reliability.ToolSet, error) {
+	ts, err := reliability.BuildToolSetCached(cc.ir.Tools, cc.identity.Tenant, g.schemaCache)
+	if g.schemaCache != nil && len(cc.ir.Tools) > 0 {
+		hits, misses, evictions, entries, bytes := g.schemaCache.Stats()
+		g.metrics.SetGauge("baton_schema_cache_hits", float64(hits), nil)
+		g.metrics.SetGauge("baton_schema_cache_misses", float64(misses), nil)
+		g.metrics.SetGauge("baton_schema_cache_evictions", float64(evictions), nil)
+		g.metrics.SetGauge("baton_schema_cache_entries", float64(entries), nil)
+		g.metrics.SetGauge("baton_schema_cache_bytes", float64(bytes), nil)
+	}
+	return ts, err
 }
 
 // checkChoiceInvariants enforces tool_choice/parallel_tool_calls semantics that

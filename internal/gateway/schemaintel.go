@@ -55,7 +55,7 @@ func (g *Gateway) applySchemaIntelligence(w http.ResponseWriter, cc *chatContext
 	case len(ir.Tools) == 0:
 		d.Reason = schemaintel.ReasonNoTools
 	default:
-		ts, err := reliability.BuildToolSet(ir.Tools)
+		ts, err := g.buildToolSet(cc)
 		if err != nil {
 			// Leave the error to the normal handler path, which reports it.
 			d.Reason = schemaintel.ReasonValidationIncomplete
@@ -101,5 +101,5 @@ func (g *Gateway) toolSetFor(cc *chatContext) (*reliability.ToolSet, error) {
 	if cc.toolSet != nil {
 		return cc.toolSet, nil
 	}
-	return g.buildToolSet(cc.ir)
+	return g.buildToolSet(cc)
 }

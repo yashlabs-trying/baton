@@ -46,6 +46,7 @@ type Gateway struct {
 	limiter        *security.Limiter
 	gate           *security.Gate
 	bodyBudget     *bodyBudget
+	schemaCache    *reliability.SchemaCache
 	log            *slog.Logger
 	hashKey        []byte
 	allowedUnknown map[string]bool
@@ -93,10 +94,11 @@ func New(opt Options) (*Gateway, error) {
 	g := &Gateway{
 		cfg: opt.Config, profile: opt.Profile, renderer: opt.Renderer,
 		metrics: opt.Metrics, tracer: opt.Tracer, store: opt.Store, auth: auth,
-		limiter:    security.NewLimiter(opt.Config.Security.RateLimitRPS, opt.Config.Security.RateLimitBurst),
-		gate:       security.NewGate(opt.Config.Security.MaxConcurrent, opt.Config.Security.MaxConcurrentPerTenant),
-		bodyBudget: newBodyBudget(opt.Config.Server.MaxInflightBodyBytes),
-		log:        opt.Logger, hashKey: opt.HashKey,
+		limiter:     security.NewLimiter(opt.Config.Security.RateLimitRPS, opt.Config.Security.RateLimitBurst),
+		gate:        security.NewGate(opt.Config.Security.MaxConcurrent, opt.Config.Security.MaxConcurrentPerTenant),
+		bodyBudget:  newBodyBudget(opt.Config.Server.MaxInflightBodyBytes),
+		schemaCache: reliability.NewSchemaCache(opt.Config.Reliability.SchemaCacheEntries, opt.Config.Reliability.SchemaCacheBytes),
+		log:         opt.Logger, hashKey: opt.HashKey,
 	}
 	if opt.Backends != nil {
 		g.backends = opt.Backends

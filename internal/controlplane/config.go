@@ -235,6 +235,11 @@ type ReliabilityConfig struct {
 	Repair                RepairConfig             `yaml:"repair"`
 	Budgets               BudgetsConfig            `yaml:"budgets"`
 	ToolArgumentRepair    ToolArgumentRepairConfig `yaml:"tool_argument_repair"`
+	// SchemaCacheEntries and SchemaCacheBytes bound the per-tenant cache of
+	// compiled tool schemas (entries, and total raw schema bytes held).
+	// Either set to 0 disables the cache.
+	SchemaCacheEntries int   `yaml:"schema_cache_entries"`
+	SchemaCacheBytes   int64 `yaml:"schema_cache_bytes"`
 }
 
 // ToolArgumentRepairConfig enables the narrow, opt-in correction for models
@@ -356,6 +361,7 @@ func Default() *Config {
 			},
 		},
 		Reliability: ReliabilityConfig{
+			SchemaCacheEntries: 512, SchemaCacheBytes: 2 << 20,
 			Mode: "strict", MaxBufferBytes: 8 << 20, MaxToolCalls: 32,
 			MaxJSONDepth: 64, MaxTools: 128,
 			Regeneration: RegenerationConfig{Enabled: false, MaxAttempts: 0},
@@ -546,6 +552,9 @@ func (c *Config) Validate() error {
 	case "strict", "strict_full":
 	default:
 		return fmt.Errorf("reliability.mode must be strict or strict_full")
+	}
+	if c.Reliability.SchemaCacheEntries < 0 || c.Reliability.SchemaCacheBytes < 0 {
+		return fmt.Errorf("reliability.schema_cache_entries and schema_cache_bytes must not be negative")
 	}
 	if c.Reliability.MaxBufferBytes <= 0 || c.Reliability.MaxToolCalls <= 0 || c.Reliability.MaxJSONDepth <= 0 {
 		return fmt.Errorf("reliability limits must be positive")

@@ -23,6 +23,10 @@ type ToolSet struct {
 // BuildToolSet compiles every tool's parameters. Empty parameters are treated
 // as an unconstrained object, matching the OpenAI schema default.
 func BuildToolSet(tools []protocol.Tool) (*ToolSet, error) {
+	return buildToolSet(tools, func(raw []byte) (*schema.Schema, error) { return schema.Compile(raw) })
+}
+
+func buildToolSet(tools []protocol.Tool, compile func([]byte) (*schema.Schema, error)) (*ToolSet, error) {
 	ts := &ToolSet{ByName: map[string]*schema.Schema{}, Tools: map[string]protocol.Tool{}}
 	for _, t := range tools {
 		if t.Name == "" {
@@ -35,7 +39,7 @@ func BuildToolSet(tools []protocol.Tool) (*ToolSet, error) {
 		if len(raw) == 0 {
 			raw = json.RawMessage(`{"type":"object","properties":{}}`)
 		}
-		sc, err := schema.Compile(raw)
+		sc, err := compile(raw)
 		if err != nil {
 			return nil, fmt.Errorf("tool %q schema: %w", t.Name, err)
 		}
