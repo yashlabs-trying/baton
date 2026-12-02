@@ -476,6 +476,40 @@ func (s *Scanner) beginString(isKey bool, start int64) {
 func (s *Scanner) feedString(c byte, chunk []byte, i int) (int, error) {
 	consumed := 0
 	for i < len(chunk) {
+		// Fast path: with no escape, \u digits or partial UTF-8 pending,
+		// skip a run of bytes that need no state change: printable ASCII
+		// other than '"' and '\\', and complete valid UTF-8 sequences.
+		// Anything else falls through to the byte-wise state machine below,
+		// so acceptance is unchanged.
+		if s.uniRemain == 0 && !s.escaped && s.utf8need == 0 {
+			j := i
+			for j < len(chunk) {
+				b := chunk[j]
+				if b < utf8.RuneSelf {
+					if b == '"' || b == '\\' || b < 0x20 {
+						break
+					}
+					j++
+					continue
+				}
+				r, size := utf8.DecodeRune(chunk[j:])
+				if r == utf8.RuneError && size <= 1 {
+					break // incomplete or invalid: let the slow path decide
+				}
+				j += size
+			}
+			if n := j - i; n > 0 {
+				if s.strKey {
+					s.strRaw = append(s.strRaw, chunk[i:j]...)
+				}
+				s.pos += int64(n)
+				consumed += n
+				i = j
+				if i >= len(chunk) {
+					break
+				}
+			}
+		}
 		c = chunk[i]
 		if s.uniRemain > 0 {
 			if !isHex(c) {
@@ -1149,4 +1183,32 @@ func utf8SeqLen(b byte) int {
 	default:
 		return 0
 	}
+}
+
+// UnquoteString decodes one complete JSON string literal (including its
+// quotes) with full validation: no unescaped '"' or control byte inside,
+// valid escapes, valid UTF-8. It produces the same string as encoding/json
+// for every valid literal, and rejects invalid UTF-8 where encoding/json
+// would substitute U+FFFD. It is used where the strict scanner has already
+// proven the literal's span, so the caller does not pay for a second
+// generic JSON scan.
+func UnquoteString(raw []byte) (string, error) {
+	if len(raw) < 2 || raw[0] != '"' || raw[len(raw)-1] != '"' {
+		return "", fmt.Errorf("not a JSON string literal")
+	}
+	inner := raw[1 : len(raw)-1]
+	for i := 0; i < len(inner); i++ {
+		switch c := inner[i]; {
+		case c < 0x20:
+			return "", fmt.Errorf("unescaped control byte 0x%02x", c)
+		case c == '"':
+			return "", fmt.Errorf("unescaped quote")
+		case c == '\\':
+			i++ // the escape itself is validated by unquoteJSONString
+			if i >= len(inner) {
+				return "", fmt.Errorf("truncated escape")
+			}
+		}
+	}
+	return unquoteJSONString(inner)
 }
