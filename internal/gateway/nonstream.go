@@ -232,7 +232,7 @@ func (g *Gateway) nonstreamCommit(w http.ResponseWriter, cc *chatContext, resp *
 	if err := cc.adapterOr().encode(w, final); err != nil {
 		g.log.Warn("response write failed", "error", err.Error(), "request_id", cc.reqID)
 	}
-	g.finishTurn(cc, sessionID, inferred, tx, &assembly{finish: final.Finish}, outcome, path, nil)
+	g.finishTurn(cc, sessionID, inferred, tx, &assembly{finish: final.Finish, usage: final.Usage}, outcome, path, nil)
 }
 
 var _ = strings.TrimSpace
