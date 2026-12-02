@@ -222,7 +222,17 @@ type gemTranslator struct {
 	draft   string // "legacy" (draft-04..07), "modern" (2019-09, 2020-12) or ""
 	changes []SchemaChange
 	refs    []string // $ref expansion stack, for recursion detection
+	inlines int      // $ref expansions performed
+	nodes   int      // schema objects visited (after expansion)
 }
+
+// Expansion bounds: inlining copies referenced subtrees, so a schema whose
+// definitions reference each other twice per level would expand
+// exponentially ("billion laughs"). Real tool schemas stay far below these.
+const (
+	maxRefInlines  = 512
+	maxSchemaNodes = 20000
+)
 
 func (t *gemTranslator) record(path, kind string, exact bool) {
 	t.changes = append(t.changes, SchemaChange{Path: path, Kind: kind, Exact: exact})
@@ -312,6 +322,10 @@ func translateGeminiSchema(raw json.RawMessage, toolName string, policy geminiPo
 // node translates one schema object in place and returns it (possibly a
 // different object, e.g. after $ref inlining).
 func (t *gemTranslator) node(o *oobj, path string) (*oobj, error) {
+	t.nodes++
+	if t.nodes > maxSchemaNodes {
+		return nil, t.refuse(path, "schema expands beyond the translation bound")
+	}
 	// 1. Pure annotations / meta keywords that never affect validation.
 	for _, k := range []string{"$schema", "$comment"} {
 		if o.has(k) {
@@ -488,16 +502,29 @@ func (t *gemTranslator) inlineRef(o *oobj, rv any, path string) (*oobj, error) {
 	ref, _ := rv.(string)
 	var target any
 	switch {
-	case strings.HasPrefix(ref, "#/$defs/"), strings.HasPrefix(ref, "#/definitions/"):
+	case strings.HasPrefix(ref, "#/") && !strings.Contains(ref, "%"):
+		// Any JSON Pointer into this document (definitions or, as some tool
+		// catalogs do, a sibling such as #/properties/start). Percent-encoded
+		// pointers are refused rather than decoded.
 		parts := strings.Split(strings.TrimPrefix(ref, "#/"), "/")
 		var cur any = t.root
 		for _, p := range parts {
-			co, ok := cur.(*oobj)
-			if !ok {
+			switch co := cur.(type) {
+			case *oobj:
+				cur, _ = co.get(unescapePointer(p))
+			case []any:
+				i, err := strconv.Atoi(p)
+				if err != nil || i < 0 || i >= len(co) || (len(p) > 1 && p[0] == '0') {
+					cur = nil
+				} else {
+					cur = co[i]
+				}
+			default:
 				cur = nil
+			}
+			if cur == nil {
 				break
 			}
-			cur, _ = co.get(unescapePointer(p))
 		}
 		target = cur
 	case ref == "#":
@@ -510,11 +537,15 @@ func (t *gemTranslator) inlineRef(o *oobj, rv any, path string) (*oobj, error) {
 		return nil, nil
 	default:
 		// Remote and non-definition references are never fetched or guessed.
-		return nil, t.refuse(path, fmt.Sprintf("$ref %q is not a local definition", ref))
+		return nil, t.refuse(path, fmt.Sprintf("$ref %q is not a local JSON Pointer", ref))
 	}
 	tobj, ok := target.(*oobj)
 	if !ok {
 		return nil, t.refuse(path, fmt.Sprintf("$ref %q does not resolve to a schema object", ref))
+	}
+	t.inlines++
+	if t.inlines > maxRefInlines {
+		return nil, t.refuse(path, "too many $ref expansions")
 	}
 	for _, r := range t.refs {
 		if r == ref {
@@ -765,5 +796,3 @@ func isNullSchema(o *oobj) bool {
 	}
 	return true
 }
-
-var _ = strconv.Itoa
