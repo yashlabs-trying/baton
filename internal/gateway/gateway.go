@@ -46,6 +46,7 @@ type Gateway struct {
 	limiter        *security.Limiter
 	gate           *security.Gate
 	bodyBudget     *bodyBudget
+	memAdmit       *memAdmission
 	schemaCache    *reliability.SchemaCache
 	clock          func() time.Time // nil = time.Now (tests may inject)
 	log            *slog.Logger
@@ -95,9 +96,11 @@ func New(opt Options) (*Gateway, error) {
 	g := &Gateway{
 		cfg: opt.Config, profile: opt.Profile, renderer: opt.Renderer,
 		metrics: opt.Metrics, tracer: opt.Tracer, store: opt.Store, auth: auth,
-		limiter:     security.NewLimiter(opt.Config.Security.RateLimitRPS, opt.Config.Security.RateLimitBurst),
-		gate:        security.NewGate(opt.Config.Security.MaxConcurrent, opt.Config.Security.MaxConcurrentPerTenant),
-		bodyBudget:  newBodyBudget(opt.Config.Server.MaxInflightBodyBytes),
+		limiter:    security.NewLimiter(opt.Config.Security.RateLimitRPS, opt.Config.Security.RateLimitBurst),
+		gate:       security.NewGate(opt.Config.Security.MaxConcurrent, opt.Config.Security.MaxConcurrentPerTenant),
+		bodyBudget: newBodyBudget(opt.Config.Server.MaxInflightBodyBytes),
+		memAdmit: newMemAdmission(opt.Config.Server.MemoryAdmission.BudgetBytes, opt.Config.Server.MemoryAdmission.CostFactor,
+			opt.Config.Server.MemoryAdmission.MaxWait, opt.Config.Server.MemoryAdmission.MaxWaiters),
 		schemaCache: reliability.NewSchemaCache(opt.Config.Reliability.SchemaCacheEntries, opt.Config.Reliability.SchemaCacheBytes),
 		log:         opt.Logger, hashKey: opt.HashKey,
 	}
