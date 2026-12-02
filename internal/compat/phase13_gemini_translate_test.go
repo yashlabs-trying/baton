@@ -3,8 +3,10 @@ package compat
 import (
 	"encoding/json"
 	"errors"
+	"fmt"
 	"strings"
 	"testing"
+	"time"
 )
 
 func gt(t *testing.T, schema string, pol geminiPolicy) (string, []SchemaChange, error) {
@@ -55,6 +57,12 @@ func TestGeminiTranslateExact(t *testing.T) {
 		{"const string to enum",
 			`{"type":"object","properties":{"k":{"type":"string","const":"fixed"}}}`,
 			`{"type":"object","properties":{"k":{"type":"string","enum":["fixed"]}}}`},
+		{"sibling-property pointer",
+			`{"type":"object","properties":{"start":{"type":"string","format":"date-time","description":"from"},"end":{"$ref":"#/properties/start","description":"to"}}}`,
+			`{"type":"object","properties":{"start":{"type":"string","format":"date-time","description":"from"},"end":{"type":"string","format":"date-time","description":"to"}}}`},
+		{"array index pointer",
+			`{"type":"object","properties":{"a":{"type":"array","items":{"type":"integer"}},"b":{"$ref":"#/properties/a/items"}}}`,
+			`{"type":"object","properties":{"a":{"type":"array","items":{"type":"integer"}},"b":{"type":"integer"}}}`},
 		{"$schema removed",
 			`{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object"}`,
 			`{"type":"object"}`},
@@ -93,6 +101,9 @@ func TestGeminiTranslateRefusesNonExact(t *testing.T) {
 		`{"type":"object","properties":{"v":{"$ref":"#/$defs/s","maxLength":3}},"$defs":{"s":{"type":"string"}}}`, // dialect-ambiguous
 		`{"type":"object","properties":{"n":{"$ref":"#/$defs/node"}},"$defs":{"node":{"type":"object","properties":{"next":{"$ref":"#/$defs/node"}}}}}`,
 		`{"type":"object","properties":{"v":{"$ref":"https://example.com/remote.json"}}}`,
+		`{"type":"object","properties":{"v":{"$ref":"#/properties/v"}}}`,
+		`{"type":"object","properties":{"v":{"$ref":"#/properties/w%20x"}}}`,
+		`{"type":"object","properties":{"v":{"$ref":"#/properties/missing"}}}`,
 		`{"type":"object","properties":{"v":{"allOf":[{"type":"string"},{"type":"integer"}]}}}`,
 		`{"type":"object","properties":{"v":{"anyOf":[{"type":"string","enum":["a"]},{"type":"null"}]}}}`,
 		`{"type":"object","properties":{"v":true}}`,
@@ -153,8 +164,8 @@ func FuzzGeminiTranslateNeverPanicsAndExactIsExact(f *testing.F) {
 	f.Fuzz(func(t *testing.T, s string) {
 		for _, pol := range []geminiPolicy{geminiExactOnly, geminiRelaxWithValidation} {
 			r, err := translateGeminiSchema(json.RawMessage(s), "t", pol)
-			if err != nil {
-				continue
+			if err != nil || len(strings.TrimSpace(s)) == 0 {
+				continue // empty parameters pass through unchanged by design
 			}
 			if !json.Valid(r.Schema) {
 				t.Fatalf("invalid output %q from %q", r.Schema, s)
@@ -241,5 +252,29 @@ func TestGeminiPrepareReportsSchemaChanges(t *testing.T) {
 	}
 	if strings.Contains(string(out.Body), "additionalProperties") || !strings.Contains(string(out.Body), `"nullable":true`) {
 		t.Fatalf("outbound body not translated: %s", out.Body)
+	}
+}
+
+// A schema whose definitions reference the next level twice expands as 2^n
+// when inlined; the translator must refuse it quickly instead of allocating.
+func TestGeminiTranslateBoundsExponentialExpansion(t *testing.T) {
+	var b strings.Builder
+	b.WriteString(`{"type":"object","properties":{"root":{"$ref":"#/$defs/d0"}},"$defs":{`)
+	const levels = 40
+	for i := 0; i < levels; i++ {
+		if i > 0 {
+			b.WriteByte(',')
+		}
+		fmt.Fprintf(&b, `"d%d":{"type":"object","properties":{"x":{"$ref":"#/$defs/d%d"},"y":{"$ref":"#/$defs/d%d"}}}`, i, i+1, i+1)
+	}
+	fmt.Fprintf(&b, `,"d%d":{"type":"string"}}}`, levels)
+	start := time.Now()
+	for _, pol := range []geminiPolicy{geminiExactOnly, geminiRelaxClosedObjects, geminiRelaxWithValidation} {
+		if _, _, err := gt(t, b.String(), pol); !errors.Is(err, ErrUnsupported) {
+			t.Fatalf("exponential schema accepted under policy %d: %v", pol, err)
+		}
+	}
+	if d := time.Since(start); d > 2*time.Second {
+		t.Fatalf("refusal took %v", d)
 	}
 }
