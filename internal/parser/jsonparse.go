@@ -1197,18 +1197,63 @@ func UnquoteString(raw []byte) (string, error) {
 		return "", fmt.Errorf("not a JSON string literal")
 	}
 	inner := raw[1 : len(raw)-1]
-	for i := 0; i < len(inner); i++ {
-		switch c := inner[i]; {
-		case c < 0x20:
-			return "", fmt.Errorf("unescaped control byte 0x%02x", c)
-		case c == '"':
-			return "", fmt.Errorf("unescaped quote")
-		case c == '\\':
-			i++ // the escape itself is validated by unquoteJSONString
-			if i >= len(inner) {
-				return "", fmt.Errorf("truncated escape")
-			}
-		}
+	if !utf8.Valid(inner) {
+		return "", fmt.Errorf("invalid UTF-8")
 	}
-	return unquoteJSONString(inner)
+	// One pass: plain runs are copied in bulk, escapes decoded in place.
+	// Escapes always produce valid UTF-8, so validating the input once is
+	// enough for the output.
+	var b strings.Builder
+	run := 0
+	for i := 0; i < len(inner); {
+		c := inner[i]
+		if c >= 0x20 && c != '"' && c != '\\' {
+			i++
+			continue
+		}
+		if c < 0x20 {
+			return "", fmt.Errorf("unescaped control byte 0x%02x", c)
+		}
+		if c == '"' {
+			return "", fmt.Errorf("unescaped quote")
+		}
+		if b.Cap() == 0 {
+			b.Grow(len(inner))
+		}
+		b.Write(inner[run:i])
+		i++
+		if i >= len(inner) {
+			return "", fmt.Errorf("truncated escape")
+		}
+		switch inner[i] {
+		case '"', '\\', '/':
+			b.WriteByte(inner[i])
+		case 'b':
+			b.WriteByte('\b')
+		case 'f':
+			b.WriteByte('\f')
+		case 'n':
+			b.WriteByte('\n')
+		case 'r':
+			b.WriteByte('\r')
+		case 't':
+			b.WriteByte('\t')
+		case 'u':
+			r, next, ok := decodeUnicodeEscape(inner, i)
+			if !ok {
+				return "", fmt.Errorf("invalid \\u escape")
+			}
+			i = next
+			b.WriteRune(r)
+		default:
+			return "", fmt.Errorf("invalid escape")
+		}
+		i++
+		run = i
+	}
+	if b.Cap() == 0 {
+		return string(inner), nil
+	}
+	b.Write(inner[run:])
+	return b.String(), nil
 }
