@@ -1,0 +1,1 @@
+{"cases":[{"name":"nested_defs_collision_order_first","warnings":null,"root_rejects_additional":true,"instances":[{"index":0,"violations":null},{"index":1,"violations":[{"path":"$.one","code":"schema_type","detail":"expected object, got number"}]}]}]}

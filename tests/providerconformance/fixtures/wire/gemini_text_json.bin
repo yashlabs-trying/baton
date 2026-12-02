@@ -1,0 +1,1 @@
+{"candidates": [{"content": {"role": "model", "parts": [{"text": "Paris: 18C and cloudy."}]}, "finishReason": "STOP", "index": 0}], "usageMetadata": {"promptTokenCount": 42, "candidatesTokenCount": 11, "totalTokenCount": 53}, "modelVersion": "{model}", "responseId": "gem-fix-1"}

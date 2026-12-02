@@ -1,0 +1,13 @@
+{
+ "label": "local, real baton binary (cmd/gateway) against two Python stdlib upstreams",
+ "config": "evidence/scripts/e2e_baton.yaml",
+ "requests": 18,
+ "tenants": 2,
+ "sessions_per_tenant": 3,
+ "turns_per_session": 3,
+ "placement": {"gpu-a": 15, "gpu-b": 3, "turns_2_and_3_sticky": "12/12"},
+ "estimate_sources_by_turn": ["byte_heuristic", "session_anchored", "session_calibrated"],
+ "cache_salt": {"present": "18/18", "last_top_level_member": "18/18", "distinct_values": 2, "per_tenant_constant": true},
+ "metrics_seen": ["baton_route_decisions_total", "baton_backend_cached_prompt_tokens_total", "baton_tracked_execution_sessions", "baton_physical_attempts_per_request"],
+ "readyz": "ready"
+}

@@ -1,0 +1,56 @@
+{
+  "go_version": "go1.24.7 linux/amd64 (WSL Ubuntu; Windows Application Control blocks Go test binaries in %TEMP%)",
+  "commands": [
+    "go mod verify",
+    "go build ./...",
+    "go vet ./...",
+    "go test ./...",
+    "go test -race ./..."
+  ],
+  "test_events": {
+    "run": 737,
+    "output": 1494,
+    "pass": 731,
+    "skip": 6
+  },
+  "distinct_tests": 737,
+  "failures": [],
+  "skips": [
+    [
+      "github.com/yashlabs-opensource/baton/internal/gateway",
+      "TestBufferingTTFT"
+    ],
+    [
+      "github.com/yashlabs-opensource/baton/internal/gateway",
+      "TestConcurrencySweep"
+    ],
+    [
+      "github.com/yashlabs-opensource/baton/internal/gateway",
+      "TestHotPathLatency"
+    ],
+    [
+      "github.com/yashlabs-opensource/baton/internal/gateway",
+      "TestHotPathPhase4"
+    ],
+    [
+      "github.com/yashlabs-opensource/baton/internal/gateway",
+      "TestMockConcurrencyLoad"
+    ],
+    [
+      "github.com/yashlabs-opensource/baton/internal/gateway",
+      "TestSoakStability"
+    ]
+  ],
+  "providerbench_local": {
+    "providers": 115,
+    "cases": 805,
+    "pass": 803,
+    "fail": 0,
+    "unsupported": 2,
+    "unique_providers": 106
+  },
+  "race": "pass",
+  "build": "pass",
+  "vet": "pass",
+  "mod_verify": "all modules verified"
+}

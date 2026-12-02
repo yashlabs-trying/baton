@@ -1,0 +1,139 @@
+[
+ {
+  "status": 200,
+  "id": "resp_1796140095-ZR3f8yBlkWE7f4pStqdC",
+  "model": "google/gemini-2.5-flash-lite",
+  "status_text": "completed",
+  "output": [
+   {
+    "id": "msg_fd9070bd4f1a4711bda382fb",
+    "type": "message",
+    "status": "completed",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "output_text",
+      "text": "OK."
+     }
+    ]
+   }
+  ],
+  "usage": {
+   "input_tokens": 7,
+   "output_tokens": 2,
+   "total_tokens": 9
+  },
+  "error": null,
+  "name": "responses_text_direct"
+ },
+ {
+  "status": 200,
+  "content": "OK.",
+  "tool_calls": [],
+  "finish": "stop",
+  "usage": {
+   "prompt_tokens": 7,
+   "completion_tokens": 2,
+   "total_tokens": 9
+  },
+  "error": null,
+  "name": "responses_text_baton"
+ },
+ {
+  "status": 200,
+  "id": "resp_1796140101-X2qPu4eFAAJsp77zpCoM",
+  "model": "google/gemini-2.5-flash-lite",
+  "status_text": "completed",
+  "output": [
+   {
+    "id": "fc_5d23df056e8f45f0aa6048f3",
+    "type": "function_call",
+    "status": "completed",
+    "call_id": "tool_get_weather_21bmADHxx58AB72cB36B",
+    "name": "get_weather",
+    "arguments": "{\"city\":\"Paris\"}"
+   }
+  ],
+  "usage": {
+   "input_tokens": 41,
+   "output_tokens": 15,
+   "total_tokens": 56
+  },
+  "error": null,
+  "name": "responses_tool_direct"
+ },
+ {
+  "status": 200,
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "tool_get_weather_5HenPEXLtVRUBDKIq5gi",
+    "type": "function",
+    "function": {
+     "name": "get_weather",
+     "arguments": "{\"city\":\"Paris\"}"
+    }
+   }
+  ],
+  "finish": "tool_calls",
+  "usage": {
+   "prompt_tokens": 41,
+   "completion_tokens": 15,
+   "total_tokens": 56
+  },
+  "error": null,
+  "name": "responses_tool_baton"
+ },
+ {
+  "status": 200,
+  "content": "OK.",
+  "tool_calls": [],
+  "usage": {
+   "prompt_tokens": 5,
+   "completion_tokens": 2,
+   "total_tokens": 7
+  },
+  "events": 3,
+  "name": "responses_stream_baton"
+ },
+ {
+  "status": 400,
+  "content": null,
+  "tool_calls": [],
+  "finish": null,
+  "usage": {},
+  "error": {},
+  "name": "extension_allowed"
+ },
+ {
+  "status": 400,
+  "content": null,
+  "tool_calls": [],
+  "finish": null,
+  "usage": {},
+  "error": {},
+  "name": "extension_denied"
+ },
+ {
+  "status": 502,
+  "content": null,
+  "tool_calls": [],
+  "finish": null,
+  "usage": {},
+  "error": {},
+  "name": "gemini_union_reject"
+ },
+ {
+  "status": 200,
+  "content": "I can't directly \"call\" functions like `get_weather` as I am a language model and don't have the ability to execute code or interact with external APIs in real-time.\n\nHowever, I can **simulate** what that call would do and provide you with the information you're looking for.\n\n**To get the weather for Paris, I need to know what kind of weather information you're interested in.** For example, are you looking for:\n\n*   **Current weather conditions?** (Temperature, description, wind, etc.)\n*   **A forecast?** (For today, tomorrow, the next few days?)\n*   **Specific details?** (Humidity, chance of rain, UV index?)\n\n**Please tell me what weather information you'd like for Paris, and I'll do my best to provide it!**",
+  "tool_calls": [],
+  "finish": "stop",
+  "usage": {
+   "prompt_tokens": 8,
+   "completion_tokens": 180,
+   "total_tokens": 188
+  },
+  "error": null,
+  "name": "gemini_simple"
+ }
+]

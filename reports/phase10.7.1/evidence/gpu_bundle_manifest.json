@@ -1,0 +1,24 @@
+{
+  "status": "built locally",
+  "path": "C:/Users/yashs/baton-phase10.7.1-secure-bundle.zip",
+  "sha256": "53796efe6d97c7e8405b78c66728e6021e4e1dd65e6a25657b95913189fba818",
+  "bytes": 38327119,
+  "source": "31b8a5e / ff891ed production tree",
+  "harness_commit": "working tree after sandbox changes",
+  "included": [
+    "production source and frozen Linux binary",
+    "secured qual2 harness/sandbox",
+    "capture proxy",
+    "task manifests/hypotheses",
+    "GPU runbook",
+    "evidence scripts",
+    "phase10.7.1 evidence"
+  ],
+  "excluded": [
+    ".git",
+    "credentials",
+    "SSH keys",
+    "personal files"
+  ],
+  "sandbox_configuration_sha256": "36d7896ee8328afd074d342527cce10b89e092de2ae73dff65593c2b0e3c313d"
+}

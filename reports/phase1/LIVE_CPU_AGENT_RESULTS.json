@@ -1,0 +1,211 @@
+{
+  "model": "Qwen2.5-0.5B-Instruct Q4_K_M (CPU, llama.cpp)",
+  "backend": "llama.cpp raw completions via Baton gateway",
+  "tasks": 10,
+  "success": 5,
+  "success_rate": 0.5,
+  "turns": 17,
+  "tool_calls": 8,
+  "protocol_errors": 0,
+  "gateway_errors": 2,
+  "mean_latency_ms": 2499.176470588235,
+  "note": "Capability-limited CPU evaluation; not the 50-task GPU benchmark. Token usage is unavailable on this backend path.",
+  "results": [
+    {
+      "task": "create-hello",
+      "turns": 2,
+      "tool_calls": 1,
+      "protocol_errors": 0,
+      "gateway_errors": [],
+      "latency_ms": [
+        5619,
+        1501
+      ],
+      "chars": 50,
+      "tool_names": [
+        "write_file"
+      ],
+      "success": true
+    },
+    {
+      "task": "fix-add",
+      "turns": 2,
+      "tool_calls": 1,
+      "protocol_errors": 0,
+      "gateway_errors": [],
+      "latency_ms": [
+        2269,
+        1854
+      ],
+      "chars": 118,
+      "tool_names": [
+        "read_file"
+      ],
+      "success": false
+    },
+    {
+      "task": "add-function",
+      "turns": 1,
+      "tool_calls": 0,
+      "protocol_errors": 0,
+      "gateway_errors": [
+        {
+          "message": "tool \"function\" is not declared in the request",
+          "type": "gateway_error",
+          "code": "unknown_tool",
+          "details": {
+            "calls": [
+              {
+                "index": 0,
+                "id": "call_dfc86b3cd79336522ccf4b3b",
+                "name": "function",
+                "valid": false,
+                "code": "unknown_tool",
+                "detail": "tool \"function\" is not declared in the request",
+                "semantic_unverified": true
+              }
+            ]
+          }
+        }
+      ],
+      "latency_ms": [
+        2545
+      ],
+      "chars": 0,
+      "tool_names": [],
+      "success": false
+    },
+    {
+      "task": "config-flag",
+      "turns": 2,
+      "tool_calls": 1,
+      "protocol_errors": 0,
+      "gateway_errors": [],
+      "latency_ms": [
+        2124,
+        1130
+      ],
+      "chars": 71,
+      "tool_names": [
+        "write_file"
+      ],
+      "success": true
+    },
+    {
+      "task": "create-json",
+      "turns": 2,
+      "tool_calls": 1,
+      "protocol_errors": 0,
+      "gateway_errors": [],
+      "latency_ms": [
+        2055,
+        1620
+      ],
+      "chars": 49,
+      "tool_names": [
+        "write_file"
+      ],
+      "success": true
+    },
+    {
+      "task": "fix-mul",
+      "turns": 2,
+      "tool_calls": 1,
+      "protocol_errors": 0,
+      "gateway_errors": [],
+      "latency_ms": [
+        1469,
+        1995
+      ],
+      "chars": 133,
+      "tool_names": [
+        "read_file"
+      ],
+      "success": false
+    },
+    {
+      "task": "rename-var",
+      "turns": 1,
+      "tool_calls": 0,
+      "protocol_errors": 0,
+      "gateway_errors": [
+        {
+          "message": "$.additionalProperties: schema_additional",
+          "type": "gateway_error",
+          "code": "schema_invalid",
+          "details": {
+            "calls": [
+              {
+                "index": 0,
+                "id": "call_1e5eb4892fa46405858bb2fc",
+                "name": "write_file",
+                "valid": false,
+                "code": "schema_invalid",
+                "detail": "$.additionalProperties: schema_additional",
+                "violations": [
+                  {
+                    "path": "$.additionalProperties",
+                    "code": "schema_additional"
+                  }
+                ],
+                "semantic_unverified": true
+              }
+            ]
+          }
+        }
+      ],
+      "latency_ms": [
+        5261
+      ],
+      "chars": 0,
+      "tool_names": [],
+      "success": false
+    },
+    {
+      "task": "create-readme",
+      "turns": 2,
+      "tool_calls": 1,
+      "protocol_errors": 0,
+      "gateway_errors": [],
+      "latency_ms": [
+        2374,
+        3055
+      ],
+      "chars": 49,
+      "tool_names": [
+        "write_file"
+      ],
+      "success": true
+    },
+    {
+      "task": "fix-syntax",
+      "turns": 1,
+      "tool_calls": 0,
+      "protocol_errors": 0,
+      "gateway_errors": [],
+      "latency_ms": [
+        1924
+      ],
+      "chars": 87,
+      "tool_names": [],
+      "success": false
+    },
+    {
+      "task": "two-files",
+      "turns": 2,
+      "tool_calls": 2,
+      "protocol_errors": 0,
+      "gateway_errors": [],
+      "latency_ms": [
+        2921,
+        2770
+      ],
+      "chars": 67,
+      "tool_names": [
+        "write_file",
+        "write_file"
+      ],
+      "success": true
+    }
+  ]
+}

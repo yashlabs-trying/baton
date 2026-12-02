@@ -1,0 +1,43 @@
+{
+ "verdict": "local_qualified_championship_not_ready",
+ "gates": {
+  "security": "pass_local",
+  "compatibility": "pass_local",
+  "tool_call_corruption": "pass_tested_corpus",
+  "transparent_regression": "pass_local",
+  "gateway_efficiency": "pass",
+  "agent_non_inferiority": "not_tested_q3",
+  "ten_percent_inference_efficiency": false,
+  "protocol_vs_gateway": "separated",
+  "live_claims": "none"
+ },
+ "metrics": {
+  "definitions": 114,
+  "unique_providers": 105,
+  "conformance_cases": 605,
+  "conformance_mismatches": 0,
+  "local_provider_cases": 798,
+  "local_provider_failures": 0,
+  "unsupported": 2,
+  "fuzz_execs": 1184626,
+  "race_packages": 5,
+  "tests_pass": 127,
+  "tests_fail": 0,
+  "gateway_6_6_no_tools_us": 377.8,
+  "gateway_unified_no_tools_us": 343.6,
+  "gateway_6_6_tools_us": 491.4,
+  "gateway_unified_tools_us": 466.8,
+  "litetllm_small_p50_ms": 20.2,
+  "unified_small_p50_ms": 0.81,
+  "litetllm_rss_mb": 600,
+  "unified_rss_mb_low": 34,
+  "unified_rss_mb_high": 61,
+  "binary_growth_pct": 3.6,
+  "live_verified_providers": 0
+ },
+ "evidence": {
+  "registry_sha256": "4a5a238954e22f73f4af240160bd0d1f587aafa4105c6d8f413ed77ffce36c4d",
+  "q3_manifest_sha256": "282234B92D951D3C95174CFD4A32931108E121475FAACBDA2D35718013F9DCCE",
+  "bundle_sha256": "a7fdd8c646fcd3d9c5b47803a096ad5e650d03fd55586b753559b1d4005c0c68"
+ }
+}

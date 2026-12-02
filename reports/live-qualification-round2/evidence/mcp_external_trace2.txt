@@ -1,0 +1,3 @@
+event: message
+data: {"result":{"content":[{"type":"text","text":"{\"successful\":false,\"data\":{\"results\":[{\"error\":\"No active connection found for toolkit(s) 'github' in this session. To fix this, call COMPOSIO_MANAGE_CONNECTIONS with toolkits=['github'] to establish a connection, then retry this tool call.\",\"tool_slug\":\"GITHUB_GET_A_REPOSITORY\",\"index\":0}],\"total_count\":1,\"success_count\":0,\"error_count\":1},\"error\":\"1 out of 1 tools failed\",\"log_id\":\"log_vAxnmDdfN91w\"}"}],"isError":true},"jsonrpc":"2.0","id":6}
+

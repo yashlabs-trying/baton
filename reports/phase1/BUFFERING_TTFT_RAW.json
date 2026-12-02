@@ -1,0 +1,10 @@
+{
+  "strict_full_ttft_ms": {
+    "count": 20,
+    "mean": 122.8459
+  },
+  "strict_ttft_ms": {
+    "count": 20,
+    "mean": 41.29055
+  }
+}

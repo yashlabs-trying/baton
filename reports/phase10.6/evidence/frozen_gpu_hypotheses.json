@@ -1,0 +1,77 @@
+{
+  "frozen_at": "2026-12-01 (Phase 10, before any Phase 10 live run)",
+  "runtime": "Qwen2.5-7B-Instruct-AWQ, vLLM 0.10.2, hermes parser, tool_choice auto, temperature 0, seed 123, max_tokens 1024, non-streaming",
+  "primary": [
+    {
+      "id": "H1",
+      "partition": "A",
+      "claim": "Arm F (direct + only root additionalProperties:false removed) success > arm A (direct original)",
+      "test": "exact one-sided McNemar on paired tasks, alpha 0.05",
+      "phase9_prior": "1/16 vs 15/16 (LiteLLM arm)"
+    },
+    {
+      "id": "H2",
+      "partition": "A",
+      "claim": "Arm G (LiteLLM + constraint restored) success < arm B (LiteLLM ordinary)",
+      "test": "exact one-sided McNemar, alpha 0.05"
+    },
+    {
+      "id": "H3",
+      "partition": "A",
+      "claim": "Arm E (Baton P10 MASI on) is not worse than arm F by more than 1 task and its upstream first-turn requests equal F's semantically",
+      "test": "capture diff (must be 100%) + paired count"
+    },
+    {
+      "id": "H4",
+      "partition": "C",
+      "claim": "Arm E success > arm D (MASI off) on fresh multiline tasks",
+      "test": "exact one-sided McNemar, alpha 0.05; report wins/losses/ties and Clopper-Pearson 95% CIs"
+    },
+    {
+      "id": "H5",
+      "partition": "E",
+      "claim": "Arm E is not worse than arm D on escape-preservation controls",
+      "test": "paired counts; any loss is reported individually with its capture"
+    },
+    {
+      "id": "H6",
+      "partition": "F",
+      "claim": "Arm E is not worse than arm D on general tasks",
+      "test": "paired difference with 95% CI; NOT a 3pp non-inferiority claim (see sample size)"
+    },
+    {
+      "id": "H7",
+      "partition": "all",
+      "claim": "Arm E makes zero additional model calls relative to arm D for the same task trajectory start, and every delivered call satisfies the original schema",
+      "test": "capture count per task turn; offline replay of every delivered call through the original schema"
+    }
+  ],
+  "secondary_efficiency": [
+    "tokens per verified success",
+    "model calls per verified success",
+    "tool calls per verified success",
+    "wall time per verified success (failures included in numerators)"
+  ],
+  "sample_size": {
+    "three_pp_noninferiority_paired_n": {
+      "p_discordant=0.03": 262,
+      "p_discordant=0.05": 437,
+      "p_discordant=0.1": 873
+    },
+    "assumptions": "one-sided alpha 0.025, power 0.8, true difference 0, margin 0.03 (Connor/normal approximation)",
+    "consequence": "Partition F (60 tasks) cannot establish 3pp non-inferiority; the profile stays experimental unless ~440-880 general paired tasks are run.",
+    "h1_example": {
+      "if 14 of 14 discordant favour F": 6.103515625e-05,
+      "if 10 of 14": 0.0898
+    }
+  },
+  "not_claims": [
+    "no claim that removing additionalProperties:false helps other models, quantizations, backends, parsers or tool_choice modes",
+    "no general agent success-rate claim from partition A (selected for prior failures)",
+    "no claim that Baton uniquely improves the model if F matches E"
+  ],
+  "phase10_6_additions": [
+    "H8: MASI adds zero inference calls",
+    "H9: corrected runtime binding prevents unauthorized profile activation"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "status": "NOT AUTHORIZED / NOT RUN",
+  "window_minutes": 90,
+  "gpu_class": ">=16GB NVIDIA; Phase 9 RTX 4000 Ada 20GB class",
+  "arms": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+  ],
+  "historical_tasks": "reports/phase10.7/evidence/historical_16_manifest.json",
+  "fresh": "reports/phase10/evidence/partition_C_fresh_manifest.json",
+  "escape": "reports/phase10/evidence/partition_E_escape_manifest.json",
+  "general": "reports/phase9/evidence/sealed_holdout_manifest.json",
+  "primary": "A/B/D/E/F/G historical 16; D/E fresh; escape controls; general regression",
+  "stop": "any invalid delivered call, runtime mismatch, representation mismatch, sandbox violation, credential exposure"
+}

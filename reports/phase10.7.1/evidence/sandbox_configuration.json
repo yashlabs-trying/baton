@@ -1,0 +1,30 @@
+{
+  "implementation": "bubblewrap",
+  "version": "0.11.1",
+  "requires": [
+    "/usr/bin/bwrap",
+    "/usr/bin/prlimit",
+    "/usr/bin/python3"
+  ],
+  "namespaces": [
+    "user",
+    "pid",
+    "net",
+    "ipc",
+    "uts",
+    "mount"
+  ],
+  "network": "unshare-net",
+  "environment": "cleared; PATH=/usr/bin:/bin HOME=/workspace TMPDIR=/tmp LANG=C.UTF-8",
+  "filesystem": "ro /usr,/lib,/lib64,/bin,/etc/ld.so.cache; rw workspace at /workspace; tmpfs /tmp; dev /dev; proc /proc",
+  "privileges": "uid 1000 inside; --cap-drop ALL",
+  "limits": {
+    "as_bytes": 536870912,
+    "nproc": 64,
+    "cpu_seconds": 10,
+    "nofile": 64,
+    "wall_seconds": 12,
+    "output_bytes": 65536
+  },
+  "fallback": "none; fail closed"
+}

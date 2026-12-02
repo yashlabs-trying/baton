@@ -1,0 +1,9 @@
+{
+  "execution_isolation": "PASS LOCAL (bwrap)",
+  "verifier_integrity": "PASS LOCAL",
+  "experimental_fairness": "PASS BY CONSTRUCTION (single verifier/sandbox)",
+  "production_integrity": "PASS (source identical to 31b8a5e)",
+  "gpu_readiness": "LOCAL PASS; GPU-host smoke pending; authorization pending",
+  "s28_harness_backend": "NOT TESTED (no GPU)",
+  "sandbox_unavailable_fail_closed": "PASS"
+}

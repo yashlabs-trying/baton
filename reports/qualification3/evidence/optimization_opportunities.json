@@ -1,0 +1,74 @@
+[
+ {
+  "id": "OP-01",
+  "area": "agent",
+  "opportunity": "resolve Q2 escaping mechanism with byte capture",
+  "controllable_by_baton": "partly",
+  "validation": "GPU replay",
+  "priority": "P0"
+ },
+ {
+  "id": "OP-02",
+  "area": "agent",
+  "opportunity": "test encoded history on Qwen; keep profile-scoped",
+  "evidence": "Q2 ablation +17.5 pp on 80 tasks",
+  "controllable_by_baton": "yes",
+  "priority": "P0"
+ },
+ {
+  "id": "OP-03",
+  "area": "reliability",
+  "opportunity": "fix undeclared-tool and incomplete raw envelopes",
+  "evidence": "4 Q2 raw errors",
+  "priority": "P0"
+ },
+ {
+  "id": "OP-04",
+  "area": "compatibility",
+  "opportunity": "live-verify representative providers",
+  "evidence": "0 live verified",
+  "priority": "P0"
+ },
+ {
+  "id": "OP-05",
+  "area": "efficiency",
+  "opportunity": "avoid full decode when fast path ineligible",
+  "evidence": "~60 ms at 4 MiB",
+  "priority": "P1"
+ },
+ {
+  "id": "OP-06",
+  "area": "reliability",
+  "opportunity": "remove/limit inert repair if no natural benefit",
+  "evidence": "0 fixes/0 regressions",
+  "priority": "P1"
+ },
+ {
+  "id": "OP-07",
+  "area": "context",
+  "opportunity": "real context-pressure ladder at 25/50/75/90%",
+  "evidence": "Q1 context tasks only ~323 tokens",
+  "priority": "P1"
+ },
+ {
+  "id": "OP-08",
+  "area": "sessions",
+  "opportunity": "session load test with SQLite under concurrency",
+  "evidence": "RecordTurn ~0.2 ms; no c=64 session load",
+  "priority": "P1"
+ },
+ {
+  "id": "OP-09",
+  "area": "infra",
+  "opportunity": "reproducible Linux build without x/sys substitution",
+  "evidence": "bundle caveat",
+  "priority": "P1"
+ },
+ {
+  "id": "OP-10",
+  "area": "observability",
+  "opportunity": "per-stage divergence IDs and capture hashes",
+  "evidence": "Q2 lacked upstream captures",
+  "priority": "P1"
+ }
+]

@@ -1,0 +1,1 @@
+{"output": {"message": {"role": "assistant", "content": [{"text": "Paris: 18C and cloudy."}]}}, "stopReason": "end_turn", "usage": {"inputTokens": 42, "outputTokens": 11, "totalTokens": 53}, "metrics": {"latencyMs": 100}}

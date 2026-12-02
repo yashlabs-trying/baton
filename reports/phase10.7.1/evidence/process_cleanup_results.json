@@ -1,0 +1,6 @@
+{
+  "background_sleep_started": "yes",
+  "host_matches_after": "none",
+  "clean": true,
+  "evidence": "process_cleanup_results.json"
+}

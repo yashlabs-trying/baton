@@ -1,0 +1,16 @@
+{
+ "branch": "feature/phase11-adaptive-inference-intelligence",
+ "baseline_commit_local": "3c363a7",
+ "baseline_source": "baton-qual6-masi-live-2026-12-02.zip (no git history in archive)",
+ "head_commit_local": "a7cd3664a4e63ef46accce375900d0ea3c052ca3",
+ "historical_ids_not_available_in_archive": [
+  "31b8a5e (production code candidate)",
+  "ff891ed (frozen tag)",
+  "phase10.7.1-secure-preflight"
+ ],
+ "worktrees_preserved": "no Windows worktrees were reachable from this sandbox; historical candidates untouched",
+ "toolchain": "go1.24.7 linux/amd64",
+ "machine": "2 vCPU Intel Xeon @ 2.30GHz (shared VM), 7 GiB RAM",
+ "test_environment_note": "proxy.golang.org, gopkg.in, golang.org and modernc.org were unreachable. A local, uncommitted -modfile overlay used GitHub clones of yaml.v3 v3.0.1 and x/sys v0.22.0 (both verified against go.sum h1 hashes) and a test-only shim registering ncruces/go-sqlite3 v0.25.0 under the 'sqlite' driver name in place of modernc.org/sqlite. go.mod/go.sum are unchanged; production builds use the original modules.",
+ "go_mod_changed": false
+}

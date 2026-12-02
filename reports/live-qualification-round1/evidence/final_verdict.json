@@ -1,0 +1,19 @@
+{
+ "local_prior": "pass",
+ "live_round1": "pass_with_conditions",
+ "gpu": "not_tested",
+ "championship_ready": false,
+ "spend_inr": 5.52,
+ "budget_inr": 70,
+ "live_verified_providers": 0,
+ "aICredits_live": true,
+ "composio_external_execution": false,
+ "mcp_native": false,
+ "blockers": [
+  "Q2 escaping unresolved",
+  "no GPU",
+  "Composio connected accounts 0",
+  "strict unknown-field incompatibility",
+  "no native MCP"
+ ]
+}

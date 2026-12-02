@@ -1,0 +1,97 @@
+{
+ "machine": "sandbox 2 vCPU Intel Xeon @2.10GHz, go1.24.7, in-process backend (no network)",
+ "disabled_path_interleaved_baseline_vs_phase10": {
+  "BenchmarkMASI_A_Disabled_NonStream|base": {
+   "runs": 10,
+   "median_ns": 56242.5,
+   "stdev_ns": 5250,
+   "bytes_per_op": 40309.0,
+   "allocs_per_op": 446.0
+  },
+  "BenchmarkMASI_A_Disabled_NonStream|p10": {
+   "runs": 10,
+   "median_ns": 56799.0,
+   "stdev_ns": 2751,
+   "bytes_per_op": 40322.0,
+   "allocs_per_op": 446.0
+  },
+  "BenchmarkMASI_A_Disabled_Stream|base": {
+   "runs": 10,
+   "median_ns": 64513.0,
+   "stdev_ns": 5085,
+   "bytes_per_op": 44034.0,
+   "allocs_per_op": 484.0
+  },
+  "BenchmarkMASI_A_Disabled_Stream|p10": {
+   "runs": 10,
+   "median_ns": 62436.5,
+   "stdev_ns": 5903,
+   "bytes_per_op": 44051.0,
+   "allocs_per_op": 484.0
+  }
+ },
+ "phase10_paths_A_to_E": {
+  "BenchmarkMASI_A_Disabled_NonStream|p10": {
+   "runs": 10,
+   "median_ns": 59207.0,
+   "stdev_ns": 3548,
+   "bytes_per_op": 40325.0,
+   "allocs_per_op": 446.0
+  },
+  "BenchmarkMASI_A_Disabled_Stream|p10": {
+   "runs": 10,
+   "median_ns": 64149.0,
+   "stdev_ns": 4519,
+   "bytes_per_op": 44048.0,
+   "allocs_per_op": 484.0
+  },
+  "BenchmarkMASI_B_Unmatched_NonStream|p10": {
+   "runs": 10,
+   "median_ns": 78273.0,
+   "stdev_ns": 5064,
+   "bytes_per_op": 51465.0,
+   "allocs_per_op": 627.0
+  },
+  "BenchmarkMASI_C_MatchedNoChange_NonStream|p10": {
+   "runs": 10,
+   "median_ns": 76591.0,
+   "stdev_ns": 9749,
+   "bytes_per_op": 49952.0,
+   "allocs_per_op": 599.0
+  },
+  "BenchmarkMASI_D_Applied_NonStream|p10": {
+   "runs": 10,
+   "median_ns": 103484.5,
+   "stdev_ns": 8646,
+   "bytes_per_op": 64763.0,
+   "allocs_per_op": 853.0
+  },
+  "BenchmarkMASI_E_Applied_Stream|p10": {
+   "runs": 10,
+   "median_ns": 104597.5,
+   "stdev_ns": 6177,
+   "bytes_per_op": 69942.0,
+   "allocs_per_op": 900.0
+  }
+ },
+ "apply_only": {
+  "BenchmarkApplyPhase9|p10": {
+   "runs": 10,
+   "median_ns": 27589.5,
+   "stdev_ns": 1422,
+   "bytes_per_op": 23314.0,
+   "allocs_per_op": 392.0
+  }
+ },
+ "binary_bytes_stripped": {
+  "baseline": 8696100,
+  "phase10": 8732964,
+  "delta": 36864
+ },
+ "dependencies": {
+  "go_mod_changed": false,
+  "direct": 2,
+  "added": 0
+ },
+ "caveat": "Absolute numbers are from a shared 2-vCPU sandbox; repeat on the Phase 8 benchmark host before citing."
+}

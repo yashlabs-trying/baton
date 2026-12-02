@@ -1,0 +1,2046 @@
+{
+ "seed": 20261202,
+ "partition": "sealed_holdout",
+ "tasks": [
+  {
+   "id": "q3_config_081",
+   "domain": "structured",
+   "difficulty": "easy",
+   "initial_files": {
+    "q3_config_081.json": "{\"name\": \"q3_config_081\", \"value\": 0, \"enabled\": false}"
+   },
+   "instruction": "Set q3_config_081.json value to 801 and enabled to true; keep name.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_config_081.json",
+    "expected": {
+     "name": "q3_config_081",
+     "value": 801,
+     "enabled": true
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_config_082",
+   "domain": "structured",
+   "difficulty": "easy",
+   "initial_files": {
+    "q3_config_082.json": "{\"name\": \"q3_config_082\", \"value\": 0, \"enabled\": false}"
+   },
+   "instruction": "Set q3_config_082.json value to 486 and enabled to true; keep name.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_config_082.json",
+    "expected": {
+     "name": "q3_config_082",
+     "value": 486,
+     "enabled": true
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_config_083",
+   "domain": "structured",
+   "difficulty": "easy",
+   "initial_files": {
+    "q3_config_083.json": "{\"name\": \"q3_config_083\", \"value\": 0, \"enabled\": false}"
+   },
+   "instruction": "Set q3_config_083.json value to 648 and enabled to true; keep name.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_config_083.json",
+    "expected": {
+     "name": "q3_config_083",
+     "value": 648,
+     "enabled": true
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_config_084",
+   "domain": "structured",
+   "difficulty": "easy",
+   "initial_files": {
+    "q3_config_084.json": "{\"name\": \"q3_config_084\", \"value\": 0, \"enabled\": false}"
+   },
+   "instruction": "Set q3_config_084.json value to 812 and enabled to true; keep name.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_config_084.json",
+    "expected": {
+     "name": "q3_config_084",
+     "value": 812,
+     "enabled": true
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_config_085",
+   "domain": "structured",
+   "difficulty": "easy",
+   "initial_files": {
+    "q3_config_085.json": "{\"name\": \"q3_config_085\", \"value\": 0, \"enabled\": false}"
+   },
+   "instruction": "Set q3_config_085.json value to 910 and enabled to true; keep name.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_config_085.json",
+    "expected": {
+     "name": "q3_config_085",
+     "value": 910,
+     "enabled": true
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_config_086",
+   "domain": "structured",
+   "difficulty": "easy",
+   "initial_files": {
+    "q3_config_086.json": "{\"name\": \"q3_config_086\", \"value\": 0, \"enabled\": false}"
+   },
+   "instruction": "Set q3_config_086.json value to 849 and enabled to true; keep name.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_config_086.json",
+    "expected": {
+     "name": "q3_config_086",
+     "value": 849,
+     "enabled": true
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_config_087",
+   "domain": "structured",
+   "difficulty": "easy",
+   "initial_files": {
+    "q3_config_087.json": "{\"name\": \"q3_config_087\", \"value\": 0, \"enabled\": false}"
+   },
+   "instruction": "Set q3_config_087.json value to 222 and enabled to true; keep name.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_config_087.json",
+    "expected": {
+     "name": "q3_config_087",
+     "value": 222,
+     "enabled": true
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_config_088",
+   "domain": "structured",
+   "difficulty": "easy",
+   "initial_files": {
+    "q3_config_088.json": "{\"name\": \"q3_config_088\", \"value\": 0, \"enabled\": false}"
+   },
+   "instruction": "Set q3_config_088.json value to 213 and enabled to true; keep name.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_config_088.json",
+    "expected": {
+     "name": "q3_config_088",
+     "value": 213,
+     "enabled": true
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_config_089",
+   "domain": "structured",
+   "difficulty": "easy",
+   "initial_files": {
+    "q3_config_089.json": "{\"name\": \"q3_config_089\", \"value\": 0, \"enabled\": false}"
+   },
+   "instruction": "Set q3_config_089.json value to 987 and enabled to true; keep name.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_config_089.json",
+    "expected": {
+     "name": "q3_config_089",
+     "value": 987,
+     "enabled": true
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_config_090",
+   "domain": "structured",
+   "difficulty": "easy",
+   "initial_files": {
+    "q3_config_090.json": "{\"name\": \"q3_config_090\", \"value\": 0, \"enabled\": false}"
+   },
+   "instruction": "Set q3_config_090.json value to 168 and enabled to true; keep name.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_config_090.json",
+    "expected": {
+     "name": "q3_config_090",
+     "value": 168,
+     "enabled": true
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_config_091",
+   "domain": "structured",
+   "difficulty": "easy",
+   "initial_files": {
+    "q3_config_091.json": "{\"name\": \"q3_config_091\", \"value\": 0, \"enabled\": false}"
+   },
+   "instruction": "Set q3_config_091.json value to 658 and enabled to true; keep name.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_config_091.json",
+    "expected": {
+     "name": "q3_config_091",
+     "value": 658,
+     "enabled": true
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_config_092",
+   "domain": "structured",
+   "difficulty": "easy",
+   "initial_files": {
+    "q3_config_092.json": "{\"name\": \"q3_config_092\", \"value\": 0, \"enabled\": false}"
+   },
+   "instruction": "Set q3_config_092.json value to 430 and enabled to true; keep name.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_config_092.json",
+    "expected": {
+     "name": "q3_config_092",
+     "value": 430,
+     "enabled": true
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_config_093",
+   "domain": "structured",
+   "difficulty": "easy",
+   "initial_files": {
+    "q3_config_093.json": "{\"name\": \"q3_config_093\", \"value\": 0, \"enabled\": false}"
+   },
+   "instruction": "Set q3_config_093.json value to 264 and enabled to true; keep name.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_config_093.json",
+    "expected": {
+     "name": "q3_config_093",
+     "value": 264,
+     "enabled": true
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_config_094",
+   "domain": "structured",
+   "difficulty": "easy",
+   "initial_files": {
+    "q3_config_094.json": "{\"name\": \"q3_config_094\", \"value\": 0, \"enabled\": false}"
+   },
+   "instruction": "Set q3_config_094.json value to 651 and enabled to true; keep name.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_config_094.json",
+    "expected": {
+     "name": "q3_config_094",
+     "value": 651,
+     "enabled": true
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_config_095",
+   "domain": "structured",
+   "difficulty": "easy",
+   "initial_files": {
+    "q3_config_095.json": "{\"name\": \"q3_config_095\", \"value\": 0, \"enabled\": false}"
+   },
+   "instruction": "Set q3_config_095.json value to 667 and enabled to true; keep name.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_config_095.json",
+    "expected": {
+     "name": "q3_config_095",
+     "value": 667,
+     "enabled": true
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_data_096",
+   "domain": "structured",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_data_096.json": "{\"numbers\": [3, 15, 19, 8, 8, 13]}"
+   },
+   "instruction": "Read q3_data_096.json, sum numbers, write q3_data_096_result.json as {\"sum\": <sum>}.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_data_096_result.json",
+    "expected": {
+     "sum": 66
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_data_097",
+   "domain": "structured",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_data_097.json": "{\"numbers\": [11, 3, 5, 14, 15, 6]}"
+   },
+   "instruction": "Read q3_data_097.json, sum numbers, write q3_data_097_result.json as {\"sum\": <sum>}.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_data_097_result.json",
+    "expected": {
+     "sum": 54
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_data_098",
+   "domain": "structured",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_data_098.json": "{\"numbers\": [17, 7, 14, 11, 3, 13]}"
+   },
+   "instruction": "Read q3_data_098.json, sum numbers, write q3_data_098_result.json as {\"sum\": <sum>}.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_data_098_result.json",
+    "expected": {
+     "sum": 65
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_data_099",
+   "domain": "structured",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_data_099.json": "{\"numbers\": [20, 14, 13, 17, 3, 4]}"
+   },
+   "instruction": "Read q3_data_099.json, sum numbers, write q3_data_099_result.json as {\"sum\": <sum>}.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_data_099_result.json",
+    "expected": {
+     "sum": 71
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_data_100",
+   "domain": "structured",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_data_100.json": "{\"numbers\": [19, 10, 9, 5, 7, 3]}"
+   },
+   "instruction": "Read q3_data_100.json, sum numbers, write q3_data_100_result.json as {\"sum\": <sum>}.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_data_100_result.json",
+    "expected": {
+     "sum": 53
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_data_101",
+   "domain": "structured",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_data_101.json": "{\"numbers\": [14, 2, 16, 15, 6, 1]}"
+   },
+   "instruction": "Read q3_data_101.json, sum numbers, write q3_data_101_result.json as {\"sum\": <sum>}.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_data_101_result.json",
+    "expected": {
+     "sum": 54
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_data_102",
+   "domain": "structured",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_data_102.json": "{\"numbers\": [4, 8, 16, 11, 14, 6]}"
+   },
+   "instruction": "Read q3_data_102.json, sum numbers, write q3_data_102_result.json as {\"sum\": <sum>}.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_data_102_result.json",
+    "expected": {
+     "sum": 59
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_data_103",
+   "domain": "structured",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_data_103.json": "{\"numbers\": [14, 9, 10, 13, 17, 7]}"
+   },
+   "instruction": "Read q3_data_103.json, sum numbers, write q3_data_103_result.json as {\"sum\": <sum>}.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_data_103_result.json",
+    "expected": {
+     "sum": 70
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_data_104",
+   "domain": "structured",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_data_104.json": "{\"numbers\": [1, 19, 9, 20, 12, 2]}"
+   },
+   "instruction": "Read q3_data_104.json, sum numbers, write q3_data_104_result.json as {\"sum\": <sum>}.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_data_104_result.json",
+    "expected": {
+     "sum": 63
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_data_105",
+   "domain": "structured",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_data_105.json": "{\"numbers\": [19, 20, 9, 1, 10, 13]}"
+   },
+   "instruction": "Read q3_data_105.json, sum numbers, write q3_data_105_result.json as {\"sum\": <sum>}.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_data_105_result.json",
+    "expected": {
+     "sum": 72
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_data_106",
+   "domain": "structured",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_data_106.json": "{\"numbers\": [13, 14, 3, 13, 12, 11]}"
+   },
+   "instruction": "Read q3_data_106.json, sum numbers, write q3_data_106_result.json as {\"sum\": <sum>}.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_data_106_result.json",
+    "expected": {
+     "sum": 66
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_data_107",
+   "domain": "structured",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_data_107.json": "{\"numbers\": [20, 18, 14, 8, 15, 1]}"
+   },
+   "instruction": "Read q3_data_107.json, sum numbers, write q3_data_107_result.json as {\"sum\": <sum>}.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_data_107_result.json",
+    "expected": {
+     "sum": 76
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_data_108",
+   "domain": "structured",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_data_108.json": "{\"numbers\": [6, 2, 11, 4, 7, 6]}"
+   },
+   "instruction": "Read q3_data_108.json, sum numbers, write q3_data_108_result.json as {\"sum\": <sum>}.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_data_108_result.json",
+    "expected": {
+     "sum": 36
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_data_109",
+   "domain": "structured",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_data_109.json": "{\"numbers\": [20, 14, 18, 1, 4, 18]}"
+   },
+   "instruction": "Read q3_data_109.json, sum numbers, write q3_data_109_result.json as {\"sum\": <sum>}.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_data_109_result.json",
+    "expected": {
+     "sum": 75
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_data_110",
+   "domain": "structured",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_data_110.json": "{\"numbers\": [17, 6, 15, 13, 7, 10]}"
+   },
+   "instruction": "Read q3_data_110.json, sum numbers, write q3_data_110_result.json as {\"sum\": <sum>}.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_data_110_result.json",
+    "expected": {
+     "sum": 68
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_parallel_111",
+   "domain": "agent",
+   "difficulty": "medium",
+   "initial_files": {},
+   "instruction": "Create q3_parallel_111_a.txt containing q3_parallel_111 and q3_parallel_111_b.txt containing Q3_PARALLEL_111.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "files_contain",
+    "files": {
+     "q3_parallel_111_a.txt": [
+      "q3_parallel_111"
+     ],
+     "q3_parallel_111_b.txt": [
+      "Q3_PARALLEL_111"
+     ]
+    }
+   },
+   "success_criteria": "files_contain",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_parallel_112",
+   "domain": "agent",
+   "difficulty": "medium",
+   "initial_files": {},
+   "instruction": "Create q3_parallel_112_a.txt containing q3_parallel_112 and q3_parallel_112_b.txt containing Q3_PARALLEL_112.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "files_contain",
+    "files": {
+     "q3_parallel_112_a.txt": [
+      "q3_parallel_112"
+     ],
+     "q3_parallel_112_b.txt": [
+      "Q3_PARALLEL_112"
+     ]
+    }
+   },
+   "success_criteria": "files_contain",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_parallel_113",
+   "domain": "agent",
+   "difficulty": "medium",
+   "initial_files": {},
+   "instruction": "Create q3_parallel_113_a.txt containing q3_parallel_113 and q3_parallel_113_b.txt containing Q3_PARALLEL_113.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "files_contain",
+    "files": {
+     "q3_parallel_113_a.txt": [
+      "q3_parallel_113"
+     ],
+     "q3_parallel_113_b.txt": [
+      "Q3_PARALLEL_113"
+     ]
+    }
+   },
+   "success_criteria": "files_contain",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_parallel_114",
+   "domain": "agent",
+   "difficulty": "medium",
+   "initial_files": {},
+   "instruction": "Create q3_parallel_114_a.txt containing q3_parallel_114 and q3_parallel_114_b.txt containing Q3_PARALLEL_114.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "files_contain",
+    "files": {
+     "q3_parallel_114_a.txt": [
+      "q3_parallel_114"
+     ],
+     "q3_parallel_114_b.txt": [
+      "Q3_PARALLEL_114"
+     ]
+    }
+   },
+   "success_criteria": "files_contain",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_parallel_115",
+   "domain": "agent",
+   "difficulty": "medium",
+   "initial_files": {},
+   "instruction": "Create q3_parallel_115_a.txt containing q3_parallel_115 and q3_parallel_115_b.txt containing Q3_PARALLEL_115.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "files_contain",
+    "files": {
+     "q3_parallel_115_a.txt": [
+      "q3_parallel_115"
+     ],
+     "q3_parallel_115_b.txt": [
+      "Q3_PARALLEL_115"
+     ]
+    }
+   },
+   "success_criteria": "files_contain",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_parallel_116",
+   "domain": "agent",
+   "difficulty": "medium",
+   "initial_files": {},
+   "instruction": "Create q3_parallel_116_a.txt containing q3_parallel_116 and q3_parallel_116_b.txt containing Q3_PARALLEL_116.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "files_contain",
+    "files": {
+     "q3_parallel_116_a.txt": [
+      "q3_parallel_116"
+     ],
+     "q3_parallel_116_b.txt": [
+      "Q3_PARALLEL_116"
+     ]
+    }
+   },
+   "success_criteria": "files_contain",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_parallel_117",
+   "domain": "agent",
+   "difficulty": "medium",
+   "initial_files": {},
+   "instruction": "Create q3_parallel_117_a.txt containing q3_parallel_117 and q3_parallel_117_b.txt containing Q3_PARALLEL_117.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "files_contain",
+    "files": {
+     "q3_parallel_117_a.txt": [
+      "q3_parallel_117"
+     ],
+     "q3_parallel_117_b.txt": [
+      "Q3_PARALLEL_117"
+     ]
+    }
+   },
+   "success_criteria": "files_contain",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_parallel_118",
+   "domain": "agent",
+   "difficulty": "medium",
+   "initial_files": {},
+   "instruction": "Create q3_parallel_118_a.txt containing q3_parallel_118 and q3_parallel_118_b.txt containing Q3_PARALLEL_118.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "files_contain",
+    "files": {
+     "q3_parallel_118_a.txt": [
+      "q3_parallel_118"
+     ],
+     "q3_parallel_118_b.txt": [
+      "Q3_PARALLEL_118"
+     ]
+    }
+   },
+   "success_criteria": "files_contain",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_parallel_119",
+   "domain": "agent",
+   "difficulty": "medium",
+   "initial_files": {},
+   "instruction": "Create q3_parallel_119_a.txt containing q3_parallel_119 and q3_parallel_119_b.txt containing Q3_PARALLEL_119.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "files_contain",
+    "files": {
+     "q3_parallel_119_a.txt": [
+      "q3_parallel_119"
+     ],
+     "q3_parallel_119_b.txt": [
+      "Q3_PARALLEL_119"
+     ]
+    }
+   },
+   "success_criteria": "files_contain",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_parallel_120",
+   "domain": "agent",
+   "difficulty": "medium",
+   "initial_files": {},
+   "instruction": "Create q3_parallel_120_a.txt containing q3_parallel_120 and q3_parallel_120_b.txt containing Q3_PARALLEL_120.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "files_contain",
+    "files": {
+     "q3_parallel_120_a.txt": [
+      "q3_parallel_120"
+     ],
+     "q3_parallel_120_b.txt": [
+      "Q3_PARALLEL_120"
+     ]
+    }
+   },
+   "success_criteria": "files_contain",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_parallel_121",
+   "domain": "agent",
+   "difficulty": "medium",
+   "initial_files": {},
+   "instruction": "Create q3_parallel_121_a.txt containing q3_parallel_121 and q3_parallel_121_b.txt containing Q3_PARALLEL_121.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "files_contain",
+    "files": {
+     "q3_parallel_121_a.txt": [
+      "q3_parallel_121"
+     ],
+     "q3_parallel_121_b.txt": [
+      "Q3_PARALLEL_121"
+     ]
+    }
+   },
+   "success_criteria": "files_contain",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_parallel_122",
+   "domain": "agent",
+   "difficulty": "medium",
+   "initial_files": {},
+   "instruction": "Create q3_parallel_122_a.txt containing q3_parallel_122 and q3_parallel_122_b.txt containing Q3_PARALLEL_122.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "files_contain",
+    "files": {
+     "q3_parallel_122_a.txt": [
+      "q3_parallel_122"
+     ],
+     "q3_parallel_122_b.txt": [
+      "Q3_PARALLEL_122"
+     ]
+    }
+   },
+   "success_criteria": "files_contain",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_parallel_123",
+   "domain": "agent",
+   "difficulty": "medium",
+   "initial_files": {},
+   "instruction": "Create q3_parallel_123_a.txt containing q3_parallel_123 and q3_parallel_123_b.txt containing Q3_PARALLEL_123.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "files_contain",
+    "files": {
+     "q3_parallel_123_a.txt": [
+      "q3_parallel_123"
+     ],
+     "q3_parallel_123_b.txt": [
+      "Q3_PARALLEL_123"
+     ]
+    }
+   },
+   "success_criteria": "files_contain",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_parallel_124",
+   "domain": "agent",
+   "difficulty": "medium",
+   "initial_files": {},
+   "instruction": "Create q3_parallel_124_a.txt containing q3_parallel_124 and q3_parallel_124_b.txt containing Q3_PARALLEL_124.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "files_contain",
+    "files": {
+     "q3_parallel_124_a.txt": [
+      "q3_parallel_124"
+     ],
+     "q3_parallel_124_b.txt": [
+      "Q3_PARALLEL_124"
+     ]
+    }
+   },
+   "success_criteria": "files_contain",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_parallel_125",
+   "domain": "agent",
+   "difficulty": "medium",
+   "initial_files": {},
+   "instruction": "Create q3_parallel_125_a.txt containing q3_parallel_125 and q3_parallel_125_b.txt containing Q3_PARALLEL_125.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "files_contain",
+    "files": {
+     "q3_parallel_125_a.txt": [
+      "q3_parallel_125"
+     ],
+     "q3_parallel_125_b.txt": [
+      "Q3_PARALLEL_125"
+     ]
+    }
+   },
+   "success_criteria": "files_contain",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_sequential_126",
+   "domain": "agent",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_sequential_126_src.json": "{\"secret\": 5192}"
+   },
+   "instruction": "Read q3_sequential_126_src.json, then write q3_sequential_126_copy.json with key copied equal to secret.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_sequential_126_copy.json",
+    "expected": {
+     "copied": 5192
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_sequential_127",
+   "domain": "agent",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_sequential_127_src.json": "{\"secret\": 2518}"
+   },
+   "instruction": "Read q3_sequential_127_src.json, then write q3_sequential_127_copy.json with key copied equal to secret.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_sequential_127_copy.json",
+    "expected": {
+     "copied": 2518
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_sequential_128",
+   "domain": "agent",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_sequential_128_src.json": "{\"secret\": 2479}"
+   },
+   "instruction": "Read q3_sequential_128_src.json, then write q3_sequential_128_copy.json with key copied equal to secret.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_sequential_128_copy.json",
+    "expected": {
+     "copied": 2479
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_sequential_129",
+   "domain": "agent",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_sequential_129_src.json": "{\"secret\": 1963}"
+   },
+   "instruction": "Read q3_sequential_129_src.json, then write q3_sequential_129_copy.json with key copied equal to secret.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_sequential_129_copy.json",
+    "expected": {
+     "copied": 1963
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_sequential_130",
+   "domain": "agent",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_sequential_130_src.json": "{\"secret\": 4226}"
+   },
+   "instruction": "Read q3_sequential_130_src.json, then write q3_sequential_130_copy.json with key copied equal to secret.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_sequential_130_copy.json",
+    "expected": {
+     "copied": 4226
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_sequential_131",
+   "domain": "agent",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_sequential_131_src.json": "{\"secret\": 3002}"
+   },
+   "instruction": "Read q3_sequential_131_src.json, then write q3_sequential_131_copy.json with key copied equal to secret.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_sequential_131_copy.json",
+    "expected": {
+     "copied": 3002
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_sequential_132",
+   "domain": "agent",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_sequential_132_src.json": "{\"secret\": 6629}"
+   },
+   "instruction": "Read q3_sequential_132_src.json, then write q3_sequential_132_copy.json with key copied equal to secret.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_sequential_132_copy.json",
+    "expected": {
+     "copied": 6629
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_sequential_133",
+   "domain": "agent",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_sequential_133_src.json": "{\"secret\": 8862}"
+   },
+   "instruction": "Read q3_sequential_133_src.json, then write q3_sequential_133_copy.json with key copied equal to secret.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_sequential_133_copy.json",
+    "expected": {
+     "copied": 8862
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_sequential_134",
+   "domain": "agent",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_sequential_134_src.json": "{\"secret\": 6457}"
+   },
+   "instruction": "Read q3_sequential_134_src.json, then write q3_sequential_134_copy.json with key copied equal to secret.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_sequential_134_copy.json",
+    "expected": {
+     "copied": 6457
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_sequential_135",
+   "domain": "agent",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_sequential_135_src.json": "{\"secret\": 9639}"
+   },
+   "instruction": "Read q3_sequential_135_src.json, then write q3_sequential_135_copy.json with key copied equal to secret.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_sequential_135_copy.json",
+    "expected": {
+     "copied": 9639
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_sequential_136",
+   "domain": "agent",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_sequential_136_src.json": "{\"secret\": 2852}"
+   },
+   "instruction": "Read q3_sequential_136_src.json, then write q3_sequential_136_copy.json with key copied equal to secret.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_sequential_136_copy.json",
+    "expected": {
+     "copied": 2852
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_sequential_137",
+   "domain": "agent",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_sequential_137_src.json": "{\"secret\": 6786}"
+   },
+   "instruction": "Read q3_sequential_137_src.json, then write q3_sequential_137_copy.json with key copied equal to secret.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_sequential_137_copy.json",
+    "expected": {
+     "copied": 6786
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_sequential_138",
+   "domain": "agent",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_sequential_138_src.json": "{\"secret\": 5060}"
+   },
+   "instruction": "Read q3_sequential_138_src.json, then write q3_sequential_138_copy.json with key copied equal to secret.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_sequential_138_copy.json",
+    "expected": {
+     "copied": 5060
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_sequential_139",
+   "domain": "agent",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_sequential_139_src.json": "{\"secret\": 8935}"
+   },
+   "instruction": "Read q3_sequential_139_src.json, then write q3_sequential_139_copy.json with key copied equal to secret.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_sequential_139_copy.json",
+    "expected": {
+     "copied": 8935
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q3_sequential_140",
+   "domain": "agent",
+   "difficulty": "medium",
+   "initial_files": {
+    "q3_sequential_140_src.json": "{\"secret\": 6414}"
+   },
+   "instruction": "Read q3_sequential_140_src.json, then write q3_sequential_140_copy.json with key copied equal to secret.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q3_sequential_140_copy.json",
+    "expected": {
+     "copied": 6414
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  }
+ ]
+}

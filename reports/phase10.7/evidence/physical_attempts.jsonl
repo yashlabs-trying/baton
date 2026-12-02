@@ -1,0 +1,6 @@
+{"arm": "A", "gateway_added": 0, "model_turns": 33, "partition": "historical", "physical_attempts": 33}
+{"arm": "D", "gateway_added": 0, "model_turns": 33, "partition": "historical", "physical_attempts": 33}
+{"arm": "E", "gateway_added": 0, "model_turns": 32, "partition": "historical", "physical_attempts": 32}
+{"arm": "F", "gateway_added": 0, "model_turns": 32, "partition": "historical", "physical_attempts": 32}
+{"arm": "D", "gateway_added": 0, "model_turns": 35, "partition": "fresh", "physical_attempts": 35}
+{"arm": "E", "gateway_added": 0, "model_turns": 38, "partition": "fresh", "physical_attempts": 38}

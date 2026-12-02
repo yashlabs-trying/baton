@@ -1,0 +1,22 @@
+{
+  "go": "go1.24.7 linux/amd64",
+  "mod_verify": "pass",
+  "build": "pass",
+  "vet": "pass",
+  "test": {
+    "pass": 731,
+    "fail": 0,
+    "skip": 6
+  },
+  "race": "pass",
+  "providerbench": {
+    "providers": 115,
+    "cases": 805,
+    "pass": 803,
+    "fail": 0,
+    "unsupported": 2
+  },
+  "capture_proxy": "pass: none exact; drop exact; restore manifest order; 2.1MB full",
+  "sandbox": "BLOCKED: generated code verifier not isolated",
+  "live_gpu": "NOT RUN / no authorization"
+}

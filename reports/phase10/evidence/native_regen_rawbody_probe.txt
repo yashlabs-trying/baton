@@ -1,0 +1,3 @@
+    zz_regen_probe_test.go:25: attempts=2
+    zz_regen_probe_test.go:27: attempt 0 identical_to_client=true tool_choice_required=false
+    zz_regen_probe_test.go:27: attempt 1 identical_to_client=true tool_choice_required=false

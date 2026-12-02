@@ -1,0 +1,47 @@
+{
+  "phase": "6.5",
+  "repository": "C:\\Users\\yashs\\baton-phase6-5",
+  "branch": "feature/phase6.5-competitive-optimization",
+  "base_commit": "133bd40",
+  "gpu_used": false,
+  "gpu_evidence_modified": false,
+  "litellm": {
+    "version": "1.111.1",
+    "wheel_sha256": "5ade9ddb34133670e612e9fa35576b360d54ec33eabc5e13e19636ba487ea17e",
+    "commit_sha_claimed": "5da7b2353e560e137bfff716fa7247692fed7883",
+    "commit_verified": false,
+    "reason": "GitHub unreachable from host; PyPI wheel hash verified"
+  },
+  "fixed": [
+    "index-less parallel tool-call slotting (10,000 fragmentations)",
+    "upstream 429/500/503 and Retry-After preservation",
+    "regeneration off by default; mutually exclusive with backend retries",
+    "restricted Python-literal tool-argument conversion",
+    "tenant-scoped session identities",
+    "upstream URL redaction in client errors",
+    "context-pressure observation headers",
+    "3s backend dial timeout"
+  ],
+  "measured": {
+    "baton_non_stream_p50_ms": 0.229,
+    "baton_cpu_ms_per_request": 0.192,
+    "goref_cpu_ms_per_request": 0.146,
+    "litellm_cpu_ms_per_request": 19.8,
+    "baton_stream_c500_per_s": 391.3,
+    "goref_stream_c500_per_s": 379.3,
+    "litellm_stream_c500_per_s": 0,
+    "baton_overload_goodput_2400": 2354.1,
+    "litellm_overload_goodput_1200": 0,
+    "baton_retry_attempts_sdk2": 3,
+    "litellm_c_retry_attempts_sdk2": 9
+  },
+  "open": [
+    "native content-envelope tool recovery (F)",
+    "byte-preserving transparent fast path",
+    "tokenizer-backed early context rejection",
+    "prefix-affine multi-replica routing",
+    "verified LiteLLM source commit",
+    "real qualification task partition and GPU block"
+  ],
+  "verdict": "CONDITIONAL GO"
+}

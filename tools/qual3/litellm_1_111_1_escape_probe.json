@@ -1,0 +1,77 @@
+{
+ "litellm_version": "1.111.1",
+ "cases": {
+  "double_escaped_newline|hosted_vllm": {
+   "input_arguments": "{\"path\":\"a.py\",\"content\":\"def f():\\\\n    return 1\"}",
+   "direct_arguments": "{\"path\":\"a.py\",\"content\":\"def f():\\\\n    return 1\"}",
+   "litellm_arguments": "{\"path\":\"a.py\",\"content\":\"def f():\\\\n    return 1\"}",
+   "litellm_changed": false,
+   "input_double_backslash_n": true,
+   "direct_double_backslash_n": true,
+   "litellm_double_backslash_n": true
+  },
+  "double_escaped_newline|openai": {
+   "input_arguments": "{\"path\":\"a.py\",\"content\":\"def f():\\\\n    return 1\"}",
+   "direct_arguments": "{\"path\":\"a.py\",\"content\":\"def f():\\\\n    return 1\"}",
+   "litellm_arguments": "{\"path\":\"a.py\",\"content\":\"def f():\\\\n    return 1\"}",
+   "litellm_changed": false,
+   "input_double_backslash_n": true,
+   "direct_double_backslash_n": true,
+   "litellm_double_backslash_n": true
+  },
+  "single_escaped_newline|hosted_vllm": {
+   "input_arguments": "{\"path\":\"a.py\",\"content\":\"def f():\\n    return 1\"}",
+   "direct_arguments": "{\"path\":\"a.py\",\"content\":\"def f():\\n    return 1\"}",
+   "litellm_arguments": "{\"path\":\"a.py\",\"content\":\"def f():\\n    return 1\"}",
+   "litellm_changed": false,
+   "input_double_backslash_n": false,
+   "direct_double_backslash_n": false,
+   "litellm_double_backslash_n": false
+  },
+  "single_escaped_newline|openai": {
+   "input_arguments": "{\"path\":\"a.py\",\"content\":\"def f():\\n    return 1\"}",
+   "direct_arguments": "{\"path\":\"a.py\",\"content\":\"def f():\\n    return 1\"}",
+   "litellm_arguments": "{\"path\":\"a.py\",\"content\":\"def f():\\n    return 1\"}",
+   "litellm_changed": false,
+   "input_double_backslash_n": false,
+   "direct_double_backslash_n": false,
+   "litellm_double_backslash_n": false
+  },
+  "regex_and_path|hosted_vllm": {
+   "input_arguments": "{\"path\":\"a.py\",\"content\":\"pattern \\\\d+ at C:\\\\\\\\tmp\"}",
+   "direct_arguments": "{\"path\":\"a.py\",\"content\":\"pattern \\\\d+ at C:\\\\\\\\tmp\"}",
+   "litellm_arguments": "{\"path\":\"a.py\",\"content\":\"pattern \\\\d+ at C:\\\\\\\\tmp\"}",
+   "litellm_changed": false,
+   "input_double_backslash_n": false,
+   "direct_double_backslash_n": false,
+   "litellm_double_backslash_n": false
+  },
+  "regex_and_path|openai": {
+   "input_arguments": "{\"path\":\"a.py\",\"content\":\"pattern \\\\d+ at C:\\\\\\\\tmp\"}",
+   "direct_arguments": "{\"path\":\"a.py\",\"content\":\"pattern \\\\d+ at C:\\\\\\\\tmp\"}",
+   "litellm_arguments": "{\"path\":\"a.py\",\"content\":\"pattern \\\\d+ at C:\\\\\\\\tmp\"}",
+   "litellm_changed": false,
+   "input_double_backslash_n": false,
+   "direct_double_backslash_n": false,
+   "litellm_double_backslash_n": false
+  },
+  "plain|hosted_vllm": {
+   "input_arguments": "{\"path\":\"a.py\",\"content\":\"no escapes here\"}",
+   "direct_arguments": "{\"path\":\"a.py\",\"content\":\"no escapes here\"}",
+   "litellm_arguments": "{\"path\":\"a.py\",\"content\":\"no escapes here\"}",
+   "litellm_changed": false,
+   "input_double_backslash_n": false,
+   "direct_double_backslash_n": false,
+   "litellm_double_backslash_n": false
+  },
+  "plain|openai": {
+   "input_arguments": "{\"path\":\"a.py\",\"content\":\"no escapes here\"}",
+   "direct_arguments": "{\"path\":\"a.py\",\"content\":\"no escapes here\"}",
+   "litellm_arguments": "{\"path\":\"a.py\",\"content\":\"no escapes here\"}",
+   "litellm_changed": false,
+   "input_double_backslash_n": false,
+   "direct_double_backslash_n": false,
+   "litellm_double_backslash_n": false
+  }
+ }
+}

@@ -1,0 +1,7 @@
+{
+  "memory": "MemoryError at 1GiB under 512MiB RLIMIT_AS",
+  "processes": "BlockingIOError after bounded spawn",
+  "timeout": "SandboxTimeout at 1s test timeout",
+  "output": "SandboxOutputLimit at 64KiB",
+  "evidence": "S13-S16"
+}

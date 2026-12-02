@@ -1,0 +1,7 @@
+{"goroutines_delta":0,"heap_growth_mb":0.09464263916015625,"label":"local_mock_replicas","p50_us":582,"p99_us":816160,"requests":10000,"residual_pool_load":0,"scenario":"A_200_sessions_x_50_turns","sticky_fraction":0.9994897959183674,"tracked_sessions":200}
+{"body_kib_from":0,"body_kib_to":256,"label":"local_mock_replicas","p50_us":2134,"p99_us":4790,"requests":1016,"scenario":"B_500_turn_sessions"}
+{"body_kib_from":256,"body_kib_to":512,"label":"local_mock_replicas","p50_us":6393,"p99_us":11132,"requests":1016,"scenario":"B_500_turn_sessions"}
+{"body_kib_from":512,"body_kib_to":768,"label":"local_mock_replicas","p50_us":9978,"p99_us":16594,"requests":1008,"scenario":"B_500_turn_sessions"}
+{"body_kib_from":768,"body_kib_to":1024,"label":"local_mock_replicas","p50_us":12813,"p99_us":20339,"requests":960,"scenario":"B_500_turn_sessions"}
+{"heap_mb_after_gc":0.6336517333984375,"label":"local_mock_replicas","scenario":"B_500_turn_sessions_memory","tracked_sessions":8}
+{"capacity":4096,"heap_growth_mb_at_100k":0.17128753662109375,"heap_growth_mb_at_150k":0.17061614990234375,"heap_growth_mb_at_200k":0.17284393310546875,"heap_growth_mb_at_50k":0.17119598388671875,"label":"local_mock_replicas","max_tracked":4096,"scenario":"C_200k_distinct_sessions_bound_4096"}

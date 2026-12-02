@@ -1,0 +1,18 @@
+{
+  "fixed": [
+    "prefix change could receive optimistic warm cost",
+    "process-local maphash keys prevented cross-gateway affinity",
+    "session key was not model-scoped",
+    "older completion could overwrite newer session observation",
+    "frozen production MASI override defect (Claude)",
+    "non-streaming budget usage (Claude)",
+    "Phase7 evidence rewrite (Claude)"
+  ],
+  "open": [
+    "silent backend cache invalidation not detected",
+    "replica index may be stale after replica reorder/restart",
+    "LiteLLM/Bifrost not compared",
+    "full GPU routing not measured",
+    "single-pass JSON decoding not implemented"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "cases": [
+    {
+      "name": "nested_defs_collision_order_first",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$defs": {
+          "A": {
+            "type": "object",
+            "properties": { "v": { "type": "string" } },
+            "additionalProperties": false
+          }
+        },
+        "type": "object",
+        "properties": {
+          "one": { "$ref": "#/$defs/A" },
+          "two": {
+            "type": "object",
+            "properties": {},
+            "$defs": { "A": { "type": "integer" } }
+          }
+        },
+        "additionalProperties": false
+      },
+      "instances": [
+        { "one": { "v": "ok" }, "two": {} },
+        { "one": 7, "two": {} }
+      ]
+    }
+  ]
+}

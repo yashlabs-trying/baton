@@ -1,0 +1,29 @@
+{
+  "/v1/key": {
+    "data": {
+      "is_free_tier": false,
+      "label": "evo",
+      "limit": 120,
+      "rate_limit": {
+        "interval": "1m",
+        "requests": 1000
+      },
+      "usage": 7.084197
+    }
+  },
+  "/v1/credits": {
+    "data": {
+      "credits_inr": 192.9157879291071,
+      "is_free_tier": false,
+      "label": "novalabs0.ai@gmail.com",
+      "limit": 1.984263123325112,
+      "rate_limit": {
+        "interval": "1m",
+        "requests": 60
+      },
+      "total_credits": 1.984263123325112,
+      "total_usage": 0.066361088,
+      "usage": 0.066361088
+    }
+  }
+}

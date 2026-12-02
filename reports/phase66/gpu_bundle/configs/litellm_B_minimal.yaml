@@ -1,0 +1,14 @@
+model_list:
+  - model_name: qwen2.5-7b-instruct-awq
+    litellm_params:
+      model: hosted_vllm/qwen2.5-7b-instruct-awq
+      api_base: http://127.0.0.1:8000/v1
+      api_key: sk-local
+litellm_settings:
+  set_verbose: false
+  json_logs: true
+  request_timeout: 120
+  num_retries: 0
+  telemetry: false
+general_settings:
+  master_key: sk-bench-1234

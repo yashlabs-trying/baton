@@ -1,0 +1,301 @@
+{
+ "direct_text": {
+  "status": 200,
+  "content": "OK",
+  "tool_calls": [],
+  "finish": "stop",
+  "usage": {
+   "completion_tokens": 1,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "image_tokens": 0,
+    "reasoning_tokens": 0
+   },
+   "cost": 0.00014938629598200003,
+   "cost_details": {
+    "completion_cost_inr": 4.2681798852000006e-05,
+    "prompt_cost_inr": 0.00010670449713000002
+   },
+   "is_byok": false,
+   "latency_ms": 708,
+   "prompt_tokens": 10,
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "video_tokens": 0
+   },
+   "total_tokens": 11
+  },
+  "model_returned": "google/gemini-2.5-flash-lite",
+  "error_body": null,
+  "arm": "direct",
+  "family": "gemini",
+  "tag": "smoke_text",
+  "elapsed_s": 5.357473373413086,
+  "http_elapsed_s": 5.357473373413086
+ },
+ "direct_tool": {
+  "status": 200,
+  "content": null,
+  "tool_calls": [
+   {
+    "type": "function",
+    "index": 0,
+    "id": "tool_get_weather_bJMvDotwL7R72qnMFk5M",
+    "function": {
+     "name": "get_weather",
+     "arguments": "{\"city\":\"Paris\"}"
+    }
+   }
+  ],
+  "finish": "tool_calls",
+  "usage": {
+   "completion_tokens": 15,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "image_tokens": 0,
+    "reasoning_tokens": 0
+   },
+   "cost": 0.0010777154210130002,
+   "cost_details": {
+    "completion_cost_inr": 0.0006402269827800001,
+    "prompt_cost_inr": 0.0004374884382330001
+   },
+   "is_byok": false,
+   "latency_ms": 1033,
+   "prompt_tokens": 41,
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "video_tokens": 0
+   },
+   "total_tokens": 56
+  },
+  "model_returned": "google/gemini-2.5-flash-lite",
+  "error_body": null,
+  "arm": "direct",
+  "family": "gemini",
+  "tag": "smoke_tool",
+  "elapsed_s": 2.722781181335449,
+  "http_elapsed_s": 2.722781181335449
+ },
+ "direct_stream": {
+  "status": 200,
+  "content": "OK",
+  "tool_calls": [],
+  "usage": {
+   "completion_tokens": 1,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "image_tokens": 0,
+    "reasoning_tokens": 0
+   },
+   "cost": 0.00014938629598200003,
+   "cost_details": {
+    "completion_cost_inr": 4.2681798852000006e-05,
+    "prompt_cost_inr": 0.00010670449713000002
+   },
+   "is_byok": false,
+   "latency_ms": 1004,
+   "prompt_tokens": 10,
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "video_tokens": 0
+   },
+   "total_tokens": 11
+  },
+  "events": 3,
+  "arm": "direct",
+  "family": "gemini",
+  "tag": "smoke_stream",
+  "elapsed_s": 2.7753000259399414,
+  "http_elapsed_s": 2.7753000259399414
+ },
+ "baton_text": {
+  "status": 200,
+  "content": "OK",
+  "tool_calls": [],
+  "finish": "stop",
+  "usage": {
+   "prompt_tokens": 10,
+   "completion_tokens": 1,
+   "total_tokens": 11,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "model_returned": "qwen2.5-0.5b-instruct",
+  "error_body": null,
+  "arm": "baton",
+  "family": "gemini",
+  "tag": "smoke_text",
+  "elapsed_s": 1.9277830123901367,
+  "http_elapsed_s": 1.9277830123901367
+ },
+ "baton_tool": {
+  "status": 200,
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "tool_get_weather_gaCsk3HEvpVWSZ6gWzk5",
+    "type": "function",
+    "function": {
+     "name": "get_weather",
+     "arguments": "{\"city\":\"Paris\"}"
+    }
+   }
+  ],
+  "finish": "tool_calls",
+  "usage": {
+   "prompt_tokens": 41,
+   "completion_tokens": 15,
+   "total_tokens": 56,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "model_returned": "qwen2.5-0.5b-instruct",
+  "error_body": null,
+  "arm": "baton",
+  "family": "gemini",
+  "tag": "smoke_tool",
+  "elapsed_s": 1.518669843673706,
+  "http_elapsed_s": 1.518669843673706
+ },
+ "baton_stream": {
+  "status": 200,
+  "content": "OK",
+  "tool_calls": [],
+  "usage": {
+   "prompt_tokens": 10,
+   "completion_tokens": 1,
+   "total_tokens": 11,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "events": 3,
+  "arm": "baton",
+  "family": "gemini",
+  "tag": "smoke_stream",
+  "elapsed_s": 1.710402011871338,
+  "http_elapsed_s": 1.710402011871338
+ },
+ "litellm_text": {
+  "status": 200,
+  "content": "OK",
+  "tool_calls": [],
+  "finish": "stop",
+  "usage": {
+   "completion_tokens": 1,
+   "prompt_tokens": 10,
+   "total_tokens": 11,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 0,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "video_tokens": 0,
+    "cache_creation_tokens": 0
+   },
+   "cost": 0.00014938629598200003,
+   "cost_details": {
+    "completion_cost_inr": 4.2681798852000006e-05,
+    "prompt_cost_inr": 0.00010670449713000002
+   },
+   "is_byok": false,
+   "latency_ms": 700
+  },
+  "model_returned": "aic/gemini-flash-lite",
+  "error_body": null,
+  "arm": "litellm",
+  "family": "gemini",
+  "tag": "smoke_text",
+  "elapsed_s": 2.828127384185791,
+  "http_elapsed_s": 2.828127384185791
+ },
+ "litellm_tool": {
+  "status": 200,
+  "content": null,
+  "tool_calls": [
+   {
+    "index": 0,
+    "function": {
+     "arguments": "{\"city\":\"Paris\"}",
+     "name": "get_weather"
+    },
+    "id": "tool_get_weather_nlTB73r3Bg7P3GHUPqdG",
+    "type": "function"
+   }
+  ],
+  "finish": "tool_calls",
+  "usage": {
+   "completion_tokens": 15,
+   "prompt_tokens": 41,
+   "total_tokens": 56,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 0,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "video_tokens": 0,
+    "cache_creation_tokens": 0
+   },
+   "cost": 0.0010777154210130002,
+   "cost_details": {
+    "completion_cost_inr": 0.0006402269827800001,
+    "prompt_cost_inr": 0.0004374884382330001
+   },
+   "is_byok": false,
+   "latency_ms": 717
+  },
+  "model_returned": "aic/gemini-flash-lite",
+  "error_body": null,
+  "arm": "litellm",
+  "family": "gemini",
+  "tag": "smoke_tool",
+  "elapsed_s": 1.776188850402832,
+  "http_elapsed_s": 1.776188850402832
+ },
+ "litellm_stream": {
+  "status": 200,
+  "content": "OK",
+  "tool_calls": [],
+  "usage": {
+   "completion_tokens": 1,
+   "prompt_tokens": 10,
+   "total_tokens": 11,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 0,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "video_tokens": 0,
+    "cache_creation_tokens": 0
+   },
+   "cost": 0.00014938629598200003
+  },
+  "events": 3,
+  "arm": "litellm",
+  "family": "gemini",
+  "tag": "smoke_stream",
+  "elapsed_s": 6.1204833984375,
+  "http_elapsed_s": 6.1204833984375
+ }
+}

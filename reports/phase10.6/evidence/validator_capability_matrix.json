@@ -1,0 +1,61 @@
+{
+  "dialects": {
+    "absent": "internal 2020-12-like semantics; $ref siblings apply",
+    "2019-09": "supported; $ref siblings apply",
+    "2020-12": "supported; $ref siblings apply",
+    "draft-07": "supported for $ref sibling-ignore semantics",
+    "other": "explicit compile error"
+  },
+  "fully_enforced": [
+    "type",
+    "properties",
+    "required",
+    "additionalProperties (bool/schema)",
+    "items (single schema)",
+    "enum",
+    "const",
+    "minimum",
+    "maximum",
+    "exclusiveMinimum",
+    "exclusiveMaximum",
+    "minLength",
+    "maxLength",
+    "pattern (RE2)",
+    "minItems",
+    "maxItems",
+    "uniqueItems",
+    "minProperties",
+    "maxProperties",
+    "anyOf",
+    "allOf",
+    "oneOf",
+    "not",
+    "root-local #/$defs/name and #/definitions/name references"
+  ],
+  "explicitly_unsupported": [
+    "patternProperties",
+    "propertyNames",
+    "dependentRequired",
+    "dependentSchemas",
+    "if/then/else",
+    "prefixItems",
+    "contains",
+    "unevaluatedProperties",
+    "multipleOf",
+    "format assertions",
+    "OpenAPI nullable",
+    "$id base resolution",
+    "remote references",
+    "anchors",
+    "recursive/dynamic references",
+    "JSON-pointer escapes",
+    "nested non-root definition pointers"
+  ],
+  "unsupported_handling": "compile warning; MASI abstains; unresolved refs fail closed at validation",
+  "p0_fixes": [
+    "ref siblings now enforced for 2019-09/2020-12/absent; ignored for draft-07",
+    "only root definitions enter the resolver; nested defs cannot collide",
+    "remote/non-root refs produce warnings and cannot activate MASI"
+  ],
+  "oracle": "jsonschema 4.26.0; Draft202012 and Draft7 validators"
+}

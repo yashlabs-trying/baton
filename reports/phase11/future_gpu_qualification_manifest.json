@@ -1,0 +1,33 @@
+{
+ "status": "PREPARED - NOT AUTHORIZED - NOT EXECUTED",
+ "smallest_meaningful_experiment": {
+  "replicas": 2,
+  "gpu": "2x same-class 16-24 GB GPUs (e.g. RTX 2000 Ada 16 GB as in Phase 10.7, or L4)",
+  "model": "Qwen2.5-7B-Instruct-AWQ, weights revision pinned",
+  "engine": "vLLM pinned version with --enable-prefix-caching and --enable-prompt-tokens-details",
+  "duration_hours": "3-4",
+  "arms": [
+   "single replica caching off",
+   "single replica caching on",
+   "2 replicas round_robin",
+   "2 replicas least_loaded",
+   "2 replicas session",
+   "2 replicas cache_load"
+  ],
+  "matched": "same model, engine version, cache settings and replica capacity across routing arms; gateway gets no credit for enabling engine caching",
+  "workload": "replayed agent traces (OpenCode-style sessions, 10-50 turns) at 2 offered loads + hot-session skew",
+  "metrics": [
+   "vllm:prefix_cache_queries/hits per replica",
+   "cached_tokens per request",
+   "TTFT, ITL, e2e p50/p95/p99",
+   "queue time",
+   "goodput within deadline",
+   "GPU-seconds per verified success"
+  ],
+  "also_run": [
+   "H11-3 isolation probe",
+   "H11-5 MASI production profile on historical 16",
+   "H11-4 estimator on long sessions"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+model_list:
+  - model_name: ok
+    litellm_params:
+      model: hosted_vllm/mock
+      api_base: http://127.0.0.1:9000/m/ok/c32/v1
+      api_key: sk-mock
+litellm_settings:
+  set_verbose: false
+  request_timeout: 600
+  num_retries: 0
+  telemetry: false
+general_settings:
+  master_key: sk-bench-1234

@@ -1,0 +1,9 @@
+{
+  "code_commit": "ac9281b",
+  "tree": "a2c0af4f8a4e1943cac1f81fa67437f9c7959311",
+  "claude_final": "292a69e",
+  "binary": "bin/baton_p11.5_linux_amd64",
+  "binary_sha256": "24b778c15cfc178331da4feb9327a00e7d1f354b3b28eaa2eb385af9dfdcfee0",
+  "go": "go1.24.7 linux/amd64",
+  "dependencies": "no new modules"
+}

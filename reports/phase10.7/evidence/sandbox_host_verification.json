@@ -1,0 +1,6 @@
+{
+  "gpu_host_bwrap": "FAIL: Operation not permitted; no generated code executed on GPU host",
+  "local_wsl_bwrap": "PASS: 0.11.1; 29/30 adversarial tests; network/env/filesystem/privilege/resource isolation verified",
+  "alternative": "remote inference + local sandbox used consistently for all arms",
+  "s28_backend_connectivity": "NOT TESTED in sandbox; host inference tunnel worked"
+}

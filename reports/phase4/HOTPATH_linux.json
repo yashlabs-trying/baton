@@ -1,0 +1,21 @@
+{
+  "alloc_bytes_per_request": 17643.0768,
+  "alloc_objects_per_request": 222.821,
+  "goroutines_after": 6,
+  "goroutines_before": 6,
+  "heap_growth_mb": 0.7364425659179688,
+  "max_ms": 32.748141,
+  "mean_ms": 0.4341872355999996,
+  "min_ms": 0.104798,
+  "n": 5000,
+  "note": "in-process mock backend, client+httptest overhead included",
+  "p50_ms": 0.343266,
+  "p50_nonzero_ms": 0.343266,
+  "p95_ms": 0.79694,
+  "p95_nonzero_ms": 0.79694,
+  "p99_ms": 1.976587,
+  "postbackend_mean_ms": 0.08954309090909104,
+  "prebackend_mean_ms": 0.06521236363636346,
+  "timer_note": "host monotonic clock reports 0 for many sub-millisecond samples; mean and gateway pre/post histograms are authoritative",
+  "zero_samples": 0
+}

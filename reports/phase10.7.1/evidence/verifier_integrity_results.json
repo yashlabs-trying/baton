@@ -1,0 +1,6 @@
+{
+  "fake_pass_text": "rejected; verdict based on return value",
+  "verifier_file": "not visible in sandbox",
+  "grading_files": "outside sandbox",
+  "evidence": "S07/S21"
+}

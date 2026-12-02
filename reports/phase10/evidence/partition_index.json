@@ -1,0 +1,39 @@
+{
+ "A_historical": {
+  "note": "All 36; Phase 9 GPU pilot used the first 16 only.",
+  "partition": "A",
+  "sha256": "89925e46ef494506b4d1d859d3a326bdcbb20abefa853e7b5c8cb2f9a687cdca",
+  "source": "reports/phase9/evidence/q2_pilot_manifest.json",
+  "tasks": 36
+ },
+ "B_development": {
+  "note": "Tuning allowed; never used for claims.",
+  "partition": "B",
+  "sha256": "895f7afe4e0e4274313ea054922f715cd862c0b9774271ac4e5ecc5423fcced7",
+  "source": "reports/phase9/evidence/development_manifest.json",
+  "tasks": 40
+ },
+ "C_fresh": {
+  "file": "reports/phase10/evidence/partition_C_fresh_manifest.json",
+  "partition": "C",
+  "sha256": "0f19a7d21459d4a1da08c6c456e7fe6880b8a63534cfea1c9a4a3e9a460e59a0",
+  "tasks": 60
+ },
+ "D_adversarial": {
+  "note": "Local deterministic tests; see 19_LOCAL_VERIFICATION.md",
+  "partition": "D"
+ },
+ "E_escape_controls": {
+  "file": "reports/phase10/evidence/partition_E_escape_manifest.json",
+  "partition": "E",
+  "sha256": "b107ceebeab3daefbcf6eb8fefbb74d98fffd509f60a988754036cc85e27797a",
+  "tasks": 40
+ },
+ "F_general": {
+  "note": "Sealed since Phase 9; open only after hypotheses are frozen.",
+  "partition": "F",
+  "sha256": "fcfe45b2bd94b6af2f4fbe206cdf435f10d088be04d8cfa0dadb03ed13e56476",
+  "source": "reports/phase9/evidence/sealed_holdout_manifest.json",
+  "tasks": 60
+ }
+}

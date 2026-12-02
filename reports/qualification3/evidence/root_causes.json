@@ -1,0 +1,56 @@
+[
+ {
+  "id": "RC-01",
+  "weakness": "Q2 LiteLLM native advantage unexplained",
+  "first_divergence": "assistant tool arguments escaping (24 tasks)",
+  "confidence": "UNRESOLVED",
+  "evidence": "transcripts 0/24 vs 23/24; LiteLLM 1.111.1 direct/proxy preserve escapes; prompt null/missing identical",
+  "impact": "up to +23 tasks of 30-task gap, causal mechanism unproven"
+ },
+ {
+  "id": "RC-02",
+  "weakness": "raw path gateway errors",
+  "frequency": "4/160 Q2 raw",
+  "first_divergence": "tool validation / incomplete envelope",
+  "confidence": "STRONG",
+  "evidence": "Q2 errors q2_fix_052/060/063/context_154",
+  "impact": "safety rejection + task failure"
+ },
+ {
+  "id": "RC-03",
+  "weakness": "repair inert",
+  "frequency": "0 fixes / 0 regressions Q2",
+  "confidence": "CONFIRMED on Q2 corpus",
+  "evidence": "repair arm identical",
+  "impact": "maintenance cost without measured task benefit"
+ },
+ {
+  "id": "RC-04",
+  "weakness": "large-body cost",
+  "first_divergence": "request decode/re-encode",
+  "confidence": "CONFIRMED",
+  "evidence": "4 MiB prepare 0.6 ms vs full re-encode ~60 ms",
+  "impact": "adds ~60 ms and 20\u201346 MB if fast path is missed"
+ },
+ {
+  "id": "RC-05",
+  "weakness": "LiteLLM proxy resource cost",
+  "confidence": "CONFIRMED",
+  "evidence": "20.2 ms / ~600 MB vs 0.81 ms / 34\u201361 MB",
+  "impact": "gateway-specific loss for LiteLLM"
+ },
+ {
+  "id": "RC-06",
+  "weakness": "Anthropic/Bedrock structured output unsupported",
+  "confidence": "CONFIRMED",
+  "evidence": "2 explicit unsupported cases",
+  "impact": "capability gap, not corruption"
+ },
+ {
+  "id": "RC-07",
+  "weakness": "no live/GPU Q3 evidence",
+  "confidence": "CONFIRMED",
+  "evidence": "0 live verified, 0 GPU runs",
+  "impact": "championship blocked"
+ }
+]

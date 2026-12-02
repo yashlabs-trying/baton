@@ -1,0 +1,7 @@
+{
+ "openai_chat": "live tested (round1/2), pass",
+ "anthropic_outbound": "live via bearer auth bridge; text/tool/stream pass; tool-result continuation not live",
+ "gemini_outbound": "live via bearer auth bridge; text/stream pass; native tools not emitted by model; no live tool verification",
+ "responses_outbound": "MISSING (no upstream Responses engine)",
+ "litellm_native_anthropic_gemini": "not comparable through AICredits auth without equivalent config"
+}

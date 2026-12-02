@@ -1,0 +1,25 @@
+{
+  "source_commit": "5fe0e211b2bbffcd9eed16519757d145fa2e4993",
+  "source_tree": "a2c0af4f8a4e1943cac1f81fa67437f9c7959311",
+  "binary_sha256": "24b778c15cfc178331da4feb9327a00e7d1f354b3b28eaa2eb385af9dfdcfee0",
+  "integrated_bundle": {
+    "path": "C:/Users/yashs/Downloads/baton-phase11.5-integrated.bundle",
+    "sha256": "3d69263cf56da435efefa98b9da144af54b6d03168a266f156b323cf105f0222",
+    "bytes": 23917139
+  },
+  "reports_zip": {
+    "path": "C:/Users/yashs/Downloads/baton-phase11.5-reports.zip",
+    "sha256": "7f82bf53b7c9fe9c2f74d2e3af44ab9ceb1a2dbb9b491ea0bee4140f498fad11",
+    "bytes": 181141
+  },
+  "integration_patches_zip": {
+    "path": "C:/Users/yashs/Downloads/baton-phase11.5-integration-patches.zip",
+    "sha256": "7d4fa67950a9e841683273a8f00e368b3b04851519641495696f13d220c3a970",
+    "bytes": 196072
+  },
+  "live_qualification_bundle": {
+    "path": "C:/Users/yashs/Downloads/baton-phase11.5-live-qualification-bundle.zip",
+    "sha256": "d3827a7837c06db47121e5fa05f160934d893002abba07d588a572624a06a176",
+    "bytes": 39127990
+  }
+}

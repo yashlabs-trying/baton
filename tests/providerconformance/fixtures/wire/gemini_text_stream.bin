@@ -1,0 +1,6 @@
+data: {"candidates": [{"content": {"role": "model", "parts": [{"text": "Paris: "}]}, "index": 0}], "modelVersion": "{model}", "responseId": "gem-fix-1"}
+
+data: {"candidates": [{"content": {"role": "model", "parts": [{"text": "18C and "}]}, "index": 0}], "modelVersion": "{model}", "responseId": "gem-fix-1"}
+
+data: {"candidates": [{"content": {"role": "model", "parts": [{"text": "cloudy."}]}, "index": 0, "finishReason": "STOP"}], "modelVersion": "{model}", "responseId": "gem-fix-1", "usageMetadata": {"promptTokenCount": 42, "candidatesTokenCount": 11, "totalTokenCount": 53}}
+

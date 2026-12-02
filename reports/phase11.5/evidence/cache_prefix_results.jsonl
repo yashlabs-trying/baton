@@ -1,0 +1,3 @@
+{"result": "PASS", "scope": "system prefix changed", "test": "TestChangedPrefixDoesNotClaimStickyWarmPlacement"}
+{"result": "FIXED", "source": "internal/gateway/execution.go", "test": "prefix warm cost requires LastPrefix/LastPrefixTool equality and non-decreasing input bytes"}
+{"result": "PASS", "scope": "first task change distinguishes prefix; appended turns do not", "test": "TestShapeAndKeys"}

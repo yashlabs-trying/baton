@@ -1,0 +1,6 @@
+{
+  "baton_rss_kb": 18124,
+  "litellm_rss_kb": 587428,
+  "mock_rss_kb": 14508,
+  "source": "ps on WSL during local benchmark"
+}

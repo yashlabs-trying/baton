@@ -1,0 +1,28 @@
+{
+ "baton_advantage": [
+  "gateway latency/CPU/RSS",
+  "selective transform",
+  "strict tool validation",
+  "no Python runtime",
+  "cross-protocol ingress"
+ ],
+ "litellm_advantage": [
+  "luna reasoning temperature handling (accepts only temp=1)",
+  "broader live catalog/auth"
+ ],
+ "parity": [
+  "agent success 18/20 each arm",
+  "tokens/calls per success within 2%",
+  "tool/stream/structured live cases"
+ ],
+ "baton_tradeoff": [
+  "strict unknown-field rejection",
+  "schema rejection of invalid parallel call"
+ ],
+ "not_tested": [
+  "live MCP",
+  "external Composio execution",
+  "GPU",
+  "37 providers"
+ ]
+}

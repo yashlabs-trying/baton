@@ -1,0 +1,13 @@
+{
+  "provider": "RunPod",
+  "instance": "direct TCP 213.173.110.196:17618",
+  "rental_start_utc": "2026-12-02T08:32:23Z",
+  "gpu": "NVIDIA RTX 2000 Ada Generation 16380 MiB",
+  "authorized_window_min": "90",
+  "cost_inr": null,
+  "termination": "services stopped; pod termination NOT confirmed - user must terminate instance",
+  "gpu_active_time": "not separately instrumented",
+  "services_stopped_utc": "2026-12-02T09:13:04Z",
+  "active_wall_minutes": 40.68,
+  "gpu_memory_after_stop_mib": 2
+}

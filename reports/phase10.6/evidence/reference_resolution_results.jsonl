@@ -1,0 +1,20 @@
+{"description": "root reference to local definition", "fixture": "R01", "result": "PASS"}
+{"description": "nested reference", "fixture": "R02", "result": "PASS"}
+{"description": "same definition name in two tools", "fixture": "R03", "result": "NOT TESTED (per-request compile design)"}
+{"description": "same name in distinct nested locations", "fixture": "R04", "result": "PASS (nested defs not addressable; no collision)"}
+{"description": "ref with sibling type", "fixture": "R05", "result": "PASS 2020-12 / ignored draft-07"}
+{"description": "ref with sibling required", "fixture": "R06", "result": "PASS 2020-12 / ignored draft-07"}
+{"description": "ref with sibling additionalProperties", "fixture": "R07", "result": "PASS 2020-12 / ignored draft-07"}
+{"description": "ref under array item", "fixture": "R08", "result": "NOT TESTED"}
+{"description": "ref in anyOf", "fixture": "R09", "result": "NOT TESTED"}
+{"description": "ref in oneOf", "fixture": "R10", "result": "NOT TESTED"}
+{"description": "ref in allOf", "fixture": "R11", "result": "NOT TESTED"}
+{"description": "chained local references", "fixture": "R12", "result": "NOT TESTED"}
+{"description": "unresolved reference", "fixture": "R13", "result": "FAIL-CLOSED"}
+{"description": "escaped pointer segment", "fixture": "R14", "result": "UNSUPPORTED WARNING"}
+{"description": "recursive reference", "fixture": "R15", "result": "NOT TESTED"}
+{"description": "reference cycle", "fixture": "R16", "result": "FAIL-CLOSED BY DEPTH GUARD"}
+{"description": "remote reference", "fixture": "R17", "result": "UNSUPPORTED WARNING"}
+{"description": "$id changed base", "fixture": "R18", "result": "UNSUPPORTED WARNING"}
+{"description": "dialect sibling semantics", "fixture": "R19", "result": "PASS 2020 vs draft-07"}
+{"description": "multiple tools, identical definition names", "fixture": "R20", "result": "PASS (per-request tool sets)"}

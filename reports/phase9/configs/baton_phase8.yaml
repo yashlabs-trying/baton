@@ -1,0 +1,76 @@
+server:
+  addr: "0.0.0.0:8123"
+  max_body_bytes: 16777216
+  read_header_timeout: 10s
+  read_timeout: 30s
+  request_timeout: 120s
+  max_header_bytes: 32768
+  profiles_dir: "/mnt/c/Users/yashs/baton-qual4/profiles/models"
+auth:
+  required: true
+  tokens:
+    - token: "sk-p9-baton"
+      id: qual
+      tenant: qual
+model:
+  id: "qwen2.5-0.5b-instruct"
+  execution: native
+providers:
+  - name: aic_responses
+    provider: openai_responses
+    base_url: "https://api.aicredits.in/v1"
+    api_key_env: "AICREDITS_API_KEY"
+    upstream_model: "google/gemini-2.5-flash-lite"
+    capability_policy: allow_unknown
+  - name: aic_openai
+    provider: openai
+    base_url: "https://api.aicredits.in/v1"
+    api_key_env: "AICREDITS_API_KEY"
+    upstream_model: "google/gemini-2.5-flash-lite"
+    capability_policy: allow_unknown
+  - name: mockbad
+    provider: openai
+    base_url: "http://127.0.0.1:8133/v1"
+    api_key: "mock"
+    upstream_model: "mock"
+    capability_policy: allow_unknown
+  - name: aic_gemini
+    provider: gemini
+    base_url: "http://127.0.0.1:8142/v1beta"
+    api_key_env: "AICREDITS_API_KEY"
+    upstream_model: "google/gemini-2.5-flash-lite"
+    capability_policy: allow_unknown
+routes:
+  - model: "p9/responses"
+    provider: aic_responses
+    upstream_model: "google/gemini-2.5-flash-lite"
+  - model: "p9/openai"
+    provider: aic_openai
+    upstream_model: "google/gemini-2.5-flash-lite"
+  - model: "p9/bad"
+    provider: mockbad
+    upstream_model: "mock"
+  - model: "p9/gemini"
+    provider: aic_gemini
+    upstream_model: "google/gemini-2.5-flash-lite"
+reliability:
+  mode: strict
+  max_buffer_bytes: 8388608
+  max_tool_calls: 32
+  max_json_depth: 64
+  max_tools: 128
+  regeneration: {enabled: false, max_attempts: 0}
+  repair: {escape_control_chars: true, remove_trailing_comma: true, close_containers: true, max_closers: 8}
+  budgets: {enabled: false}
+security:
+  max_concurrent: 64
+  max_concurrent_per_tenant: 64
+  rate_limit_rps: 0
+  rate_limit_burst: 0
+  allowed_backend_hosts: ["api.aicredits.in","127.0.0.1"]
+  allowed_unknown_fields: ["foo"]
+  max_tool_schema_bytes: 524288
+sessions: {enabled: false}
+telemetry: {log_level: "error", metrics: true}
+
+

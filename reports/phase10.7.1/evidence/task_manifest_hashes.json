@@ -1,0 +1,14 @@
+{
+  "reports/phase10.7/evidence/historical_16_manifest.json": "2c9ae96315f601ea885a10a33026d3f3a094c1dc4b1e7a49a952dbb24ee1a291",
+  "reports/phase9/evidence/q2_pilot_manifest.json": "89925e46ef494506b4d1d859d3a326bdcbb20abefa853e7b5c8cb2f9a687cdca",
+  "reports/phase10/evidence/partition_C_fresh_manifest.json": "0f19a7d21459d4a1da08c6c456e7fe6880b8a63534cfea1c9a4a3e9a460e59a0",
+  "reports/phase10/evidence/partition_E_escape_manifest.json": "b107ceebeab3daefbcf6eb8fefbb74d98fffd509f60a988754036cc85e27797a",
+  "reports/phase9/evidence/sealed_holdout_manifest.json": "fcfe45b2bd94b6af2f4fbe206cdf435f10d088be04d8cfa0dadb03ed13e56476",
+  "benchmarks/claude_harness/qual2/agent_runner.py": "c1a9888fceaa112d04de4b598f28f55e5a940952608620e5475c22f844f1ae14",
+  "benchmarks/claude_harness/qual2/verifier.py": "f1db8e4e138d3b9bbcf8b4e1235bd390dd93790d89e1c9e2b344d91afc2ce73d",
+  "benchmarks/claude_harness/qual2/qual2_tools.py": "66ffca82eea2d61f5159d6473488e0e3ebb84f42f94382d4af33939b8e916dca",
+  "tools/phase10_5/safe_capture_proxy.py": "448060823d4dddd5ad60726962ff8da1e383ba65f5f27667d0e9958978613e54",
+  "tools/gpu_p10/baton_p10_masi_on.yaml": "2d6a68a31043519312bcbe9df7e83a11f66e8e6aad11ceb76b7082be54306a2f",
+  "tools/gpu_p10/baton_p10_masi_off.yaml": "53ec5fd1fe03919e33538df180dcb657f5e086b004e4d2fcd1b9077c58222ca6",
+  "bin/baton_p10.7_linux_amd64": "ec32c454000d1fc02e55cac024d023b7cb692749de170a6588bb6b4b37a65f30"
+}

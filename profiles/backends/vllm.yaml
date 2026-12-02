@@ -1,0 +1,25 @@
+name: vllm
+type: openai
+status: live-verified-vllm-0.34.0-gpu
+source_commit: e3844846
+source_date: "2026-09-29"
+source_paths:
+  - vllm/tool_parsers/hermes_tool_parser.py
+  - vllm/tool_parsers/utils.py
+  - vllm/entrypoints/openai/chat_completion/serving.py
+endpoints:
+  chat: /v1/chat/completions
+  completions: /v1/completions
+  responses: /v1/responses
+  anthropic: /v1/messages
+  health: /health
+capabilities:
+  native_tool_parsing: true
+  structured_output: true
+  raw_completion: true
+  usage: true
+  cancellation: true
+notes:
+  - "Anthropic and OpenAI frontends are separate server processes in the pinned tree; Baton Phase 1 uses the OpenAI surface."
+  - "The chat server does not validate generated arguments against the request's tool JSON Schema; Baton adds that validation."
+  - "Live GPU run: vLLM 0.34.0, Qwen2.5-7B-AWQ, RTX 2000 Ada; see reports/phase1/GPU_RESULTS.md."

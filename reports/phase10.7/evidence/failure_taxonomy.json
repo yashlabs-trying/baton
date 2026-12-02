@@ -1,0 +1,18 @@
+{
+  "historical": {
+    "A_literal_backslash_n": 14,
+    "F_actual_newline": 15,
+    "D_literal": 15,
+    "E_actual": 15
+  },
+  "fresh": {
+    "unknown_tool_run_or_call_function_gateway_errors": 4,
+    "note": "model invented undeclared tool names"
+  },
+  "escape": {
+    "both_arms_zero_success": "task/model limitation; no MASI-specific regression observed"
+  },
+  "general": {
+    "both_arms_zero_success": "task/model limitation; no MASI-specific regression observed"
+  }
+}

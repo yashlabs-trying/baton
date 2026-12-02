@@ -1,0 +1,27 @@
+[
+ {
+  "id": "RC-L1",
+  "cause": "LiteLLM GPT-6 Luna temperature rule",
+  "impact": "6 protocol cases"
+ },
+ {
+  "id": "RC-L2",
+  "cause": "Baton strict unknown-field rejection",
+  "impact": "interop"
+ },
+ {
+  "id": "RC-L3",
+  "cause": "invalid parallel tool args omitted required city",
+  "impact": "1 baton 502 correct rejection"
+ },
+ {
+  "id": "RC-L4",
+  "cause": "Composio no connected accounts",
+  "impact": "external execution blocked"
+ },
+ {
+  "id": "RC-L5",
+  "cause": "Q2 escaping unresolved",
+  "impact": "causal gap"
+ }
+]

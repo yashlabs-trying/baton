@@ -1,0 +1,8 @@
+{
+  "local": "Windows host + WSL Ubuntu",
+  "go": "go1.24.7 linux/amd64",
+  "gpu_access": "BLOCKED: SSH endpoint 213.173.110.196:17618 refused at 2026-12-02T17:07Z",
+  "hosted": "AICredits api.aicredits.in",
+  "composio": "backend.composio.dev v3",
+  "secrets": "provided via ignored temp env file; not printed"
+}

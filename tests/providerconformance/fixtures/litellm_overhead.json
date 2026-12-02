@@ -1,0 +1,29 @@
+{
+ "note": "same machine/loopback mock as the Go benchmarks; provider=groq (BaseLLMHTTPHandler path)",
+ "results": {
+  "1KiB": {
+   "anthropic_translate_median_ms": 3.116,
+   "anthropic_overhead_vs_httpx_ms": 1.905,
+   "body_bytes": 1321,
+   "httpx_median_ms": 1.211,
+   "litellm_median_ms": 2.294,
+   "litellm_overhead_median_ms": 1.083
+  },
+  "100KiB": {
+   "anthropic_translate_median_ms": 4.189,
+   "anthropic_overhead_vs_httpx_ms": 2.506,
+   "body_bytes": 100603,
+   "httpx_median_ms": 1.684,
+   "litellm_median_ms": 3.159,
+   "litellm_overhead_median_ms": 1.476
+  },
+  "1MiB": {
+   "anthropic_translate_median_ms": 23.686,
+   "anthropic_overhead_vs_httpx_ms": 17.273,
+   "body_bytes": 1023119,
+   "httpx_median_ms": 6.413,
+   "litellm_median_ms": 16.107,
+   "litellm_overhead_median_ms": 9.693
+  }
+ }
+}

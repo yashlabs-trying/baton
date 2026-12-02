@@ -1,0 +1,40 @@
+{
+ "basis": "source inspection at recorded commits; no new competitive measurements in Phase 11",
+ "rows": [
+  {
+   "capability": "cache-aware replica placement with load term",
+   "baton": "yes (simulated evidence)",
+   "litellm": "no token-load cost model in examined strategies; provider prompt-cache deployment pinning",
+   "sglang_router": "yes",
+   "dynamo": "yes (KV events)",
+   "llm_d": "yes (scorers)"
+  },
+  {
+   "capability": "agent session headers",
+   "baton": "yes (opt-in)",
+   "litellm": "not examined",
+   "dynamo": "yes"
+  },
+  {
+   "capability": "tenant KV-cache isolation (cache_salt)",
+   "baton": "yes (opt-in)",
+   "litellm": "not found in examined code",
+   "others": "not examined"
+  },
+  {
+   "capability": "provider prompt-cache hints",
+   "baton": "no",
+   "litellm": "yes"
+  },
+  {
+   "capability": "transactional tool-call validation",
+   "baton": "yes (pre-existing)",
+   "litellm": "no equivalent examined"
+  },
+  {
+   "capability": "gateway latency / memory vs LiteLLM",
+   "baton": "historical only (Phase 6-9); NOT re-measured",
+   "litellm": "-"
+  }
+ ]
+}

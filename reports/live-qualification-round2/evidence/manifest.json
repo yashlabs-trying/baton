@@ -1,0 +1,33 @@
+{
+ "source_commit": "c30a255",
+ "round1_commit": "528e1a5",
+ "round2_branch": "qualification/round3-unified",
+ "round2_spend_inr": 0.14,
+ "total_spend_inr": 5.66,
+ "budget_round2_inr": 15,
+ "files": {
+  "agent_task_results.jsonl": "0294054c826d3478030b26725147a5d0e5350e8bc58fe9efa47c32db197f9a10",
+  "failure_taxonomy.json": "8ba791f24866e399d124cffae8fe79cbcc564965341e160f5314d6d8fe8b7162",
+  "gemini_schema_union_results.json": "2bdb44365519a934b5f6bf50b09c8b68146e8b8f07b7840ef17eb8ae382bc928",
+  "gemini_union_analysis.json": "25e212e95b6192cc32d979cc44381390d640d952447d0e36d9b4980610097261",
+  "manifest.json": "5d153402b6b36a65b43f26382e11e67b30502e62e5398b50a0e251213691b0da",
+  "mcp_external_trace.json": "a7ee2561dba46b97beadd49fb77bc224202485818a23e1eab0eb834c023c1a47",
+  "mcp_external_trace2.txt": "c512f14a892e641126e757a2575942720a0f14a3402e7c2c865c5aaba4a9ddbf",
+  "mcp_results.jsonl": "01d446749ca2cfe3cf4bb5fb7e8986d6ad7ff68a2b38257105c9c8a780cf2958",
+  "mcp_trace.json": "1554e42e2568a71d3da12c17d55d044427cf6876d996234200621550c02726dd",
+  "model_catalog.json": "a777f43bece7c2a9095a27983a74414b00a7e40a52020d01f3faced284a4d9ff",
+  "native_outbound_correction.json": "e3724afb63e27fe3d2abf89ad0d61c5031e7370a6ba118668d5c59e302761434",
+  "native_outbound_results.json": "c55779653026da0cb780744ee905ed8c67867df903b317859fdc06920529e286",
+  "native_outbound_summary.json": "cfeaf33f49f273ab42d78d5c4e44453c7954346fcc2b0962f81ea691cab5ac1c",
+  "outbound_requests.jsonl": "c2964b457de68447c8053b94b1100e132b13527b23e7bb6e611bb4795f8011c4",
+  "performance_samples.jsonl": "ebf793deb23052309c3c002df20329a99d05eef47c5cdc873ae4a867bc252963",
+  "pricing_snapshot.json": "0dca7d1819c6bfa3a5d2d964e8e94edc376a273f12d16bf8674d8f1ec2a20a05",
+  "provider_capability_matrix.json": "e9fe510fd86a962c3b6acc43378696cd9d17df490031708fd115fd0bea11ea84",
+  "recovery_corrective.json": "1551165d25af47fbdd78de4544fd96c32b2217ba0628f2e1935c99d27723e2a1",
+  "root_cause_matrix.json": "70a4154a393531e8a4451ec369f08b8f66ed1a933114b6d878990dc79052784f",
+  "spending_ledger.jsonl": "2ea8782a3f29f60cccbb8f84f96b43b72398783b59f9f2ae1ca2d1eb6ea6560e",
+  "tool_inventory.json": "aed7f05ecc8ff6d00f41900c834e04f023af164c1cee1aed7ecc364177077de4",
+  "tool_schema_analysis.json": "53d5156544f0d9600e2be52e612f9da1c1ab8c57af85ada150be4d76ce516bd0"
+ },
+ "reports": 27
+}

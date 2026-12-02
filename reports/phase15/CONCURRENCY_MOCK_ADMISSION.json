@@ -1,0 +1,67 @@
+{
+  "1": {
+    "errors": 0,
+    "goroutines_after": 6,
+    "goroutines_before": 2,
+    "heap_alloc_mb": 1.3121337890625,
+    "heap_growth_mb": 0.9477157592773438,
+    "p50_ms": 0.166,
+    "p95_ms": 0.267,
+    "p99_ms": 0.474,
+    "requests": 1000,
+    "rps": 5533.789195081807,
+    "wall_ms": 180
+  },
+  "128": {
+    "errors": 279,
+    "goroutines_after": 387,
+    "goroutines_before": 2,
+    "heap_alloc_mb": 4.506248474121094,
+    "heap_growth_mb": 4.1418304443359375,
+    "p50_ms": 4.259,
+    "p95_ms": 13.775,
+    "p99_ms": 20.386,
+    "requests": 1000,
+    "rps": 21857.30767061011,
+    "wall_ms": 45
+  },
+  "32": {
+    "errors": 48,
+    "goroutines_after": 99,
+    "goroutines_before": 2,
+    "heap_alloc_mb": 2.2611618041992188,
+    "heap_growth_mb": 1.8967437744140625,
+    "p50_ms": 0.854,
+    "p95_ms": 4.342,
+    "p99_ms": 6.666,
+    "requests": 1000,
+    "rps": 20301.03099597954,
+    "wall_ms": 49
+  },
+  "64": {
+    "errors": 207,
+    "goroutines_after": 195,
+    "goroutines_before": 2,
+    "heap_alloc_mb": 2.5129928588867188,
+    "heap_growth_mb": 2.1485748291015625,
+    "p50_ms": 1.662,
+    "p95_ms": 8.697,
+    "p99_ms": 13.737,
+    "requests": 1000,
+    "rps": 23989.6535502996,
+    "wall_ms": 41
+  },
+  "8": {
+    "errors": 0,
+    "goroutines_after": 27,
+    "goroutines_before": 2,
+    "heap_alloc_mb": 1.676177978515625,
+    "heap_growth_mb": 1.3117599487304688,
+    "p50_ms": 0.21,
+    "p95_ms": 1.265,
+    "p99_ms": 1.765,
+    "requests": 1000,
+    "rps": 21518.200265930525,
+    "wall_ms": 46
+  }
+}

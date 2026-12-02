@@ -1,0 +1,30 @@
+{
+  "A": {
+    "ran": true,
+    "success": "2/16"
+  },
+  "B": {
+    "ran": false
+  },
+  "C": {
+    "ran": false
+  },
+  "D": {
+    "ran": true,
+    "success": "1/16"
+  },
+  "E": {
+    "ran": true,
+    "success": "15/16",
+    "qualification_profile_copy": true
+  },
+  "F": {
+    "ran": true,
+    "success": "15/16"
+  },
+  "G": {
+    "ran": false
+  },
+  "transport": "local WSL -> SSH tunnel -> remote vLLM for all arms",
+  "sandbox": "local WSL bwrap identical for all arms"
+}

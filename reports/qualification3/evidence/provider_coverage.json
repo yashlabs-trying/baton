@@ -1,0 +1,2061 @@
+{
+ "definitions": 114,
+ "unique": 105,
+ "registry_sha256": "4a5a238954e22f73f4af240160bd0d1f587aafa4105c6d8f413ed77ffce36c4d",
+ "providers": [
+  {
+   "name": "abliteration",
+   "canonical": "abliteration",
+   "protocol": "openai_chat",
+   "base_url": "https://api.abliteration.ai/v1",
+   "auth": "1",
+   "classification": "config_only",
+   "verification": "locally_verified",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "ai21",
+   "canonical": "ai21",
+   "protocol": "openai_chat",
+   "base_url": "https://api.ai21.com/studio/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.ai21.chat.transformation.AI21ChatConfig (litellm/llms/ai21/chat/transformation.py:12)",
+   "drop_params": [
+    "frequency_penalty",
+    "presence_penalty",
+    "stream_options",
+    "top_p",
+    "user"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "ai21_chat",
+   "canonical": "ai21",
+   "protocol": "openai_chat",
+   "base_url": "https://api.ai21.com/studio/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.ai21.chat.transformation.AI21ChatConfig (litellm/llms/ai21/chat/transformation.py:12)",
+   "drop_params": [
+    "frequency_penalty",
+    "presence_penalty",
+    "stream_options",
+    "top_p",
+    "user"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "ai302",
+   "canonical": "ai302",
+   "protocol": "openai_chat",
+   "base_url": "https://api.302.ai/v1",
+   "auth": "1",
+   "classification": "config_only",
+   "verification": "registered",
+   "source": "doc.302.ai (OpenAI-compatible base_url api.302.ai/v1)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "aihubmix",
+   "canonical": "aihubmix",
+   "protocol": "openai_chat",
+   "base_url": "https://aihubmix.com/v1",
+   "auth": "1",
+   "classification": "config_only",
+   "verification": "registered",
+   "source": "docs.aihubmix.com (OpenAI-compatible base_url)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "aiml",
+   "canonical": "aiml",
+   "protocol": "openai_chat",
+   "base_url": "",
+   "auth": "1",
+   "classification": "config_only",
+   "verification": "locally_verified",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "aiohttp_openai",
+   "canonical": "openai",
+   "protocol": "openai_chat",
+   "base_url": "https://api.openai.com/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.aiohttp_openai.chat.transformation.AiohttpOpenAIChatConfig (litellm/llms/aiohttp_openai/chat/transformation.py:26)",
+   "drop_params": [
+    "user"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "amazon_nova",
+   "canonical": "amazon_nova",
+   "protocol": "openai_chat",
+   "base_url": "https://api.nova.amazon.com/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.amazon_nova.chat.transformation.AmazonNovaChatConfig (litellm/llms/amazon_nova/chat/transformation.py:20)",
+   "drop_params": [
+    "frequency_penalty",
+    "n",
+    "presence_penalty",
+    "seed",
+    "user"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "anthropic",
+   "canonical": "anthropic",
+   "protocol": "anthropic_messages",
+   "base_url": "https://api.anthropic.com",
+   "auth": "2",
+   "classification": "protocol_engine",
+   "verification": "locally_verified",
+   "source": "litellm.llms.anthropic.chat.transformation.AnthropicConfig (litellm/llms/anthropic/chat/transformation.py:95)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 1,
+   "live_verified": false
+  },
+  {
+   "name": "anyscale",
+   "canonical": "anyscale",
+   "protocol": "openai_chat",
+   "base_url": "https://api.endpoints.anyscale.com/v1",
+   "auth": "1",
+   "classification": "config_only",
+   "verification": "registered",
+   "source": "docs.anyscale.com (OpenAI-compatible endpoints)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "apertis",
+   "canonical": "apertis",
+   "protocol": "openai_chat",
+   "base_url": "https://api.stima.tech/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.openai_like.dynamic_config.create_config_class.<locals>.JSONProviderConfig (litellm/llms/openai_like/dynamic_config.py:27)",
+   "drop_params": [
+    "user"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "assemblyai",
+   "canonical": "assemblyai",
+   "protocol": "openai_chat",
+   "base_url": "https://llm-gateway.assemblyai.com/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.openai_like.dynamic_config.create_config_class.<locals>.JSONProviderConfig (litellm/llms/openai_like/dynamic_config.py:27)",
+   "drop_params": [
+    "user"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "azure",
+   "canonical": "azure",
+   "protocol": "openai_chat",
+   "base_url": "",
+   "auth": "4",
+   "classification": "auth_variant",
+   "verification": "locally_verified",
+   "source": "litellm.llms.azure.chat.gpt_transformation.AzureOpenAIConfig (litellm/llms/azure/chat/gpt_transformation.py:29)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "baichuan",
+   "canonical": "baichuan",
+   "protocol": "openai_chat",
+   "base_url": "https://api.baichuan-ai.com/v1",
+   "auth": "1",
+   "classification": "config_only",
+   "verification": "registered",
+   "source": "platform.baichuan-ai.com/docs/api (OpenAI-compatible chat completions)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "baseten",
+   "canonical": "baseten",
+   "protocol": "openai_chat",
+   "base_url": "https://inference.baseten.co/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.baseten.chat.BasetenConfig (litellm/llms/baseten/chat.py:5)",
+   "drop_params": [
+    "n"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "bedrock",
+   "canonical": "bedrock",
+   "protocol": "bedrock_converse",
+   "base_url": "https://bedrock-runtime.{region}.amazonaws.com",
+   "auth": "3",
+   "classification": "protocol_engine",
+   "verification": "locally_verified",
+   "source": "litellm.llms.bedrock.chat.converse_transformation.AmazonConverseConfig (litellm/llms/bedrock/chat/converse_transformation.py:95)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 1,
+   "live_verified": false
+  },
+  {
+   "name": "bedrock_mantle",
+   "canonical": "bedrock",
+   "protocol": "openai_chat",
+   "base_url": "https://bedrock-mantle.us-east-1.api.aws/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.bedrock_mantle.chat.transformation.BedrockMantleChatConfig (litellm/llms/bedrock_mantle/chat/transformation.py:23)",
+   "drop_params": [
+    "user"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "cerebras",
+   "canonical": "cerebras",
+   "protocol": "openai_chat",
+   "base_url": "https://api.cerebras.ai/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.cerebras.chat.CerebrasConfig (litellm/llms/cerebras/chat.py:13)",
+   "drop_params": [
+    "frequency_penalty",
+    "n",
+    "presence_penalty",
+    "stream_options"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "charity_engine",
+   "canonical": "charity_engine",
+   "protocol": "openai_chat",
+   "base_url": "https://api.charityengine.services/remotejobs/v2/inference",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.openai_like.dynamic_config.create_config_class.<locals>.JSONProviderConfig (litellm/llms/openai_like/dynamic_config.py:27)",
+   "drop_params": [
+    "user"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "chutes",
+   "canonical": "chutes",
+   "protocol": "openai_chat",
+   "base_url": "https://llm.chutes.ai/v1/",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.openai_like.dynamic_config.create_config_class.<locals>.JSONProviderConfig (litellm/llms/openai_like/dynamic_config.py:27)",
+   "drop_params": [
+    "user"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "codestral",
+   "canonical": "codestral",
+   "protocol": "openai_chat",
+   "base_url": "https://codestral.mistral.ai/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.mistral.chat.transformation.MistralConfig (litellm/llms/mistral/chat/transformation.py:42)",
+   "drop_params": [
+    "frequency_penalty",
+    "n",
+    "presence_penalty",
+    "stream_options",
+    "user"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens",
+    "seed->random_seed"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "cohere",
+   "canonical": "cohere",
+   "protocol": "cohere_v2_chat",
+   "base_url": "https://api.cohere.com",
+   "auth": "1",
+   "classification": "protocol_engine",
+   "verification": "locally_verified",
+   "source": "litellm.llms.cohere.chat.v2_transformation.CohereV2ChatConfig (litellm/llms/cohere/chat/v2_transformation.py:30)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "cohere_chat",
+   "canonical": "cohere",
+   "protocol": "cohere_v2_chat",
+   "base_url": "https://api.cohere.com",
+   "auth": "1",
+   "classification": "protocol_engine",
+   "verification": "locally_verified",
+   "source": "litellm.llms.cohere.chat.v2_transformation.CohereV2ChatConfig (litellm/llms/cohere/chat/v2_transformation.py:30)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "cometapi",
+   "canonical": "cometapi",
+   "protocol": "openai_chat",
+   "base_url": "https://api.cometapi.com/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.cometapi.chat.transformation.CometAPIConfig (litellm/llms/cometapi/chat/transformation.py:21)",
+   "drop_params": [
+    "user"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "compactifai",
+   "canonical": "compactifai",
+   "protocol": "openai_chat",
+   "base_url": "https://api.compactif.ai/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.compactifai.chat.transformation.CompactifAIChatConfig (litellm/llms/compactifai/chat/transformation.py:24)",
+   "drop_params": [
+    "user"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "custom_openai",
+   "canonical": "custom_openai",
+   "protocol": "openai_chat",
+   "base_url": "",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.openai_like.chat.transformation.OpenAILikeChatConfig (litellm/llms/openai_like/chat/transformation.py:23)",
+   "drop_params": [
+    "user"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "dashscope",
+   "canonical": "dashscope",
+   "protocol": "openai_chat",
+   "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.dashscope.chat.transformation.DashScopeChatConfig (litellm/llms/dashscope/chat/transformation.py:15)",
+   "drop_params": [
+    "user"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "databricks",
+   "canonical": "databricks",
+   "protocol": "openai_chat",
+   "base_url": "",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.databricks.chat.transformation.DatabricksConfig (litellm/llms/databricks/chat/transformation.py:104)",
+   "drop_params": [
+    "frequency_penalty",
+    "presence_penalty",
+    "seed",
+    "stream_options",
+    "user"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "datarobot",
+   "canonical": "datarobot",
+   "protocol": "openai_chat",
+   "base_url": "https://app.datarobot.com/api/v2/genai/llmgw/chat/completions/",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.datarobot.chat.transformation.DataRobotConfig (litellm/llms/datarobot/chat/transformation.py:15)",
+   "drop_params": [
+    "user"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "deepinfra",
+   "canonical": "deepinfra",
+   "protocol": "openai_chat",
+   "base_url": "https://api.deepinfra.com/v1/openai",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.deepinfra.chat.transformation.DeepInfraConfig (litellm/llms/deepinfra/chat/transformation.py:11)",
+   "drop_params": [
+    "seed",
+    "stream_options",
+    "user"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "deepseek",
+   "canonical": "deepseek",
+   "protocol": "openai_chat",
+   "base_url": "https://api.deepseek.com/beta",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.deepseek.chat.transformation.DeepSeekChatConfig (litellm/llms/deepseek/chat/transformation.py:16)",
+   "drop_params": [
+    "user"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "docker_model_runner",
+   "canonical": "llamacpp",
+   "protocol": "openai_chat",
+   "base_url": "http://localhost:22088/engines/llama.cpp",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.docker_model_runner.chat.transformation.DockerModelRunnerChatConfig (litellm/llms/docker_model_runner/chat/transformation.py:18)",
+   "drop_params": [
+    "user"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "empower",
+   "canonical": "empower",
+   "protocol": "openai_chat",
+   "base_url": "https://app.empower.dev/api/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.empower.chat.transformation.EmpowerChatConfig (litellm/llms/empower/chat/transformation.py:8)",
+   "drop_params": [
+    "user"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "featherless_ai",
+   "canonical": "featherless_ai",
+   "protocol": "openai_chat",
+   "base_url": "https://api.featherless.ai/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.featherless_ai.chat.transformation.FeatherlessAIConfig (litellm/llms/featherless_ai/chat/transformation.py:8)",
+   "drop_params": [
+    "seed",
+    "stream_options",
+    "user"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "fireworks_ai",
+   "canonical": "fireworks_ai",
+   "protocol": "openai_chat",
+   "base_url": "https://api.fireworks.ai/inference/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.fireworks_ai.chat.transformation.FireworksAIConfig (litellm/llms/fireworks_ai/chat/transformation.py:38)",
+   "drop_params": [
+    "seed",
+    "stream_options"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "friendliai",
+   "canonical": "friendliai",
+   "protocol": "openai_chat",
+   "base_url": "https://api.friendli.ai/serverless/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.friendliai.chat.transformation.FriendliaiChatConfig (litellm/llms/friendliai/chat/transformation.py:8)",
+   "drop_params": [
+    "user"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "galadriel",
+   "canonical": "galadriel",
+   "protocol": "openai_chat",
+   "base_url": "https://api.galadriel.com/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.galadriel.chat.transformation.GaladrielChatConfig (litellm/llms/galadriel/chat/transformation.py:8)",
+   "drop_params": [
+    "user"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "gemini",
+   "canonical": "gemini",
+   "protocol": "gemini_generate_content",
+   "base_url": "https://generativelanguage.googleapis.com/v1beta",
+   "auth": "2",
+   "classification": "protocol_engine",
+   "verification": "locally_verified",
+   "source": "litellm.llms.gemini.chat.transformation.GoogleAIStudioGeminiConfig (litellm/llms/gemini/chat/transformation.py:18)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "gitee_ai",
+   "canonical": "gitee_ai",
+   "protocol": "openai_chat",
+   "base_url": "https://ai.gitee.com/v1",
+   "auth": "1",
+   "classification": "config_only",
+   "verification": "registered",
+   "source": "ai.gitee.com/docs (OpenAI-compatible endpoint)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "github",
+   "canonical": "github",
+   "protocol": "openai_chat",
+   "base_url": "https://models.inference.ai.azure.com",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.github.chat.transformation.GithubChatConfig (litellm/llms/github/chat/transformation.py:8)",
+   "drop_params": [
+    "user"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "gmi",
+   "canonical": "gmi",
+   "protocol": "openai_chat",
+   "base_url": "https://api.gmi-serving.com/v1",
+   "auth": "1",
+   "classification": "config_only",
+   "verification": "locally_verified",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "gradient_ai",
+   "canonical": "gradient_ai",
+   "protocol": "openai_chat",
+   "base_url": "https://inference.do-ai.run/v1",
+   "auth": "1",
+   "classification": "config_only",
+   "verification": "registered",
+   "source": "docs.digitalocean.com/products/gradient-ai-platform (OpenAI-compatible serverless inference)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "groq",
+   "canonical": "groq",
+   "protocol": "openai_chat",
+   "base_url": "https://api.groq.com/openai/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.groq.chat.transformation.GroqChatConfig (litellm/llms/groq/chat/transformation.py:43)",
+   "drop_params": [
+    "user"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "helicone",
+   "canonical": "helicone",
+   "protocol": "openai_chat",
+   "base_url": "https://ai-gateway.helicone.ai/",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.openai_like.dynamic_config.create_config_class.<locals>.JSONProviderConfig (litellm/llms/openai_like/dynamic_config.py:27)",
+   "drop_params": [
+    "user"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "heroku",
+   "canonical": "heroku",
+   "protocol": "openai_chat",
+   "base_url": "",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.heroku.chat.transformation.HerokuChatConfig (litellm/llms/heroku/chat/transformation.py:22)",
+   "drop_params": [
+    "user"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "hosted_vllm",
+   "canonical": "vllm",
+   "protocol": "openai_chat",
+   "base_url": "",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.hosted_vllm.chat.transformation.HostedVLLMChatConfig (litellm/llms/hosted_vllm/chat/transformation.py:23)",
+   "drop_params": [
+    "user"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "huggingface",
+   "canonical": "huggingface",
+   "protocol": "openai_chat",
+   "base_url": "",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.huggingface.chat.transformation.HuggingFaceChatConfig (litellm/llms/huggingface/chat/transformation.py:41)",
+   "drop_params": [
+    "user"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "hunyuan",
+   "canonical": "hunyuan",
+   "protocol": "openai_chat",
+   "base_url": "https://api.hunyuan.cloud.tencent.com/v1",
+   "auth": "1",
+   "classification": "config_only",
+   "verification": "registered",
+   "source": "cloud.tencent.com/document/product/1729/111007 (OpenAI compatible, api.hunyuan.cloud.tencent.com/v1)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "hyperbolic",
+   "canonical": "hyperbolic",
+   "protocol": "openai_chat",
+   "base_url": "https://api.hyperbolic.xyz/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.hyperbolic.chat.transformation.HyperbolicChatConfig (litellm/llms/hyperbolic/chat/transformation.py:12)",
+   "drop_params": [
+    "stream_options"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "inference_net",
+   "canonical": "inference_net",
+   "protocol": "openai_chat",
+   "base_url": "https://api.inference.net/v1",
+   "auth": "1",
+   "classification": "config_only",
+   "verification": "registered",
+   "source": "inference.net docs (OpenAI-compatible base_url)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "jdcloud",
+   "canonical": "jdcloud",
+   "protocol": "openai_chat",
+   "base_url": "https://modelservice.jdcloud.com/v1",
+   "auth": "1",
+   "classification": "config_only",
+   "verification": "registered",
+   "source": "docs.jdcloud.com (OpenAI-compatible model service)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "lambda_ai",
+   "canonical": "lambda_ai",
+   "protocol": "openai_chat",
+   "base_url": "https://api.lambda.ai/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.lambda_ai.chat.transformation.LambdaAIChatConfig (litellm/llms/lambda_ai/chat/transformation.py:12)",
+   "drop_params": [
+    "user"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "litellm_proxy",
+   "canonical": "openai",
+   "protocol": "openai_chat",
+   "base_url": "",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.litellm_proxy.chat.transformation.LiteLLMProxyChatConfig (litellm/llms/litellm_proxy/chat/transformation.py:17)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "llamacpp",
+   "canonical": "llamacpp",
+   "protocol": "openai_chat",
+   "base_url": "",
+   "auth": "0",
+   "classification": "config_only",
+   "verification": "registered",
+   "source": "github.com/ggml-org/llama.cpp/tree/master/tools/server (OpenAI-compatible server)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "llamafile",
+   "canonical": "llamafile",
+   "protocol": "openai_chat",
+   "base_url": "http://127.0.0.1:8080/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.llamafile.chat.transformation.LlamafileChatConfig (litellm/llms/llamafile/chat/transformation.py:8)",
+   "drop_params": [
+    "user"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "llamagate",
+   "canonical": "llamagate",
+   "protocol": "openai_chat",
+   "base_url": "https://api.llamagate.dev/v1",
+   "auth": "1",
+   "classification": "config_only",
+   "verification": "locally_verified",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "lm_studio",
+   "canonical": "lm_studio",
+   "protocol": "openai_chat",
+   "base_url": "",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.lm_studio.chat.transformation.LMStudioChatConfig (litellm/llms/lm_studio/chat/transformation.py:12)",
+   "drop_params": [
+    "user"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "lmdeploy",
+   "canonical": "lmdeploy",
+   "protocol": "openai_chat",
+   "base_url": "",
+   "auth": "0",
+   "classification": "config_only",
+   "verification": "registered",
+   "source": "lmdeploy.readthedocs.io (api_server OpenAI-compatible endpoints)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "maritalk",
+   "canonical": "maritalk",
+   "protocol": "openai_chat",
+   "base_url": "https://chat.maritaca.ai/api",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.maritalk.MaritalkConfig (litellm/llms/maritalk.py:19)",
+   "drop_params": [
+    "max_completion_tokens",
+    "seed",
+    "user"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "meta_llama",
+   "canonical": "meta_llama",
+   "protocol": "openai_chat",
+   "base_url": "https://api.llama.com/compat/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.meta_llama.chat.transformation.LlamaAPIConfig (litellm/llms/meta_llama/chat/transformation.py:17)",
+   "drop_params": [
+    "user"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "minimax",
+   "canonical": "minimax",
+   "protocol": "openai_chat",
+   "base_url": "https://api.minimax.io/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.minimax.chat.transformation.MinimaxChatConfig (litellm/llms/minimax/chat/transformation.py:13)",
+   "drop_params": [
+    "user"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "mistral",
+   "canonical": "mistral",
+   "protocol": "openai_chat",
+   "base_url": "https://api.mistral.ai/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.mistral.chat.transformation.MistralConfig (litellm/llms/mistral/chat/transformation.py:42)",
+   "drop_params": [
+    "frequency_penalty",
+    "n",
+    "presence_penalty",
+    "stream_options",
+    "user"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens",
+    "seed->random_seed"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "mlx_lm",
+   "canonical": "mlx_lm",
+   "protocol": "openai_chat",
+   "base_url": "",
+   "auth": "0",
+   "classification": "config_only",
+   "verification": "registered",
+   "source": "github.com/ml-explore/mlx-lm (mlx_lm.server OpenAI-compatible API)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "modelscope",
+   "canonical": "modelscope",
+   "protocol": "openai_chat",
+   "base_url": "https://api-inference.modelscope.cn/v1",
+   "auth": "1",
+   "classification": "config_only",
+   "verification": "registered",
+   "source": "modelscope.cn/docs/model-service/API-Inference/intro (OpenAI compatible)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "moonshot",
+   "canonical": "moonshot",
+   "protocol": "openai_chat",
+   "base_url": "https://api.moonshot.ai/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.moonshot.chat.transformation.MoonshotChatConfig (litellm/llms/moonshot/chat/transformation.py:18)",
+   "drop_params": [
+    "user"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "nano-gpt",
+   "canonical": "nano-gpt",
+   "protocol": "openai_chat",
+   "base_url": "https://nano-gpt.com/api/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.openai_like.dynamic_config.create_config_class.<locals>.JSONProviderConfig (litellm/llms/openai_like/dynamic_config.py:27)",
+   "drop_params": [
+    "user"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "nebius",
+   "canonical": "nebius",
+   "protocol": "openai_chat",
+   "base_url": "https://api.studio.nebius.ai/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.nebius.chat.transformation.NebiusConfig (litellm/llms/nebius/chat/transformation.py:10)",
+   "drop_params": [
+    "user"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "nousresearch",
+   "canonical": "nousresearch",
+   "protocol": "openai_chat",
+   "base_url": "https://inference-api.nousresearch.com/v1",
+   "auth": "1",
+   "classification": "config_only",
+   "verification": "registered",
+   "source": "portal.nousresearch.com/docs (OpenAI-compatible base_url)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "novita",
+   "canonical": "novita",
+   "protocol": "openai_chat",
+   "base_url": "https://api.novita.ai/v3/openai",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.novita.chat.transformation.NovitaConfig (litellm/llms/novita/chat/transformation.py:15)",
+   "drop_params": [
+    "user"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "nscale",
+   "canonical": "nscale",
+   "protocol": "openai_chat",
+   "base_url": "https://inference.api.nscale.com/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.nscale.chat.transformation.NscaleConfig (litellm/llms/nscale/chat/transformation.py:7)",
+   "drop_params": [
+    "max_completion_tokens",
+    "seed",
+    "stream_options",
+    "user"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "nvidia_nim",
+   "canonical": "nvidia_nim",
+   "protocol": "openai_chat",
+   "base_url": "https://integrate.api.nvidia.com/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.nvidia_nim.chat.transformation.NvidiaNimConfig (litellm/llms/nvidia_nim/chat/transformation.py:14)",
+   "drop_params": [
+    "n",
+    "stream_options",
+    "user"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "ollama_chat",
+   "canonical": "ollama_chat",
+   "protocol": "ollama_chat",
+   "base_url": "http://localhost:11434",
+   "auth": "0",
+   "classification": "protocol_engine",
+   "verification": "locally_verified",
+   "source": "litellm.llms.ollama.chat.transformation.OllamaChatConfig (litellm/llms/ollama/chat/transformation.py:49)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "ollama_cloud",
+   "canonical": "ollama_cloud",
+   "protocol": "openai_chat",
+   "base_url": "https://ollama.com/v1",
+   "auth": "1",
+   "classification": "config_only",
+   "verification": "registered",
+   "source": "ollama.com/blog/cloud-models (OpenAI-compatible api at ollama.com/v1)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "openai",
+   "canonical": "openai",
+   "protocol": "openai_chat",
+   "base_url": "https://api.openai.com/v1",
+   "auth": "1",
+   "classification": "config_only",
+   "verification": "locally_verified",
+   "source": "litellm.llms.openai.chat.gpt_transformation.OpenAIGPTConfig (litellm/llms/openai/chat/gpt_transformation.py:70)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "openrouter",
+   "canonical": "openrouter",
+   "protocol": "openai_chat",
+   "base_url": "https://openrouter.ai/api/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.openrouter.chat.transformation.OpenrouterConfig (litellm/llms/openrouter/chat/transformation.py:35)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "openvino_model_server",
+   "canonical": "openvino_model_server",
+   "protocol": "openai_chat",
+   "base_url": "",
+   "auth": "0",
+   "classification": "config_only",
+   "verification": "registered",
+   "source": "docs.openvino.ai (OVMS OpenAI-compatible chat completions)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "ovhcloud",
+   "canonical": "ovhcloud",
+   "protocol": "openai_chat",
+   "base_url": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.ovhcloud.chat.transformation.OVHCloudChatConfig (litellm/llms/ovhcloud/chat/transformation.py:19)",
+   "drop_params": [
+    "user"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "perplexity",
+   "canonical": "perplexity",
+   "protocol": "openai_chat",
+   "base_url": "https://api.perplexity.ai",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.perplexity.chat.transformation.PerplexityChatConfig (litellm/llms/perplexity/chat/transformation.py:20)",
+   "drop_params": [
+    "n",
+    "seed",
+    "stop",
+    "stream_options",
+    "user"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "poe",
+   "canonical": "poe",
+   "protocol": "openai_chat",
+   "base_url": "https://api.poe.com/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.openai_like.dynamic_config.create_config_class.<locals>.JSONProviderConfig (litellm/llms/openai_like/dynamic_config.py:27)",
+   "drop_params": [
+    "user"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "portkey",
+   "canonical": "portkey",
+   "protocol": "openai_chat",
+   "base_url": "https://api.portkey.ai/v1",
+   "auth": "1",
+   "classification": "config_only",
+   "verification": "registered",
+   "source": "portkey.ai/docs (OpenAI-compatible gateway; x-portkey-api-key header)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "ppio",
+   "canonical": "ppio",
+   "protocol": "openai_chat",
+   "base_url": "https://api.ppinfra.com/v3/openai",
+   "auth": "1",
+   "classification": "config_only",
+   "verification": "registered",
+   "source": "ppinfra.com/docs (OpenAI-compatible /v3/openai)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "publicai",
+   "canonical": "publicai",
+   "protocol": "openai_chat",
+   "base_url": "https://api.publicai.co/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.openai_like.dynamic_config.create_config_class.<locals>.JSONProviderConfig (litellm/llms/openai_like/dynamic_config.py:27)",
+   "drop_params": [
+    "user"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "qianfan",
+   "canonical": "qianfan",
+   "protocol": "openai_chat",
+   "base_url": "https://qianfan.baidubce.com/v2",
+   "auth": "1",
+   "classification": "config_only",
+   "verification": "registered",
+   "source": "cloud.baidu.com/doc/WENXINWORKSHOP/s/Fm2vrveyu (OpenAI-compatible v2 endpoint)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "reka",
+   "canonical": "reka",
+   "protocol": "openai_chat",
+   "base_url": "https://api.reka.ai/v1",
+   "auth": "1",
+   "classification": "config_only",
+   "verification": "registered",
+   "source": "docs.reka.ai (OpenAI-compatible base_url)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "requesty",
+   "canonical": "requesty",
+   "protocol": "openai_chat",
+   "base_url": "https://router.requesty.ai/v1",
+   "auth": "1",
+   "classification": "config_only",
+   "verification": "registered",
+   "source": "docs.requesty.ai (OpenAI-compatible router base_url)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "sambanova",
+   "canonical": "sambanova",
+   "protocol": "openai_chat",
+   "base_url": "https://api.sambanova.ai/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.sambanova.chat.SambanovaConfig (litellm/llms/sambanova/chat.py:16)",
+   "drop_params": [
+    "frequency_penalty",
+    "n",
+    "presence_penalty",
+    "seed",
+    "user"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "sarvam",
+   "canonical": "sarvam",
+   "protocol": "openai_chat",
+   "base_url": "https://api.sarvam.ai/v1",
+   "auth": "1",
+   "classification": "config_only",
+   "verification": "locally_verified",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "scaleway",
+   "canonical": "scaleway",
+   "protocol": "openai_chat",
+   "base_url": "https://api.scaleway.ai/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.openai_like.dynamic_config.create_config_class.<locals>.JSONProviderConfig (litellm/llms/openai_like/dynamic_config.py:27)",
+   "drop_params": [
+    "user"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "sensenova",
+   "canonical": "sensenova",
+   "protocol": "openai_chat",
+   "base_url": "https://api.sensenova.cn/compatible-mode/v1",
+   "auth": "1",
+   "classification": "config_only",
+   "verification": "registered",
+   "source": "platform.sensenova.cn/docs (compatible-mode/v1)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "sglang",
+   "canonical": "sglang",
+   "protocol": "openai_chat",
+   "base_url": "",
+   "auth": "0",
+   "classification": "config_only",
+   "verification": "registered",
+   "source": "docs.sglang.ai/backend/openai_api_completions.html (base_url must be configured)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "siliconflow",
+   "canonical": "siliconflow",
+   "protocol": "openai_chat",
+   "base_url": "https://api.siliconflow.com/v1",
+   "auth": "1",
+   "classification": "config_only",
+   "verification": "registered",
+   "source": "docs.siliconflow.com/en/userguide/quickstart (base_url api.siliconflow.com/v1)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "siliconflow_cn",
+   "canonical": "siliconflow",
+   "protocol": "openai_chat",
+   "base_url": "https://api.siliconflow.cn/v1",
+   "auth": "1",
+   "classification": "config_only",
+   "verification": "registered",
+   "source": "docs.siliconflow.cn/quickstart (base_url api.siliconflow.cn/v1); regional alias of siliconflow",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "spark",
+   "canonical": "spark",
+   "protocol": "openai_chat",
+   "base_url": "https://spark-api-open.xf-yun.com/v1",
+   "auth": "1",
+   "classification": "config_only",
+   "verification": "registered",
+   "source": "xfyun.cn/doc/spark/HTTP\u00e8\u00b0\u0192\u00e7\u201d\u00a8\u00e6\u2013\u2021\u00e6\u00a1\u00a3 (OpenAI-compatible endpoint)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "stepfun",
+   "canonical": "stepfun",
+   "protocol": "openai_chat",
+   "base_url": "https://api.stepfun.ai/v1",
+   "auth": "1",
+   "classification": "config_only",
+   "verification": "registered",
+   "source": "platform.stepfun.ai/docs/en/quickstart/overview (OpenAI SDK base_url api.stepfun.ai/v1)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "synthetic",
+   "canonical": "synthetic",
+   "protocol": "openai_chat",
+   "base_url": "https://api.synthetic.new/openai/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.openai_like.dynamic_config.create_config_class.<locals>.JSONProviderConfig (litellm/llms/openai_like/dynamic_config.py:27)",
+   "drop_params": [
+    "user"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "tgi",
+   "canonical": "tgi",
+   "protocol": "openai_chat",
+   "base_url": "",
+   "auth": "0",
+   "classification": "config_only",
+   "verification": "registered",
+   "source": "huggingface.co/docs/text-generation-inference (Messages API /v1/chat/completions)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "together_ai",
+   "canonical": "together_ai",
+   "protocol": "openai_chat",
+   "base_url": "https://api.together.xyz/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.together_ai.chat.TogetherAIConfig (litellm/llms/together_ai/chat.py:17)",
+   "drop_params": [
+    "user"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "triton_openai",
+   "canonical": "triton_openai",
+   "protocol": "openai_chat",
+   "base_url": "",
+   "auth": "0",
+   "classification": "config_only",
+   "verification": "registered",
+   "source": "docs.nvidia.com/deeplearning/triton-inference-server (OpenAI-compatible frontend)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "unify",
+   "canonical": "unify",
+   "protocol": "openai_chat",
+   "base_url": "https://api.unify.ai/v0",
+   "auth": "1",
+   "classification": "config_only",
+   "verification": "registered",
+   "source": "docs.unify.ai (OpenAI-compatible base_url)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "upstage",
+   "canonical": "upstage",
+   "protocol": "openai_chat",
+   "base_url": "https://api.upstage.ai/v1",
+   "auth": "1",
+   "classification": "config_only",
+   "verification": "registered",
+   "source": "developers.upstage.ai (OpenAI-compatible base_url)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "veniceai",
+   "canonical": "veniceai",
+   "protocol": "openai_chat",
+   "base_url": "https://api.venice.ai/api/v1",
+   "auth": "1",
+   "classification": "config_only",
+   "verification": "locally_verified",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "vercel_ai_gateway",
+   "canonical": "vercel_ai_gateway",
+   "protocol": "openai_chat",
+   "base_url": "https://ai-gateway.vercel.sh/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.vercel_ai_gateway.chat.transformation.VercelAIGatewayConfig (litellm/llms/vercel_ai_gateway/chat/transformation.py:22)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "vertex_ai",
+   "canonical": "vertex_ai",
+   "protocol": "gemini_generate_content",
+   "base_url": "https://{region}-aiplatform.googleapis.com/v1/projects/{project}/locations/{region}/publishers/google",
+   "auth": "1",
+   "classification": "protocol_engine",
+   "verification": "registered",
+   "source": "cloud.google.com/vertex-ai/generative-ai/docs (Bearer access token; PROJECT and REGION required)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "vertex_ai_beta",
+   "canonical": "vertex_ai",
+   "protocol": "gemini_generate_content",
+   "base_url": "https://{region}-aiplatform.googleapis.com/v1beta1/projects/{project}/locations/{region}/publishers/google",
+   "auth": "1",
+   "classification": "protocol_engine",
+   "verification": "registered",
+   "source": "cloud.google.com/vertex-ai/generative-ai/docs (v1beta1; alias deployment of vertex_ai)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "vllm",
+   "canonical": "vllm",
+   "protocol": "openai_chat",
+   "base_url": "",
+   "auth": "0",
+   "classification": "config_only",
+   "verification": "registered",
+   "source": "docs.vllm.ai/en/latest/serving/openai_compatible_server.html (base_url must be configured)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "volcengine",
+   "canonical": "volcengine",
+   "protocol": "openai_chat",
+   "base_url": "https://ark.cn-beijing.volces.com/api/v3",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.volcengine.chat.transformation.VolcEngineChatConfig (litellm/llms/volcengine/chat/transformation.py:6)",
+   "drop_params": [
+    "user"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "wandb",
+   "canonical": "wandb",
+   "protocol": "openai_chat",
+   "base_url": "https://api.inference.wandb.ai/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.wandb.chat.transformation.WandbConfig (litellm/llms/wandb/chat/transformation.py:10)",
+   "drop_params": [
+    "user"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "watsonx",
+   "canonical": "watsonx",
+   "protocol": "openai_chat",
+   "base_url": "",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "registered",
+   "source": "ibm.com/docs/watsonx (chat/chat_stream, version query, Bearer IAM token; base URL required)",
+   "drop_params": [
+    "max_completion_tokens",
+    "parallel_tool_calls",
+    "stream_options",
+    "user"
+   ],
+   "renames": [
+    "tool_choice->tool_choice_option"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "writer",
+   "canonical": "writer",
+   "protocol": "openai_chat",
+   "base_url": "https://api.writer.com/v1",
+   "auth": "1",
+   "classification": "config_only",
+   "verification": "registered",
+   "source": "dev.writer.com (OpenAI-compatible chat completions)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "xai",
+   "canonical": "xai",
+   "protocol": "openai_chat",
+   "base_url": "https://api.x.ai/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.xai.chat.transformation.XAIChatConfig (litellm/llms/xai/chat/transformation.py:28)",
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "xiaomi_mimo",
+   "canonical": "xiaomi_mimo",
+   "protocol": "openai_chat",
+   "base_url": "https://api.xiaomimimo.com/v1",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.openai_like.dynamic_config.create_config_class.<locals>.JSONProviderConfig (litellm/llms/openai_like/dynamic_config.py:27)",
+   "drop_params": [
+    "user"
+   ],
+   "renames": [
+    "max_completion_tokens->max_tokens"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "xinference",
+   "canonical": "xinference",
+   "protocol": "openai_chat",
+   "base_url": "",
+   "auth": "1",
+   "classification": "config_only",
+   "verification": "locally_verified",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "yi",
+   "canonical": "yi",
+   "protocol": "openai_chat",
+   "base_url": "https://api.lingyiwanwu.com/v1",
+   "auth": "1",
+   "classification": "config_only",
+   "verification": "registered",
+   "source": "platform.lingyiwanwu.com/docs (OpenAI-compatible base_url)",
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  },
+  {
+   "name": "zai",
+   "canonical": "zai",
+   "protocol": "openai_chat",
+   "base_url": "https://api.z.ai/api/paas/v4",
+   "auth": "1",
+   "classification": "param_transform",
+   "verification": "locally_verified",
+   "source": "litellm.llms.zai.chat.transformation.ZAIChatConfig (litellm/llms/zai/chat/transformation.py:11)",
+   "drop_params": [
+    "frequency_penalty",
+    "max_completion_tokens",
+    "n",
+    "presence_penalty",
+    "seed",
+    "user"
+   ],
+   "status": "contract_verified",
+   "local_cases": 7,
+   "local_failures": 0,
+   "unsupported_cases": 0,
+   "live_verified": false
+  }
+ ]
+}

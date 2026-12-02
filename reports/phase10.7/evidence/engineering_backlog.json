@@ -1,0 +1,19 @@
+{
+  "P0": [
+    "sandbox generated-code verifier",
+    "verify actual runtime identity"
+  ],
+  "P1": [
+    "run A/B/D/E/F/G historical 16",
+    "capture rendered prompts/token IDs",
+    "fresh C D/E",
+    "escape E D/E",
+    "sealed general regression",
+    "complete physical/token accounting"
+  ],
+  "P2": [
+    "hosted cross-model research after authorization",
+    "regeneration usefulness ablation",
+    "gateway allocation optimization after controlled benchmark"
+  ]
+}

@@ -1,0 +1,51 @@
+[
+ {
+  "id": "OP-01",
+  "priority": "P0",
+  "area": "compat",
+  "item": "unknown top-level fields rejected by Baton while direct/LiteLLM accept; add opt-in passthrough/extension policy",
+  "evidence": "live edge case"
+ },
+ {
+  "id": "OP-02",
+  "priority": "P0",
+  "area": "agent",
+  "item": "resolve Q2 escaping with capture; test history encoding",
+  "evidence": "Q2 24-task"
+ },
+ {
+  "id": "OP-03",
+  "priority": "P1",
+  "area": "reliability",
+  "item": "raw undeclared-tool/incomplete envelope",
+  "evidence": "Q2 4 errors"
+ },
+ {
+  "id": "OP-04",
+  "priority": "P1",
+  "area": "tools",
+  "item": "Composio external execution blocked without connections",
+  "evidence": "live"
+ },
+ {
+  "id": "OP-05",
+  "priority": "P1",
+  "area": "mcp",
+  "item": "decide optional MCP adapter",
+  "evidence": "session mcp url, no Baton support"
+ },
+ {
+  "id": "OP-06",
+  "priority": "P1",
+  "area": "schema",
+  "item": "Gemini oneOf loss 1/1000",
+  "evidence": "schema conformance"
+ },
+ {
+  "id": "OP-07",
+  "priority": "P2",
+  "area": "cost",
+  "item": "expose provider usage cost through Baton",
+  "evidence": "Baton cost_inr=0 while direct/litellm report cost"
+ }
+]

@@ -1,0 +1,708 @@
+{
+ "profile": "LIVE",
+ "paired_cases": 100,
+ "requests_before_retries": 200,
+ "budget_usd": 5,
+ "worst_case_usd": 0,
+ "within_budget": true,
+ "approved": false,
+ "providers": [
+  {
+   "provider": "abliteration",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "ai21",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "ai21_chat",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "ai302",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "aihubmix",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "aiml",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "aiohttp_openai",
+   "model": "gpt-4o-mini",
+   "credential": "",
+   "state": "no_credentials",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "amazon_nova",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "anthropic",
+   "model": "claude-3-5-haiku",
+   "credential": "",
+   "state": "no_credentials",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "anyscale",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "apertis",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "assemblyai",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "azure",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "baichuan",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "baseten",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "bedrock",
+   "credential": "-",
+   "state": "not_live_capable",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "bedrock_mantle",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "cerebras",
+   "model": "llama3.1-8b",
+   "credential": "CEREBRAS_API_KEY",
+   "state": "no_credentials",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "charity_engine",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "chutes",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "codestral",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "cohere",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "cohere_chat",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "cometapi",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "compactifai",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "custom_openai",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "dashscope",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "databricks",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "datarobot",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "deepinfra",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "deepseek",
+   "model": "deepseek-chat",
+   "credential": "DEEPSEEK_API_KEY",
+   "state": "no_credentials",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "docker_model_runner",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "empower",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "featherless_ai",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "fireworks_ai",
+   "model": "accounts/fireworks/models/llama-v3p1-8b-instruct",
+   "credential": "",
+   "state": "no_credentials",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "friendliai",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "galadriel",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-2.0-flash",
+   "credential": "",
+   "state": "no_credentials",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "gitee_ai",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "github",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "gmi",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "gradient_ai",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "groq",
+   "model": "llama-3.1-8b-instant",
+   "credential": "",
+   "state": "no_credentials",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "helicone",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "heroku",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "hosted_vllm",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "huggingface",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "hunyuan",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "hyperbolic",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "inference_net",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "jdcloud",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "lambda_ai",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "litellm_proxy",
+   "model": "gpt-4o-mini",
+   "credential": "",
+   "state": "no_credentials",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "llamacpp",
+   "credential": "-",
+   "state": "not_live_capable",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "llamafile",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "llamagate",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "lm_studio",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "lmdeploy",
+   "credential": "-",
+   "state": "not_live_capable",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "maritalk",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "meta_llama",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "minimax",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "mistral",
+   "model": "mistral-small-latest",
+   "credential": "",
+   "state": "no_credentials",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "mlx_lm",
+   "credential": "-",
+   "state": "not_live_capable",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "modelscope",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "moonshot",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "nano-gpt",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "nebius",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "nousresearch",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "novita",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "nscale",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "nvidia_nim",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "ollama_chat",
+   "credential": "-",
+   "state": "not_live_capable",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "ollama_cloud",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "openai",
+   "model": "gpt-4o-mini",
+   "credential": "",
+   "state": "no_credentials",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "openrouter",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "openvino_model_server",
+   "credential": "-",
+   "state": "not_live_capable",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "ovhcloud",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "perplexity",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "poe",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "portkey",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "ppio",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "publicai",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "qianfan",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "reka",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "requesty",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "sambanova",
+   "model": "Meta-Llama-3.1-8B-Instruct",
+   "credential": "SAMBANOVA_API_KEY",
+   "state": "no_credentials",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "sarvam",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "scaleway",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "sensenova",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "sglang",
+   "credential": "-",
+   "state": "not_live_capable",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "siliconflow",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "siliconflow_cn",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "spark",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "stepfun",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "synthetic",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "tgi",
+   "credential": "-",
+   "state": "not_live_capable",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "together_ai",
+   "model": "meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo",
+   "credential": "TOGETHER_API_KEY",
+   "state": "no_credentials",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "triton_openai",
+   "credential": "-",
+   "state": "not_live_capable",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "unify",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "upstage",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "veniceai",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "vercel_ai_gateway",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "vertex_ai",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "vertex_ai_beta",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "vllm",
+   "credential": "-",
+   "state": "not_live_capable",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "volcengine",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "wandb",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "watsonx",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "writer",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "xai",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "xiaomi_mimo",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "xinference",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "yi",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  },
+  {
+   "provider": "zai",
+   "credential": "-",
+   "state": "no_model",
+   "worst_case_usd": 0
+  }
+ ],
+ "note": "No paid call is made unless --approve-live-spend is set AND PROVIDERBENCH_ALLOW_SPEND=1. Providers without credentials or a configured live model are reported, never guessed. Providers reached only through another gateway are not claimed as live-verified."
+}

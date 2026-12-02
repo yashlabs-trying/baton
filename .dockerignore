@@ -1,0 +1,9 @@
+.git
+.gocache
+.tmp
+tmp
+*.db
+*.db-shm
+*.db-wal
+tests/live/work
+reports/phase0/baton_*.jsonl

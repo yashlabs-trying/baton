@@ -1,0 +1,236 @@
+{
+  "cases": [
+    {
+      "name": "nested_ref_sibling_additionalProperties_2020_12",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "o": {
+            "$ref": "#/$defs/A",
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false,
+        "$defs": {
+          "A": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "instances": [
+        {
+          "o": {
+            "x": "ok"
+          }
+        },
+        {
+          "o": {
+            "x": "ok",
+            "extra": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "nested_ref_sibling_required_2020_12",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "o": {
+            "$ref": "#/$defs/A",
+            "required": [
+              "y"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "$defs": {
+          "A": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "instances": [
+        {
+          "o": {
+            "x": "ok",
+            "y": true
+          }
+        },
+        {
+          "o": {
+            "x": "ok"
+          }
+        }
+      ]
+    },
+    {
+      "name": "nested_ref_sibling_type_2020_12",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "o": {
+            "$ref": "#/$defs/A",
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "$defs": {
+          "A": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "instances": [
+        {
+          "o": "must-be-string"
+        },
+        {
+          "o": {
+            "x": "ok"
+          }
+        }
+      ]
+    },
+    {
+      "name": "nested_defs_name_collision_2020_12",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "one": {
+            "$ref": "#/$defs/A"
+          },
+          "two": {
+            "type": "object",
+            "properties": {},
+            "$defs": {
+              "A": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "additionalProperties": false,
+        "$defs": {
+          "A": {
+            "type": "object",
+            "properties": {
+              "v": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "instances": [
+        {
+          "one": {
+            "v": "ok"
+          },
+          "two": {}
+        },
+        {
+          "one": {
+            "v": 7
+          },
+          "two": {}
+        }
+      ]
+    },
+    {
+      "name": "root_ref_sibling_masi_abstains",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$ref": "#/$defs/A",
+        "type": "object",
+        "additionalProperties": false,
+        "$defs": {
+          "A": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "instances": [
+        {
+          "x": "ok"
+        },
+        {
+          "x": "ok",
+          "extra": 1
+        }
+      ]
+    },
+    {
+      "name": "patternProperties_warning",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "patternProperties": {
+          "^x": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      },
+      "instances": [
+        {
+          "x": "ok"
+        },
+        {
+          "x": 1
+        }
+      ]
+    },
+    {
+      "name": "dependentRequired_warning",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "a": {},
+          "b": {}
+        },
+        "dependentRequired": {
+          "a": [
+            "b"
+          ]
+        },
+        "additionalProperties": false
+      },
+      "instances": [
+        {
+          "a": 1,
+          "b": 2
+        },
+        {
+          "a": 1
+        }
+      ]
+    }
+  ]
+}

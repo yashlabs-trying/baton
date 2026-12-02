@@ -1,0 +1,9 @@
+goos: linux
+goarch: amd64
+pkg: github.com/yashlabs-opensource/baton/internal/storage
+cpu: 11th Gen Intel(R) Core(TM) i5-1155G7 @ 2.50GHz
+BenchmarkRecordTurn-8   	    5959	    214137 ns/op	    2377 B/op	      61 allocs/op
+BenchmarkRecordTurn-8   	    6366	    181737 ns/op	    2376 B/op	      61 allocs/op
+BenchmarkRecordTurn-8   	    6878	    199935 ns/op	    2376 B/op	      61 allocs/op
+PASS
+ok  	github.com/yashlabs-opensource/baton/internal/storage	5.489s

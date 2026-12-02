@@ -1,0 +1,128 @@
+{
+  "errors": 0,
+  "goroutines_first": 151,
+  "goroutines_last": 135,
+  "heap_delta_mb": 0.262664794921875,
+  "heap_first_mb": 2.0145645141601562,
+  "heap_last_mb": 2.2772293090820312,
+  "note": "in-process mock backend; shortened soak, not an inference workload",
+  "requests": 133083,
+  "rps": 6653.267915727674,
+  "samples": [
+    {
+      "at_s": 1.004770452,
+      "heap_alloc_mb": 2.0145645141601562,
+      "goroutines": 151,
+      "requests": 7543
+    },
+    {
+      "at_s": 2.002084648,
+      "heap_alloc_mb": 2.1567611694335938,
+      "goroutines": 143,
+      "requests": 16988
+    },
+    {
+      "at_s": 3.00598861,
+      "heap_alloc_mb": 2.0309295654296875,
+      "goroutines": 137,
+      "requests": 25231
+    },
+    {
+      "at_s": 4.01616838,
+      "heap_alloc_mb": 2.3007583618164062,
+      "goroutines": 143,
+      "requests": 33956
+    },
+    {
+      "at_s": 5.02363982,
+      "heap_alloc_mb": 2.7586593627929688,
+      "goroutines": 143,
+      "requests": 41852
+    },
+    {
+      "at_s": 6.004661751,
+      "heap_alloc_mb": 2.6546707153320312,
+      "goroutines": 139,
+      "requests": 48731
+    },
+    {
+      "at_s": 7.020103425,
+      "heap_alloc_mb": 2.7124404907226562,
+      "goroutines": 136,
+      "requests": 55985
+    },
+    {
+      "at_s": 8.006850153,
+      "heap_alloc_mb": 2.686553955078125,
+      "goroutines": 136,
+      "requests": 65047
+    },
+    {
+      "at_s": 9.013128195,
+      "heap_alloc_mb": 3.1989974975585938,
+      "goroutines": 141,
+      "requests": 73251
+    },
+    {
+      "at_s": 10.009321907,
+      "heap_alloc_mb": 2.1931228637695312,
+      "goroutines": 147,
+      "requests": 80772
+    },
+    {
+      "at_s": 11.01496474,
+      "heap_alloc_mb": 2.1684112548828125,
+      "goroutines": 146,
+      "requests": 86070
+    },
+    {
+      "at_s": 12.018775565,
+      "heap_alloc_mb": 2.1951904296875,
+      "goroutines": 138,
+      "requests": 92756
+    },
+    {
+      "at_s": 13.007603675,
+      "heap_alloc_mb": 2.1168136596679688,
+      "goroutines": 142,
+      "requests": 98818
+    },
+    {
+      "at_s": 14.008816282,
+      "heap_alloc_mb": 1.9566421508789062,
+      "goroutines": 138,
+      "requests": 104404
+    },
+    {
+      "at_s": 15.010086937,
+      "heap_alloc_mb": 2.03466796875,
+      "goroutines": 132,
+      "requests": 109523
+    },
+    {
+      "at_s": 16.033737491,
+      "heap_alloc_mb": 2.2455596923828125,
+      "goroutines": 143,
+      "requests": 113554
+    },
+    {
+      "at_s": 17.002969304,
+      "heap_alloc_mb": 2.2594757080078125,
+      "goroutines": 139,
+      "requests": 119681
+    },
+    {
+      "at_s": 18.004099597,
+      "heap_alloc_mb": 2.027801513671875,
+      "goroutines": 132,
+      "requests": 123402
+    },
+    {
+      "at_s": 19.03615257,
+      "heap_alloc_mb": 2.2772293090820312,
+      "goroutines": 135,
+      "requests": 127207
+    }
+  ],
+  "seconds": 20
+}

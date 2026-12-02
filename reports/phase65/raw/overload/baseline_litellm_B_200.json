@@ -1,0 +1,59 @@
+{
+ "tag": "baseline",
+ "arm": "litellm_B",
+ "offered_rate": 200,
+ "result": {
+  "concurrency": 1,
+  "errors": {
+   "i/o timeout": 158,
+   "timeout": 1925
+  },
+  "finish": {
+   "": 2083,
+   "stop": 1917
+  },
+  "label": "",
+  "lat_ms": {
+   "max": 29998.657,
+   "mean": 8873.47417683882,
+   "p50": 4367.225,
+   "p95": 28870.169,
+   "p99": 29774.112
+  },
+  "model": "okslow",
+  "ok": 1917,
+  "ok_rps": 38.36142157481522,
+  "prompt_bytes": 256,
+  "rate": 200,
+  "request_bytes": 377,
+  "requests": 4000,
+  "saw_done": 0,
+  "status": {
+   "0": 2083,
+   "200": 1917
+  },
+  "stream": false,
+  "tool": {
+   "calls": 0,
+   "requests_with_invalid": 0,
+   "requests_with_tools": 0,
+   "valid": 0
+  },
+  "ttft_ms": {
+   "p50": 4367.225,
+   "p95": 28870.169,
+   "p99": 29774.112
+  },
+  "url": "http://127.0.0.1:4000/v1/chat/completions",
+  "wall_s": 49.972079274
+ },
+ "goodput": 38.36142157481522,
+ "status": {
+  "0": 2083,
+  "200": 1917
+ },
+ "errors": {
+  "i/o timeout": 158,
+  "timeout": 1925
+ }
+}

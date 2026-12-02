@@ -1,0 +1,1 @@
+{"allocs_applied": 853, "applied_gateway_median_us": 91644.5, "apply_median_us": 25551, "bytes_applied": 64897, "disabled_gateway_median_us": 54393.5, "matched_nochange_median_us": 71884.5, "note": "local frozen-tag benchmark; noisy shared machine"}

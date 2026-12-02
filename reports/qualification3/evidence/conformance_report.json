@@ -1,0 +1,5212 @@
+{
+ "results": [
+  {
+   "suite": "capabilities",
+   "provider": "anthropic",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "unsupported by target provider: n\u003e1 on anthropic_messages"
+   ]
+  },
+  {
+   "suite": "capabilities",
+   "provider": "anthropic",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "\u003cnil\u003e"
+   ]
+  },
+  {
+   "suite": "capabilities",
+   "provider": "bedrock",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "unsupported by target provider: Bedrock Converse needs inline (data:) images"
+   ]
+  },
+  {
+   "suite": "capabilities",
+   "provider": "gemini",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "unsupported by target provider: tool_choice \"sometimes\""
+   ]
+  },
+  {
+   "suite": "capabilities",
+   "provider": "hosted_vllm",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "fail-fast without base URL: provider \"hosted_vllm\": no base url configured"
+   ]
+  },
+  {
+   "suite": "capabilities",
+   "provider": "ollama_chat",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "unsupported by target provider: Ollama needs base64 images"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "anthropic",
+   "scenario": "err503",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=529 litellm=litellm.exceptions.InternalServerError(500) baton=overloaded retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "anthropic",
+   "scenario": "err401",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=401 litellm=litellm.exceptions.AuthenticationError(401) baton=authentication retryable=false"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "anthropic",
+   "scenario": "err500",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=500 litellm=litellm.exceptions.InternalServerError(500) baton=server_error retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "anthropic",
+   "scenario": "err429",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=429 litellm=litellm.exceptions.RateLimitError(429) baton=rate_limited retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "anthropic",
+   "scenario": "err400ctx",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=400 litellm=litellm.exceptions.ContextWindowExceededError(400) baton=context_window_exceeded retryable=false"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "azure",
+   "scenario": "err503",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=503 litellm=litellm.exceptions.ServiceUnavailableError(503) baton=overloaded retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "azure",
+   "scenario": "err500",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=500 litellm=litellm.exceptions.APIError(500) baton=server_error retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "azure",
+   "scenario": "err429",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=429 litellm=litellm.exceptions.RateLimitError(429) baton=rate_limited retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "azure",
+   "scenario": "err401",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=401 litellm=litellm.exceptions.BadRequestError(401) baton=authentication retryable=false"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "azure",
+   "scenario": "err400ctx",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=400 litellm=litellm.exceptions.ContextWindowExceededError(400) baton=context_window_exceeded retryable=false"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "bedrock",
+   "scenario": "err401",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=403 litellm=litellm.exceptions.AuthenticationError(403) baton=authentication retryable=false"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "bedrock",
+   "scenario": "err400ctx",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=400 litellm=litellm.exceptions.ContextWindowExceededError(400) baton=context_window_exceeded retryable=false"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "bedrock",
+   "scenario": "err503",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=503 litellm=litellm.exceptions.ServiceUnavailableError(503) baton=overloaded retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "bedrock",
+   "scenario": "err500",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=500 litellm=litellm.exceptions.ServiceUnavailableError(503) baton=server_error retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "bedrock",
+   "scenario": "err429",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=429 litellm=litellm.exceptions.RateLimitError(429) baton=rate_limited retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "cohere_chat",
+   "scenario": "err500",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=500 litellm=litellm.exceptions.InternalServerError(500) baton=server_error retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "cohere_chat",
+   "scenario": "err400ctx",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=400 litellm=litellm.exceptions.BadRequestError(400) baton=context_window_exceeded retryable=false"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "cohere_chat",
+   "scenario": "err503",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=503 litellm=litellm.exceptions.APIConnectionError(500) baton=overloaded retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "cohere_chat",
+   "scenario": "err429",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=429 litellm=litellm.exceptions.APIConnectionError(500) baton=rate_limited retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "cohere_chat",
+   "scenario": "err401",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=401 litellm=litellm.exceptions.APIConnectionError(500) baton=authentication retryable=false"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "deepseek",
+   "scenario": "err400ctx",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=400 litellm=litellm.exceptions.ContextWindowExceededError(400) baton=context_window_exceeded retryable=false"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "deepseek",
+   "scenario": "err401",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=401 litellm=litellm.exceptions.AuthenticationError(401) baton=authentication retryable=false"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "deepseek",
+   "scenario": "err429",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=429 litellm=litellm.exceptions.RateLimitError(429) baton=rate_limited retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "deepseek",
+   "scenario": "err500",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=500 litellm=litellm.exceptions.InternalServerError(500) baton=server_error retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "deepseek",
+   "scenario": "err503",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=503 litellm=litellm.exceptions.ServiceUnavailableError(503) baton=overloaded retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "gemini",
+   "scenario": "err429",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=429 litellm=litellm.exceptions.RateLimitError(429) baton=rate_limited retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "gemini",
+   "scenario": "err503",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=503 litellm=litellm.exceptions.InternalServerError(500) baton=overloaded retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "gemini",
+   "scenario": "err500",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=500 litellm=litellm.exceptions.InternalServerError(500) baton=server_error retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "gemini",
+   "scenario": "err401",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=401 litellm=litellm.exceptions.AuthenticationError(401) baton=authentication retryable=false"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "gemini",
+   "scenario": "err400ctx",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=400 litellm=litellm.exceptions.ContextWindowExceededError(400) baton=context_window_exceeded retryable=false"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "groq",
+   "scenario": "err503",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=503 litellm=litellm.exceptions.ServiceUnavailableError(503) baton=overloaded retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "groq",
+   "scenario": "err400ctx",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=400 litellm=litellm.exceptions.ContextWindowExceededError(400) baton=context_window_exceeded retryable=false"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "groq",
+   "scenario": "err500",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=500 litellm=litellm.exceptions.InternalServerError(500) baton=server_error retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "groq",
+   "scenario": "err429",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=429 litellm=litellm.exceptions.RateLimitError(429) baton=rate_limited retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "groq",
+   "scenario": "err401",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=401 litellm=litellm.exceptions.AuthenticationError(401) baton=authentication retryable=false"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "hosted_vllm",
+   "scenario": "err500",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=500 litellm=litellm.exceptions.InternalServerError(500) baton=server_error retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "hosted_vllm",
+   "scenario": "err401",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=401 litellm=litellm.exceptions.AuthenticationError(401) baton=authentication retryable=false"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "hosted_vllm",
+   "scenario": "err429",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=429 litellm=litellm.exceptions.RateLimitError(429) baton=rate_limited retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "hosted_vllm",
+   "scenario": "err400ctx",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=400 litellm=litellm.exceptions.ContextWindowExceededError(400) baton=context_window_exceeded retryable=false"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "hosted_vllm",
+   "scenario": "err503",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=503 litellm=litellm.exceptions.ServiceUnavailableError(503) baton=overloaded retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "mistral",
+   "scenario": "err503",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=503 litellm=litellm.exceptions.ServiceUnavailableError(503) baton=overloaded retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "mistral",
+   "scenario": "err500",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=500 litellm=litellm.exceptions.InternalServerError(500) baton=server_error retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "mistral",
+   "scenario": "err429",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=429 litellm=litellm.exceptions.RateLimitError(429) baton=rate_limited retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "mistral",
+   "scenario": "err401",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=401 litellm=litellm.exceptions.AuthenticationError(401) baton=authentication retryable=false"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "mistral",
+   "scenario": "err400ctx",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=400 litellm=litellm.exceptions.ContextWindowExceededError(400) baton=context_window_exceeded retryable=false"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "ollama_chat",
+   "scenario": "err503",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=503 litellm=litellm.exceptions.APIConnectionError(500) baton=overloaded retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "ollama_chat",
+   "scenario": "err400ctx",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=400 litellm=litellm.exceptions.APIConnectionError(500) baton=context_window_exceeded retryable=false"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "ollama_chat",
+   "scenario": "err401",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=401 litellm=litellm.exceptions.APIConnectionError(500) baton=authentication retryable=false"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "ollama_chat",
+   "scenario": "err429",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=429 litellm=litellm.exceptions.APIConnectionError(500) baton=rate_limited retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "ollama_chat",
+   "scenario": "err500",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=500 litellm=litellm.exceptions.APIConnectionError(500) baton=server_error retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "openai",
+   "scenario": "err429",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=429 litellm=litellm.exceptions.RateLimitError(429) baton=rate_limited retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "openai",
+   "scenario": "err400ctx",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=400 litellm=litellm.exceptions.ContextWindowExceededError(400) baton=context_window_exceeded retryable=false"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "openai",
+   "scenario": "err401",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=401 litellm=litellm.exceptions.AuthenticationError(401) baton=authentication retryable=false"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "openai",
+   "scenario": "err500",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=500 litellm=litellm.exceptions.InternalServerError(500) baton=server_error retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "openai",
+   "scenario": "err503",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=503 litellm=litellm.exceptions.ServiceUnavailableError(503) baton=overloaded retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "openrouter",
+   "scenario": "err401",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=401 litellm=litellm.exceptions.AuthenticationError(401) baton=authentication retryable=false"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "openrouter",
+   "scenario": "err429",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=429 litellm=litellm.exceptions.RateLimitError(429) baton=rate_limited retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "openrouter",
+   "scenario": "err500",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=500 litellm=litellm.exceptions.APIError(500) baton=server_error retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "openrouter",
+   "scenario": "err503",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=503 litellm=litellm.exceptions.ServiceUnavailableError(503) baton=overloaded retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "openrouter",
+   "scenario": "err400ctx",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=400 litellm=litellm.exceptions.BadRequestError(400) baton=context_window_exceeded retryable=false"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "together_ai",
+   "scenario": "err429",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=429 litellm=litellm.exceptions.RateLimitError(429) baton=rate_limited retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "together_ai",
+   "scenario": "err503",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=503 litellm=litellm.exceptions.ServiceUnavailableError(503) baton=overloaded retryable=true"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "together_ai",
+   "scenario": "err400ctx",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=400 litellm=litellm.exceptions.ContextWindowExceededError(400) baton=context_window_exceeded retryable=false"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "together_ai",
+   "scenario": "err401",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=401 litellm=litellm.exceptions.AuthenticationError(401) baton=authentication retryable=false"
+   ]
+  },
+  {
+   "suite": "errors",
+   "provider": "together_ai",
+   "scenario": "err500",
+   "stream": false,
+   "status": "match",
+   "documented_deviations": [
+    "upstream=500 litellm=litellm.exceptions.InternalServerError(500) baton=server_error retryable=true"
+   ]
+  },
+  {
+   "suite": "response",
+   "provider": "anthropic",
+   "case_id": "anthropic-text-n-317804387",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "anthropic",
+   "case_id": "anthropic-text-s-317809447",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "anthropic",
+   "case_id": "anthropic-tool-n-317717082",
+   "scenario": "tool",
+   "stream": false,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "tool arguments re-serialised compactly by Baton (LiteLLM uses json.dumps spacing for object-typed args); JSON-equal"
+   ]
+  },
+  {
+   "suite": "response",
+   "provider": "anthropic",
+   "case_id": "anthropic-tool-s-317737741",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "azure",
+   "case_id": "azure-text-n-311814584",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "azure",
+   "case_id": "azure-text-s-311821353",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "azure",
+   "case_id": "azure-tool-n-311763682",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "azure",
+   "case_id": "azure-tool-s-311787744",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "bedrock",
+   "case_id": "bedrock-text-n-318468741",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "bedrock",
+   "case_id": "bedrock-text-s-318476126",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "bedrock",
+   "case_id": "bedrock-tool-n-317901518",
+   "scenario": "tool",
+   "stream": false,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "tool arguments re-serialised compactly by Baton (LiteLLM uses json.dumps spacing for object-typed args); JSON-equal"
+   ]
+  },
+  {
+   "suite": "response",
+   "provider": "bedrock",
+   "case_id": "bedrock-tool-s-318380835",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "cerebras",
+   "case_id": "cerebras-text-n-316125607",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "cerebras",
+   "case_id": "cerebras-text-s-316133815",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "cerebras",
+   "case_id": "cerebras-tool-n-316077812",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "cerebras",
+   "case_id": "cerebras-tool-s-316096321",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "cohere_chat",
+   "case_id": "cohere_chat-text-n-318598734",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "cohere_chat",
+   "case_id": "cohere_chat-text-s-318602362",
+   "scenario": "text",
+   "stream": true,
+   "status": "litellm_failed_baton_ok",
+   "documented_deviations": [
+    "LiteLLM raised litellm.exceptions.MidStreamFallbackError"
+   ]
+  },
+  {
+   "suite": "response",
+   "provider": "cohere_chat",
+   "case_id": "cohere_chat-tool-n-318525871",
+   "scenario": "tool",
+   "stream": false,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "Cohere finish_reason TOOL_CALL: LiteLLM maps unknown values to 'stop' (core_helpers.py:109); Baton maps to 'tool_calls'"
+   ]
+  },
+  {
+   "suite": "response",
+   "provider": "cohere_chat",
+   "case_id": "cohere_chat-tool-s-318539785",
+   "scenario": "tool",
+   "stream": true,
+   "status": "litellm_failed_baton_ok",
+   "documented_deviations": [
+    "LiteLLM raised litellm.exceptions.MidStreamFallbackError"
+   ]
+  },
+  {
+   "suite": "response",
+   "provider": "deepseek",
+   "case_id": "deepseek-text-n-313138145",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "deepseek",
+   "case_id": "deepseek-text-s-313186994",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "deepseek",
+   "case_id": "deepseek-tool-n-313009458",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "deepseek",
+   "case_id": "deepseek-tool-s-313064674",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "fireworks_ai",
+   "case_id": "fireworks_ai-text-n-314411752",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "fireworks_ai",
+   "case_id": "fireworks_ai-text-s-314458816",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "fireworks_ai",
+   "case_id": "fireworks_ai-tool-n-314326565",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "fireworks_ai",
+   "case_id": "fireworks_ai-tool-s-314341028",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "gemini",
+   "case_id": "gemini-text-n-317852750",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "gemini",
+   "case_id": "gemini-text-s-317894419",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "gemini",
+   "case_id": "gemini-tool-n-317818435",
+   "scenario": "tool",
+   "stream": false,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "tool arguments re-serialised compactly by Baton (LiteLLM uses json.dumps spacing for object-typed args); JSON-equal",
+    "provider returns no tool-call id: LiteLLM generates a random UUID, Baton a deterministic id"
+   ]
+  },
+  {
+   "suite": "response",
+   "provider": "gemini",
+   "case_id": "gemini-tool-s-317837418",
+   "scenario": "tool",
+   "stream": true,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "tool arguments re-serialised compactly by Baton (LiteLLM uses json.dumps spacing for object-typed args); JSON-equal",
+    "provider returns no tool-call id: LiteLLM generates a random UUID, Baton a deterministic id"
+   ]
+  },
+  {
+   "suite": "response",
+   "provider": "groq",
+   "case_id": "groq-text-n-312952456",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "groq",
+   "case_id": "groq-text-s-312957099",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "groq",
+   "case_id": "groq-tool-n-311834196",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "groq",
+   "case_id": "groq-tool-s-311844904",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "hosted_vllm",
+   "case_id": "hosted_vllm-text-n-317380360",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "hosted_vllm",
+   "case_id": "hosted_vllm-text-s-317426891",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "hosted_vllm",
+   "case_id": "hosted_vllm-tool-n-317295428",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "hosted_vllm",
+   "case_id": "hosted_vllm-tool-s-317312948",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "llamagate",
+   "case_id": "llamagate-text-n-319720617",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "llamagate",
+   "case_id": "llamagate-text-s-319727710",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "llamagate",
+   "case_id": "llamagate-tool-n-318652442",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "llamagate",
+   "case_id": "llamagate-tool-s-318669958",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "mistral",
+   "case_id": "mistral-text-n-314642861",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "mistral",
+   "case_id": "mistral-text-s-314690872",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "mistral",
+   "case_id": "mistral-tool-n-314511521",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "mistral",
+   "case_id": "mistral-tool-s-314572827",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "nvidia_nim",
+   "case_id": "nvidia_nim-text-n-317275585",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "nvidia_nim",
+   "case_id": "nvidia_nim-text-s-317283729",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "nvidia_nim",
+   "case_id": "nvidia_nim-tool-n-316211139",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "nvidia_nim",
+   "case_id": "nvidia_nim-tool-s-316227630",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "ollama_chat",
+   "case_id": "ollama_chat-text-n-317616814",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "ollama_chat",
+   "case_id": "ollama_chat-text-s-317667162",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "ollama_chat",
+   "case_id": "ollama_chat-tool-n-317479739",
+   "scenario": "tool",
+   "stream": false,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "tool arguments re-serialised compactly by Baton (LiteLLM uses json.dumps spacing for object-typed args); JSON-equal",
+    "provider returns no tool-call id: LiteLLM generates a random UUID, Baton a deterministic id"
+   ]
+  },
+  {
+   "suite": "response",
+   "provider": "ollama_chat",
+   "case_id": "ollama_chat-tool-s-317547242",
+   "scenario": "tool",
+   "stream": true,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "tool arguments re-serialised compactly by Baton (LiteLLM uses json.dumps spacing for object-typed args); JSON-equal",
+    "provider returns no tool-call id: LiteLLM generates a random UUID, Baton a deterministic id",
+    "Ollama streams tool_calls before the done chunk; LiteLLM only checks the done chunk and reports 'stop'; Baton reports 'tool_calls'"
+   ]
+  },
+  {
+   "suite": "response",
+   "provider": "openai",
+   "case_id": "openai-text-n-311745407",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "openai",
+   "case_id": "openai-text-s-311752714",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "openai",
+   "case_id": "openai-tool-n-311373799",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "openai",
+   "case_id": "openai-tool-s-311699384",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "openrouter",
+   "case_id": "openrouter-text-n-315839372",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "openrouter",
+   "case_id": "openrouter-text-s-315851529",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "openrouter",
+   "case_id": "openrouter-tool-n-314741808",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "openrouter",
+   "case_id": "openrouter-tool-s-314803817",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "sarvam",
+   "case_id": "sarvam-text-n-319772202",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "sarvam",
+   "case_id": "sarvam-text-s-319781350",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "sarvam",
+   "case_id": "sarvam-tool-n-319736918",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "sarvam",
+   "case_id": "sarvam-tool-s-319750353",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "together_ai",
+   "case_id": "together_ai-text-n-314305383",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "together_ai",
+   "case_id": "together_ai-text-s-314316982",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "together_ai",
+   "case_id": "together_ai-tool-n-313237905",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "together_ai",
+   "case_id": "together_ai-tool-s-313259797",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "xai",
+   "case_id": "xai-text-n-316022760",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "xai",
+   "case_id": "xai-text-s-316029178",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "xai",
+   "case_id": "xai-tool-n-315901429",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "response",
+   "provider": "xai",
+   "case_id": "xai-tool-s-315956265",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sigv4",
+   "provider": "bedrock",
+   "case_id": "bedrock-text-n-318468741",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sigv4",
+   "provider": "bedrock",
+   "case_id": "bedrock-text-s-318476126",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sigv4",
+   "provider": "bedrock",
+   "case_id": "bedrock-tool-n-317901518",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sigv4",
+   "provider": "bedrock",
+   "case_id": "bedrock-tool-s-318380835",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:anthropic.max_tokens_required",
+   "provider": "anthropic",
+   "case_id": "anthropic-text-n-317804387",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:anthropic.max_tokens_required",
+   "provider": "anthropic",
+   "case_id": "anthropic-text-s-317809447",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:anthropic.max_tokens_required",
+   "provider": "anthropic",
+   "case_id": "anthropic-tool-n-317717082",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:anthropic.max_tokens_required",
+   "provider": "anthropic",
+   "case_id": "anthropic-tool-s-317737741",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:anthropic.no_system_role_in_messages",
+   "provider": "anthropic",
+   "case_id": "anthropic-text-n-317804387",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:anthropic.no_system_role_in_messages",
+   "provider": "anthropic",
+   "case_id": "anthropic-text-s-317809447",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:anthropic.no_system_role_in_messages",
+   "provider": "anthropic",
+   "case_id": "anthropic-tool-n-317717082",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:anthropic.no_system_role_in_messages",
+   "provider": "anthropic",
+   "case_id": "anthropic-tool-s-317737741",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:anthropic.tool_result_matches_tool_use",
+   "provider": "anthropic",
+   "case_id": "anthropic-text-n-317804387",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:anthropic.tool_result_matches_tool_use",
+   "provider": "anthropic",
+   "case_id": "anthropic-text-s-317809447",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:anthropic.tool_result_matches_tool_use",
+   "provider": "anthropic",
+   "case_id": "anthropic-tool-n-317717082",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:anthropic.tool_result_matches_tool_use",
+   "provider": "anthropic",
+   "case_id": "anthropic-tool-s-317737741",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:anthropic.version_header",
+   "provider": "anthropic",
+   "case_id": "anthropic-text-n-317804387",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:anthropic.version_header",
+   "provider": "anthropic",
+   "case_id": "anthropic-text-s-317809447",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:anthropic.version_header",
+   "provider": "anthropic",
+   "case_id": "anthropic-tool-n-317717082",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:anthropic.version_header",
+   "provider": "anthropic",
+   "case_id": "anthropic-tool-s-317737741",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:bedrock.alternating_roles",
+   "provider": "bedrock",
+   "case_id": "bedrock-text-n-318468741",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:bedrock.alternating_roles",
+   "provider": "bedrock",
+   "case_id": "bedrock-text-s-318476126",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:bedrock.alternating_roles",
+   "provider": "bedrock",
+   "case_id": "bedrock-tool-n-317901518",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:bedrock.alternating_roles",
+   "provider": "bedrock",
+   "case_id": "bedrock-tool-s-318380835",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:bedrock.sigv4_signed_headers",
+   "provider": "bedrock",
+   "case_id": "bedrock-text-n-318468741",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:bedrock.sigv4_signed_headers",
+   "provider": "bedrock",
+   "case_id": "bedrock-text-s-318476126",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:bedrock.sigv4_signed_headers",
+   "provider": "bedrock",
+   "case_id": "bedrock-tool-n-317901518",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:bedrock.sigv4_signed_headers",
+   "provider": "bedrock",
+   "case_id": "bedrock-tool-s-318380835",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:cohere.tool_messages_have_ids",
+   "provider": "cohere_chat",
+   "case_id": "cohere_chat-text-n-318598734",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:cohere.tool_messages_have_ids",
+   "provider": "cohere_chat",
+   "case_id": "cohere_chat-text-s-318602362",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:cohere.tool_messages_have_ids",
+   "provider": "cohere_chat",
+   "case_id": "cohere_chat-tool-n-318525871",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:cohere.tool_messages_have_ids",
+   "provider": "cohere_chat",
+   "case_id": "cohere_chat-tool-s-318539785",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:gemini.function_response_named",
+   "provider": "gemini",
+   "case_id": "gemini-text-n-317852750",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:gemini.function_response_named",
+   "provider": "gemini",
+   "case_id": "gemini-text-s-317894419",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:gemini.function_response_named",
+   "provider": "gemini",
+   "case_id": "gemini-tool-n-317818435",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:gemini.function_response_named",
+   "provider": "gemini",
+   "case_id": "gemini-tool-s-317837418",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:gemini.roles_user_model",
+   "provider": "gemini",
+   "case_id": "gemini-text-n-317852750",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:gemini.roles_user_model",
+   "provider": "gemini",
+   "case_id": "gemini-text-s-317894419",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:gemini.roles_user_model",
+   "provider": "gemini",
+   "case_id": "gemini-tool-n-317818435",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:gemini.roles_user_model",
+   "provider": "gemini",
+   "case_id": "gemini-tool-s-317837418",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:ollama.history_keeps_tool_calls",
+   "provider": "ollama_chat",
+   "case_id": "ollama_chat-text-n-317616814",
+   "scenario": "text",
+   "stream": false,
+   "status": "litellm_failed_baton_ok",
+   "documented_deviations": [
+    "LiteLLM violates spec: tool result at 3 not preceded by an assistant tool_calls message"
+   ]
+  },
+  {
+   "suite": "spec:ollama.history_keeps_tool_calls",
+   "provider": "ollama_chat",
+   "case_id": "ollama_chat-text-s-317667162",
+   "scenario": "text",
+   "stream": true,
+   "status": "litellm_failed_baton_ok",
+   "documented_deviations": [
+    "LiteLLM violates spec: tool result at 3 not preceded by an assistant tool_calls message"
+   ]
+  },
+  {
+   "suite": "spec:ollama.history_keeps_tool_calls",
+   "provider": "ollama_chat",
+   "case_id": "ollama_chat-tool-n-317479739",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:ollama.history_keeps_tool_calls",
+   "provider": "ollama_chat",
+   "case_id": "ollama_chat-tool-s-317547242",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "azure",
+   "case_id": "azure-text-n-311814584",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "azure",
+   "case_id": "azure-text-s-311821353",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "azure",
+   "case_id": "azure-tool-n-311763682",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "azure",
+   "case_id": "azure-tool-s-311787744",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "cerebras",
+   "case_id": "cerebras-text-n-316125607",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "cerebras",
+   "case_id": "cerebras-text-s-316133815",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "cerebras",
+   "case_id": "cerebras-tool-n-316077812",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "cerebras",
+   "case_id": "cerebras-tool-s-316096321",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "deepseek",
+   "case_id": "deepseek-text-n-313138145",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "deepseek",
+   "case_id": "deepseek-text-s-313186994",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "deepseek",
+   "case_id": "deepseek-tool-n-313009458",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "deepseek",
+   "case_id": "deepseek-tool-s-313064674",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "fireworks_ai",
+   "case_id": "fireworks_ai-text-n-314411752",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "fireworks_ai",
+   "case_id": "fireworks_ai-text-s-314458816",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "fireworks_ai",
+   "case_id": "fireworks_ai-tool-n-314326565",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "fireworks_ai",
+   "case_id": "fireworks_ai-tool-s-314341028",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "groq",
+   "case_id": "groq-text-n-312952456",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "groq",
+   "case_id": "groq-text-s-312957099",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "groq",
+   "case_id": "groq-tool-n-311834196",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "groq",
+   "case_id": "groq-tool-s-311844904",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "hosted_vllm",
+   "case_id": "hosted_vllm-text-n-317380360",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "hosted_vllm",
+   "case_id": "hosted_vllm-text-s-317426891",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "hosted_vllm",
+   "case_id": "hosted_vllm-tool-n-317295428",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "hosted_vllm",
+   "case_id": "hosted_vllm-tool-s-317312948",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "llamagate",
+   "case_id": "llamagate-text-n-319720617",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "llamagate",
+   "case_id": "llamagate-text-s-319727710",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "llamagate",
+   "case_id": "llamagate-tool-n-318652442",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "llamagate",
+   "case_id": "llamagate-tool-s-318669958",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "mistral",
+   "case_id": "mistral-text-n-314642861",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "mistral",
+   "case_id": "mistral-text-s-314690872",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "mistral",
+   "case_id": "mistral-tool-n-314511521",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "mistral",
+   "case_id": "mistral-tool-s-314572827",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "nvidia_nim",
+   "case_id": "nvidia_nim-text-n-317275585",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "nvidia_nim",
+   "case_id": "nvidia_nim-text-s-317283729",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "nvidia_nim",
+   "case_id": "nvidia_nim-tool-n-316211139",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "nvidia_nim",
+   "case_id": "nvidia_nim-tool-s-316227630",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "openai",
+   "case_id": "openai-text-n-311745407",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "openai",
+   "case_id": "openai-text-s-311752714",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "openai",
+   "case_id": "openai-tool-n-311373799",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "openai",
+   "case_id": "openai-tool-s-311699384",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "openrouter",
+   "case_id": "openrouter-text-n-315839372",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "openrouter",
+   "case_id": "openrouter-text-s-315851529",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "openrouter",
+   "case_id": "openrouter-tool-n-314741808",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "openrouter",
+   "case_id": "openrouter-tool-s-314803817",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "sarvam",
+   "case_id": "sarvam-text-n-319772202",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "sarvam",
+   "case_id": "sarvam-text-s-319781350",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "sarvam",
+   "case_id": "sarvam-tool-n-319736918",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "sarvam",
+   "case_id": "sarvam-tool-s-319750353",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "together_ai",
+   "case_id": "together_ai-text-n-314305383",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "together_ai",
+   "case_id": "together_ai-text-s-314316982",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "together_ai",
+   "case_id": "together_ai-tool-n-313237905",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "together_ai",
+   "case_id": "together_ai-tool-s-313259797",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "xai",
+   "case_id": "xai-text-n-316022760",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "xai",
+   "case_id": "xai-text-s-316029178",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "xai",
+   "case_id": "xai-tool-n-315901429",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "spec:openai.tool_message_follows_call",
+   "provider": "xai",
+   "case_id": "xai-tool-s-315956265",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "abliteration",
+   "case_id": "abliteration-plain-n-85882894",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "abliteration",
+   "case_id": "abliteration-plain-s-85888910",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "abliteration",
+   "case_id": "abliteration-tool-n-85662698",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "abliteration",
+   "case_id": "abliteration-tool-s-85859883",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "ai21",
+   "case_id": "ai21-plain-n-85926433",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "ai21",
+   "case_id": "ai21-plain-s-85931157",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "ai21",
+   "case_id": "ai21-tool-n-85898887",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "ai21",
+   "case_id": "ai21-tool-s-85910858",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "ai21_chat",
+   "case_id": "ai21_chat-plain-n-85961453",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "ai21_chat",
+   "case_id": "ai21_chat-plain-s-85969072",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "ai21_chat",
+   "case_id": "ai21_chat-tool-n-85939870",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "ai21_chat",
+   "case_id": "ai21_chat-tool-s-85950637",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "aiml",
+   "case_id": "aiml-plain-n-86093058",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "aiml",
+   "case_id": "aiml-plain-s-86099353",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "aiml",
+   "case_id": "aiml-tool-n-85981761",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "aiml",
+   "case_id": "aiml-tool-s-86079757",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "aiohttp_openai",
+   "case_id": "aiohttp_openai-plain-n-86167758",
+   "scenario": "plain",
+   "stream": false,
+   "status": "litellm_failed_baton_ok",
+   "documented_deviations": [
+    "LITELLM_WIRE_INVALID: LiteLLM sent a non-JSON body (content-type \"application/x-www-form-urlencoded\", starts \"model=sentinel-model\u0026messages=%7B%27role\"); Baton sends JSON"
+   ]
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "aiohttp_openai",
+   "case_id": "aiohttp_openai-plain-s-86213710",
+   "scenario": "plain",
+   "stream": true,
+   "status": "litellm_failed_baton_ok",
+   "documented_deviations": [
+    "LITELLM_WIRE_INVALID: LiteLLM sent a non-JSON body (content-type \"application/x-www-form-urlencoded\", starts \"model=sentinel-model\u0026messages=%7B%27role\"); Baton sends JSON"
+   ]
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "aiohttp_openai",
+   "case_id": "aiohttp_openai-tool-n-86111223",
+   "scenario": "tool",
+   "stream": false,
+   "status": "litellm_failed_baton_ok",
+   "documented_deviations": [
+    "LITELLM_WIRE_INVALID: LiteLLM sent a non-JSON body (content-type \"application/x-www-form-urlencoded\", starts \"model=sentinel-model\u0026messages=%7B%27role\"); Baton sends JSON"
+   ]
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "aiohttp_openai",
+   "case_id": "aiohttp_openai-tool-s-86122862",
+   "scenario": "tool",
+   "stream": true,
+   "status": "litellm_failed_baton_ok",
+   "documented_deviations": [
+    "LITELLM_WIRE_INVALID: LiteLLM sent a non-JSON body (content-type \"application/x-www-form-urlencoded\", starts \"model=sentinel-model\u0026messages=%7B%27role\"); Baton sends JSON"
+   ]
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "amazon_nova",
+   "case_id": "amazon_nova-plain-n-86281478",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "amazon_nova",
+   "case_id": "amazon_nova-plain-s-86284499",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "amazon_nova",
+   "case_id": "amazon_nova-tool-n-86259686",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "amazon_nova",
+   "case_id": "amazon_nova-tool-s-86265933",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "anthropic",
+   "case_id": "anthropic-plain-n-86311800",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "anthropic",
+   "case_id": "anthropic-plain-s-86358877",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "anthropic",
+   "case_id": "anthropic-tool-n-86294597",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "anthropic",
+   "case_id": "anthropic-tool-s-86301333",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "apertis",
+   "case_id": "apertis-plain-n-86456109",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "apertis",
+   "case_id": "apertis-plain-s-86465549",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "assemblyai",
+   "case_id": "assemblyai-plain-n-86507349",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "assemblyai",
+   "case_id": "assemblyai-plain-s-86515377",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "azure",
+   "case_id": "azure-plain-n-86552634",
+   "scenario": "plain",
+   "stream": false,
+   "status": "skipped",
+   "documented_deviations": [
+    "sweep picked azure/command-r-plus, which LiteLLM silently re-routes to provider=openai (get_llm_provider_logic.py:142 _is_non_openai_azure_model); Azure OpenAI is covered by the traces suite"
+   ]
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "azure",
+   "case_id": "azure-plain-s-86561579",
+   "scenario": "plain",
+   "stream": true,
+   "status": "skipped",
+   "documented_deviations": [
+    "sweep picked azure/command-r-plus, which LiteLLM silently re-routes to provider=openai (get_llm_provider_logic.py:142 _is_non_openai_azure_model); Azure OpenAI is covered by the traces suite"
+   ]
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "azure",
+   "case_id": "azure-tool-n-86527092",
+   "scenario": "tool",
+   "stream": false,
+   "status": "skipped",
+   "documented_deviations": [
+    "sweep picked azure/command-r-plus, which LiteLLM silently re-routes to provider=openai (get_llm_provider_logic.py:142 _is_non_openai_azure_model); Azure OpenAI is covered by the traces suite"
+   ]
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "azure",
+   "case_id": "azure-tool-s-86543836",
+   "scenario": "tool",
+   "stream": true,
+   "status": "skipped",
+   "documented_deviations": [
+    "sweep picked azure/command-r-plus, which LiteLLM silently re-routes to provider=openai (get_llm_provider_logic.py:142 _is_non_openai_azure_model); Azure OpenAI is covered by the traces suite"
+   ]
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "baseten",
+   "case_id": "baseten-plain-n-86730594",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "baseten",
+   "case_id": "baseten-plain-s-86736957",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "baseten",
+   "case_id": "baseten-tool-n-86714427",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "baseten",
+   "case_id": "baseten-tool-s-86721321",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "bedrock",
+   "case_id": "bedrock-plain-n-87290498",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "bedrock",
+   "case_id": "bedrock-plain-s-87296503",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "bedrock",
+   "case_id": "bedrock-tool-n-86756219",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "bedrock",
+   "case_id": "bedrock-tool-s-86903562",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "bedrock_mantle",
+   "case_id": "bedrock_mantle-plain-n-87406874",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "bedrock_mantle",
+   "case_id": "bedrock_mantle-plain-s-87454531",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "bedrock_mantle",
+   "case_id": "bedrock_mantle-tool-n-87350744",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "bedrock_mantle",
+   "case_id": "bedrock_mantle-tool-s-87358542",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "cerebras",
+   "case_id": "cerebras-plain-n-88703341",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "cerebras",
+   "case_id": "cerebras-plain-s-88710373",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "cerebras",
+   "case_id": "cerebras-tool-n-87585977",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "cerebras",
+   "case_id": "cerebras-tool-s-87591812",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "charity_engine",
+   "case_id": "charity_engine-plain-n-88743225",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "charity_engine",
+   "case_id": "charity_engine-plain-s-88752822",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "chutes",
+   "case_id": "chutes-plain-n-88871866",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "chutes",
+   "case_id": "chutes-plain-s-88880678",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "codestral",
+   "case_id": "codestral-plain-n-89043587",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "codestral",
+   "case_id": "codestral-plain-s-89052650",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "codestral",
+   "case_id": "codestral-tool-n-89024189",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "codestral",
+   "case_id": "codestral-tool-s-89031668",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "cohere",
+   "case_id": "cohere-plain-n-89129047",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "cohere",
+   "case_id": "cohere-plain-s-89133643",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "cohere",
+   "case_id": "cohere-tool-n-89061405",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "cohere",
+   "case_id": "cohere-tool-s-89073429",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "cohere_chat",
+   "case_id": "cohere_chat-plain-n-89243759",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "cohere_chat",
+   "case_id": "cohere_chat-plain-s-89246755",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "cohere_chat",
+   "case_id": "cohere_chat-tool-n-89187412",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "cohere_chat",
+   "case_id": "cohere_chat-tool-s-89191036",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "cometapi",
+   "case_id": "cometapi-plain-n-89362704",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "cometapi",
+   "case_id": "cometapi-plain-s-89414651",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "cometapi",
+   "case_id": "cometapi-tool-n-89299348",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "cometapi",
+   "case_id": "cometapi-tool-s-89308782",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "compactifai",
+   "case_id": "compactifai-plain-n-89570579",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "compactifai",
+   "case_id": "compactifai-plain-s-89622691",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "compactifai",
+   "case_id": "compactifai-tool-n-89462334",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "compactifai",
+   "case_id": "compactifai-tool-s-89515059",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "custom_openai",
+   "case_id": "custom_openai-plain-n-89913426",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "custom_openai",
+   "case_id": "custom_openai-plain-s-89928041",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "custom_openai",
+   "case_id": "custom_openai-tool-n-89897155",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "custom_openai",
+   "case_id": "custom_openai-tool-s-89904248",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "dashscope",
+   "case_id": "dashscope-plain-n-89966544",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "dashscope",
+   "case_id": "dashscope-plain-s-89973913",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "dashscope",
+   "case_id": "dashscope-tool-n-89942605",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "dashscope",
+   "case_id": "dashscope-tool-s-89954708",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "databricks",
+   "case_id": "databricks-plain-n-90049721",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "databricks",
+   "case_id": "databricks-plain-s-90094643",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "databricks",
+   "case_id": "databricks-tool-n-89986151",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "databricks",
+   "case_id": "databricks-tool-s-89995202",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "datarobot",
+   "case_id": "datarobot-plain-n-90246138",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "datarobot",
+   "case_id": "datarobot-plain-s-90294509",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "datarobot",
+   "case_id": "datarobot-tool-n-90146954",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "datarobot",
+   "case_id": "datarobot-tool-s-90196749",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "deepinfra",
+   "case_id": "deepinfra-plain-n-90363917",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "deepinfra",
+   "case_id": "deepinfra-plain-s-90372086",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "deepinfra",
+   "case_id": "deepinfra-tool-n-90342414",
+   "scenario": "tool",
+   "stream": false,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "DeepInfra: Baton forwards tool_choice auto/none (documented as supported); LiteLLM never assigns tool_choice (deepinfra/chat/transformation.py:101-115), so tool_choice='none' is silently lost"
+   ]
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "deepinfra",
+   "case_id": "deepinfra-tool-s-90351756",
+   "scenario": "tool",
+   "stream": true,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "DeepInfra: Baton forwards tool_choice auto/none (documented as supported); LiteLLM never assigns tool_choice (deepinfra/chat/transformation.py:101-115), so tool_choice='none' is silently lost"
+   ]
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "deepseek",
+   "case_id": "deepseek-plain-n-90439874",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "deepseek",
+   "case_id": "deepseek-plain-s-90487667",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "deepseek",
+   "case_id": "deepseek-tool-n-90381148",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "deepseek",
+   "case_id": "deepseek-tool-s-90387669",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "docker_model_runner",
+   "case_id": "docker_model_runner-plain-n-90559450",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "docker_model_runner",
+   "case_id": "docker_model_runner-plain-s-90571511",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "docker_model_runner",
+   "case_id": "docker_model_runner-tool-n-90538051",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "docker_model_runner",
+   "case_id": "docker_model_runner-tool-s-90549427",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "empower",
+   "case_id": "empower-plain-n-90609391",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "empower",
+   "case_id": "empower-plain-s-90614506",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "empower",
+   "case_id": "empower-tool-n-90581325",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "empower",
+   "case_id": "empower-tool-s-90597406",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "featherless_ai",
+   "case_id": "featherless_ai-plain-n-90647748",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "featherless_ai",
+   "case_id": "featherless_ai-plain-s-90652822",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "fireworks_ai",
+   "case_id": "fireworks_ai-plain-n-90724043",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "fireworks_ai",
+   "case_id": "fireworks_ai-plain-s-90774586",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "fireworks_ai",
+   "case_id": "fireworks_ai-tool-n-90662799",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "fireworks_ai",
+   "case_id": "fireworks_ai-tool-s-90671911",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "friendliai",
+   "case_id": "friendliai-plain-n-91860698",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "friendliai",
+   "case_id": "friendliai-plain-s-91868422",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "friendliai",
+   "case_id": "friendliai-tool-n-90826456",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "friendliai",
+   "case_id": "friendliai-tool-s-90837043",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "galadriel",
+   "case_id": "galadriel-plain-n-91916019",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "galadriel",
+   "case_id": "galadriel-plain-s-91924191",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "galadriel",
+   "case_id": "galadriel-tool-n-91882338",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "galadriel",
+   "case_id": "galadriel-tool-s-91894161",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "gemini",
+   "case_id": "gemini-plain-n-91951846",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "gemini",
+   "case_id": "gemini-plain-s-91998803",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "gemini",
+   "case_id": "gemini-tool-n-91935644",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "gemini",
+   "case_id": "gemini-tool-s-91944316",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "github",
+   "case_id": "github-plain-n-92146031",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "github",
+   "case_id": "github-plain-s-92157832",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "github",
+   "case_id": "github-tool-n-92125481",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "github",
+   "case_id": "github-tool-s-92133435",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "gmi",
+   "case_id": "gmi-plain-n-92256420",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "gmi",
+   "case_id": "gmi-plain-s-92264720",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "gmi",
+   "case_id": "gmi-tool-n-92228072",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "gmi",
+   "case_id": "gmi-tool-s-92234639",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "groq",
+   "case_id": "groq-plain-n-93357316",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "groq",
+   "case_id": "groq-plain-s-93363705",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "groq",
+   "case_id": "groq-tool-n-92334805",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "groq",
+   "case_id": "groq-tool-s-92339036",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "helicone",
+   "case_id": "helicone-plain-n-93438546",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "helicone",
+   "case_id": "helicone-plain-s-93449991",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "heroku",
+   "case_id": "heroku-plain-n-93514198",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "heroku",
+   "case_id": "heroku-plain-s-93562512",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "heroku",
+   "case_id": "heroku-tool-n-93458908",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "heroku",
+   "case_id": "heroku-tool-s-93465083",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "hosted_vllm",
+   "case_id": "hosted_vllm-plain-n-93714709",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "hosted_vllm",
+   "case_id": "hosted_vllm-plain-s-93758778",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "hosted_vllm",
+   "case_id": "hosted_vllm-tool-n-93610490",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "hosted_vllm",
+   "case_id": "hosted_vllm-tool-s-93662923",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "huggingface",
+   "case_id": "huggingface-plain-n-93914625",
+   "scenario": "plain",
+   "stream": false,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "LiteLLM leaks the client-side max_retries kwarg into the upstream body; Baton does not"
+   ]
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "huggingface",
+   "case_id": "huggingface-plain-s-93962475",
+   "scenario": "plain",
+   "stream": true,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "LiteLLM leaks the client-side max_retries kwarg into the upstream body; Baton does not"
+   ]
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "huggingface",
+   "case_id": "huggingface-tool-n-93815415",
+   "scenario": "tool",
+   "stream": false,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "LiteLLM leaks the client-side max_retries kwarg into the upstream body; Baton does not"
+   ]
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "huggingface",
+   "case_id": "huggingface-tool-s-93862957",
+   "scenario": "tool",
+   "stream": true,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "LiteLLM leaks the client-side max_retries kwarg into the upstream body; Baton does not"
+   ]
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "hyperbolic",
+   "case_id": "hyperbolic-plain-n-95040421",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "hyperbolic",
+   "case_id": "hyperbolic-plain-s-95048420",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "hyperbolic",
+   "case_id": "hyperbolic-tool-n-94009815",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "hyperbolic",
+   "case_id": "hyperbolic-tool-s-94020623",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "lambda_ai",
+   "case_id": "lambda_ai-plain-n-95074232",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "lambda_ai",
+   "case_id": "lambda_ai-plain-s-95080317",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "lambda_ai",
+   "case_id": "lambda_ai-tool-n-95056869",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "lambda_ai",
+   "case_id": "lambda_ai-tool-s-95065430",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "litellm_proxy",
+   "case_id": "litellm_proxy-plain-n-95144780",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "litellm_proxy",
+   "case_id": "litellm_proxy-plain-s-95154471",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "litellm_proxy",
+   "case_id": "litellm_proxy-tool-n-95127904",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "litellm_proxy",
+   "case_id": "litellm_proxy-tool-s-95134769",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "llamafile",
+   "case_id": "llamafile-plain-n-95192227",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "llamafile",
+   "case_id": "llamafile-plain-s-95200559",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "llamafile",
+   "case_id": "llamafile-tool-n-95168658",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "llamafile",
+   "case_id": "llamafile-tool-s-95178153",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "llamagate",
+   "case_id": "llamagate-plain-n-96237556",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "llamagate",
+   "case_id": "llamagate-plain-s-96245014",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "llamagate",
+   "case_id": "llamagate-tool-n-95208598",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "llamagate",
+   "case_id": "llamagate-tool-s-95215982",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "lm_studio",
+   "case_id": "lm_studio-plain-n-96280552",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "lm_studio",
+   "case_id": "lm_studio-plain-s-96293259",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "lm_studio",
+   "case_id": "lm_studio-tool-n-96256838",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "lm_studio",
+   "case_id": "lm_studio-tool-s-96269443",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "maritalk",
+   "case_id": "maritalk-plain-n-96327416",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "maritalk",
+   "case_id": "maritalk-plain-s-96332610",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "maritalk",
+   "case_id": "maritalk-tool-n-96304997",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "maritalk",
+   "case_id": "maritalk-tool-s-96312825",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "meta_llama",
+   "case_id": "meta_llama-plain-n-97369796",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "meta_llama",
+   "case_id": "meta_llama-plain-s-97376332",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "meta_llama",
+   "case_id": "meta_llama-tool-n-96344000",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "meta_llama",
+   "case_id": "meta_llama-tool-s-96349110",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "minimax",
+   "case_id": "minimax-plain-n-97442163",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "minimax",
+   "case_id": "minimax-plain-s-97490895",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "minimax",
+   "case_id": "minimax-tool-n-97385363",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "minimax",
+   "case_id": "minimax-tool-s-97393120",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "mistral",
+   "case_id": "mistral-plain-n-97634252",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "mistral",
+   "case_id": "mistral-plain-s-97682485",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "mistral",
+   "case_id": "mistral-tool-n-97539930",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "mistral",
+   "case_id": "mistral-tool-s-97586446",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "moonshot",
+   "case_id": "moonshot-plain-n-97749636",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "moonshot",
+   "case_id": "moonshot-plain-s-97757091",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "moonshot",
+   "case_id": "moonshot-tool-n-97730172",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "moonshot",
+   "case_id": "moonshot-tool-s-97739481",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "nano-gpt",
+   "case_id": "nano-gpt-plain-n-97845820",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "nano-gpt",
+   "case_id": "nano-gpt-plain-s-97853951",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "nebius",
+   "case_id": "nebius-plain-n-97885381",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "nebius",
+   "case_id": "nebius-plain-s-97891599",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "nebius",
+   "case_id": "nebius-tool-n-97864973",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "nebius",
+   "case_id": "nebius-tool-s-97876095",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "novita",
+   "case_id": "novita-plain-n-97963321",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "novita",
+   "case_id": "novita-plain-s-97970911",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "novita",
+   "case_id": "novita-tool-n-97946653",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "novita",
+   "case_id": "novita-tool-s-97952882",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "nscale",
+   "case_id": "nscale-plain-n-98000696",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "nscale",
+   "case_id": "nscale-plain-s-98019225",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "nvidia_nim",
+   "case_id": "nvidia_nim-plain-n-98060033",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "nvidia_nim",
+   "case_id": "nvidia_nim-plain-s-98067742",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "nvidia_nim",
+   "case_id": "nvidia_nim-tool-n-98027099",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "nvidia_nim",
+   "case_id": "nvidia_nim-tool-s-98045891",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "ollama_chat",
+   "case_id": "ollama_chat-plain-n-98372615",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "ollama_chat",
+   "case_id": "ollama_chat-plain-s-98422616",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "ollama_chat",
+   "case_id": "ollama_chat-tool-n-98317805",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "ollama_chat",
+   "case_id": "ollama_chat-tool-s-98324065",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "openai",
+   "case_id": "openai-plain-n-98633275",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "openai",
+   "case_id": "openai-plain-s-98639588",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "openai",
+   "case_id": "openai-tool-n-98618591",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "openai",
+   "case_id": "openai-tool-s-98624361",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "openrouter",
+   "case_id": "openrouter-plain-n-98750276",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "openrouter",
+   "case_id": "openrouter-plain-s-98798489",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "openrouter",
+   "case_id": "openrouter-tool-n-98696634",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "openrouter",
+   "case_id": "openrouter-tool-s-98700987",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "ovhcloud",
+   "case_id": "ovhcloud-plain-n-98945617",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "ovhcloud",
+   "case_id": "ovhcloud-plain-s-98995337",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "ovhcloud",
+   "case_id": "ovhcloud-tool-n-98847606",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "ovhcloud",
+   "case_id": "ovhcloud-tool-s-98894581",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "perplexity",
+   "case_id": "perplexity-plain-n-99070995",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "perplexity",
+   "case_id": "perplexity-plain-s-99075395",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "poe",
+   "case_id": "poe-plain-n-100209452",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "poe",
+   "case_id": "poe-plain-s-100216136",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "publicai",
+   "case_id": "publicai-plain-n-100303578",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "publicai",
+   "case_id": "publicai-plain-s-100308824",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "publicai",
+   "case_id": "publicai-tool-n-100287358",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "publicai",
+   "case_id": "publicai-tool-s-100292447",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "sambanova",
+   "case_id": "sambanova-plain-n-100759776",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "sambanova",
+   "case_id": "sambanova-plain-s-100766610",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "sambanova",
+   "case_id": "sambanova-tool-n-100739403",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "sambanova",
+   "case_id": "sambanova-tool-s-100746882",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "sarvam",
+   "case_id": "sarvam-plain-n-100898224",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "sarvam",
+   "case_id": "sarvam-plain-s-100905960",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "sarvam",
+   "case_id": "sarvam-tool-n-100882241",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "sarvam",
+   "case_id": "sarvam-tool-s-100886876",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "scaleway",
+   "case_id": "scaleway-plain-n-100938427",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "scaleway",
+   "case_id": "scaleway-plain-s-100944395",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "synthetic",
+   "case_id": "synthetic-plain-n-101048258",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "synthetic",
+   "case_id": "synthetic-plain-s-101058694",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "together_ai",
+   "case_id": "together_ai-plain-n-101225761",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "together_ai",
+   "case_id": "together_ai-plain-s-101235898",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "together_ai",
+   "case_id": "together_ai-tool-n-101209702",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "together_ai",
+   "case_id": "together_ai-tool-s-101216717",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "veniceai",
+   "case_id": "veniceai-plain-n-101380104",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "veniceai",
+   "case_id": "veniceai-plain-s-101390581",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "veniceai",
+   "case_id": "veniceai-tool-n-101356754",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "veniceai",
+   "case_id": "veniceai-tool-s-101366467",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "vercel_ai_gateway",
+   "case_id": "vercel_ai_gateway-plain-n-101415143",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "vercel_ai_gateway",
+   "case_id": "vercel_ai_gateway-plain-s-101421902",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "vercel_ai_gateway",
+   "case_id": "vercel_ai_gateway-tool-n-101398167",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "vercel_ai_gateway",
+   "case_id": "vercel_ai_gateway-tool-s-101406419",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "volcengine",
+   "case_id": "volcengine-plain-n-101813799",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "volcengine",
+   "case_id": "volcengine-plain-s-101820873",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "volcengine",
+   "case_id": "volcengine-tool-n-101722544",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "volcengine",
+   "case_id": "volcengine-tool-s-101801800",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "wandb",
+   "case_id": "wandb-plain-n-101847713",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "wandb",
+   "case_id": "wandb-plain-s-101855909",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "wandb",
+   "case_id": "wandb-tool-n-101830212",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "wandb",
+   "case_id": "wandb-tool-s-101838492",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "xai",
+   "case_id": "xai-plain-n-102063273",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "xai",
+   "case_id": "xai-plain-s-102069470",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "xai",
+   "case_id": "xai-tool-n-102010388",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "xai",
+   "case_id": "xai-tool-s-102013346",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "xiaomi_mimo",
+   "case_id": "xiaomi_mimo-plain-n-102142048",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "xiaomi_mimo",
+   "case_id": "xiaomi_mimo-plain-s-102150349",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "xinference",
+   "case_id": "xinference-plain-n-102184925",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "xinference",
+   "case_id": "xinference-plain-s-102194407",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "xinference",
+   "case_id": "xinference-tool-n-102159068",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "xinference",
+   "case_id": "xinference-tool-s-102175425",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "zai",
+   "case_id": "zai-plain-n-102219725",
+   "scenario": "plain",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "zai",
+   "case_id": "zai-plain-s-102226825",
+   "scenario": "plain",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "zai",
+   "case_id": "zai-tool-n-102203575",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "sweep:request",
+   "provider": "zai",
+   "case_id": "zai-tool-s-102211418",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "anthropic",
+   "case_id": "anthropic-text-n-317804387",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "anthropic",
+   "case_id": "anthropic-text-s-317809447",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "anthropic",
+   "case_id": "anthropic-tool-n-317717082",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "anthropic",
+   "case_id": "anthropic-tool-s-317737741",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "azure",
+   "case_id": "azure-text-n-311814584",
+   "scenario": "text",
+   "stream": false,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "Azure: OpenAI SDK (LiteLLM) also sends Authorization: Bearer \u003ckey\u003e; Baton sends only the documented api-key header",
+    "null-valued message fields: Baton forwards client bytes verbatim (spec-valid); LiteLLM strips them globally (utils.py:7905 cleanup_none_field_in_message)"
+   ]
+  },
+  {
+   "suite": "traces:request",
+   "provider": "azure",
+   "case_id": "azure-text-s-311821353",
+   "scenario": "text",
+   "stream": true,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "Azure: OpenAI SDK (LiteLLM) also sends Authorization: Bearer \u003ckey\u003e; Baton sends only the documented api-key header",
+    "null-valued message fields: Baton forwards client bytes verbatim (spec-valid); LiteLLM strips them globally (utils.py:7905 cleanup_none_field_in_message)"
+   ]
+  },
+  {
+   "suite": "traces:request",
+   "provider": "azure",
+   "case_id": "azure-tool-n-311763682",
+   "scenario": "tool",
+   "stream": false,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "Azure: OpenAI SDK (LiteLLM) also sends Authorization: Bearer \u003ckey\u003e; Baton sends only the documented api-key header"
+   ]
+  },
+  {
+   "suite": "traces:request",
+   "provider": "azure",
+   "case_id": "azure-tool-s-311787744",
+   "scenario": "tool",
+   "stream": true,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "Azure: OpenAI SDK (LiteLLM) also sends Authorization: Bearer \u003ckey\u003e; Baton sends only the documented api-key header"
+   ]
+  },
+  {
+   "suite": "traces:request",
+   "provider": "bedrock",
+   "case_id": "bedrock-text-n-318468741",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "bedrock",
+   "case_id": "bedrock-text-s-318476126",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "bedrock",
+   "case_id": "bedrock-tool-n-317901518",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "bedrock",
+   "case_id": "bedrock-tool-s-318380835",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "cerebras",
+   "case_id": "cerebras-text-n-316125607",
+   "scenario": "text",
+   "stream": false,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "null-valued message fields: Baton forwards client bytes verbatim (spec-valid); LiteLLM strips them globally (utils.py:7905 cleanup_none_field_in_message)"
+   ]
+  },
+  {
+   "suite": "traces:request",
+   "provider": "cerebras",
+   "case_id": "cerebras-text-s-316133815",
+   "scenario": "text",
+   "stream": true,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "null-valued message fields: Baton forwards client bytes verbatim (spec-valid); LiteLLM strips them globally (utils.py:7905 cleanup_none_field_in_message)"
+   ]
+  },
+  {
+   "suite": "traces:request",
+   "provider": "cerebras",
+   "case_id": "cerebras-tool-n-316077812",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "cerebras",
+   "case_id": "cerebras-tool-s-316096321",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "cohere_chat",
+   "case_id": "cohere_chat-text-n-318598734",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "cohere_chat",
+   "case_id": "cohere_chat-text-s-318602362",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "cohere_chat",
+   "case_id": "cohere_chat-tool-n-318525871",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "cohere_chat",
+   "case_id": "cohere_chat-tool-s-318539785",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "deepseek",
+   "case_id": "deepseek-text-n-313138145",
+   "scenario": "text",
+   "stream": false,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "null-valued message fields: Baton forwards client bytes verbatim (spec-valid); LiteLLM strips them globally (utils.py:7905 cleanup_none_field_in_message)"
+   ]
+  },
+  {
+   "suite": "traces:request",
+   "provider": "deepseek",
+   "case_id": "deepseek-text-s-313186994",
+   "scenario": "text",
+   "stream": true,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "null-valued message fields: Baton forwards client bytes verbatim (spec-valid); LiteLLM strips them globally (utils.py:7905 cleanup_none_field_in_message)"
+   ]
+  },
+  {
+   "suite": "traces:request",
+   "provider": "deepseek",
+   "case_id": "deepseek-tool-n-313009458",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "deepseek",
+   "case_id": "deepseek-tool-s-313064674",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "fireworks_ai",
+   "case_id": "fireworks_ai-text-n-314411752",
+   "scenario": "text",
+   "stream": false,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "null-valued message fields: Baton forwards client bytes verbatim (spec-valid); LiteLLM strips them globally (utils.py:7905 cleanup_none_field_in_message)"
+   ]
+  },
+  {
+   "suite": "traces:request",
+   "provider": "fireworks_ai",
+   "case_id": "fireworks_ai-text-s-314458816",
+   "scenario": "text",
+   "stream": true,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "null-valued message fields: Baton forwards client bytes verbatim (spec-valid); LiteLLM strips them globally (utils.py:7905 cleanup_none_field_in_message)"
+   ]
+  },
+  {
+   "suite": "traces:request",
+   "provider": "fireworks_ai",
+   "case_id": "fireworks_ai-tool-n-314326565",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "fireworks_ai",
+   "case_id": "fireworks_ai-tool-s-314341028",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "gemini",
+   "case_id": "gemini-text-n-317852750",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "gemini",
+   "case_id": "gemini-text-s-317894419",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "gemini",
+   "case_id": "gemini-tool-n-317818435",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "gemini",
+   "case_id": "gemini-tool-s-317837418",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "groq",
+   "case_id": "groq-text-n-312952456",
+   "scenario": "text",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "groq",
+   "case_id": "groq-text-s-312957099",
+   "scenario": "text",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "groq",
+   "case_id": "groq-tool-n-311834196",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "groq",
+   "case_id": "groq-tool-s-311844904",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "hosted_vllm",
+   "case_id": "hosted_vllm-text-n-317380360",
+   "scenario": "text",
+   "stream": false,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "null-valued message fields: Baton forwards client bytes verbatim (spec-valid); LiteLLM strips them globally (utils.py:7905 cleanup_none_field_in_message)"
+   ]
+  },
+  {
+   "suite": "traces:request",
+   "provider": "hosted_vllm",
+   "case_id": "hosted_vllm-text-s-317426891",
+   "scenario": "text",
+   "stream": true,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "null-valued message fields: Baton forwards client bytes verbatim (spec-valid); LiteLLM strips them globally (utils.py:7905 cleanup_none_field_in_message)"
+   ]
+  },
+  {
+   "suite": "traces:request",
+   "provider": "hosted_vllm",
+   "case_id": "hosted_vllm-tool-n-317295428",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "hosted_vllm",
+   "case_id": "hosted_vllm-tool-s-317312948",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "llamagate",
+   "case_id": "llamagate-text-n-319720617",
+   "scenario": "text",
+   "stream": false,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "null-valued message fields: Baton forwards client bytes verbatim (spec-valid); LiteLLM strips them globally (utils.py:7905 cleanup_none_field_in_message)"
+   ]
+  },
+  {
+   "suite": "traces:request",
+   "provider": "llamagate",
+   "case_id": "llamagate-text-s-319727710",
+   "scenario": "text",
+   "stream": true,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "null-valued message fields: Baton forwards client bytes verbatim (spec-valid); LiteLLM strips them globally (utils.py:7905 cleanup_none_field_in_message)"
+   ]
+  },
+  {
+   "suite": "traces:request",
+   "provider": "llamagate",
+   "case_id": "llamagate-tool-n-318652442",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "llamagate",
+   "case_id": "llamagate-tool-s-318669958",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "mistral",
+   "case_id": "mistral-text-n-314642861",
+   "scenario": "text",
+   "stream": false,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "null-valued message fields: Baton forwards client bytes verbatim (spec-valid); LiteLLM strips them globally (utils.py:7905 cleanup_none_field_in_message)"
+   ]
+  },
+  {
+   "suite": "traces:request",
+   "provider": "mistral",
+   "case_id": "mistral-text-s-314690872",
+   "scenario": "text",
+   "stream": true,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "null-valued message fields: Baton forwards client bytes verbatim (spec-valid); LiteLLM strips them globally (utils.py:7905 cleanup_none_field_in_message)"
+   ]
+  },
+  {
+   "suite": "traces:request",
+   "provider": "mistral",
+   "case_id": "mistral-tool-n-314511521",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "mistral",
+   "case_id": "mistral-tool-s-314572827",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "nvidia_nim",
+   "case_id": "nvidia_nim-text-n-317275585",
+   "scenario": "text",
+   "stream": false,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "null-valued message fields: Baton forwards client bytes verbatim (spec-valid); LiteLLM strips them globally (utils.py:7905 cleanup_none_field_in_message)"
+   ]
+  },
+  {
+   "suite": "traces:request",
+   "provider": "nvidia_nim",
+   "case_id": "nvidia_nim-text-s-317283729",
+   "scenario": "text",
+   "stream": true,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "null-valued message fields: Baton forwards client bytes verbatim (spec-valid); LiteLLM strips them globally (utils.py:7905 cleanup_none_field_in_message)"
+   ]
+  },
+  {
+   "suite": "traces:request",
+   "provider": "nvidia_nim",
+   "case_id": "nvidia_nim-tool-n-316211139",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "nvidia_nim",
+   "case_id": "nvidia_nim-tool-s-316227630",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "ollama_chat",
+   "case_id": "ollama_chat-text-n-317616814",
+   "scenario": "text",
+   "stream": false,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "Baton keeps assistant tool_calls and tool_name in Ollama history; LiteLLM drops them (ollama/chat/transformation.py:261-300) - intentional fix"
+   ]
+  },
+  {
+   "suite": "traces:request",
+   "provider": "ollama_chat",
+   "case_id": "ollama_chat-text-s-317667162",
+   "scenario": "text",
+   "stream": true,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "Baton keeps assistant tool_calls and tool_name in Ollama history; LiteLLM drops them (ollama/chat/transformation.py:261-300) - intentional fix"
+   ]
+  },
+  {
+   "suite": "traces:request",
+   "provider": "ollama_chat",
+   "case_id": "ollama_chat-tool-n-317479739",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "ollama_chat",
+   "case_id": "ollama_chat-tool-s-317547242",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "openai",
+   "case_id": "openai-text-n-311745407",
+   "scenario": "text",
+   "stream": false,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "null-valued message fields: Baton forwards client bytes verbatim (spec-valid); LiteLLM strips them globally (utils.py:7905 cleanup_none_field_in_message)"
+   ]
+  },
+  {
+   "suite": "traces:request",
+   "provider": "openai",
+   "case_id": "openai-text-s-311752714",
+   "scenario": "text",
+   "stream": true,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "null-valued message fields: Baton forwards client bytes verbatim (spec-valid); LiteLLM strips them globally (utils.py:7905 cleanup_none_field_in_message)"
+   ]
+  },
+  {
+   "suite": "traces:request",
+   "provider": "openai",
+   "case_id": "openai-tool-n-311373799",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "openai",
+   "case_id": "openai-tool-s-311699384",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "openrouter",
+   "case_id": "openrouter-text-n-315839372",
+   "scenario": "text",
+   "stream": false,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "null-valued message fields: Baton forwards client bytes verbatim (spec-valid); LiteLLM strips them globally (utils.py:7905 cleanup_none_field_in_message)"
+   ]
+  },
+  {
+   "suite": "traces:request",
+   "provider": "openrouter",
+   "case_id": "openrouter-text-s-315851529",
+   "scenario": "text",
+   "stream": true,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "null-valued message fields: Baton forwards client bytes verbatim (spec-valid); LiteLLM strips them globally (utils.py:7905 cleanup_none_field_in_message)"
+   ]
+  },
+  {
+   "suite": "traces:request",
+   "provider": "openrouter",
+   "case_id": "openrouter-tool-n-314741808",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "openrouter",
+   "case_id": "openrouter-tool-s-314803817",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "sarvam",
+   "case_id": "sarvam-text-n-319772202",
+   "scenario": "text",
+   "stream": false,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "null-valued message fields: Baton forwards client bytes verbatim (spec-valid); LiteLLM strips them globally (utils.py:7905 cleanup_none_field_in_message)"
+   ]
+  },
+  {
+   "suite": "traces:request",
+   "provider": "sarvam",
+   "case_id": "sarvam-text-s-319781350",
+   "scenario": "text",
+   "stream": true,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "null-valued message fields: Baton forwards client bytes verbatim (spec-valid); LiteLLM strips them globally (utils.py:7905 cleanup_none_field_in_message)"
+   ]
+  },
+  {
+   "suite": "traces:request",
+   "provider": "sarvam",
+   "case_id": "sarvam-tool-n-319736918",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "sarvam",
+   "case_id": "sarvam-tool-s-319750353",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "together_ai",
+   "case_id": "together_ai-text-n-314305383",
+   "scenario": "text",
+   "stream": false,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "null-valued message fields: Baton forwards client bytes verbatim (spec-valid); LiteLLM strips them globally (utils.py:7905 cleanup_none_field_in_message)"
+   ]
+  },
+  {
+   "suite": "traces:request",
+   "provider": "together_ai",
+   "case_id": "together_ai-text-s-314316982",
+   "scenario": "text",
+   "stream": true,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "null-valued message fields: Baton forwards client bytes verbatim (spec-valid); LiteLLM strips them globally (utils.py:7905 cleanup_none_field_in_message)"
+   ]
+  },
+  {
+   "suite": "traces:request",
+   "provider": "together_ai",
+   "case_id": "together_ai-tool-n-313237905",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "together_ai",
+   "case_id": "together_ai-tool-s-313259797",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "xai",
+   "case_id": "xai-text-n-316022760",
+   "scenario": "text",
+   "stream": false,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "null-valued message fields: Baton forwards client bytes verbatim (spec-valid); LiteLLM strips them globally (utils.py:7905 cleanup_none_field_in_message)"
+   ]
+  },
+  {
+   "suite": "traces:request",
+   "provider": "xai",
+   "case_id": "xai-text-s-316029178",
+   "scenario": "text",
+   "stream": true,
+   "status": "documented_deviation",
+   "documented_deviations": [
+    "null-valued message fields: Baton forwards client bytes verbatim (spec-valid); LiteLLM strips them globally (utils.py:7905 cleanup_none_field_in_message)"
+   ]
+  },
+  {
+   "suite": "traces:request",
+   "provider": "xai",
+   "case_id": "xai-tool-n-315901429",
+   "scenario": "tool",
+   "stream": false,
+   "status": "match"
+  },
+  {
+   "suite": "traces:request",
+   "provider": "xai",
+   "case_id": "xai-tool-s-315956265",
+   "scenario": "tool",
+   "stream": true,
+   "status": "match"
+  }
+ ],
+ "summary_by_suite": {
+  "capabilities": {
+   "match": 6
+  },
+  "errors": {
+   "match": 65
+  },
+  "response": {
+   "documented_deviation": 7,
+   "litellm_failed_baton_ok": 2,
+   "match": 67
+  },
+  "sigv4": {
+   "match": 4
+  },
+  "spec:anthropic.max_tokens_required": {
+   "match": 4
+  },
+  "spec:anthropic.no_system_role_in_messages": {
+   "match": 4
+  },
+  "spec:anthropic.tool_result_matches_tool_use": {
+   "match": 4
+  },
+  "spec:anthropic.version_header": {
+   "match": 4
+  },
+  "spec:bedrock.alternating_roles": {
+   "match": 4
+  },
+  "spec:bedrock.sigv4_signed_headers": {
+   "match": 4
+  },
+  "spec:cohere.tool_messages_have_ids": {
+   "match": 4
+  },
+  "spec:gemini.function_response_named": {
+   "match": 4
+  },
+  "spec:gemini.roles_user_model": {
+   "match": 4
+  },
+  "spec:ollama.history_keeps_tool_calls": {
+   "litellm_failed_baton_ok": 2,
+   "match": 2
+  },
+  "spec:openai.tool_message_follows_call": {
+   "match": 56
+  },
+  "sweep:request": {
+   "documented_deviation": 6,
+   "litellm_failed_baton_ok": 4,
+   "match": 268,
+   "skipped": 4
+  },
+  "traces:request": {
+   "documented_deviation": 30,
+   "match": 46
+  }
+ }
+}

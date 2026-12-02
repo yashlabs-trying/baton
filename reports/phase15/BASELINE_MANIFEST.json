@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-29",
+  "vcs": "none (no .git directory)",
+  "production_go_files": 28,
+  "test_go_files": 19,
+  "production_loc": 8594,
+  "test_loc": 3259,
+  "test_functions": 102,
+  "fuzz_targets": 2,
+  "direct_dependencies": [
+    "gopkg.in/yaml.v3 3.0.1",
+    "modernc.org/sqlite 1.34.4"
+  ],
+  "all_require_lines": [
+    "gopkg.in/yaml.v3 v3.0.1",
+    "modernc.org/sqlite v1.34.4"
+  ],
+  "production_tree_sha256": "f1952d714309ecc01cee243c6101c93ba1eaaf6bd984e62df9934368701bae48",
+  "test_tree_sha256": "b52cc3c920646f466ce443b7f0741f1b550c34d4f05c39b731c77b6d9270c870",
+  "files": [
+    "benchmarks/mockvllm/main.go",
+    "cmd/gateway/main.go",
+    "cmd/gatewayctl/main.go",
+    "cmd/gatewayctl/parse.go",
+    "internal/backend/backend.go",
+    "internal/backend/openai.go",
+    "internal/controlplane/config.go",
+    "internal/gateway/gateway.go",
+    "internal/gateway/nonstream.go",
+    "internal/gateway/stream.go",
+    "internal/model/profile.go",
+    "internal/model/pyjson.go",
+    "internal/model/qwen25.go",
+    "internal/parser/hermes.go",
+    "internal/parser/jsonparse.go",
+    "internal/parser/repair.go",
+    "internal/protocol/agentir.go",
+    "internal/protocol/convert.go",
+    "internal/protocol/openai.go",
+    "internal/protocol/stream.go",
+    "internal/reliability/transaction.go",
+    "internal/reliability/validate.go",
+    "internal/schema/schema.go",
+    "internal/security/security.go",
+    "internal/storage/sqlite.go",
+    "internal/telemetry/metrics.go",
+    "internal/telemetry/trace.go",
+    "internal/version/version.go"
+  ]
+}

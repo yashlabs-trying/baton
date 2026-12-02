@@ -1,0 +1,30 @@
+id: qwen2.5-0.5b-instruct
+family: qwen2.5
+revision: "Qwen/Qwen2.5-0.5B-Instruct@main (2024-09 release; tokenizer files fetched 2026-11-28)"
+tokenizer_revision: "tokenizer.json sha256 recorded in MANIFEST.json"
+context_limit: 32768
+tool_syntax: hermes
+parser: hermes
+chat_template: chat_template.jinja
+chat_template_sha256: cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f
+backend_model: qwen2.5-0.5b-instruct
+capabilities:
+  native_tool_parsing: true
+  structured_output: true
+  raw_completion: true
+  parallel_tool_calls: true
+  reasoning: false
+  tokenize: false
+recovery:
+  allow_repair: true
+  allow_regeneration: true
+  max_regenerations: 1
+  repair:
+    escape_control_chars: true
+    remove_trailing_comma: true
+    close_containers: true
+    max_closers: 8
+notes:
+  - "Phase 1 pinned checkpoint for CPU protocol tests; live GPU/vLLM evaluation is BLOCKED in this environment."
+  - "Template bytes come from tokenizer_config.json chat_template; digest is verified on load."
+  - "The gateway-owned renderer is used only for the raw execution path; native vLLM owns rendering."

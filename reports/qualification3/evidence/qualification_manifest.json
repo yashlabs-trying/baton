@@ -1,0 +1,12 @@
+{
+ "schema": 1,
+ "candidate_source": "c30a255",
+ "artifacts": "3796f68",
+ "branch": "qualification/round3-unified",
+ "foundation": "81d38f4",
+ "phase7": "b8bf927",
+ "registry_sha256": "4a5a238954e22f73f4af240160bd0d1f587aafa4105c6d8f413ed77ffce36c4d",
+ "q3_manifest_sha256": "282234B92D951D3C95174CFD4A32931108E121475FAACBDA2D35718013F9DCCE",
+ "bundle_sha256": "a7fdd8c646fcd3d9c5b47803a096ad5e650d03fd55586b753559b1d4005c0c68",
+ "production_source_frozen": true
+}

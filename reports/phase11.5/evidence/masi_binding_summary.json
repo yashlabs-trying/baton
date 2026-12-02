@@ -1,0 +1,10 @@
+{
+  "tasks": 16,
+  "masi_applied": 16,
+  "byte_equal_arm_F": 16,
+  "byte_equal_recorded_arm_E": 16,
+  "byte_equal_recorded_arm_D": 0,
+  "http_200": 16,
+  "profile_backend_model": "qwen2.5-7b-instruct-awq",
+  "evidence": "masi_binding_results.jsonl"
+}

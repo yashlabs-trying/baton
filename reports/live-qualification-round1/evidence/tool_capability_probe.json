@@ -1,0 +1,169 @@
+{
+ "mistral": {
+  "status": 404,
+  "calls": 0,
+  "names": [],
+  "error": {
+   "error": {
+    "message": "No endpoints found that support tool use. Try disabling \"get_weather\". To learn more about provider routing, visit: https://the upstream provider/docs/guides/routing/provider-selection",
+    "type": "",
+    "param": null,
+    "code": 404
+   }
+  },
+  "content": null,
+  "usage": {}
+ },
+ "gemini": {
+  "status": 200,
+  "calls": 1,
+  "names": [
+   "get_weather"
+  ],
+  "error": null,
+  "content": null,
+  "usage": {
+   "completion_tokens": 15,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "image_tokens": 0,
+    "reasoning_tokens": 0
+   },
+   "cost": 0.0011203972198650003,
+   "cost_details": {
+    "completion_cost_inr": 0.0006402269827800001,
+    "prompt_cost_inr": 0.00048017023708500005
+   },
+   "is_byok": false,
+   "latency_ms": 653,
+   "prompt_tokens": 45,
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "video_tokens": 0
+   },
+   "total_tokens": 60
+  }
+ },
+ "deepseek": {
+  "status": 200,
+  "calls": 1,
+  "names": [
+   "get_weather"
+  ],
+  "error": null,
+  "content": "I'll get the weather information for Paris for you.",
+  "usage": {
+   "completion_tokens": 55,
+   "cost": 0.009408562329940624,
+   "cost_details": {
+    "completion_cost_inr": 0.0023474989368600005,
+    "prompt_cost_inr": 0.007061063393080621
+   },
+   "estimated_cost": 8.486000000000001e-05,
+   "latency_ms": 13362,
+   "prompt_tokens": 310,
+   "prompt_tokens_details": {
+    "cache_write_tokens": null,
+    "cached_tokens": 128
+   },
+   "total_tokens": 365
+  }
+ },
+ "haiku": {
+  "status": 200,
+  "calls": 1,
+  "names": [
+   "get_weather"
+  ],
+  "error": null,
+  "content": null,
+  "usage": {
+   "completion_tokens": 50,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "image_tokens": 0,
+    "reasoning_tokens": 0
+   },
+   "cost": 0.006765065118042,
+   "cost_details": {
+    "completion_cost_inr": 0.0026676124282500003,
+    "prompt_cost_inr": 0.004097452689792001
+   },
+   "is_byok": false,
+   "latency_ms": 1112,
+   "prompt_tokens": 384,
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "video_tokens": 0
+   },
+   "total_tokens": 434
+  }
+ },
+ "luna": {
+  "status": 200,
+  "calls": 1,
+  "names": [
+   "get_weather"
+  ],
+  "error": null,
+  "content": null,
+  "usage": {
+   "completion_tokens": 18,
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "cost": 0.0014725220603940003,
+   "cost_details": {
+    "completion_cost_inr": 0.0009603404741700001,
+    "prompt_cost_inr": 0.0005121815862240001
+   },
+   "latency_ms": 2313,
+   "prompt_tokens": 48,
+   "prompt_tokens_details": {
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 0
+    },
+    "cached_tokens": 0
+   },
+   "total_tokens": 66
+  }
+ },
+ "sonnet": {
+  "status": 200,
+  "calls": 1,
+  "names": [
+   "get_weather"
+  ],
+  "error": null,
+  "content": null,
+  "usage": {
+   "completion_tokens": 50,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "image_tokens": 0,
+    "reasoning_tokens": 0
+   },
+   "cost": 0.13530130236084,
+   "cost_details": {
+    "completion_cost_inr": 0.053352248565,
+    "prompt_cost_inr": 0.08194905379584001
+   },
+   "is_byok": false,
+   "latency_ms": 971,
+   "prompt_tokens": 384,
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "video_tokens": 0
+   },
+   "total_tokens": 434
+  }
+ }
+}

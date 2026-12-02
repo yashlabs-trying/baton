@@ -1,0 +1,30 @@
+goos: linux
+goarch: amd64
+pkg: github.com/yashlabs-opensource/baton/internal/compat
+cpu: 11th Gen Intel(R) Core(TM) i5-1155G7 @ 2.50GHz
+BenchmarkPrepare_OpenAI_Passthrough/1KiB-8         	  862274	      1377 ns/op	1096.48 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_OpenAI_Passthrough/1KiB-8         	  878601	      1366 ns/op	1105.33 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_OpenAI_Passthrough/1KiB-8         	  893439	      1348 ns/op	1119.92 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_OpenAI_Passthrough/100KiB-8       	  106275	     11324 ns/op	8869.67 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_OpenAI_Passthrough/100KiB-8       	  101655	     11178 ns/op	8985.10 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_OpenAI_Passthrough/100KiB-8       	  106083	     11186 ns/op	8978.68 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_OpenAI_Passthrough/1MiB-8         	   10000	    105884 ns/op	9629.85 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_OpenAI_Passthrough/1MiB-8         	   10000	    105562 ns/op	9659.23 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_OpenAI_Passthrough/1MiB-8         	   10000	    104866 ns/op	9723.29 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_OpenAI_Passthrough/4MiB-8         	    2742	    457483 ns/op	8910.22 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_OpenAI_Passthrough/4MiB-8         	    2539	    453454 ns/op	8989.38 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_OpenAI_Passthrough/4MiB-8         	    2766	    462775 ns/op	8808.33 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_OpenAI_Passthrough/8MiB-8         	    1158	   1043402 ns/op	7811.97 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_OpenAI_Passthrough/8MiB-8         	    1134	   1067112 ns/op	7638.40 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_OpenAI_Passthrough/8MiB-8         	    1158	   1057042 ns/op	7711.17 MB/s	     768 B/op	      14 allocs/op
+BenchmarkPrepare_Translate_Gemini/1KiB-8           	   88434	     13928 ns/op	 109.28 MB/s	    6747 B/op	      75 allocs/op
+BenchmarkPrepare_Translate_Gemini/1KiB-8           	   90176	     13611 ns/op	 111.82 MB/s	    6750 B/op	      75 allocs/op
+BenchmarkPrepare_Translate_Gemini/1KiB-8           	   83745	     13602 ns/op	 111.89 MB/s	    6746 B/op	      75 allocs/op
+BenchmarkPrepare_Translate_Gemini/100KiB-8         	    9657	    126552 ns/op	 793.73 MB/s	   86003 B/op	     624 allocs/op
+BenchmarkPrepare_Translate_Gemini/100KiB-8         	    9883	    125815 ns/op	 798.38 MB/s	   85952 B/op	     624 allocs/op
+BenchmarkPrepare_Translate_Gemini/100KiB-8         	    9592	    128225 ns/op	 783.37 MB/s	   85856 B/op	     624 allocs/op
+BenchmarkPrepare_Translate_Gemini/1MiB-8           	     879	   1351368 ns/op	 754.54 MB/s	 1182665 B/op	    6436 allocs/op
+BenchmarkPrepare_Translate_Gemini/1MiB-8           	     892	   1435558 ns/op	 710.29 MB/s	 1202042 B/op	    6437 allocs/op
+BenchmarkPrepare_Translate_Gemini/1MiB-8           	     807	   1398027 ns/op	 729.35 MB/s	 1202617 B/op	    6437 allocs/op
+PASS
+ok  	github.com/yashlabs-opensource/baton/internal/compat	32.248s

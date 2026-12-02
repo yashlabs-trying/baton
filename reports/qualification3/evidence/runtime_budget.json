@@ -1,0 +1,16 @@
+{
+ "phases": {
+  "local_qualification_preparation_hours": 2.5,
+  "deep_offline_forensics_hours": 1.0,
+  "live_api_hours": 0.0,
+  "gpu_provisioning_hours": 0.0,
+  "gpu_execution_hours": 0.0,
+  "offline_analysis_hours": 0.5
+ },
+ "measurement": "estimated from work log, not wall-clock instrumented",
+ "hard_limits": {
+  "campaign_hours": 5,
+  "gpu_minutes": 90,
+  "api_usd": 5
+ }
+}

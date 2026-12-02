@@ -1,0 +1,80 @@
+{
+ "validator": "internal/schema (Phase 8 code, audited in Phase 10)",
+ "enforced": [
+  "type (incl. arrays of types)",
+  "properties",
+  "required",
+  "additionalProperties (bool and schema)",
+  "items (single schema)",
+  "enum",
+  "const",
+  "minimum",
+  "maximum",
+  "exclusiveMinimum (number form)",
+  "exclusiveMaximum (number form)",
+  "minLength",
+  "maxLength (UTF-8 runes)",
+  "pattern (Go RE2)",
+  "minItems",
+  "maxItems",
+  "uniqueItems",
+  "minProperties",
+  "maxProperties",
+  "anyOf",
+  "allOf",
+  "oneOf",
+  "not",
+  "$ref to #/$defs/x or #/definitions/x"
+ ],
+ "annotations_ignored": [
+  "$schema",
+  "$id",
+  "title",
+  "description",
+  "default",
+  "examples",
+  "deprecated",
+  "readOnly",
+  "writeOnly",
+  "$comment",
+  "format",
+  "contentMediaType",
+  "contentEncoding",
+  "contentSchema"
+ ],
+ "unenforced_recorded_as_warning": [
+  "patternProperties",
+  "propertyNames",
+  "dependentRequired",
+  "dependentSchemas",
+  "dependencies",
+  "if/then/else",
+  "prefixItems",
+  "contains",
+  "unevaluatedProperties",
+  "multipleOf",
+  "nullable (OpenAPI)",
+  "vendor keywords (x-*, file_uploadable, is_secret, ...)"
+ ],
+ "compile_errors": [
+  "items as array (tuple form)",
+  "pattern using ECMA-only syntax such as lookahead (?!...) - 8 of 2,782 corpus schemas"
+ ],
+ "known_gaps": [
+  "$ref node ignores sibling keywords (draft-07 semantics); MASI gate refuses root $ref",
+  "$defs are keyed by bare name across the whole document: nested $defs with the same name overwrite each other",
+  "JSON-pointer escapes (~0 ~1) and non-$defs refs resolve to schema_ref_unresolved (fails closed)",
+  "pattern uses RE2 not ECMA-262: different semantics for some classes; lookarounds fail compilation"
+ ],
+ "json_strictness": [
+  "duplicate keys rejected",
+  "invalid UTF-8 rejected",
+  "non-finite numbers rejected",
+  "trailing garbage rejected",
+  "max depth 64 for arguments, 128 for schemas"
+ ],
+ "corpus_coverage_unique_content_2782": {
+  "compile_ok": 2774,
+  "compile_ok_no_warning": 2739
+ }
+}

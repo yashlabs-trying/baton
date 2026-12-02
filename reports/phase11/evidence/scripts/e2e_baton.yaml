@@ -1,0 +1,34 @@
+server:
+  addr: "127.0.0.1:18080"
+  profiles_dir: "/home/claude/src/profiles/models"
+model:
+  id: qwen2.5-7b-instruct-awq
+  execution: native
+auth:
+  required: true
+  tokens:
+    - {token: "tok-a", id: "a", tenant: "tenant-a"}
+    - {token: "tok-b", id: "b", tenant: "tenant-b"}
+sessions:
+  enabled: true
+  sqlite_path: /home/claude/work/e2e/baton.db
+  agent_headers: true
+context:
+  mode: observe
+backend:
+  name: vllm
+  model: qwen2.5-7b-instruct-awq
+  timeout: 30s
+  replicas:
+    - {name: gpu-a, base_url: "http://127.0.0.1:18101"}
+    - {name: gpu-b, base_url: "http://127.0.0.1:18102"}
+  routing: {policy: cache_load}
+  cache_isolation: {mode: tenant, key_env: BATON_CACHE_SALT_KEY}
+security:
+  allowed_backend_hosts: ["127.0.0.1"]
+  rate_limit_rps: 0
+telemetry: {log_level: error, metrics: true}
+schema_intelligence:
+  mode: experimental
+  profile: "qwen25-7b-awq.vllm-0.10.2.hermes.drop-root-ap-false"
+  runtime: {backend: vllm, backend_version: "0.10.2", tool_parser: hermes}

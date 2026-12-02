@@ -1,0 +1,50 @@
+{
+ "tag": "baseline",
+ "arm": "mock",
+ "offered_rate": 2400,
+ "result": {
+  "concurrency": 1,
+  "errors": {},
+  "finish": {
+   "stop": 47999
+  },
+  "label": "",
+  "lat_ms": {
+   "max": 8.659,
+   "mean": 0.3295896372841095,
+   "p50": 0.226,
+   "p95": 0.901,
+   "p99": 1.825
+  },
+  "model": "okslow",
+  "ok": 47999,
+  "ok_rps": 2399.883025984417,
+  "prompt_bytes": 256,
+  "rate": 2400,
+  "request_bytes": 377,
+  "requests": 47999,
+  "saw_done": 0,
+  "status": {
+   "200": 47999
+  },
+  "stream": false,
+  "tool": {
+   "calls": 0,
+   "requests_with_invalid": 0,
+   "requests_with_tools": 0,
+   "valid": 0
+  },
+  "ttft_ms": {
+   "p50": 0.226,
+   "p95": 0.901,
+   "p99": 1.825
+  },
+  "url": "http://127.0.0.1:9000/m/okslow/v1/chat/completions",
+  "wall_s": 20.000558144
+ },
+ "goodput": 2399.883025984417,
+ "status": {
+  "200": 47999
+ },
+ "errors": {}
+}

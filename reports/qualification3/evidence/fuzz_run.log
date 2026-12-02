@@ -1,0 +1,27 @@
+=== FuzzScannerSafety ===
+fuzz: elapsed: 9s, execs: 183238 (19450/sec), new interesting: 160 (total: 167)
+fuzz: elapsed: 12s, execs: 238612 (18453/sec), new interesting: 180 (total: 187)
+fuzz: elapsed: 15s, execs: 284337 (15228/sec), new interesting: 207 (total: 214)
+fuzz: elapsed: 18s, execs: 331375 (15693/sec), new interesting: 216 (total: 223)
+fuzz: elapsed: 21s, execs: 386337 (18327/sec), new interesting: 239 (total: 246)
+fuzz: elapsed: 21s, execs: 386337 (0/sec), new interesting: 239 (total: 246)
+PASS
+ok  	github.com/yashlabs-opensource/baton/internal/compat	21.041s
+=== FuzzPrepareSafety ===
+fuzz: elapsed: 9s, execs: 144453 (14987/sec), new interesting: 192 (total: 198)
+fuzz: elapsed: 12s, execs: 198289 (17924/sec), new interesting: 213 (total: 219)
+fuzz: elapsed: 15s, execs: 246932 (16206/sec), new interesting: 220 (total: 226)
+fuzz: elapsed: 18s, execs: 306701 (19955/sec), new interesting: 238 (total: 244)
+fuzz: elapsed: 21s, execs: 351458 (14919/sec), new interesting: 242 (total: 248)
+fuzz: elapsed: 21s, execs: 351458 (0/sec), new interesting: 242 (total: 248)
+PASS
+ok  	github.com/yashlabs-opensource/baton/internal/compat	21.089s
+=== FuzzDecodeSafety ===
+fuzz: elapsed: 9s, execs: 198174 (17862/sec), new interesting: 109 (total: 114)
+fuzz: elapsed: 12s, execs: 275702 (25874/sec), new interesting: 142 (total: 147)
+fuzz: elapsed: 15s, execs: 340786 (21654/sec), new interesting: 166 (total: 171)
+fuzz: elapsed: 18s, execs: 416832 (25395/sec), new interesting: 184 (total: 189)
+fuzz: elapsed: 21s, execs: 446831 (9998/sec), new interesting: 203 (total: 208)
+fuzz: elapsed: 21s, execs: 446831 (0/sec), new interesting: 203 (total: 208)
+PASS
+ok  	github.com/yashlabs-opensource/baton/internal/compat	21.042s

@@ -1,0 +1,6 @@
+vllm 0.10.2
+torch 2.8.0+cu129
+transformers 4.56.2
+NVIDIA RTX 4000 Ada Generation, 20475 MiB, 595.112.07
+cmdline: BOOT_IMAGE=/boot/vmlinuz-6.8.0-138-generic root=UUID=f776a6d6-64ea-4a77-9a77-44d28c7b1954 ro systemd.unified_cgroup_hierarchy=false
+launch: python3 -m vllm.entrypoints.openai.api_server --model /root/qwen7b --served-model-name qwen2.5-7b-instruct-awq --max-model-len 16384 --enable-auto-tool-choice --tool-call-parser hermes --gpu-memory-utilization 0.85 --host 127.0.0.1 --port 8000

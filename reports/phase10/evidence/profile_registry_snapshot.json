@@ -1,0 +1,28 @@
+{
+ "modes": [
+  "off",
+  "experimental",
+  "auto (reserved, rejected)"
+ ],
+ "profiles": [
+  {
+   "ID": "qwen25-7b-awq.vllm-0.10.2.hermes.drop-root-ap-false",
+   "Version": 1,
+   "Runtime": {
+    "ModelProfileID": "qwen2.5-7b-instruct-awq",
+    "ChatTemplateSHA256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+    "Backend": "vllm",
+    "BackendVersion": "0.10.2",
+    "ToolParser": "hermes",
+    "Protocol": "openai_chat"
+   },
+   "Transform": "drop_root_additional_properties_false",
+   "Classification": "generation_relaxation_with_original_enforcement",
+   "Status": "experimental",
+   "Evidence": [
+    "reports/phase9/evidence/gpu_causal/causal_finding.json",
+    "reports/phase10/01_PHASE9_CAUSAL_EVIDENCE_RECONCILIATION.md"
+   ]
+  }
+ ]
+}

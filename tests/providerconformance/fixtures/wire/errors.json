@@ -1,0 +1,301 @@
+{
+ "openai": {
+  "err400ctx": {
+   "status": 400,
+   "body": {
+    "error": {
+     "message": "This model's maximum context length is 8192 tokens. However, your messages resulted in 9000 tokens.",
+     "type": "invalid_request_error",
+     "param": "messages",
+     "code": "context_length_exceeded"
+    }
+   },
+   "headers": {}
+  },
+  "err401": {
+   "status": 401,
+   "body": {
+    "error": {
+     "message": "Incorrect API key provided.",
+     "type": "invalid_request_error",
+     "code": "invalid_api_key"
+    }
+   },
+   "headers": {}
+  },
+  "err429": {
+   "status": 429,
+   "body": {
+    "error": {
+     "message": "Rate limit reached for requests",
+     "type": "requests",
+     "code": "rate_limit_exceeded"
+    }
+   },
+   "headers": {
+    "retry-after": "7"
+   }
+  },
+  "err500": {
+   "status": 500,
+   "body": {
+    "error": {
+     "message": "The server had an error while processing your request.",
+     "type": "server_error"
+    }
+   },
+   "headers": {}
+  },
+  "err503": {
+   "status": 503,
+   "body": {
+    "error": {
+     "message": "The engine is currently overloaded.",
+     "type": "server_error"
+    }
+   },
+   "headers": {}
+  }
+ },
+ "anthropic": {
+  "err400ctx": {
+   "status": 400,
+   "body": {
+    "type": "error",
+    "error": {
+     "type": "invalid_request_error",
+     "message": "prompt is too long: 250000 tokens > 200000 maximum"
+    }
+   },
+   "headers": {}
+  },
+  "err401": {
+   "status": 401,
+   "body": {
+    "type": "error",
+    "error": {
+     "type": "authentication_error",
+     "message": "invalid x-api-key"
+    }
+   },
+   "headers": {}
+  },
+  "err429": {
+   "status": 429,
+   "body": {
+    "type": "error",
+    "error": {
+     "type": "rate_limit_error",
+     "message": "Number of request tokens has exceeded your per-minute rate limit"
+    }
+   },
+   "headers": {
+    "retry-after": "7"
+   }
+  },
+  "err500": {
+   "status": 500,
+   "body": {
+    "type": "error",
+    "error": {
+     "type": "api_error",
+     "message": "Internal server error"
+    }
+   },
+   "headers": {}
+  },
+  "err503": {
+   "status": 529,
+   "body": {
+    "type": "error",
+    "error": {
+     "type": "overloaded_error",
+     "message": "Overloaded"
+    }
+   },
+   "headers": {}
+  }
+ },
+ "gemini": {
+  "err400ctx": {
+   "status": 400,
+   "body": {
+    "error": {
+     "code": 400,
+     "message": "The input token count (1200000) exceeds the maximum number of tokens allowed (1048576).",
+     "status": "INVALID_ARGUMENT"
+    }
+   },
+   "headers": {}
+  },
+  "err401": {
+   "status": 401,
+   "body": {
+    "error": {
+     "code": 401,
+     "message": "API key not valid. Please pass a valid API key.",
+     "status": "UNAUTHENTICATED"
+    }
+   },
+   "headers": {}
+  },
+  "err429": {
+   "status": 429,
+   "body": {
+    "error": {
+     "code": 429,
+     "message": "Resource has been exhausted (e.g. check quota).",
+     "status": "RESOURCE_EXHAUSTED"
+    }
+   },
+   "headers": {}
+  },
+  "err500": {
+   "status": 500,
+   "body": {
+    "error": {
+     "code": 500,
+     "message": "An internal error has occurred.",
+     "status": "INTERNAL"
+    }
+   },
+   "headers": {}
+  },
+  "err503": {
+   "status": 503,
+   "body": {
+    "error": {
+     "code": 503,
+     "message": "The model is overloaded. Please try again later.",
+     "status": "UNAVAILABLE"
+    }
+   },
+   "headers": {}
+  }
+ },
+ "bedrock": {
+  "err400ctx": {
+   "status": 400,
+   "body": {
+    "message": "Input is too long for requested model."
+   },
+   "headers": {
+    "x-amzn-ErrorType": "ValidationException:http://internal.amazon.com/coral/com.amazon.bedrock/"
+   }
+  },
+  "err401": {
+   "status": 403,
+   "body": {
+    "message": "The security token included in the request is invalid."
+   },
+   "headers": {
+    "x-amzn-ErrorType": "UnrecognizedClientException:http://internal.amazon.com/coral/com.amazon.coral.service/"
+   }
+  },
+  "err429": {
+   "status": 429,
+   "body": {
+    "message": "Too many requests, please wait before trying again."
+   },
+   "headers": {
+    "x-amzn-ErrorType": "ThrottlingException:http://internal.amazon.com/coral/com.amazon.bedrock/"
+   }
+  },
+  "err500": {
+   "status": 500,
+   "body": {
+    "message": "Internal server error"
+   },
+   "headers": {
+    "x-amzn-ErrorType": "InternalServerException:http://internal.amazon.com/coral/com.amazon.bedrock/"
+   }
+  },
+  "err503": {
+   "status": 503,
+   "body": {
+    "message": "Service unavailable"
+   },
+   "headers": {
+    "x-amzn-ErrorType": "ServiceUnavailableException:http://internal.amazon.com/coral/com.amazon.bedrock/"
+   }
+  }
+ },
+ "ollama": {
+  "err400ctx": {
+   "status": 400,
+   "body": {
+    "error": "This model's maximum context length is 8192 tokens. However, your messages resulted in 9000 tokens."
+   },
+   "headers": {}
+  },
+  "err401": {
+   "status": 401,
+   "body": {
+    "error": "Incorrect API key provided."
+   },
+   "headers": {}
+  },
+  "err429": {
+   "status": 429,
+   "body": {
+    "error": "Rate limit reached for requests"
+   },
+   "headers": {
+    "retry-after": "7"
+   }
+  },
+  "err500": {
+   "status": 500,
+   "body": {
+    "error": "The server had an error while processing your request."
+   },
+   "headers": {}
+  },
+  "err503": {
+   "status": 503,
+   "body": {
+    "error": "The engine is currently overloaded."
+   },
+   "headers": {}
+  }
+ },
+ "cohere_v2": {
+  "err400ctx": {
+   "status": 400,
+   "body": {
+    "message": "This model's maximum context length is 8192 tokens. However, your messages resulted in 9000 tokens."
+   },
+   "headers": {}
+  },
+  "err401": {
+   "status": 401,
+   "body": {
+    "message": "Incorrect API key provided."
+   },
+   "headers": {}
+  },
+  "err429": {
+   "status": 429,
+   "body": {
+    "message": "Rate limit reached for requests"
+   },
+   "headers": {
+    "retry-after": "7"
+   }
+  },
+  "err500": {
+   "status": 500,
+   "body": {
+    "message": "The server had an error while processing your request."
+   },
+   "headers": {}
+  },
+  "err503": {
+   "status": 503,
+   "body": {
+    "message": "The engine is currently overloaded."
+   },
+   "headers": {}
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{"arm": "A", "completion_tokens": 1392, "partition": "historical", "prompt_tokens": 11883, "successes": 2, "tasks": 16, "wall_s": 77.12}
+{"arm": "D", "completion_tokens": 1392, "partition": "historical", "prompt_tokens": 11883, "successes": 1, "tasks": 16, "wall_s": 76.81}
+{"arm": "E", "completion_tokens": 1380, "partition": "historical", "prompt_tokens": 10940, "successes": 15, "tasks": 16, "wall_s": 73.4}
+{"arm": "F", "completion_tokens": 1380, "partition": "historical", "prompt_tokens": 10940, "successes": 15, "tasks": 16, "wall_s": 75.45}
+{"arm": "D", "completion_tokens": 2909, "partition": "fresh", "prompt_tokens": 13814, "successes": 8, "tasks": 16, "wall_s": 119.65}
+{"arm": "E", "completion_tokens": 3312, "partition": "fresh", "prompt_tokens": 14861, "successes": 9, "tasks": 16, "wall_s": 128.78}
+{"arm": "D", "completion_tokens": 2276, "partition": "escape", "prompt_tokens": 14682, "successes": 0, "tasks": 16, "wall_s": 105.62}
+{"arm": "E", "completion_tokens": 2621, "partition": "escape", "prompt_tokens": 15904, "successes": 0, "tasks": 16, "wall_s": 112.97}
+{"arm": "D", "completion_tokens": 1267, "partition": "general", "prompt_tokens": 11723, "successes": 0, "tasks": 16, "wall_s": 80.57}
+{"arm": "E", "completion_tokens": 1411, "partition": "general", "prompt_tokens": 11048, "successes": 0, "tasks": 16, "wall_s": 97.15}

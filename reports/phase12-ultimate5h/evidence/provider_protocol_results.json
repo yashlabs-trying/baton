@@ -1,0 +1,13 @@
+{
+  "tested": [
+    "AICredits OpenAI Chat Completions"
+  ],
+  "not_tested": [
+    "OpenAI Responses live",
+    "Anthropic Messages live",
+    "Gemini GenerateContent live",
+    "live streaming"
+  ],
+  "hosted_calls": 30,
+  "classification": "REAL HOSTED INFERENCE MEASUREMENT"
+}

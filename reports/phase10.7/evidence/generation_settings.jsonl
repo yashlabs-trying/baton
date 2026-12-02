@@ -1,0 +1,1 @@
+{"max_tokens": 1024, "model": "qwen2.5-7b-instruct-awq", "seed": 123, "source": "agent_runner", "stream": false, "temperature": 0, "tool_choice": "auto"}

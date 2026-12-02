@@ -1,0 +1,13 @@
+{
+  "causal": "BIDIRECTIONAL CAUSAL CONFIRMED for historical Qwen runtime",
+  "intelligence": "NARROW TASK-SPECIFIC IMPROVEMENT; fresh +1/16",
+  "efficiency": "historical strong; fresh inconclusive",
+  "safety": "PASS WITH CONDITIONS",
+  "competitive": "BATON ADVANTAGE in local gateway latency/RSS; agent vs LiteLLM NOT TESTED",
+  "profile_promotion": "REMAIN DISABLED",
+  "gpu_rental_minutes": 34.12,
+  "gpu_cost_inr": null,
+  "termination_confirmed": false,
+  "hosted_cost_inr": 1.415497,
+  "championship": "DO NOT INITIATE"
+}

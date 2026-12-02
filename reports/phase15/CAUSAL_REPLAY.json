@@ -1,0 +1,191 @@
+{
+  "source": "/mnt/c/Users/yashs/baton/reports/phase1/debug_A_addfn.json",
+  "upstream_parser": "/home/yashs/vllm/vllm/tool_parsers/hermes_tool_parser.py",
+  "captured_cases": 10,
+  "upstream_complete_calls": 0,
+  "baton_complete_calls": 0,
+  "restricted_literal_ok": 10,
+  "note": "ast.literal_eval is an offline research probe only; production never evals model text.",
+  "rows": [
+    {
+      "task": "addfn-0",
+      "success_native": false,
+      "turn": 1,
+      "native_calls": [],
+      "upstream_parser_calls": 1,
+      "upstream_parser_complete": false,
+      "upstream_parser_error": null,
+      "baton_parser_calls": 1,
+      "baton_parser_complete": false,
+      "baton_parser_errors": null,
+      "baton_parse_error_codes": [
+        "unexpected_token"
+      ],
+      "restricted_literal_ok": true,
+      "restricted_literal_name": "write_file",
+      "restricted_has_content": true
+    },
+    {
+      "task": "addfn-1",
+      "success_native": false,
+      "turn": 1,
+      "native_calls": [],
+      "upstream_parser_calls": 1,
+      "upstream_parser_complete": false,
+      "upstream_parser_error": null,
+      "baton_parser_calls": 1,
+      "baton_parser_complete": false,
+      "baton_parser_errors": null,
+      "baton_parse_error_codes": [
+        "unexpected_token"
+      ],
+      "restricted_literal_ok": true,
+      "restricted_literal_name": "write_file",
+      "restricted_has_content": true
+    },
+    {
+      "task": "addfn-2",
+      "success_native": false,
+      "turn": 1,
+      "native_calls": [],
+      "upstream_parser_calls": 1,
+      "upstream_parser_complete": false,
+      "upstream_parser_error": null,
+      "baton_parser_calls": 1,
+      "baton_parser_complete": false,
+      "baton_parser_errors": null,
+      "baton_parse_error_codes": [
+        "unexpected_token"
+      ],
+      "restricted_literal_ok": true,
+      "restricted_literal_name": "write_file",
+      "restricted_has_content": true
+    },
+    {
+      "task": "addfn-3",
+      "success_native": false,
+      "turn": 1,
+      "native_calls": [],
+      "upstream_parser_calls": 1,
+      "upstream_parser_complete": false,
+      "upstream_parser_error": null,
+      "baton_parser_calls": 1,
+      "baton_parser_complete": false,
+      "baton_parser_errors": null,
+      "baton_parse_error_codes": [
+        "unexpected_token"
+      ],
+      "restricted_literal_ok": true,
+      "restricted_literal_name": "write_file",
+      "restricted_has_content": true
+    },
+    {
+      "task": "addfn-4",
+      "success_native": false,
+      "turn": 1,
+      "native_calls": [],
+      "upstream_parser_calls": 1,
+      "upstream_parser_complete": false,
+      "upstream_parser_error": null,
+      "baton_parser_calls": 1,
+      "baton_parser_complete": false,
+      "baton_parser_errors": null,
+      "baton_parse_error_codes": [
+        "unexpected_token"
+      ],
+      "restricted_literal_ok": true,
+      "restricted_literal_name": "write_file",
+      "restricted_has_content": true
+    },
+    {
+      "task": "addfn-5",
+      "success_native": false,
+      "turn": 1,
+      "native_calls": [],
+      "upstream_parser_calls": 1,
+      "upstream_parser_complete": false,
+      "upstream_parser_error": null,
+      "baton_parser_calls": 1,
+      "baton_parser_complete": false,
+      "baton_parser_errors": null,
+      "baton_parse_error_codes": [
+        "unexpected_token"
+      ],
+      "restricted_literal_ok": true,
+      "restricted_literal_name": "write_file",
+      "restricted_has_content": true
+    },
+    {
+      "task": "addfn-6",
+      "success_native": false,
+      "turn": 1,
+      "native_calls": [],
+      "upstream_parser_calls": 1,
+      "upstream_parser_complete": false,
+      "upstream_parser_error": null,
+      "baton_parser_calls": 1,
+      "baton_parser_complete": false,
+      "baton_parser_errors": null,
+      "baton_parse_error_codes": [
+        "unexpected_token"
+      ],
+      "restricted_literal_ok": true,
+      "restricted_literal_name": "write_file",
+      "restricted_has_content": true
+    },
+    {
+      "task": "addfn-7",
+      "success_native": false,
+      "turn": 1,
+      "native_calls": [],
+      "upstream_parser_calls": 1,
+      "upstream_parser_complete": false,
+      "upstream_parser_error": null,
+      "baton_parser_calls": 1,
+      "baton_parser_complete": false,
+      "baton_parser_errors": null,
+      "baton_parse_error_codes": [
+        "unexpected_token"
+      ],
+      "restricted_literal_ok": true,
+      "restricted_literal_name": "write_file",
+      "restricted_has_content": true
+    },
+    {
+      "task": "addfn-8",
+      "success_native": false,
+      "turn": 1,
+      "native_calls": [],
+      "upstream_parser_calls": 1,
+      "upstream_parser_complete": false,
+      "upstream_parser_error": null,
+      "baton_parser_calls": 1,
+      "baton_parser_complete": false,
+      "baton_parser_errors": null,
+      "baton_parse_error_codes": [
+        "unexpected_token"
+      ],
+      "restricted_literal_ok": true,
+      "restricted_literal_name": "write_file",
+      "restricted_has_content": true
+    },
+    {
+      "task": "addfn-9",
+      "success_native": false,
+      "turn": 1,
+      "native_calls": [],
+      "upstream_parser_calls": 1,
+      "upstream_parser_complete": false,
+      "upstream_parser_error": null,
+      "baton_parser_calls": 1,
+      "baton_parser_complete": false,
+      "baton_parser_errors": null,
+      "baton_parse_error_codes": [
+        "unexpected_token"
+      ],
+      "restricted_literal_ok": true,
+      "restricted_literal_name": "write_file",
+      "restricted_has_content": true
+    }
+  ]
+}

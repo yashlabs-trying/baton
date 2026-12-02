@@ -1,0 +1,62 @@
+server:
+  addr: "0.0.0.0:8120"
+  max_body_bytes: 16777216
+  read_header_timeout: 10s
+  read_timeout: 30s
+  request_timeout: 120s
+  max_header_bytes: 32768
+  profiles_dir: "/mnt/c/Users/yashs/baton-qual3/profiles/models"
+auth:
+  required: true
+  tokens:
+    - token: "sk-live-baton-local"
+      id: qual
+      tenant: qual
+model:
+  id: "qwen2.5-0.5b-instruct"
+  execution: native
+providers:
+  - name: aicredits
+    provider: openai
+    base_url: "https://api.aicredits.in/v1"
+    api_key_env: "AICREDITS_API_KEY"
+    upstream_model: "mistralai/mistral-small-24b-instruct-2501"
+    capability_policy: allow_unknown
+routes:
+  - model: "aic/mistral-small"
+    provider: aicredits
+    upstream_model: "mistralai/mistral-small-24b-instruct-2501"
+  - model: "aic/gemini-flash-lite"
+    provider: aicredits
+    upstream_model: "google/gemini-2.5-flash-lite"
+  - model: "aic/deepseek-v3.2"
+    provider: aicredits
+    upstream_model: "deepseek/deepseek-v3.2"
+  - model: "aic/claude-haiku"
+    provider: aicredits
+    upstream_model: "anthropic/claude-haiku-5.5"
+  - model: "aic/gpt-luna"
+    provider: aicredits
+    upstream_model: "openai/gpt-6-luna"
+  - model: "aic/claude-sonnet"
+    provider: aicredits
+    upstream_model: "anthropic/claude-sonnet-5.5"
+reliability:
+  mode: strict
+  max_buffer_bytes: 8388608
+  max_tool_calls: 32
+  max_json_depth: 64
+  max_tools: 128
+  regeneration: {enabled: false, max_attempts: 0}
+  repair: {escape_control_chars: true, remove_trailing_comma: true, close_containers: true, max_closers: 8}
+  budgets: {enabled: false}
+security:
+  max_concurrent: 128
+  max_concurrent_per_tenant: 128
+  rate_limit_rps: 0
+  rate_limit_burst: 0
+  allowed_backend_hosts: ["api.aicredits.in"]
+  max_tool_schema_bytes: 524288
+sessions: {enabled: false}
+telemetry: {log_level: "error", metrics: true}
+

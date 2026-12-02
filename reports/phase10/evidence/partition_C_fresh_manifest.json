@@ -1,0 +1,1983 @@
+{
+ "partition": "C_fresh",
+ "seed": 20261210,
+ "tasks": [
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_001",
+   "initial_files": {},
+   "instruction": "Create p10c_001.py with function p10c_001() that uses a for loop to sum the integers from 0 up to but not including 38 and returns the total.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_001": 703
+    },
+    "kind": "file_function",
+    "path": "p10c_001.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_002",
+   "initial_files": {},
+   "instruction": "Create p10c_002.py with function p10c_002() that loops over the string 'hvenjjdzlrweuv', counts its vowels (a, e, i, o, u) and returns the count.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_002": 3
+    },
+    "kind": "file_function",
+    "path": "p10c_002.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_003",
+   "initial_files": {},
+   "instruction": "Create p10c_003.py with function p10c_003() that iterates k from 1 to 13 inclusive, counts how many k are divisible by 9 using an if statement, and returns the count.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_003": 1
+    },
+    "kind": "file_function",
+    "path": "p10c_003.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_004",
+   "initial_files": {
+    "p10c_004.py": "def p10c_004():\n    value = 37\n    return value\n"
+   },
+   "instruction": "Add a function p10c_004_twice() to p10c_004.py that returns twice the value of p10c_004(). Keep the existing function.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_004": 37,
+     "p10c_004_twice": 74
+    },
+    "kind": "file_function",
+    "path": "p10c_004.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_005",
+   "initial_files": {
+    "p10c_005.py": "def p10c_005():\n    x = 35\n  y = 3\n    return x * y\n"
+   },
+   "instruction": "Fix the indentation error in p10c_005.py so p10c_005() returns 105 when imported.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_005": 105
+    },
+    "kind": "file_function",
+    "path": "p10c_005.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_006",
+   "initial_files": {},
+   "instruction": "Create p10c_006.py with function p10c_006() that uses a for loop to sum the integers from 0 up to but not including 18 and returns the total.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_006": 153
+    },
+    "kind": "file_function",
+    "path": "p10c_006.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_007",
+   "initial_files": {},
+   "instruction": "Create p10c_007.py with function p10c_007() that loops over the string 'mpamsmkninksmb', counts its vowels (a, e, i, o, u) and returns the count.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_007": 2
+    },
+    "kind": "file_function",
+    "path": "p10c_007.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_008",
+   "initial_files": {},
+   "instruction": "Create p10c_008.py with function p10c_008() that iterates k from 1 to 25 inclusive, counts how many k are divisible by 8 using an if statement, and returns the count.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_008": 3
+    },
+    "kind": "file_function",
+    "path": "p10c_008.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_009",
+   "initial_files": {
+    "p10c_009.py": "def p10c_009():\n    value = 17\n    return value\n"
+   },
+   "instruction": "Add a function p10c_009_twice() to p10c_009.py that returns twice the value of p10c_009(). Keep the existing function.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_009": 17,
+     "p10c_009_twice": 34
+    },
+    "kind": "file_function",
+    "path": "p10c_009.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_010",
+   "initial_files": {
+    "p10c_010.py": "def p10c_010():\n    x = 10\n  y = 9\n    return x * y\n"
+   },
+   "instruction": "Fix the indentation error in p10c_010.py so p10c_010() returns 90 when imported.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_010": 90
+    },
+    "kind": "file_function",
+    "path": "p10c_010.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_011",
+   "initial_files": {},
+   "instruction": "Create p10c_011.py with function p10c_011() that uses a for loop to sum the integers from 0 up to but not including 20 and returns the total.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_011": 190
+    },
+    "kind": "file_function",
+    "path": "p10c_011.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_012",
+   "initial_files": {},
+   "instruction": "Create p10c_012.py with function p10c_012() that loops over the string 'eoampnnogfaexe', counts its vowels (a, e, i, o, u) and returns the count.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_012": 7
+    },
+    "kind": "file_function",
+    "path": "p10c_012.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_013",
+   "initial_files": {},
+   "instruction": "Create p10c_013.py with function p10c_013() that iterates k from 1 to 34 inclusive, counts how many k are divisible by 6 using an if statement, and returns the count.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_013": 5
+    },
+    "kind": "file_function",
+    "path": "p10c_013.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_014",
+   "initial_files": {
+    "p10c_014.py": "def p10c_014():\n    value = 9\n    return value\n"
+   },
+   "instruction": "Add a function p10c_014_twice() to p10c_014.py that returns twice the value of p10c_014(). Keep the existing function.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_014": 9,
+     "p10c_014_twice": 18
+    },
+    "kind": "file_function",
+    "path": "p10c_014.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_015",
+   "initial_files": {
+    "p10c_015.py": "def p10c_015():\n    x = 10\n  y = 7\n    return x * y\n"
+   },
+   "instruction": "Fix the indentation error in p10c_015.py so p10c_015() returns 70 when imported.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_015": 70
+    },
+    "kind": "file_function",
+    "path": "p10c_015.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_016",
+   "initial_files": {},
+   "instruction": "Create p10c_016.py with function p10c_016() that uses a for loop to sum the integers from 0 up to but not including 6 and returns the total.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_016": 15
+    },
+    "kind": "file_function",
+    "path": "p10c_016.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_017",
+   "initial_files": {},
+   "instruction": "Create p10c_017.py with function p10c_017() that loops over the string 'uugkrexoazh', counts its vowels (a, e, i, o, u) and returns the count.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_017": 5
+    },
+    "kind": "file_function",
+    "path": "p10c_017.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_018",
+   "initial_files": {},
+   "instruction": "Create p10c_018.py with function p10c_018() that iterates k from 1 to 12 inclusive, counts how many k are divisible by 5 using an if statement, and returns the count.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_018": 2
+    },
+    "kind": "file_function",
+    "path": "p10c_018.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_019",
+   "initial_files": {
+    "p10c_019.py": "def p10c_019():\n    value = 11\n    return value\n"
+   },
+   "instruction": "Add a function p10c_019_twice() to p10c_019.py that returns twice the value of p10c_019(). Keep the existing function.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_019": 11,
+     "p10c_019_twice": 22
+    },
+    "kind": "file_function",
+    "path": "p10c_019.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_020",
+   "initial_files": {
+    "p10c_020.py": "def p10c_020():\n    x = 10\n  y = 4\n    return x * y\n"
+   },
+   "instruction": "Fix the indentation error in p10c_020.py so p10c_020() returns 40 when imported.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_020": 40
+    },
+    "kind": "file_function",
+    "path": "p10c_020.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_021",
+   "initial_files": {},
+   "instruction": "Create p10c_021.py with function p10c_021() that uses a for loop to sum the integers from 0 up to but not including 36 and returns the total.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_021": 630
+    },
+    "kind": "file_function",
+    "path": "p10c_021.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_022",
+   "initial_files": {},
+   "instruction": "Create p10c_022.py with function p10c_022() that loops over the string 'hvwjpgyl', counts its vowels (a, e, i, o, u) and returns the count.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_022": 0
+    },
+    "kind": "file_function",
+    "path": "p10c_022.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_023",
+   "initial_files": {},
+   "instruction": "Create p10c_023.py with function p10c_023() that iterates k from 1 to 4 inclusive, counts how many k are divisible by 8 using an if statement, and returns the count.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_023": 0
+    },
+    "kind": "file_function",
+    "path": "p10c_023.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_024",
+   "initial_files": {
+    "p10c_024.py": "def p10c_024():\n    value = 21\n    return value\n"
+   },
+   "instruction": "Add a function p10c_024_twice() to p10c_024.py that returns twice the value of p10c_024(). Keep the existing function.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_024": 21,
+     "p10c_024_twice": 42
+    },
+    "kind": "file_function",
+    "path": "p10c_024.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_025",
+   "initial_files": {
+    "p10c_025.py": "def p10c_025():\n    x = 38\n  y = 7\n    return x * y\n"
+   },
+   "instruction": "Fix the indentation error in p10c_025.py so p10c_025() returns 266 when imported.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_025": 266
+    },
+    "kind": "file_function",
+    "path": "p10c_025.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_026",
+   "initial_files": {},
+   "instruction": "Create p10c_026.py with function p10c_026() that uses a for loop to sum the integers from 0 up to but not including 22 and returns the total.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_026": 231
+    },
+    "kind": "file_function",
+    "path": "p10c_026.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_027",
+   "initial_files": {},
+   "instruction": "Create p10c_027.py with function p10c_027() that loops over the string 'fdfpbd', counts its vowels (a, e, i, o, u) and returns the count.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_027": 0
+    },
+    "kind": "file_function",
+    "path": "p10c_027.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_028",
+   "initial_files": {},
+   "instruction": "Create p10c_028.py with function p10c_028() that iterates k from 1 to 5 inclusive, counts how many k are divisible by 8 using an if statement, and returns the count.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_028": 0
+    },
+    "kind": "file_function",
+    "path": "p10c_028.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_029",
+   "initial_files": {
+    "p10c_029.py": "def p10c_029():\n    value = 27\n    return value\n"
+   },
+   "instruction": "Add a function p10c_029_twice() to p10c_029.py that returns twice the value of p10c_029(). Keep the existing function.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_029": 27,
+     "p10c_029_twice": 54
+    },
+    "kind": "file_function",
+    "path": "p10c_029.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_030",
+   "initial_files": {
+    "p10c_030.py": "def p10c_030():\n    x = 25\n  y = 9\n    return x * y\n"
+   },
+   "instruction": "Fix the indentation error in p10c_030.py so p10c_030() returns 225 when imported.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_030": 225
+    },
+    "kind": "file_function",
+    "path": "p10c_030.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_031",
+   "initial_files": {},
+   "instruction": "Create p10c_031.py with function p10c_031() that uses a for loop to sum the integers from 0 up to but not including 35 and returns the total.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_031": 595
+    },
+    "kind": "file_function",
+    "path": "p10c_031.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_032",
+   "initial_files": {},
+   "instruction": "Create p10c_032.py with function p10c_032() that loops over the string 'kicygzdd', counts its vowels (a, e, i, o, u) and returns the count.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_032": 1
+    },
+    "kind": "file_function",
+    "path": "p10c_032.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_033",
+   "initial_files": {},
+   "instruction": "Create p10c_033.py with function p10c_033() that iterates k from 1 to 37 inclusive, counts how many k are divisible by 7 using an if statement, and returns the count.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_033": 5
+    },
+    "kind": "file_function",
+    "path": "p10c_033.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_034",
+   "initial_files": {
+    "p10c_034.py": "def p10c_034():\n    value = 28\n    return value\n"
+   },
+   "instruction": "Add a function p10c_034_twice() to p10c_034.py that returns twice the value of p10c_034(). Keep the existing function.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_034": 28,
+     "p10c_034_twice": 56
+    },
+    "kind": "file_function",
+    "path": "p10c_034.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_035",
+   "initial_files": {
+    "p10c_035.py": "def p10c_035():\n    x = 20\n  y = 9\n    return x * y\n"
+   },
+   "instruction": "Fix the indentation error in p10c_035.py so p10c_035() returns 180 when imported.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_035": 180
+    },
+    "kind": "file_function",
+    "path": "p10c_035.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_036",
+   "initial_files": {},
+   "instruction": "Create p10c_036.py with function p10c_036() that uses a for loop to sum the integers from 0 up to but not including 4 and returns the total.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_036": 6
+    },
+    "kind": "file_function",
+    "path": "p10c_036.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_037",
+   "initial_files": {},
+   "instruction": "Create p10c_037.py with function p10c_037() that loops over the string 'syrnwwcp', counts its vowels (a, e, i, o, u) and returns the count.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_037": 0
+    },
+    "kind": "file_function",
+    "path": "p10c_037.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_038",
+   "initial_files": {},
+   "instruction": "Create p10c_038.py with function p10c_038() that iterates k from 1 to 12 inclusive, counts how many k are divisible by 6 using an if statement, and returns the count.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_038": 2
+    },
+    "kind": "file_function",
+    "path": "p10c_038.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_039",
+   "initial_files": {
+    "p10c_039.py": "def p10c_039():\n    value = 9\n    return value\n"
+   },
+   "instruction": "Add a function p10c_039_twice() to p10c_039.py that returns twice the value of p10c_039(). Keep the existing function.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_039": 9,
+     "p10c_039_twice": 18
+    },
+    "kind": "file_function",
+    "path": "p10c_039.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_040",
+   "initial_files": {
+    "p10c_040.py": "def p10c_040():\n    x = 12\n  y = 4\n    return x * y\n"
+   },
+   "instruction": "Fix the indentation error in p10c_040.py so p10c_040() returns 48 when imported.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_040": 48
+    },
+    "kind": "file_function",
+    "path": "p10c_040.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_041",
+   "initial_files": {},
+   "instruction": "Create p10c_041.py with function p10c_041() that uses a for loop to sum the integers from 0 up to but not including 20 and returns the total.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_041": 190
+    },
+    "kind": "file_function",
+    "path": "p10c_041.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_042",
+   "initial_files": {},
+   "instruction": "Create p10c_042.py with function p10c_042() that loops over the string 'zzcaajwq', counts its vowels (a, e, i, o, u) and returns the count.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_042": 2
+    },
+    "kind": "file_function",
+    "path": "p10c_042.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_043",
+   "initial_files": {},
+   "instruction": "Create p10c_043.py with function p10c_043() that iterates k from 1 to 34 inclusive, counts how many k are divisible by 8 using an if statement, and returns the count.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_043": 4
+    },
+    "kind": "file_function",
+    "path": "p10c_043.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_044",
+   "initial_files": {
+    "p10c_044.py": "def p10c_044():\n    value = 9\n    return value\n"
+   },
+   "instruction": "Add a function p10c_044_twice() to p10c_044.py that returns twice the value of p10c_044(). Keep the existing function.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_044": 9,
+     "p10c_044_twice": 18
+    },
+    "kind": "file_function",
+    "path": "p10c_044.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_045",
+   "initial_files": {
+    "p10c_045.py": "def p10c_045():\n    x = 7\n  y = 4\n    return x * y\n"
+   },
+   "instruction": "Fix the indentation error in p10c_045.py so p10c_045() returns 28 when imported.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_045": 28
+    },
+    "kind": "file_function",
+    "path": "p10c_045.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_046",
+   "initial_files": {},
+   "instruction": "Create p10c_046.py with function p10c_046() that uses a for loop to sum the integers from 0 up to but not including 7 and returns the total.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_046": 21
+    },
+    "kind": "file_function",
+    "path": "p10c_046.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_047",
+   "initial_files": {},
+   "instruction": "Create p10c_047.py with function p10c_047() that loops over the string 'ickyvqljpi', counts its vowels (a, e, i, o, u) and returns the count.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_047": 2
+    },
+    "kind": "file_function",
+    "path": "p10c_047.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_048",
+   "initial_files": {},
+   "instruction": "Create p10c_048.py with function p10c_048() that iterates k from 1 to 20 inclusive, counts how many k are divisible by 6 using an if statement, and returns the count.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_048": 3
+    },
+    "kind": "file_function",
+    "path": "p10c_048.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_049",
+   "initial_files": {
+    "p10c_049.py": "def p10c_049():\n    value = 31\n    return value\n"
+   },
+   "instruction": "Add a function p10c_049_twice() to p10c_049.py that returns twice the value of p10c_049(). Keep the existing function.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_049": 31,
+     "p10c_049_twice": 62
+    },
+    "kind": "file_function",
+    "path": "p10c_049.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_050",
+   "initial_files": {
+    "p10c_050.py": "def p10c_050():\n    x = 37\n  y = 4\n    return x * y\n"
+   },
+   "instruction": "Fix the indentation error in p10c_050.py so p10c_050() returns 148 when imported.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_050": 148
+    },
+    "kind": "file_function",
+    "path": "p10c_050.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_051",
+   "initial_files": {},
+   "instruction": "Create p10c_051.py with function p10c_051() that uses a for loop to sum the integers from 0 up to but not including 19 and returns the total.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_051": 171
+    },
+    "kind": "file_function",
+    "path": "p10c_051.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_052",
+   "initial_files": {},
+   "instruction": "Create p10c_052.py with function p10c_052() that loops over the string 'ceidkhtojfx', counts its vowels (a, e, i, o, u) and returns the count.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_052": 3
+    },
+    "kind": "file_function",
+    "path": "p10c_052.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_053",
+   "initial_files": {},
+   "instruction": "Create p10c_053.py with function p10c_053() that iterates k from 1 to 32 inclusive, counts how many k are divisible by 2 using an if statement, and returns the count.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_053": 16
+    },
+    "kind": "file_function",
+    "path": "p10c_053.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_054",
+   "initial_files": {
+    "p10c_054.py": "def p10c_054():\n    value = 25\n    return value\n"
+   },
+   "instruction": "Add a function p10c_054_twice() to p10c_054.py that returns twice the value of p10c_054(). Keep the existing function.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_054": 25,
+     "p10c_054_twice": 50
+    },
+    "kind": "file_function",
+    "path": "p10c_054.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_055",
+   "initial_files": {
+    "p10c_055.py": "def p10c_055():\n    x = 11\n  y = 7\n    return x * y\n"
+   },
+   "instruction": "Fix the indentation error in p10c_055.py so p10c_055() returns 77 when imported.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_055": 77
+    },
+    "kind": "file_function",
+    "path": "p10c_055.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_056",
+   "initial_files": {},
+   "instruction": "Create p10c_056.py with function p10c_056() that uses a for loop to sum the integers from 0 up to but not including 4 and returns the total.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_056": 6
+    },
+    "kind": "file_function",
+    "path": "p10c_056.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_057",
+   "initial_files": {},
+   "instruction": "Create p10c_057.py with function p10c_057() that loops over the string 'ujitdzprjsrmmc', counts its vowels (a, e, i, o, u) and returns the count.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_057": 2
+    },
+    "kind": "file_function",
+    "path": "p10c_057.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_058",
+   "initial_files": {},
+   "instruction": "Create p10c_058.py with function p10c_058() that iterates k from 1 to 35 inclusive, counts how many k are divisible by 8 using an if statement, and returns the count.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_058": 4
+    },
+    "kind": "file_function",
+    "path": "p10c_058.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_059",
+   "initial_files": {
+    "p10c_059.py": "def p10c_059():\n    value = 7\n    return value\n"
+   },
+   "instruction": "Add a function p10c_059_twice() to p10c_059.py that returns twice the value of p10c_059(). Keep the existing function.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_059": 7,
+     "p10c_059_twice": 14
+    },
+    "kind": "file_function",
+    "path": "p10c_059.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "p10c_060",
+   "initial_files": {
+    "p10c_060.py": "def p10c_060():\n    x = 9\n  y = 3\n    return x * y\n"
+   },
+   "instruction": "Fix the indentation error in p10c_060.py so p10c_060() returns 27 when imported.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "p10c_060": 27
+    },
+    "kind": "file_function",
+    "path": "p10c_060.py"
+   }
+  }
+ ],
+ "tools": [
+  {
+   "function": {
+    "description": "Read a UTF-8 text file.",
+    "name": "read_file",
+    "parameters": {
+     "additionalProperties": false,
+     "properties": {
+      "path": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "path"
+     ],
+     "type": "object"
+    }
+   },
+   "type": "function"
+  },
+  {
+   "function": {
+    "description": "Create or overwrite a UTF-8 text file.",
+    "name": "write_file",
+    "parameters": {
+     "additionalProperties": false,
+     "properties": {
+      "content": {
+       "type": "string"
+      },
+      "path": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "path",
+      "content"
+     ],
+     "type": "object"
+    }
+   },
+   "type": "function"
+  },
+  {
+   "function": {
+    "description": "List file paths.",
+    "name": "list_files",
+    "parameters": {
+     "additionalProperties": false,
+     "properties": {},
+     "type": "object"
+    }
+   },
+   "type": "function"
+  }
+ ],
+ "version": "phase10"
+}

@@ -1,0 +1,2 @@
+{"time":"2026-11-29T06:17:02.669583806Z","level":"INFO","msg":"baton listening","addr":"127.0.0.1:8080","model":"qwen2.5-0.5b-instruct","backend":"llama.cpp","execution":"raw","mode":"strict_full","version":"0.1.0-phase1 (dev, unknown, go1.24.6)"}
+{"time":"2026-11-29T06:20:43.29907937Z","level":"INFO","msg":"shutting down"}

@@ -1,0 +1,84 @@
+base 1 BenchmarkMASI_A_Disabled_NonStream-2      	     500	     51708 ns/op	  19.53 MB/s	   40380 B/op	     446 allocs/op
+base 1 BenchmarkMASI_A_Disabled_Stream-2         	     500	     50406 ns/op	  20.31 MB/s	   44104 B/op	     484 allocs/op
+base 1 BenchmarkMASI_D_Applied_NonStream-2       	     500	     75862 ns/op	  13.31 MB/s	   64826 B/op	     853 allocs/op
+base 1 BenchmarkP11_AgentLong_ContextOff-2       	     500	    759263 ns/op	  60.35 MB/s	  580414 B/op	    1056 allocs/op
+base 1 BenchmarkP11_AgentLong_ContextObserve-2   	     500	    690358 ns/op	  66.37 MB/s	  581925 B/op	    1074 allocs/op
+base 1 BenchmarkGatewayNoTools-2                 	     500	     62868 ns/op	   17392 B/op	     241 allocs/op
+base 1 BenchmarkGatewayTools-2                   	     500	     90907 ns/op	   31068 B/op	     425 allocs/op
+head 1 BenchmarkMASI_A_Disabled_NonStream-2      	     500	     66979 ns/op	  15.08 MB/s	   40563 B/op	     446 allocs/op
+head 1 BenchmarkMASI_A_Disabled_Stream-2         	     500	     57407 ns/op	  17.84 MB/s	   44286 B/op	     484 allocs/op
+head 1 BenchmarkMASI_D_Applied_NonStream-2       	     500	     79842 ns/op	  12.65 MB/s	   65005 B/op	     853 allocs/op
+head 1 BenchmarkP11_AgentLong_ContextOff-2       	     500	    695930 ns/op	  65.84 MB/s	  580591 B/op	    1056 allocs/op
+head 1 BenchmarkP11_AgentLong_ContextObserve-2   	     500	    750756 ns/op	  61.03 MB/s	  584651 B/op	    1089 allocs/op
+head 1 BenchmarkGatewayNoTools-2                 	     500	     61288 ns/op	   17515 B/op	     241 allocs/op
+head 1 BenchmarkGatewayTools-2                   	     500	     86751 ns/op	   31161 B/op	     425 allocs/op
+base 2 BenchmarkMASI_A_Disabled_NonStream-2      	     500	     50059 ns/op	  20.18 MB/s	   40380 B/op	     446 allocs/op
+base 2 BenchmarkMASI_A_Disabled_Stream-2         	     500	     53635 ns/op	  19.09 MB/s	   44100 B/op	     484 allocs/op
+base 2 BenchmarkMASI_D_Applied_NonStream-2       	     500	     99817 ns/op	  10.12 MB/s	   64820 B/op	     853 allocs/op
+base 2 BenchmarkP11_AgentLong_ContextOff-2       	     500	    699558 ns/op	  65.50 MB/s	  580406 B/op	    1056 allocs/op
+base 2 BenchmarkP11_AgentLong_ContextObserve-2   	     500	    657823 ns/op	  69.65 MB/s	  581928 B/op	    1074 allocs/op
+base 2 BenchmarkGatewayNoTools-2                 	     500	     50850 ns/op	   17405 B/op	     241 allocs/op
+base 2 BenchmarkGatewayTools-2                   	     500	     91931 ns/op	   30947 B/op	     425 allocs/op
+head 2 BenchmarkMASI_A_Disabled_NonStream-2      	     500	     49899 ns/op	  20.24 MB/s	   40559 B/op	     446 allocs/op
+head 2 BenchmarkMASI_A_Disabled_Stream-2         	     500	     54257 ns/op	  18.87 MB/s	   44284 B/op	     484 allocs/op
+head 2 BenchmarkMASI_D_Applied_NonStream-2       	     500	     78155 ns/op	  12.92 MB/s	   65005 B/op	     853 allocs/op
+head 2 BenchmarkP11_AgentLong_ContextOff-2       	     500	    836925 ns/op	  54.75 MB/s	  580608 B/op	    1056 allocs/op
+head 2 BenchmarkP11_AgentLong_ContextObserve-2   	     500	    882990 ns/op	  51.89 MB/s	  584635 B/op	    1088 allocs/op
+head 2 BenchmarkGatewayNoTools-2                 	     500	     73057 ns/op	   17594 B/op	     241 allocs/op
+head 2 BenchmarkGatewayTools-2                   	     500	     94325 ns/op	   31168 B/op	     425 allocs/op
+base 3 BenchmarkMASI_A_Disabled_NonStream-2      	     500	     53739 ns/op	  18.79 MB/s	   40377 B/op	     446 allocs/op
+base 3 BenchmarkMASI_A_Disabled_Stream-2         	     500	     51194 ns/op	  20.00 MB/s	   44106 B/op	     484 allocs/op
+base 3 BenchmarkMASI_D_Applied_NonStream-2       	     500	     75971 ns/op	  13.29 MB/s	   64820 B/op	     853 allocs/op
+base 3 BenchmarkP11_AgentLong_ContextOff-2       	     500	    684793 ns/op	  66.91 MB/s	  580443 B/op	    1056 allocs/op
+base 3 BenchmarkP11_AgentLong_ContextObserve-2   	     500	    793907 ns/op	  57.71 MB/s	  581921 B/op	    1074 allocs/op
+base 3 BenchmarkGatewayNoTools-2                 	     500	     94289 ns/op	   17415 B/op	     241 allocs/op
+base 3 BenchmarkGatewayTools-2                   	     500	     91543 ns/op	   30909 B/op	     425 allocs/op
+head 3 BenchmarkMASI_A_Disabled_NonStream-2      	     500	     56583 ns/op	  17.85 MB/s	   40559 B/op	     446 allocs/op
+head 3 BenchmarkMASI_A_Disabled_Stream-2         	     500	     50361 ns/op	  20.33 MB/s	   44287 B/op	     484 allocs/op
+head 3 BenchmarkMASI_D_Applied_NonStream-2       	     500	     74063 ns/op	  13.64 MB/s	   65000 B/op	     853 allocs/op
+head 3 BenchmarkP11_AgentLong_ContextOff-2       	     500	    686456 ns/op	  66.75 MB/s	  580592 B/op	    1056 allocs/op
+head 3 BenchmarkP11_AgentLong_ContextObserve-2   	     500	    831209 ns/op	  55.12 MB/s	  584650 B/op	    1089 allocs/op
+head 3 BenchmarkGatewayNoTools-2                 	     500	     58655 ns/op	   17570 B/op	     241 allocs/op
+head 3 BenchmarkGatewayTools-2                   	     500	     79065 ns/op	   31163 B/op	     425 allocs/op
+base 4 BenchmarkMASI_A_Disabled_NonStream-2      	     500	     50742 ns/op	  19.90 MB/s	   40380 B/op	     446 allocs/op
+base 4 BenchmarkMASI_A_Disabled_Stream-2         	     500	     53551 ns/op	  19.12 MB/s	   44103 B/op	     484 allocs/op
+base 4 BenchmarkMASI_D_Applied_NonStream-2       	     500	     92436 ns/op	  10.93 MB/s	   64823 B/op	     853 allocs/op
+base 4 BenchmarkP11_AgentLong_ContextOff-2       	     500	    769466 ns/op	  59.55 MB/s	  580418 B/op	    1056 allocs/op
+base 4 BenchmarkP11_AgentLong_ContextObserve-2   	     500	    680822 ns/op	  67.30 MB/s	  581916 B/op	    1074 allocs/op
+base 4 BenchmarkGatewayNoTools-2                 	     500	     63695 ns/op	   17431 B/op	     241 allocs/op
+base 4 BenchmarkGatewayTools-2                   	     500	     76963 ns/op	   31026 B/op	     425 allocs/op
+head 4 BenchmarkMASI_A_Disabled_NonStream-2      	     500	     57467 ns/op	  17.58 MB/s	   40564 B/op	     446 allocs/op
+head 4 BenchmarkMASI_A_Disabled_Stream-2         	     500	     83319 ns/op	  12.29 MB/s	   44291 B/op	     484 allocs/op
+head 4 BenchmarkMASI_D_Applied_NonStream-2       	     500	    104395 ns/op	   9.67 MB/s	   65000 B/op	     853 allocs/op
+head 4 BenchmarkP11_AgentLong_ContextOff-2       	     500	    782495 ns/op	  58.56 MB/s	  580595 B/op	    1056 allocs/op
+head 4 BenchmarkP11_AgentLong_ContextObserve-2   	     500	    823719 ns/op	  55.63 MB/s	  584626 B/op	    1088 allocs/op
+head 4 BenchmarkGatewayNoTools-2                 	     500	     67149 ns/op	   17594 B/op	     241 allocs/op
+head 4 BenchmarkGatewayTools-2                   	     500	     88389 ns/op	   31144 B/op	     425 allocs/op
+base 5 BenchmarkMASI_A_Disabled_NonStream-2      	     500	     80933 ns/op	  12.48 MB/s	   40377 B/op	     446 allocs/op
+base 5 BenchmarkMASI_A_Disabled_Stream-2         	     500	     69117 ns/op	  14.82 MB/s	   44101 B/op	     484 allocs/op
+base 5 BenchmarkMASI_D_Applied_NonStream-2       	     500	     94018 ns/op	  10.74 MB/s	   64813 B/op	     853 allocs/op
+base 5 BenchmarkP11_AgentLong_ContextOff-2       	     500	    847756 ns/op	  54.05 MB/s	  580413 B/op	    1056 allocs/op
+base 5 BenchmarkP11_AgentLong_ContextObserve-2   	     500	    784777 ns/op	  58.39 MB/s	  581914 B/op	    1074 allocs/op
+base 5 BenchmarkGatewayNoTools-2                 	     500	     54064 ns/op	   17355 B/op	     241 allocs/op
+base 5 BenchmarkGatewayTools-2                   	     500	     91613 ns/op	   31008 B/op	     425 allocs/op
+head 5 BenchmarkMASI_A_Disabled_NonStream-2      	     500	     52768 ns/op	  19.14 MB/s	   40561 B/op	     446 allocs/op
+head 5 BenchmarkMASI_A_Disabled_Stream-2         	     500	     52866 ns/op	  19.37 MB/s	   44292 B/op	     484 allocs/op
+head 5 BenchmarkMASI_D_Applied_NonStream-2       	     500	    103042 ns/op	   9.80 MB/s	   65005 B/op	     853 allocs/op
+head 5 BenchmarkP11_AgentLong_ContextOff-2       	     500	    901856 ns/op	  50.81 MB/s	  580635 B/op	    1056 allocs/op
+head 5 BenchmarkP11_AgentLong_ContextObserve-2   	     500	    853878 ns/op	  53.66 MB/s	  584668 B/op	    1089 allocs/op
+head 5 BenchmarkGatewayNoTools-2                 	     500	     61639 ns/op	   17525 B/op	     241 allocs/op
+head 5 BenchmarkGatewayTools-2                   	     500	     83518 ns/op	   31134 B/op	     425 allocs/op
+base 6 BenchmarkMASI_A_Disabled_NonStream-2      	     500	     50197 ns/op	  20.12 MB/s	   40391 B/op	     446 allocs/op
+base 6 BenchmarkMASI_A_Disabled_Stream-2         	     500	     58785 ns/op	  17.42 MB/s	   44105 B/op	     484 allocs/op
+base 6 BenchmarkMASI_D_Applied_NonStream-2       	     500	     88489 ns/op	  11.41 MB/s	   64819 B/op	     853 allocs/op
+base 6 BenchmarkP11_AgentLong_ContextOff-2       	     500	    797030 ns/op	  57.49 MB/s	  580410 B/op	    1056 allocs/op
+base 6 BenchmarkP11_AgentLong_ContextObserve-2   	     500	    671991 ns/op	  68.19 MB/s	  581902 B/op	    1074 allocs/op
+base 6 BenchmarkGatewayNoTools-2                 	     500	     53485 ns/op	   17410 B/op	     241 allocs/op
+base 6 BenchmarkGatewayTools-2                   	     500	     79276 ns/op	   31071 B/op	     425 allocs/op
+head 6 BenchmarkMASI_A_Disabled_NonStream-2      	     500	     53489 ns/op	  18.88 MB/s	   40566 B/op	     446 allocs/op
+head 6 BenchmarkMASI_A_Disabled_Stream-2         	     500	     54883 ns/op	  18.66 MB/s	   44294 B/op	     484 allocs/op
+head 6 BenchmarkMASI_D_Applied_NonStream-2       	     500	     89069 ns/op	  11.34 MB/s	   64997 B/op	     853 allocs/op
+head 6 BenchmarkP11_AgentLong_ContextOff-2       	     500	    709573 ns/op	  64.57 MB/s	  580585 B/op	    1056 allocs/op
+head 6 BenchmarkP11_AgentLong_ContextObserve-2   	     500	    809116 ns/op	  56.63 MB/s	  584620 B/op	    1088 allocs/op
+head 6 BenchmarkGatewayNoTools-2                 	     500	     65939 ns/op	   17577 B/op	     241 allocs/op
+head 6 BenchmarkGatewayTools-2                   	     500	     82189 ns/op	   31206 B/op	     425 allocs/op

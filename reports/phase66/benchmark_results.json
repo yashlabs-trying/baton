@@ -1,0 +1,41 @@
+{
+ "q1_agent": {
+  "direct_native": 44,
+  "litellm_native": 41,
+  "baton_native": 44,
+  "baton_raw_noregen": 67,
+  "baton_raw_repair": 67,
+  "tasks": 90,
+  "raw_only": 23,
+  "native_only": 0
+ },
+ "large_body": {
+  "100KiB": {
+   "mock": 2718.2,
+   "goref": 1250.6,
+   "baton_old": 334.8,
+   "baton_new": 261.0
+  },
+  "1MiB": {
+   "mock": 351.8,
+   "goref": 150.2,
+   "baton_old": 55.8,
+   "baton_new": 65.5
+  },
+  "4MiB": {
+   "mock": 83.0,
+   "goref": 40.0,
+   "baton_old": 13.3,
+   "baton_new": 21.6
+  },
+  "target_4MiB_rps": 30,
+  "target_met": false
+ },
+ "security": {
+  "host_port_disclosure_fixed": true
+ },
+ "token_accounting": {
+  "usage_source": true,
+  "raw_usage_request": true
+ }
+}

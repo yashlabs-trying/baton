@@ -1,0 +1,35 @@
+{
+  "reports/phase10.7/evidence/historical_16_manifest.json": {
+    "tasks": 16,
+    "unique_ids": true,
+    "verifier_kinds": [
+      "file_function"
+    ],
+    "sha256": "2c9ae96315f601ea885a10a33026d3f3a094c1dc4b1e7a49a952dbb24ee1a291"
+  },
+  "reports/phase10/evidence/partition_C_fresh_manifest.json": {
+    "tasks": 60,
+    "unique_ids": true,
+    "verifier_kinds": [
+      "file_function"
+    ],
+    "sha256": "0f19a7d21459d4a1da08c6c456e7fe6880b8a63534cfea1c9a4a3e9a460e59a0"
+  },
+  "reports/phase10/evidence/partition_E_escape_manifest.json": {
+    "tasks": 40,
+    "unique_ids": true,
+    "verifier_kinds": [
+      "file_function"
+    ],
+    "sha256": "b107ceebeab3daefbcf6eb8fefbb74d98fffd509f60a988754036cc85e27797a"
+  },
+  "reports/phase9/evidence/sealed_holdout_manifest.json": {
+    "tasks": 60,
+    "unique_ids": true,
+    "verifier_kinds": [
+      "files_contain",
+      "json_subset"
+    ],
+    "sha256": "fcfe45b2bd94b6af2f4fbe206cdf435f10d088be04d8cfa0dadb03ed13e56476"
+  }
+}

@@ -1,0 +1,27 @@
+id: llama-3.1-8b-instruct-awq
+family: llama
+revision: "meta-llama/Llama-3.1-8B-Instruct (AWQ checkpoint to be pinned when authorized)"
+tokenizer_revision: "native backend tokenizer; gateway raw rendering unsupported"
+context_limit: 131072
+tool_syntax: llama3_json
+parser: native
+backend_model: llama-3.1-8b-instruct-awq
+capabilities:
+  native_tool_parsing: true
+  structured_output: true
+  raw_completion: false
+  parallel_tool_calls: true
+  reasoning: false
+  tokenize: false
+recovery:
+  allow_repair: true
+  allow_regeneration: true
+  max_regenerations: 1
+  repair:
+    escape_control_chars: true
+    remove_trailing_comma: true
+    close_containers: true
+    max_closers: 8
+notes:
+  - "Native-only second-family profile. No gateway-owned Llama template is pinned, so execution=raw is unsupported until a byte-exact renderer and template digest are added."
+  - "Live task validation is BLOCKED: no checkpoint/GPU session was authorized for this family in Phase 2."

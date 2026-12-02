@@ -1,0 +1,12 @@
+{
+  "base_tag": "ff891ed",
+  "production_code": "31b8a5e",
+  "source_diff_ff891ed_vs_31b8a5e": "empty for production paths",
+  "binary": "bin/baton_p10.7_linux_amd64",
+  "binary_sha256": "ec32c454000d1fc02e55cac024d023b7cb692749de170a6588bb6b4b37a65f30",
+  "harness_changed": [
+    "benchmarks/claude_harness/qual2/agent_runner.py",
+    "benchmarks/claude_harness/qual2/verifier.py",
+    "benchmarks/claude_harness/qual2/sandbox.py"
+  ]
+}

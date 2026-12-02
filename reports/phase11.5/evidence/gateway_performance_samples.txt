@@ -1,0 +1,18 @@
+goos: linux
+goarch: amd64
+pkg: github.com/yashlabs-opensource/baton/internal/gateway
+cpu: 11th Gen Intel(R) Core(TM) i5-1155G7 @ 2.50GHz
+BenchmarkMASI_A_Disabled_NonStream-8      	   17586	     65045 ns/op	  15.53 MB/s	   40590 B/op	     446 allocs/op
+BenchmarkMASI_A_Disabled_NonStream-8      	   18933	     64110 ns/op	  15.75 MB/s	   40590 B/op	     446 allocs/op
+BenchmarkMASI_A_Disabled_Stream-8         	   15734	     72581 ns/op	  14.11 MB/s	   44337 B/op	     484 allocs/op
+BenchmarkMASI_A_Disabled_Stream-8         	   16197	     71112 ns/op	  14.40 MB/s	   44335 B/op	     484 allocs/op
+BenchmarkMASI_D_Applied_NonStream-8       	   10000	    102820 ns/op	   9.82 MB/s	   65077 B/op	     853 allocs/op
+BenchmarkMASI_D_Applied_NonStream-8       	   11839	    103525 ns/op	   9.76 MB/s	   65078 B/op	     853 allocs/op
+BenchmarkP11_AgentLong_ContextOff-8       	    1441	    889050 ns/op	  51.54 MB/s	  580945 B/op	    1055 allocs/op
+BenchmarkP11_AgentLong_ContextOff-8       	    1425	    892670 ns/op	  51.33 MB/s	  580930 B/op	    1055 allocs/op
+BenchmarkP11_AgentLong_ContextObserve-8   	    1408	    956023 ns/op	  47.93 MB/s	  585166 B/op	    1088 allocs/op
+BenchmarkP11_AgentLong_ContextObserve-8   	    1315	    925367 ns/op	  49.52 MB/s	  585146 B/op	    1088 allocs/op
+BenchmarkP11_AgentLong_Pool3-8            	    1346	    926574 ns/op	  49.45 MB/s	  584221 B/op	    1077 allocs/op
+BenchmarkP11_AgentLong_Pool3-8            	    1324	    928301 ns/op	  49.36 MB/s	  584270 B/op	    1077 allocs/op
+PASS
+ok  	github.com/yashlabs-opensource/baton/internal/gateway	18.913s

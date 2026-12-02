@@ -1,0 +1,64 @@
+{
+ "commits": [
+  {
+   "commit": "1d6b94bb49c19de05c8464bf60477e9f5e297387",
+   "subject": "fix(backend): forward raw body when model override equals requested model",
+   "mechanism": "M0 MASI binding"
+  },
+  {
+   "commit": "a1c30ae1a717e0ae943056a4a715c1440caa83b5",
+   "subject": "test: stop go test from rewriting frozen Phase 7 evidence",
+   "mechanism": "test hygiene"
+  },
+  {
+   "commit": "ac85e934931497bc65a7dc2b376a7fdf2f3796fa",
+   "subject": "fix(gateway): record backend usage for non-streaming native turns",
+   "mechanism": "budget usage defect"
+  },
+  {
+   "commit": "9718057c24a39a2d3486cc6715e90d8d16a24c0c",
+   "subject": "feat(sessions): accept agent-native session identity headers",
+   "mechanism": "M1 agent session identity"
+  },
+  {
+   "commit": "6630e4850845ffd7219ff4e8a15f873b5886db60",
+   "subject": "feat(affinity): bounded session-state table and request shape fingerprints",
+   "mechanism": "shared state primitive"
+  },
+  {
+   "commit": "6708ce58a7f3a0f79c25d1755413e2eedbf65f25",
+   "subject": "feat(backend): replica pool with bounded-load cache affinity",
+   "mechanism": "M2 replica pool"
+  },
+  {
+   "commit": "f72b94fdb7eb73b44b1a86606c527a15e5ec9aef",
+   "subject": "feat(gateway): session context signals and admission-time placement",
+   "mechanism": "M3 context signals + placement"
+  },
+  {
+   "commit": "0c9455a35b7c72b2009d142e6e77e36ac32cca38",
+   "subject": "feat(security): tenant-scoped backend prefix-cache isolation",
+   "mechanism": "M4 tenant cache isolation"
+  },
+  {
+   "commit": "62c096ce7e1ce71e87651fe16b4782c72d6d734b",
+   "subject": "feat(reliability): unified physical-attempt accounting; one retry layer",
+   "mechanism": "M5 attempt accounting"
+  },
+  {
+   "commit": "79536a1f8ee5d3e029345bbf1725d114e5e2d72d",
+   "subject": "feat(routing): cost-model placement; estimator moves to affinity",
+   "mechanism": "M2 cost model"
+  },
+  {
+   "commit": "2caeed5ea2e1137c73995d92944c4a0b63e5e33b",
+   "subject": "test(phase11): replay, simulation and benchmark tooling",
+   "mechanism": "verification tooling"
+  },
+  {
+   "commit": "a7cd3664a4e63ef46accce375900d0ea3c052ca3",
+   "subject": "test(phase11): opt-in long-session and memory soak (BATON_SOAK=1)",
+   "mechanism": "verification tooling"
+  }
+ ]
+}

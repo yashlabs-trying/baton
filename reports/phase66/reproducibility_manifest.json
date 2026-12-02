@@ -1,0 +1,53 @@
+{
+ "phase": "6.6",
+ "base_commit": "eacc46acc697431cef843a96a3728a289263bb12",
+ "branch": "feature/phase6.6-agent-efficiency",
+ "worktree": "C:\\Users\\yashs\\baton-phase6-6",
+ "gpu_used": false,
+ "q1_evidence": "C:\\Users\\yashs\\baton-qual1\\reports\\qualification1",
+ "q2_manifest_sha256": "d197f5e9b8dad959c4df53c28c64485dda649f9c906ed13e0b13dfe6a2071447",
+ "q2_task_count": 160,
+ "q2_bundle_sha256": "04ec51c07c3a1b80b0239b6dfd98d0558dd75472e0665582a64db44e70408d9c",
+ "q2_bundle_bytes": 14985751,
+ "baton_linux_sha256": "986e4124139d4fa865fefb265bc1ecae83a2c09af67370f32fa7d92662624463",
+ "batonctl_linux_sha256": "c782e457ac6728fc006c536cc1eeb7b4508f263740c4b98c057c7833609d25c0",
+ "qwen_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+ "prompt_fixtures": {
+  "baton_raw_sha256": "851c213ab72a817f6cd40f46fc829a8c418ca1042465c265f43af4348592e775",
+  "native_template_sha256": "e79a856c6ac0d4cecef890fd013083484ab6af8f83ea3057eb8ebf1efac9dd1f"
+ },
+ "tests": {
+  "go_test": "pass",
+  "go_test_race": "pass",
+  "batonbench_local": "pass"
+ },
+ "files": {
+  "bin\\baton": "986e4124139d4fa865fefb265bc1ecae83a2c09af67370f32fa7d92662624463",
+  "bin\\batonctl": "c782e457ac6728fc006c536cc1eeb7b4508f263740c4b98c057c7833609d25c0",
+  "configs\\baton_native.yaml": "510c0c55ad3a164063320c919aebe1052349fdb5d96e74ae6987563118516532",
+  "configs\\baton_native_envelope.yaml": "19f6d909ffc4ce6eb456e767bbd1e987c2a2724f581997ba45d46d0510a4c937",
+  "configs\\baton_raw_noregen.yaml": "9029d02cbb8447e1c4f29b9da7869a58d260db4fca122b5818d8ab887e04243d",
+  "configs\\baton_raw_repair.yaml": "a6edf9a8e54e5a66e727cc2fa4223e061cd0c50b9170bd0f0b3a36c274eefd93",
+  "configs\\litellm_B_minimal.yaml": "139efc65effd585648baa8ce6327147a00accc0c3c9c7aa520c0ad11cb3c39cd",
+  "configs\\litellm_C_resilience.yaml": "18bfda9ccfeb8df63a99e943892949b17209e4bed374b208714e2bbaa73638cb",
+  "profiles\\models\\qwen2.5-7b-instruct-awq\\chat_template.jinja": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+  "profiles\\models\\qwen2.5-7b-instruct-awq\\profile.yaml": "9ec280f53782b9efa320a6f7ab57dfa8df780a831b884a236c513ef25acbf41d",
+  "qual2\\agent_runner.py": "c1a9888fceaa112d04de4b598f28f55e5a940952608620e5475c22f844f1ae14",
+  "qual2\\agent_runner_raw.py": "7490d61b344845c87b8a751f9a27a85f2f5079337ac4e7d8994e25ef5498d1bb",
+  "qual2\\qual2_tools.py": "66ffca82eea2d61f5159d6473488e0e3ebb84f42f94382d4af33939b8e916dca",
+  "qual2\\qualification_manifest.json": "d197f5e9b8dad959c4df53c28c64485dda649f9c906ed13e0b13dfe6a2071447",
+  "qual2\\verifier.py": "f1db8e4e138d3b9bbcf8b4e1235bd390dd93790d89e1c9e2b344d91afc2ce73d",
+  "README.md": "b88785d9a73519f33ac927cadef1a6a991f46fe4efeb9036a8e22b5fdba6815c",
+  "scripts\\cleanup.sh": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scripts\\finalize_gpu.sh": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scripts\\gpu_sample.sh": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scripts\\retrieve.sh": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scripts\\run_agent.sh": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scripts\\run_full.sh": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scripts\\setup.sh": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scripts\\smoke.sh": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scripts\\start_baton.sh": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scripts\\start_litellm.sh": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scripts\\start_vllm.sh": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ }
+}

@@ -1,0 +1,25 @@
+{
+  "HOSTED_TOOL_FAILURES": 0,
+  "HOSTED_AGENT_FAILURES": 0,
+  "COMPOSIO_AUTH_BLOCKED": "0 connected accounts; external workflows blocked",
+  "LITELLM_AVAILABLE": "local proxy 1.111.1 used for gateway benchmark only; agent compare not run",
+  "GPU_HISTORICAL_FAILURES": {
+    "A": 14,
+    "D": 14,
+    "E": 1,
+    "F": 1
+  },
+  "FRESH_FAILURES": {
+    "D": 9,
+    "E": 8
+  },
+  "ESCAPE": {
+    "D": 16,
+    "E": 16
+  },
+  "GENERAL": {
+    "D": 16,
+    "E": 16
+  },
+  "SCHEMA_REJECTIONS": 317
+}

@@ -1,0 +1,21 @@
+{"arm": "direct", "errors": 0, "n": 100, "p50_ms": 0.89, "p95_ms": 2.06, "payload_bytes": 1024, "rps": 914.2, "test": "gateway_sequential"}
+{"arm": "baton", "errors": 0, "n": 100, "p50_ms": 1.34, "p95_ms": 2.41, "payload_bytes": 1024, "rps": 649.78, "test": "gateway_sequential"}
+{"arm": "litellm", "errors": 0, "n": 100, "p50_ms": 18.32, "p95_ms": 25.65, "payload_bytes": 1024, "rps": 53.18, "test": "gateway_sequential"}
+{"arm": "direct", "errors": 0, "n": 100, "p50_ms": 1.06, "p95_ms": 2.22, "payload_bytes": 10240, "rps": 826.69, "test": "gateway_sequential"}
+{"arm": "baton", "errors": 0, "n": 100, "p50_ms": 1.9, "p95_ms": 3.28, "payload_bytes": 10240, "rps": 495.24, "test": "gateway_sequential"}
+{"arm": "litellm", "errors": 0, "n": 100, "p50_ms": 17.03, "p95_ms": 22.59, "payload_bytes": 10240, "rps": 57.93, "test": "gateway_sequential"}
+{"arm": "direct", "errors": 0, "n": 100, "p50_ms": 1.67, "p95_ms": 3.39, "payload_bytes": 102400, "rps": 513.41, "test": "gateway_sequential"}
+{"arm": "baton", "errors": 0, "n": 100, "p50_ms": 4.03, "p95_ms": 6.85, "payload_bytes": 102400, "rps": 210.61, "test": "gateway_sequential"}
+{"arm": "litellm", "errors": 0, "n": 100, "p50_ms": 17.8, "p95_ms": 22.53, "payload_bytes": 102400, "rps": 54.62, "test": "gateway_sequential"}
+{"arm": "direct", "errors": 0, "n": 50, "p50_ms": 9.85, "p95_ms": 13.14, "payload_bytes": 1048576, "rps": 97.06, "test": "gateway_sequential"}
+{"arm": "baton", "errors": 0, "n": 50, "p50_ms": 23.74, "p95_ms": 27.88, "payload_bytes": 1048576, "rps": 40.75, "test": "gateway_sequential"}
+{"arm": "litellm", "errors": 0, "n": 50, "p50_ms": 29.4, "p95_ms": 43.1, "payload_bytes": 1048576, "rps": 31.61, "test": "gateway_sequential"}
+{"arm": "direct", "concurrency": 32, "p50_ms": 17.25, "p95_ms": 25.12, "requests": 64, "rps": 651.46, "success": 64, "test": "concurrency", "wall_s": 0.1}
+{"arm": "baton", "concurrency": 32, "p50_ms": 21.32, "p95_ms": 35.26, "requests": 64, "rps": 637.49, "success": 64, "test": "concurrency", "wall_s": 0.1}
+{"arm": "litellm", "concurrency": 32, "p50_ms": 442.24, "p95_ms": 615.43, "requests": 64, "rps": 61.38, "success": 64, "test": "concurrency", "wall_s": 1.04}
+{"arm": "direct", "concurrency": 128, "p50_ms": 31.17, "p95_ms": 53.14, "requests": 256, "rps": 822.08, "success": 256, "test": "concurrency", "wall_s": 0.31}
+{"arm": "baton", "concurrency": 128, "p50_ms": 34.01, "p95_ms": 58.04, "requests": 256, "rps": 760.95, "success": 256, "test": "concurrency", "wall_s": 0.34}
+{"arm": "litellm", "concurrency": 128, "p50_ms": 2041.57, "p95_ms": 2176.45, "requests": 256, "rps": 60.5, "success": 256, "test": "concurrency", "wall_s": 4.23}
+{"arm": "direct", "concurrency": 500, "p50_ms": 36.99, "p95_ms": 67.66, "requests": 500, "rps": 727.66, "success": 500, "test": "concurrency", "wall_s": 0.69}
+{"arm": "baton", "concurrency": 500, "p50_ms": 48.95, "p95_ms": 111.37, "requests": 500, "rps": 687.21, "success": 500, "test": "concurrency", "wall_s": 0.73}
+{"arm": "litellm", "concurrency": 500, "p50_ms": 3714.01, "p95_ms": 6863.63, "requests": 500, "rps": 64.66, "success": 500, "test": "concurrency", "wall_s": 7.73}

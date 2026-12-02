@@ -1,0 +1,58 @@
+[
+ {
+  "id": "correct_multiline",
+  "expect": "none",
+  "got": "none",
+  "pass": true,
+  "arguments": "{\"content\":\"def f():\\n    return 1\"}"
+ },
+ {
+  "id": "double_escaped_model_defect",
+  "expect": "literal_backslash_n",
+  "got": "literal_backslash_n",
+  "pass": true,
+  "arguments": "{\"content\":\"def f():\\\\n    return 1\"}"
+ },
+ {
+  "id": "intentional_raw_string",
+  "expect": "literal_backslash_n",
+  "got": "literal_backslash_n",
+  "pass": true,
+  "arguments": "{\"content\":\"r\\\"\\\\n\\\"\"}"
+ },
+ {
+  "id": "regex_escape",
+  "expect": "literal_backslash_n",
+  "got": "literal_backslash_n",
+  "pass": true,
+  "arguments": "{\"pattern\":\"\\\\d+\\\\n\"}"
+ },
+ {
+  "id": "windows_path",
+  "expect": "none",
+  "got": "none",
+  "pass": true,
+  "arguments": "{\"path\":\"C:\\\\\\\\tmp\\\\\\\\file.py\"}"
+ },
+ {
+  "id": "unicode",
+  "expect": "none",
+  "got": "none",
+  "pass": true,
+  "arguments": "{\"content\":\"hÃ©llo ðŸŒ ä½ å¥½\"}"
+ },
+ {
+  "id": "json_string_literal",
+  "expect": "none",
+  "got": "none",
+  "pass": true,
+  "arguments": "{\"content\":\"{\\\"a\\\":1}\"}"
+ },
+ {
+  "id": "no_backslash_n",
+  "expect": "none",
+  "got": "none",
+  "pass": true,
+  "arguments": "{\"content\":\"plain text\"}"
+ }
+]

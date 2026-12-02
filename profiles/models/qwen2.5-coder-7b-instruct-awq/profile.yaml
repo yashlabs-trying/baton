@@ -1,0 +1,27 @@
+id: qwen2.5-coder-7b-instruct-awq
+family: qwen2.5
+revision: "Qwen/Qwen2.5-Coder-7B-Instruct-AWQ"
+tokenizer_revision: "upstream tokenizer (native path does not use the gateway renderer)"
+context_limit: 32768
+tool_syntax: hermes
+parser: hermes
+backend_model: qwen2.5-coder-7b-instruct-awq
+capabilities:
+  native_tool_parsing: true
+  structured_output: true
+  raw_completion: true
+  parallel_tool_calls: true
+  reasoning: false
+  tokenize: false
+recovery:
+  allow_repair: true
+  allow_regeneration: true
+  max_regenerations: 1
+  repair:
+    escape_control_chars: true
+    remove_trailing_comma: true
+    close_containers: true
+    max_closers: 8
+notes:
+  - "GPU-only native-path profile. No gateway-owned chat template is pinned for this model, so execution=raw is unsupported."
+  - "AWQ 4-bit checkpoint chosen to fit a 16 GB RTX 2000 Ada."

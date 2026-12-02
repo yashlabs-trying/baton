@@ -1,0 +1,7 @@
+{
+ "protocol_status_400": 6,
+ "protocol_status_502": 1,
+ "luna_temperature": 6,
+ "baton_parallel_schema": 1,
+ "gemini_copy_verifier": 6
+}

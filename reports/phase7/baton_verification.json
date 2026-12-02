@@ -1,0 +1,637 @@
+{
+ "note": "locally_verified = every captured LiteLLM case for this provider matched Baton (exactly or with a documented deviation) against deterministic local fixtures. Not live-verified.",
+ "providers": {
+  "abliteration": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "ai21": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "ai21_chat": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "ai302": {
+   "status": "registered",
+   "counts": null
+  },
+  "aihubmix": {
+   "status": "registered",
+   "counts": null
+  },
+  "aiml": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "aiohttp_openai": {
+   "status": "locally_verified",
+   "counts": {
+    "litellm_failed_baton_ok": 4
+   }
+  },
+  "amazon_nova": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "anthropic": {
+   "status": "locally_verified",
+   "counts": {
+    "documented_deviation": 1,
+    "match": 34
+   }
+  },
+  "anyscale": {
+   "status": "registered",
+   "counts": null
+  },
+  "apertis": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 2
+   }
+  },
+  "assemblyai": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 2
+   }
+  },
+  "azure": {
+   "status": "locally_verified",
+   "counts": {
+    "documented_deviation": 4,
+    "match": 13,
+    "skipped": 4
+   }
+  },
+  "baichuan": {
+   "status": "registered",
+   "counts": null
+  },
+  "baseten": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "bedrock": {
+   "status": "locally_verified",
+   "counts": {
+    "documented_deviation": 1,
+    "match": 29
+   }
+  },
+  "bedrock_mantle": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "cerebras": {
+   "status": "locally_verified",
+   "counts": {
+    "documented_deviation": 2,
+    "match": 14
+   }
+  },
+  "charity_engine": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 2
+   }
+  },
+  "chutes": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 2
+   }
+  },
+  "codestral": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "cohere": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "cohere_chat": {
+   "status": "locally_verified",
+   "counts": {
+    "documented_deviation": 1,
+    "litellm_failed_baton_ok": 2,
+    "match": 18
+   }
+  },
+  "cometapi": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "compactifai": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "custom_openai": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "dashscope": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "databricks": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "datarobot": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "deepinfra": {
+   "status": "locally_verified",
+   "counts": {
+    "documented_deviation": 2,
+    "match": 2
+   }
+  },
+  "deepseek": {
+   "status": "locally_verified",
+   "counts": {
+    "documented_deviation": 2,
+    "match": 19
+   }
+  },
+  "docker_model_runner": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "empower": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "featherless_ai": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 2
+   }
+  },
+  "fireworks_ai": {
+   "status": "locally_verified",
+   "counts": {
+    "documented_deviation": 2,
+    "match": 14
+   }
+  },
+  "friendliai": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "galadriel": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "gemini": {
+   "status": "locally_verified",
+   "counts": {
+    "documented_deviation": 2,
+    "match": 24
+   }
+  },
+  "gitee_ai": {
+   "status": "registered",
+   "counts": null
+  },
+  "github": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "gmi": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "gradient_ai": {
+   "status": "registered",
+   "counts": null
+  },
+  "groq": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 21
+   }
+  },
+  "helicone": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 2
+   }
+  },
+  "heroku": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "hosted_vllm": {
+   "status": "locally_verified",
+   "counts": {
+    "documented_deviation": 2,
+    "match": 20
+   }
+  },
+  "huggingface": {
+   "status": "locally_verified",
+   "counts": {
+    "documented_deviation": 4
+   }
+  },
+  "hunyuan": {
+   "status": "registered",
+   "counts": null
+  },
+  "hyperbolic": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "inference_net": {
+   "status": "registered",
+   "counts": null
+  },
+  "jdcloud": {
+   "status": "registered",
+   "counts": null
+  },
+  "lambda_ai": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "litellm_proxy": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "llamacpp": {
+   "status": "registered",
+   "counts": null
+  },
+  "llamafile": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "llamagate": {
+   "status": "locally_verified",
+   "counts": {
+    "documented_deviation": 2,
+    "match": 14
+   }
+  },
+  "lm_studio": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "lmdeploy": {
+   "status": "registered",
+   "counts": null
+  },
+  "maritalk": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "meta_llama": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "minimax": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "mistral": {
+   "status": "locally_verified",
+   "counts": {
+    "documented_deviation": 2,
+    "match": 19
+   }
+  },
+  "mlx_lm": {
+   "status": "registered",
+   "counts": null
+  },
+  "modelscope": {
+   "status": "registered",
+   "counts": null
+  },
+  "moonshot": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "nano-gpt": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 2
+   }
+  },
+  "nebius": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "nousresearch": {
+   "status": "registered",
+   "counts": null
+  },
+  "novita": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "nscale": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 2
+   }
+  },
+  "nvidia_nim": {
+   "status": "locally_verified",
+   "counts": {
+    "documented_deviation": 2,
+    "match": 14
+   }
+  },
+  "ollama_chat": {
+   "status": "locally_verified",
+   "counts": {
+    "documented_deviation": 4,
+    "litellm_failed_baton_ok": 2,
+    "match": 16
+   }
+  },
+  "ollama_cloud": {
+   "status": "registered",
+   "counts": null
+  },
+  "openai": {
+   "status": "locally_verified",
+   "counts": {
+    "documented_deviation": 2,
+    "match": 19
+   }
+  },
+  "openrouter": {
+   "status": "locally_verified",
+   "counts": {
+    "documented_deviation": 2,
+    "match": 19
+   }
+  },
+  "openvino_model_server": {
+   "status": "registered",
+   "counts": null
+  },
+  "ovhcloud": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "perplexity": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 2
+   }
+  },
+  "poe": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 2
+   }
+  },
+  "portkey": {
+   "status": "registered",
+   "counts": null
+  },
+  "ppio": {
+   "status": "registered",
+   "counts": null
+  },
+  "publicai": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "qianfan": {
+   "status": "registered",
+   "counts": null
+  },
+  "reka": {
+   "status": "registered",
+   "counts": null
+  },
+  "requesty": {
+   "status": "registered",
+   "counts": null
+  },
+  "sambanova": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "sarvam": {
+   "status": "locally_verified",
+   "counts": {
+    "documented_deviation": 2,
+    "match": 14
+   }
+  },
+  "scaleway": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 2
+   }
+  },
+  "sensenova": {
+   "status": "registered",
+   "counts": null
+  },
+  "sglang": {
+   "status": "registered",
+   "counts": null
+  },
+  "siliconflow": {
+   "status": "registered",
+   "counts": null
+  },
+  "siliconflow_cn": {
+   "status": "registered",
+   "counts": null
+  },
+  "spark": {
+   "status": "registered",
+   "counts": null
+  },
+  "stepfun": {
+   "status": "registered",
+   "counts": null
+  },
+  "synthetic": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 2
+   }
+  },
+  "tgi": {
+   "status": "registered",
+   "counts": null
+  },
+  "together_ai": {
+   "status": "locally_verified",
+   "counts": {
+    "documented_deviation": 2,
+    "match": 19
+   }
+  },
+  "triton_openai": {
+   "status": "registered",
+   "counts": null
+  },
+  "unify": {
+   "status": "registered",
+   "counts": null
+  },
+  "upstage": {
+   "status": "registered",
+   "counts": null
+  },
+  "veniceai": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "vercel_ai_gateway": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "vertex_ai": {
+   "status": "registered",
+   "counts": null
+  },
+  "vertex_ai_beta": {
+   "status": "registered",
+   "counts": null
+  },
+  "vllm": {
+   "status": "registered",
+   "counts": null
+  },
+  "volcengine": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "wandb": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "watsonx": {
+   "status": "registered",
+   "counts": null
+  },
+  "writer": {
+   "status": "registered",
+   "counts": null
+  },
+  "xai": {
+   "status": "locally_verified",
+   "counts": {
+    "documented_deviation": 2,
+    "match": 14
+   }
+  },
+  "xiaomi_mimo": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 2
+   }
+  },
+  "xinference": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  },
+  "yi": {
+   "status": "registered",
+   "counts": null
+  },
+  "zai": {
+   "status": "locally_verified",
+   "counts": {
+    "match": 4
+   }
+  }
+ }
+}

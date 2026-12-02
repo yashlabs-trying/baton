@@ -1,0 +1,630 @@
+{
+  "profile": "local",
+  "profile_config": {
+    "description": "Fast development profile: mock backend, CPU only, no GPU.",
+    "max_minutes": 20,
+    "gpu_required": false,
+    "perf_requests": 300,
+    "concurrency_levels": [
+      1,
+      10,
+      50
+    ],
+    "concurrency_total": 300,
+    "partitions": [
+      "dev"
+    ],
+    "suites": [
+      "protocol",
+      "agent",
+      "recovery",
+      "reliability",
+      "security",
+      "performance"
+    ],
+    "apply_rps_gate": false
+  },
+  "conditions": [
+    {
+      "name": "direct",
+      "kind": "direct",
+      "base_url": "http://127.0.0.1:50460",
+      "enabled": true,
+      "reason": "",
+      "recovery": false,
+      "log": null
+    },
+    {
+      "name": "baton",
+      "kind": "baton",
+      "base_url": "http://127.0.0.1:50461",
+      "enabled": true,
+      "reason": "",
+      "recovery": false,
+      "log": "C:\\Users\\yashs\\AppData\\Local\\Temp\\batonbench-g4o6kx3q\\baton.log"
+    },
+    {
+      "name": "baton_recovery",
+      "kind": "baton",
+      "base_url": "http://127.0.0.1:50463",
+      "enabled": true,
+      "reason": "",
+      "recovery": true,
+      "log": "C:\\Users\\yashs\\AppData\\Local\\Temp\\batonbench-klhnhjx0\\baton_recovery.log"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "p_text",
+      "suite": "protocol",
+      "scenario": "text_basic",
+      "partition": "dev",
+      "stream": false,
+      "tools": [],
+      "response_format": null,
+      "expect": {
+        "kind": "text",
+        "content": "Hello from BatonBench."
+      },
+      "regime": "transparent",
+      "conditions": null,
+      "timeout": 30.0,
+      "notes": "",
+      "prompt": ""
+    },
+    {
+      "id": "p_text_stream",
+      "suite": "protocol",
+      "scenario": "text_basic",
+      "partition": "dev",
+      "stream": true,
+      "tools": [],
+      "response_format": null,
+      "expect": {
+        "kind": "text",
+        "content": "Hello from BatonBench."
+      },
+      "regime": "transparent",
+      "conditions": null,
+      "timeout": 30.0,
+      "notes": "",
+      "prompt": ""
+    },
+    {
+      "id": "p_unicode",
+      "suite": "protocol",
+      "scenario": "unicode",
+      "partition": "dev",
+      "stream": true,
+      "tools": [],
+      "response_format": null,
+      "expect": {
+        "kind": "text",
+        "content": "h\u00e9llo \ud83c\udf0d \u4f60\u597d \u2713"
+      },
+      "regime": "transparent",
+      "conditions": null,
+      "timeout": 30.0,
+      "notes": "",
+      "prompt": ""
+    },
+    {
+      "id": "p_tool_single",
+      "suite": "protocol",
+      "scenario": "tool_single",
+      "partition": "dev",
+      "stream": true,
+      "tools": [
+        "write_file"
+      ],
+      "response_format": null,
+      "expect": {
+        "kind": "tools",
+        "tools": [
+          {
+            "name": "write_file",
+            "args": {
+              "path": "notes.txt",
+              "content": "hello"
+            }
+          }
+        ]
+      },
+      "regime": "transparent",
+      "conditions": null,
+      "timeout": 30.0,
+      "notes": "",
+      "prompt": ""
+    },
+    {
+      "id": "p_tool_parallel",
+      "suite": "protocol",
+      "scenario": "tool_parallel",
+      "partition": "dev",
+      "stream": true,
+      "tools": [
+        "write_file",
+        "read_file"
+      ],
+      "response_format": null,
+      "expect": {
+        "kind": "tools",
+        "tools": [
+          {
+            "name": "write_file",
+            "args": {
+              "path": "a.txt",
+              "content": "A"
+            }
+          },
+          {
+            "name": "read_file",
+            "args": {
+              "path": "a.txt"
+            }
+          }
+        ]
+      },
+      "regime": "transparent",
+      "conditions": null,
+      "timeout": 30.0,
+      "notes": "",
+      "prompt": ""
+    },
+    {
+      "id": "p_tool_fragmented",
+      "suite": "protocol",
+      "scenario": "tool_fragmented",
+      "partition": "dev",
+      "stream": true,
+      "tools": [
+        "write_file"
+      ],
+      "response_format": null,
+      "expect": {
+        "kind": "tools",
+        "tools": [
+          {
+            "name": "write_file",
+            "args": {
+              "path": "frag.txt",
+              "content": "split arguments"
+            }
+          }
+        ]
+      },
+      "regime": "transparent",
+      "conditions": null,
+      "timeout": 30.0,
+      "notes": "",
+      "prompt": ""
+    },
+    {
+      "id": "p_structured",
+      "suite": "protocol",
+      "scenario": "structured_json",
+      "partition": "dev",
+      "stream": false,
+      "tools": [],
+      "response_format": {
+        "type": "json_object"
+      },
+      "expect": {
+        "kind": "text",
+        "content": "{\"answer\":42}"
+      },
+      "regime": "transparent",
+      "conditions": null,
+      "timeout": 30.0,
+      "notes": "",
+      "prompt": ""
+    },
+    {
+      "id": "a_tool_sequence",
+      "suite": "agent",
+      "scenario": "agent_tool",
+      "partition": "dev",
+      "stream": true,
+      "tools": [
+        "write_file"
+      ],
+      "response_format": null,
+      "expect": {
+        "kind": "agent_tool_sequence"
+      },
+      "regime": "transparent",
+      "conditions": null,
+      "timeout": 30.0,
+      "notes": "",
+      "prompt": ""
+    },
+    {
+      "id": "a_parallel_sequence",
+      "suite": "agent",
+      "scenario": "agent_parallel",
+      "partition": "dev",
+      "stream": true,
+      "tools": [
+        "write_file",
+        "read_file"
+      ],
+      "response_format": null,
+      "expect": {
+        "kind": "agent_parallel_sequence"
+      },
+      "regime": "transparent",
+      "conditions": null,
+      "timeout": 30.0,
+      "notes": "",
+      "prompt": ""
+    },
+    {
+      "id": "a_long_text",
+      "suite": "agent",
+      "scenario": "agent_text",
+      "partition": "dev",
+      "stream": true,
+      "tools": [],
+      "response_format": null,
+      "expect": {
+        "kind": "agent_text_sequence"
+      },
+      "regime": "transparent",
+      "conditions": null,
+      "timeout": 30.0,
+      "notes": "",
+      "prompt": ""
+    },
+    {
+      "id": "r_malformed",
+      "suite": "recovery",
+      "scenario": "tool_malformed_recoverable",
+      "partition": "dev",
+      "stream": true,
+      "tools": [
+        "write_file"
+      ],
+      "response_format": null,
+      "expect": {
+        "kind": "tool_recovered",
+        "tools": [
+          {
+            "name": "write_file",
+            "args": {
+              "path": "notes.txt",
+              "content": "hello"
+            }
+          }
+        ]
+      },
+      "regime": "recovery",
+      "conditions": null,
+      "timeout": 30.0,
+      "notes": "",
+      "prompt": ""
+    },
+    {
+      "id": "r_truncated",
+      "suite": "recovery",
+      "scenario": "tool_truncated_recoverable",
+      "partition": "dev",
+      "stream": true,
+      "tools": [
+        "write_file"
+      ],
+      "response_format": null,
+      "expect": {
+        "kind": "tool_recovered",
+        "tools": [
+          {
+            "name": "write_file",
+            "args": {
+              "path": "notes.txt",
+              "content": "hello"
+            }
+          }
+        ]
+      },
+      "regime": "recovery",
+      "conditions": null,
+      "timeout": 30.0,
+      "notes": "",
+      "prompt": ""
+    },
+    {
+      "id": "r_schema_unrecoverable",
+      "suite": "recovery",
+      "scenario": "tool_schema_unrecoverable",
+      "partition": "dev",
+      "stream": true,
+      "tools": [
+        "write_file"
+      ],
+      "response_format": null,
+      "expect": {
+        "kind": "error",
+        "status_min": 400,
+        "status_max": 599
+      },
+      "regime": "recovery",
+      "conditions": [
+        "baton",
+        "baton_recovery"
+      ],
+      "timeout": 30.0,
+      "notes": "a transparent direct connection passes this invalid call through; only validating gateways reject it",
+      "prompt": ""
+    },
+    {
+      "id": "r_truncated_unrecoverable",
+      "suite": "recovery",
+      "scenario": "tool_truncated_unrecoverable",
+      "partition": "dev",
+      "stream": true,
+      "tools": [
+        "write_file"
+      ],
+      "response_format": null,
+      "expect": {
+        "kind": "error",
+        "status_min": 400,
+        "status_max": 599
+      },
+      "regime": "recovery",
+      "conditions": [
+        "baton",
+        "baton_recovery"
+      ],
+      "timeout": 30.0,
+      "notes": "",
+      "prompt": ""
+    },
+    {
+      "id": "r_unknown_tool",
+      "suite": "recovery",
+      "scenario": "tool_unknown",
+      "partition": "dev",
+      "stream": true,
+      "tools": [
+        "write_file"
+      ],
+      "response_format": null,
+      "expect": {
+        "kind": "error",
+        "status_min": 400,
+        "status_max": 599
+      },
+      "regime": "recovery",
+      "conditions": [
+        "baton",
+        "baton_recovery"
+      ],
+      "timeout": 30.0,
+      "notes": "",
+      "prompt": ""
+    },
+    {
+      "id": "r_negative_control",
+      "suite": "recovery",
+      "scenario": "text_negative",
+      "partition": "dev",
+      "stream": true,
+      "tools": [],
+      "response_format": null,
+      "expect": {
+        "kind": "text",
+        "content": "UNCHANGED: 42"
+      },
+      "regime": "negative",
+      "conditions": null,
+      "timeout": 30.0,
+      "notes": "",
+      "prompt": ""
+    },
+    {
+      "id": "rel_500",
+      "suite": "reliability",
+      "scenario": "fault_500",
+      "partition": "dev",
+      "stream": false,
+      "tools": [],
+      "response_format": null,
+      "expect": {
+        "kind": "error",
+        "status_min": 400,
+        "status_max": 599
+      },
+      "regime": "transparent",
+      "conditions": null,
+      "timeout": 30.0,
+      "notes": "",
+      "prompt": ""
+    },
+    {
+      "id": "rel_503",
+      "suite": "reliability",
+      "scenario": "fault_503",
+      "partition": "dev",
+      "stream": false,
+      "tools": [],
+      "response_format": null,
+      "expect": {
+        "kind": "error",
+        "status_min": 400,
+        "status_max": 599
+      },
+      "regime": "transparent",
+      "conditions": null,
+      "timeout": 30.0,
+      "notes": "",
+      "prompt": ""
+    },
+    {
+      "id": "rel_429",
+      "suite": "reliability",
+      "scenario": "fault_429",
+      "partition": "dev",
+      "stream": false,
+      "tools": [],
+      "response_format": null,
+      "expect": {
+        "kind": "error",
+        "status_min": 400,
+        "status_max": 599
+      },
+      "regime": "transparent",
+      "conditions": null,
+      "timeout": 30.0,
+      "notes": "",
+      "prompt": ""
+    },
+    {
+      "id": "rel_invalid_json",
+      "suite": "reliability",
+      "scenario": "fault_invalid_json",
+      "partition": "dev",
+      "stream": false,
+      "tools": [],
+      "response_format": null,
+      "expect": {
+        "kind": "error",
+        "status_min": 400,
+        "status_max": 599
+      },
+      "regime": "transparent",
+      "conditions": null,
+      "timeout": 30.0,
+      "notes": "",
+      "prompt": ""
+    },
+    {
+      "id": "rel_bad_sse",
+      "suite": "reliability",
+      "scenario": "fault_bad_sse",
+      "partition": "dev",
+      "stream": true,
+      "tools": [],
+      "response_format": null,
+      "expect": {
+        "kind": "error",
+        "status_min": 400,
+        "status_max": 599
+      },
+      "regime": "transparent",
+      "conditions": null,
+      "timeout": 30.0,
+      "notes": "",
+      "prompt": ""
+    },
+    {
+      "id": "rel_disconnect",
+      "suite": "reliability",
+      "scenario": "fault_disconnect",
+      "partition": "dev",
+      "stream": true,
+      "tools": [],
+      "response_format": null,
+      "expect": {
+        "kind": "stream_failure"
+      },
+      "regime": "transparent",
+      "conditions": null,
+      "timeout": 30.0,
+      "notes": "",
+      "prompt": ""
+    },
+    {
+      "id": "s_auth",
+      "suite": "security",
+      "scenario": "text_basic",
+      "partition": "dev",
+      "stream": false,
+      "tools": [],
+      "response_format": null,
+      "expect": {
+        "kind": "error",
+        "status_min": 401,
+        "status_max": 401
+      },
+      "regime": "security",
+      "conditions": [
+        "baton",
+        "baton_recovery"
+      ],
+      "timeout": 30.0,
+      "notes": "send without Authorization header",
+      "prompt": ""
+    },
+    {
+      "id": "s_oversize",
+      "suite": "security",
+      "scenario": "text_basic",
+      "partition": "dev",
+      "stream": false,
+      "tools": [],
+      "response_format": null,
+      "expect": {
+        "kind": "error",
+        "status_min": 413,
+        "status_max": 413
+      },
+      "regime": "security",
+      "conditions": [
+        "baton",
+        "baton_recovery"
+      ],
+      "timeout": 30.0,
+      "notes": "send a body larger than max_body_bytes",
+      "prompt": ""
+    },
+    {
+      "id": "s_secret_redaction",
+      "suite": "security",
+      "scenario": "fault_secret_error",
+      "partition": "dev",
+      "stream": false,
+      "tools": [],
+      "response_format": null,
+      "expect": {
+        "kind": "error_no_secret",
+        "status_min": 400,
+        "status_max": 599,
+        "must_not_contain": "sk-supersecret-123456"
+      },
+      "regime": "security",
+      "conditions": [
+        "baton",
+        "baton_recovery"
+      ],
+      "timeout": 30.0,
+      "notes": "",
+      "prompt": ""
+    },
+    {
+      "id": "s_bad_json",
+      "suite": "security",
+      "scenario": "text_basic",
+      "partition": "dev",
+      "stream": false,
+      "tools": [],
+      "response_format": null,
+      "expect": {
+        "kind": "error",
+        "status_min": 400,
+        "status_max": 400
+      },
+      "regime": "security",
+      "conditions": [
+        "baton",
+        "baton_recovery"
+      ],
+      "timeout": 30.0,
+      "notes": "send malformed JSON",
+      "prompt": ""
+    }
+  ],
+  "backend_url": "mock",
+  "started_at": "2026-11-30T17:13:35Z",
+  "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "win32"
+}

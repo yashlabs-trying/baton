@@ -1,0 +1,6 @@
+{
+  "LiteLLM": "NOT TESTED (no verified pinned proxy)",
+  "Bifrost": "NOT TESTED",
+  "Baton local": "no newly measured live agent success; MASI production replay 16/16",
+  "verdict": "INCONCLUSIVE"
+}

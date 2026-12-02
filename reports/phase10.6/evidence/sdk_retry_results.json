@@ -1,0 +1,23 @@
+{
+  "sdk": "openai-python 3.19.2",
+  "results": [
+    {
+      "max_retries": 2,
+      "x_should_retry": null,
+      "physical_requests": 3,
+      "error": "InternalServerError"
+    },
+    {
+      "max_retries": 2,
+      "x_should_retry": "false",
+      "physical_requests": 1,
+      "error": "InternalServerError"
+    },
+    {
+      "max_retries": 2,
+      "x_should_retry": "true",
+      "physical_requests": 3,
+      "error": "InternalServerError"
+    }
+  ]
+}

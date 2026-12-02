@@ -1,0 +1,3 @@
+{"abstained": 0, "abstentions_due_frozen_profile": 0, "activated": true, "arm": "E", "first_turn_tasks": 16, "frozen_production_profile_abstains": true, "note": "qualification profile copy required", "partition": "historical", "qualification_profile_copy": true, "requests_without_AP_false": 16}
+{"arm": "D", "first_turn_tasks": 16, "partition": "historical", "requests_without_AP_false": 0}
+{"abstained": 0, "activated": true, "arm": "F", "first_turn_tasks": 16, "partition": "historical", "requests_without_AP_false": 16}

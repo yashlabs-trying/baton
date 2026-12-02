@@ -1,0 +1,4 @@
+{"result": "PASS", "test": "two valid"}
+{"result": "PASS nothing delivered", "test": "one valid one invalid"}
+{"result": "PASS under race", "test": "40 concurrent requests with different schemas"}
+{"result": "NOT TESTED", "test": "live upstream"}

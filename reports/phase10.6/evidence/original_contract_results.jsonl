@@ -1,0 +1,4 @@
+{"result": "rejected before delivery", "source": "TestMASIExtraPropertyRejectedByOriginalContract", "test": "extra top-level property under MASI"}
+{"result": "nothing delivered", "source": "TestMASIParallelBatchOneInvalidDeliversNothing", "test": "invalid parallel batch"}
+{"result": "enforced after fix", "source": "TestPhase106RefSiblingSurvivesTransformation", "test": "nested ref sibling required"}
+{"result": "matches oracle after fix", "source": "TestPhase106NestedDefsDoNotCollide", "test": "definition collision"}

@@ -1,0 +1,3 @@
+{"arm": "E", "delivered_invalid_calls_observed": 0, "note": "no invalid delivered call in 16 tasks", "partition": "historical"}
+{"arm": "E", "gateway_rejections_unknown_tool": 2, "note": "not delivered; gateway validation blocked invented tools", "partition": "fresh"}
+{"local_sandbox": "verifier isolation verified"}

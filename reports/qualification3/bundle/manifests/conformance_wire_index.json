@@ -1,0 +1,170 @@
+{
+ "openai_tool_json.bin": {
+  "family": "openai",
+  "kind": "tool",
+  "stream": false,
+  "content_type": "application/json",
+  "model_placeholder": "{model}"
+ },
+ "openai_tool_stream.bin": {
+  "family": "openai",
+  "kind": "tool",
+  "stream": true,
+  "content_type": "text/event-stream",
+  "model_placeholder": "{model}"
+ },
+ "openai_text_json.bin": {
+  "family": "openai",
+  "kind": "text",
+  "stream": false,
+  "content_type": "application/json",
+  "model_placeholder": "{model}"
+ },
+ "openai_text_stream.bin": {
+  "family": "openai",
+  "kind": "text",
+  "stream": true,
+  "content_type": "text/event-stream",
+  "model_placeholder": "{model}"
+ },
+ "anthropic_tool_json.bin": {
+  "family": "anthropic",
+  "kind": "tool",
+  "stream": false,
+  "content_type": "application/json",
+  "model_placeholder": "{model}"
+ },
+ "anthropic_tool_stream.bin": {
+  "family": "anthropic",
+  "kind": "tool",
+  "stream": true,
+  "content_type": "text/event-stream",
+  "model_placeholder": "{model}"
+ },
+ "anthropic_text_json.bin": {
+  "family": "anthropic",
+  "kind": "text",
+  "stream": false,
+  "content_type": "application/json",
+  "model_placeholder": "{model}"
+ },
+ "anthropic_text_stream.bin": {
+  "family": "anthropic",
+  "kind": "text",
+  "stream": true,
+  "content_type": "text/event-stream",
+  "model_placeholder": "{model}"
+ },
+ "gemini_tool_json.bin": {
+  "family": "gemini",
+  "kind": "tool",
+  "stream": false,
+  "content_type": "application/json",
+  "model_placeholder": "{model}"
+ },
+ "gemini_tool_stream.bin": {
+  "family": "gemini",
+  "kind": "tool",
+  "stream": true,
+  "content_type": "text/event-stream",
+  "model_placeholder": "{model}"
+ },
+ "gemini_text_json.bin": {
+  "family": "gemini",
+  "kind": "text",
+  "stream": false,
+  "content_type": "application/json",
+  "model_placeholder": "{model}"
+ },
+ "gemini_text_stream.bin": {
+  "family": "gemini",
+  "kind": "text",
+  "stream": true,
+  "content_type": "text/event-stream",
+  "model_placeholder": "{model}"
+ },
+ "bedrock_tool_json.bin": {
+  "family": "bedrock",
+  "kind": "tool",
+  "stream": false,
+  "content_type": "application/json",
+  "model_placeholder": "{model}"
+ },
+ "bedrock_tool_stream.bin": {
+  "family": "bedrock",
+  "kind": "tool",
+  "stream": true,
+  "content_type": "application/vnd.amazon.eventstream",
+  "model_placeholder": "{model}"
+ },
+ "bedrock_text_json.bin": {
+  "family": "bedrock",
+  "kind": "text",
+  "stream": false,
+  "content_type": "application/json",
+  "model_placeholder": "{model}"
+ },
+ "bedrock_text_stream.bin": {
+  "family": "bedrock",
+  "kind": "text",
+  "stream": true,
+  "content_type": "application/vnd.amazon.eventstream",
+  "model_placeholder": "{model}"
+ },
+ "ollama_tool_json.bin": {
+  "family": "ollama",
+  "kind": "tool",
+  "stream": false,
+  "content_type": "application/json",
+  "model_placeholder": "{model}"
+ },
+ "ollama_tool_stream.bin": {
+  "family": "ollama",
+  "kind": "tool",
+  "stream": true,
+  "content_type": "application/x-ndjson",
+  "model_placeholder": "{model}"
+ },
+ "ollama_text_json.bin": {
+  "family": "ollama",
+  "kind": "text",
+  "stream": false,
+  "content_type": "application/json",
+  "model_placeholder": "{model}"
+ },
+ "ollama_text_stream.bin": {
+  "family": "ollama",
+  "kind": "text",
+  "stream": true,
+  "content_type": "application/x-ndjson",
+  "model_placeholder": "{model}"
+ },
+ "cohere_v2_tool_json.bin": {
+  "family": "cohere_v2",
+  "kind": "tool",
+  "stream": false,
+  "content_type": "application/json",
+  "model_placeholder": "{model}"
+ },
+ "cohere_v2_tool_stream.bin": {
+  "family": "cohere_v2",
+  "kind": "tool",
+  "stream": true,
+  "content_type": "text/event-stream",
+  "model_placeholder": "{model}"
+ },
+ "cohere_v2_text_json.bin": {
+  "family": "cohere_v2",
+  "kind": "text",
+  "stream": false,
+  "content_type": "application/json",
+  "model_placeholder": "{model}"
+ },
+ "cohere_v2_text_stream.bin": {
+  "family": "cohere_v2",
+  "kind": "text",
+  "stream": true,
+  "content_type": "text/event-stream",
+  "model_placeholder": "{model}"
+ }
+}

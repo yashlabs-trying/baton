@@ -1,0 +1,43 @@
+{
+ "transformations": [
+  {
+   "id": "drop_root_additional_properties_false",
+   "class": "C generation relaxation with original enforcement",
+   "status": "implemented (experimental profile only)",
+   "scope": "root of tools[i].function.parameters, value exactly false, root type object",
+   "generation_instance_set": "strict superset (adds: objects with extra top-level properties)",
+   "original_enforced_by": "internal/schema validator, gate: zero unenforced keywords + RootRejectsAdditionalProperties",
+   "provider_guarantee_change": "none on evidenced runtime (tool_choice auto: vLLM 0.10.2 applies no schema grammar); abstains for required/named/strict/response_format"
+  },
+  {
+   "id": "recursive additionalProperties removal (LiteLLM behaviour)",
+   "class": "C",
+   "status": "not implemented: no evidence for nested locations (Phase 9 schemas are flat)"
+  },
+  {
+   "id": "remove strict keys anywhere (LiteLLM behaviour)",
+   "class": "D unsupported",
+   "status": "rejected: also deletes a parameter named 'strict' (contract mutation) and drops a provider-side guarantee"
+  },
+  {
+   "id": "global backslash-n replacement",
+   "class": "D unsupported",
+   "status": "rejected by directive and by escape-control tests"
+  },
+  {
+   "id": "Gemini nullable anyOf -> nullable:true",
+   "class": "B semantically equivalent (needs provider confirmation)",
+   "status": "backlog"
+  },
+  {
+   "id": "Gemini additionalProperties:false approximation",
+   "class": "C",
+   "status": "backlog; would reuse the same gate and validation barrier"
+  },
+  {
+   "id": "Gemini parametersJsonSchema exact representation",
+   "class": "A representation-only",
+   "status": "backlog; needs hosted live test (reported MALFORMED_FUNCTION_CALL regressions with additionalProperties)"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+  "verdict": "READY FOR GPU AUTHORIZATION \u2014 HOST VERIFICATION PENDING",
+  "sandbox": "bubblewrap 0.11.1",
+  "local_isolation": "PASS",
+  "gpu_host_smoke": "NOT TESTED",
+  "gpu_authorized": false,
+  "production_unchanged": true,
+  "profile": "REMAIN DISABLED",
+  "championship": "DO NOT INITIATE"
+}

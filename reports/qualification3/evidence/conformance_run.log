@@ -1,0 +1,887 @@
+=== RUN   TestRequestConformanceTraces
+=== RUN   TestRequestConformanceTraces/traces/openai/tool/stream=false
+=== RUN   TestRequestConformanceTraces/traces/openai/tool/stream=true
+=== RUN   TestRequestConformanceTraces/traces/openai/text/stream=false
+=== RUN   TestRequestConformanceTraces/traces/openai/text/stream=true
+=== RUN   TestRequestConformanceTraces/traces/azure/tool/stream=false
+=== RUN   TestRequestConformanceTraces/traces/azure/tool/stream=true
+=== RUN   TestRequestConformanceTraces/traces/azure/text/stream=false
+=== RUN   TestRequestConformanceTraces/traces/azure/text/stream=true
+=== RUN   TestRequestConformanceTraces/traces/groq/tool/stream=false
+=== RUN   TestRequestConformanceTraces/traces/groq/tool/stream=true
+=== RUN   TestRequestConformanceTraces/traces/groq/text/stream=false
+=== RUN   TestRequestConformanceTraces/traces/groq/text/stream=true
+=== RUN   TestRequestConformanceTraces/traces/deepseek/tool/stream=false
+=== RUN   TestRequestConformanceTraces/traces/deepseek/tool/stream=true
+=== RUN   TestRequestConformanceTraces/traces/deepseek/text/stream=false
+=== RUN   TestRequestConformanceTraces/traces/deepseek/text/stream=true
+=== RUN   TestRequestConformanceTraces/traces/together_ai/tool/stream=false
+=== RUN   TestRequestConformanceTraces/traces/together_ai/tool/stream=true
+=== RUN   TestRequestConformanceTraces/traces/together_ai/text/stream=false
+=== RUN   TestRequestConformanceTraces/traces/together_ai/text/stream=true
+=== RUN   TestRequestConformanceTraces/traces/fireworks_ai/tool/stream=false
+=== RUN   TestRequestConformanceTraces/traces/fireworks_ai/tool/stream=true
+=== RUN   TestRequestConformanceTraces/traces/fireworks_ai/text/stream=false
+=== RUN   TestRequestConformanceTraces/traces/fireworks_ai/text/stream=true
+=== RUN   TestRequestConformanceTraces/traces/mistral/tool/stream=false
+=== RUN   TestRequestConformanceTraces/traces/mistral/tool/stream=true
+=== RUN   TestRequestConformanceTraces/traces/mistral/text/stream=false
+=== RUN   TestRequestConformanceTraces/traces/mistral/text/stream=true
+=== RUN   TestRequestConformanceTraces/traces/openrouter/tool/stream=false
+=== RUN   TestRequestConformanceTraces/traces/openrouter/tool/stream=true
+=== RUN   TestRequestConformanceTraces/traces/openrouter/text/stream=false
+=== RUN   TestRequestConformanceTraces/traces/openrouter/text/stream=true
+=== RUN   TestRequestConformanceTraces/traces/xai/tool/stream=false
+=== RUN   TestRequestConformanceTraces/traces/xai/tool/stream=true
+=== RUN   TestRequestConformanceTraces/traces/xai/text/stream=false
+=== RUN   TestRequestConformanceTraces/traces/xai/text/stream=true
+=== RUN   TestRequestConformanceTraces/traces/cerebras/tool/stream=false
+=== RUN   TestRequestConformanceTraces/traces/cerebras/tool/stream=true
+=== RUN   TestRequestConformanceTraces/traces/cerebras/text/stream=false
+=== RUN   TestRequestConformanceTraces/traces/cerebras/text/stream=true
+=== RUN   TestRequestConformanceTraces/traces/nvidia_nim/tool/stream=false
+=== RUN   TestRequestConformanceTraces/traces/nvidia_nim/tool/stream=true
+=== RUN   TestRequestConformanceTraces/traces/nvidia_nim/text/stream=false
+=== RUN   TestRequestConformanceTraces/traces/nvidia_nim/text/stream=true
+=== RUN   TestRequestConformanceTraces/traces/hosted_vllm/tool/stream=false
+=== RUN   TestRequestConformanceTraces/traces/hosted_vllm/tool/stream=true
+=== RUN   TestRequestConformanceTraces/traces/hosted_vllm/text/stream=false
+=== RUN   TestRequestConformanceTraces/traces/hosted_vllm/text/stream=true
+=== RUN   TestRequestConformanceTraces/traces/ollama_chat/tool/stream=false
+=== RUN   TestRequestConformanceTraces/traces/ollama_chat/tool/stream=true
+=== RUN   TestRequestConformanceTraces/traces/ollama_chat/text/stream=false
+=== RUN   TestRequestConformanceTraces/traces/ollama_chat/text/stream=true
+=== RUN   TestRequestConformanceTraces/traces/anthropic/tool/stream=false
+=== RUN   TestRequestConformanceTraces/traces/anthropic/tool/stream=true
+=== RUN   TestRequestConformanceTraces/traces/anthropic/text/stream=false
+=== RUN   TestRequestConformanceTraces/traces/anthropic/text/stream=true
+=== RUN   TestRequestConformanceTraces/traces/gemini/tool/stream=false
+=== RUN   TestRequestConformanceTraces/traces/gemini/tool/stream=true
+=== RUN   TestRequestConformanceTraces/traces/gemini/text/stream=false
+=== RUN   TestRequestConformanceTraces/traces/gemini/text/stream=true
+=== RUN   TestRequestConformanceTraces/traces/bedrock/tool/stream=false
+=== RUN   TestRequestConformanceTraces/traces/bedrock/tool/stream=true
+=== RUN   TestRequestConformanceTraces/traces/bedrock/text/stream=false
+=== RUN   TestRequestConformanceTraces/traces/bedrock/text/stream=true
+=== RUN   TestRequestConformanceTraces/traces/cohere_chat/tool/stream=false
+=== RUN   TestRequestConformanceTraces/traces/cohere_chat/tool/stream=true
+=== RUN   TestRequestConformanceTraces/traces/cohere_chat/text/stream=false
+=== RUN   TestRequestConformanceTraces/traces/cohere_chat/text/stream=true
+=== RUN   TestRequestConformanceTraces/traces/llamagate/tool/stream=false
+=== RUN   TestRequestConformanceTraces/traces/llamagate/tool/stream=true
+=== RUN   TestRequestConformanceTraces/traces/llamagate/text/stream=false
+=== RUN   TestRequestConformanceTraces/traces/llamagate/text/stream=true
+=== RUN   TestRequestConformanceTraces/traces/sarvam/tool/stream=false
+=== RUN   TestRequestConformanceTraces/traces/sarvam/tool/stream=true
+=== RUN   TestRequestConformanceTraces/traces/sarvam/text/stream=false
+=== RUN   TestRequestConformanceTraces/traces/sarvam/text/stream=true
+--- PASS: TestRequestConformanceTraces (0.04s)
+    --- PASS: TestRequestConformanceTraces/traces/openai/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/openai/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/openai/text/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/openai/text/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/azure/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/azure/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/azure/text/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/azure/text/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/groq/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/groq/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/groq/text/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/groq/text/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/deepseek/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/deepseek/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/deepseek/text/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/deepseek/text/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/together_ai/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/together_ai/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/together_ai/text/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/together_ai/text/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/fireworks_ai/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/fireworks_ai/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/fireworks_ai/text/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/fireworks_ai/text/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/mistral/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/mistral/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/mistral/text/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/mistral/text/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/openrouter/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/openrouter/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/openrouter/text/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/openrouter/text/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/xai/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/xai/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/xai/text/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/xai/text/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/cerebras/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/cerebras/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/cerebras/text/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/cerebras/text/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/nvidia_nim/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/nvidia_nim/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/nvidia_nim/text/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/nvidia_nim/text/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/hosted_vllm/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/hosted_vllm/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/hosted_vllm/text/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/hosted_vllm/text/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/ollama_chat/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/ollama_chat/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/ollama_chat/text/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/ollama_chat/text/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/anthropic/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/anthropic/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/anthropic/text/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/anthropic/text/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/gemini/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/gemini/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/gemini/text/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/gemini/text/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/bedrock/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/bedrock/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/bedrock/text/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/bedrock/text/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/cohere_chat/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/cohere_chat/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/cohere_chat/text/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/cohere_chat/text/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/llamagate/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/llamagate/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/llamagate/text/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/llamagate/text/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/sarvam/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/sarvam/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/sarvam/text/stream=false (0.00s)
+    --- PASS: TestRequestConformanceTraces/traces/sarvam/text/stream=true (0.00s)
+=== RUN   TestRequestConformanceSweep
+=== RUN   TestRequestConformanceSweep/sweep/abliteration/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/abliteration/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/abliteration/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/abliteration/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/ai21/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/ai21/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/ai21/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/ai21/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/ai21_chat/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/ai21_chat/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/ai21_chat/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/ai21_chat/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/aiml/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/aiml/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/aiml/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/aiml/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/aiohttp_openai/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/aiohttp_openai/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/aiohttp_openai/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/aiohttp_openai/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/amazon_nova/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/amazon_nova/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/amazon_nova/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/amazon_nova/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/anthropic/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/anthropic/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/anthropic/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/anthropic/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/apertis/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/apertis/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/assemblyai/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/assemblyai/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/baseten/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/baseten/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/baseten/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/baseten/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/bedrock/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/bedrock/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/bedrock/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/bedrock/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/bedrock_mantle/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/bedrock_mantle/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/bedrock_mantle/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/bedrock_mantle/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/cerebras/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/cerebras/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/cerebras/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/cerebras/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/charity_engine/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/charity_engine/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/chutes/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/chutes/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/codestral/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/codestral/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/codestral/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/codestral/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/cohere/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/cohere/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/cohere/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/cohere/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/cohere_chat/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/cohere_chat/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/cohere_chat/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/cohere_chat/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/cometapi/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/cometapi/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/cometapi/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/cometapi/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/compactifai/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/compactifai/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/compactifai/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/compactifai/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/custom_openai/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/custom_openai/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/custom_openai/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/custom_openai/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/dashscope/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/dashscope/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/dashscope/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/dashscope/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/databricks/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/databricks/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/databricks/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/databricks/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/datarobot/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/datarobot/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/datarobot/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/datarobot/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/deepinfra/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/deepinfra/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/deepinfra/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/deepinfra/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/deepseek/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/deepseek/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/deepseek/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/deepseek/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/docker_model_runner/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/docker_model_runner/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/docker_model_runner/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/docker_model_runner/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/empower/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/empower/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/empower/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/empower/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/featherless_ai/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/featherless_ai/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/fireworks_ai/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/fireworks_ai/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/fireworks_ai/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/fireworks_ai/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/friendliai/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/friendliai/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/friendliai/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/friendliai/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/galadriel/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/galadriel/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/galadriel/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/galadriel/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/gemini/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/gemini/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/gemini/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/gemini/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/github/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/github/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/github/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/github/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/gmi/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/gmi/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/gmi/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/gmi/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/groq/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/groq/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/groq/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/groq/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/helicone/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/helicone/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/heroku/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/heroku/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/heroku/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/heroku/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/hosted_vllm/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/hosted_vllm/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/hosted_vllm/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/hosted_vllm/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/huggingface/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/huggingface/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/huggingface/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/huggingface/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/hyperbolic/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/hyperbolic/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/hyperbolic/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/hyperbolic/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/lambda_ai/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/lambda_ai/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/lambda_ai/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/lambda_ai/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/litellm_proxy/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/litellm_proxy/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/litellm_proxy/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/litellm_proxy/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/llamafile/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/llamafile/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/llamafile/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/llamafile/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/llamagate/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/llamagate/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/llamagate/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/llamagate/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/lm_studio/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/lm_studio/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/lm_studio/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/lm_studio/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/maritalk/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/maritalk/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/maritalk/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/maritalk/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/meta_llama/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/meta_llama/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/meta_llama/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/meta_llama/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/minimax/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/minimax/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/minimax/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/minimax/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/mistral/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/mistral/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/mistral/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/mistral/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/moonshot/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/moonshot/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/moonshot/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/moonshot/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/nano-gpt/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/nano-gpt/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/nebius/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/nebius/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/nebius/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/nebius/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/novita/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/novita/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/novita/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/novita/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/nscale/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/nscale/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/nvidia_nim/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/nvidia_nim/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/nvidia_nim/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/nvidia_nim/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/ollama_chat/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/ollama_chat/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/ollama_chat/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/ollama_chat/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/openai/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/openai/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/openai/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/openai/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/openrouter/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/openrouter/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/openrouter/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/openrouter/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/ovhcloud/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/ovhcloud/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/ovhcloud/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/ovhcloud/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/perplexity/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/perplexity/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/poe/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/poe/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/publicai/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/publicai/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/publicai/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/publicai/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/sambanova/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/sambanova/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/sambanova/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/sambanova/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/sarvam/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/sarvam/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/sarvam/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/sarvam/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/scaleway/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/scaleway/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/synthetic/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/synthetic/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/together_ai/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/together_ai/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/together_ai/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/together_ai/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/veniceai/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/veniceai/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/veniceai/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/veniceai/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/vercel_ai_gateway/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/vercel_ai_gateway/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/vercel_ai_gateway/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/vercel_ai_gateway/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/volcengine/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/volcengine/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/volcengine/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/volcengine/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/wandb/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/wandb/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/wandb/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/wandb/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/xai/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/xai/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/xai/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/xai/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/xiaomi_mimo/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/xiaomi_mimo/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/xinference/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/xinference/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/xinference/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/xinference/plain/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/zai/tool/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/zai/tool/stream=true
+=== RUN   TestRequestConformanceSweep/sweep/zai/plain/stream=false
+=== RUN   TestRequestConformanceSweep/sweep/zai/plain/stream=true
+--- PASS: TestRequestConformanceSweep (0.09s)
+    --- PASS: TestRequestConformanceSweep/sweep/abliteration/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/abliteration/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/abliteration/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/abliteration/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/ai21/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/ai21/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/ai21/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/ai21/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/ai21_chat/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/ai21_chat/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/ai21_chat/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/ai21_chat/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/aiml/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/aiml/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/aiml/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/aiml/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/aiohttp_openai/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/aiohttp_openai/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/aiohttp_openai/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/aiohttp_openai/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/amazon_nova/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/amazon_nova/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/amazon_nova/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/amazon_nova/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/anthropic/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/anthropic/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/anthropic/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/anthropic/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/apertis/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/apertis/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/assemblyai/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/assemblyai/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/baseten/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/baseten/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/baseten/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/baseten/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/bedrock/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/bedrock/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/bedrock/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/bedrock/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/bedrock_mantle/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/bedrock_mantle/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/bedrock_mantle/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/bedrock_mantle/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/cerebras/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/cerebras/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/cerebras/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/cerebras/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/charity_engine/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/charity_engine/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/chutes/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/chutes/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/codestral/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/codestral/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/codestral/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/codestral/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/cohere/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/cohere/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/cohere/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/cohere/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/cohere_chat/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/cohere_chat/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/cohere_chat/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/cohere_chat/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/cometapi/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/cometapi/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/cometapi/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/cometapi/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/compactifai/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/compactifai/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/compactifai/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/compactifai/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/custom_openai/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/custom_openai/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/custom_openai/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/custom_openai/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/dashscope/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/dashscope/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/dashscope/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/dashscope/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/databricks/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/databricks/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/databricks/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/databricks/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/datarobot/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/datarobot/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/datarobot/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/datarobot/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/deepinfra/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/deepinfra/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/deepinfra/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/deepinfra/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/deepseek/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/deepseek/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/deepseek/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/deepseek/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/docker_model_runner/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/docker_model_runner/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/docker_model_runner/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/docker_model_runner/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/empower/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/empower/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/empower/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/empower/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/featherless_ai/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/featherless_ai/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/fireworks_ai/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/fireworks_ai/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/fireworks_ai/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/fireworks_ai/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/friendliai/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/friendliai/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/friendliai/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/friendliai/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/galadriel/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/galadriel/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/galadriel/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/galadriel/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/gemini/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/gemini/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/gemini/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/gemini/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/github/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/github/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/github/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/github/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/gmi/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/gmi/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/gmi/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/gmi/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/groq/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/groq/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/groq/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/groq/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/helicone/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/helicone/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/heroku/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/heroku/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/heroku/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/heroku/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/hosted_vllm/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/hosted_vllm/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/hosted_vllm/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/hosted_vllm/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/huggingface/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/huggingface/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/huggingface/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/huggingface/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/hyperbolic/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/hyperbolic/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/hyperbolic/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/hyperbolic/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/lambda_ai/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/lambda_ai/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/lambda_ai/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/lambda_ai/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/litellm_proxy/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/litellm_proxy/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/litellm_proxy/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/litellm_proxy/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/llamafile/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/llamafile/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/llamafile/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/llamafile/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/llamagate/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/llamagate/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/llamagate/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/llamagate/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/lm_studio/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/lm_studio/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/lm_studio/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/lm_studio/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/maritalk/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/maritalk/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/maritalk/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/maritalk/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/meta_llama/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/meta_llama/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/meta_llama/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/meta_llama/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/minimax/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/minimax/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/minimax/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/minimax/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/mistral/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/mistral/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/mistral/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/mistral/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/moonshot/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/moonshot/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/moonshot/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/moonshot/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/nano-gpt/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/nano-gpt/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/nebius/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/nebius/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/nebius/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/nebius/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/novita/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/novita/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/novita/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/novita/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/nscale/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/nscale/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/nvidia_nim/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/nvidia_nim/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/nvidia_nim/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/nvidia_nim/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/ollama_chat/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/ollama_chat/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/ollama_chat/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/ollama_chat/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/openai/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/openai/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/openai/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/openai/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/openrouter/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/openrouter/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/openrouter/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/openrouter/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/ovhcloud/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/ovhcloud/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/ovhcloud/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/ovhcloud/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/perplexity/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/perplexity/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/poe/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/poe/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/publicai/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/publicai/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/publicai/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/publicai/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/sambanova/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/sambanova/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/sambanova/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/sambanova/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/sarvam/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/sarvam/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/sarvam/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/sarvam/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/scaleway/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/scaleway/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/synthetic/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/synthetic/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/together_ai/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/together_ai/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/together_ai/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/together_ai/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/veniceai/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/veniceai/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/veniceai/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/veniceai/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/vercel_ai_gateway/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/vercel_ai_gateway/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/vercel_ai_gateway/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/vercel_ai_gateway/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/volcengine/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/volcengine/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/volcengine/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/volcengine/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/wandb/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/wandb/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/wandb/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/wandb/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/xai/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/xai/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/xai/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/xai/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/xiaomi_mimo/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/xiaomi_mimo/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/xinference/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/xinference/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/xinference/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/xinference/plain/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/zai/tool/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/zai/tool/stream=true (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/zai/plain/stream=false (0.00s)
+    --- PASS: TestRequestConformanceSweep/sweep/zai/plain/stream=true (0.00s)
+=== RUN   TestSigV4MatchesBotocore
+--- PASS: TestSigV4MatchesBotocore (0.02s)
+=== RUN   TestResponseConformance
+=== RUN   TestResponseConformance/openai/tool/stream=false
+=== RUN   TestResponseConformance/openai/tool/stream=true
+=== RUN   TestResponseConformance/openai/text/stream=false
+=== RUN   TestResponseConformance/openai/text/stream=true
+=== RUN   TestResponseConformance/azure/tool/stream=false
+=== RUN   TestResponseConformance/azure/tool/stream=true
+=== RUN   TestResponseConformance/azure/text/stream=false
+=== RUN   TestResponseConformance/azure/text/stream=true
+=== RUN   TestResponseConformance/groq/tool/stream=false
+=== RUN   TestResponseConformance/groq/tool/stream=true
+=== RUN   TestResponseConformance/groq/text/stream=false
+=== RUN   TestResponseConformance/groq/text/stream=true
+=== RUN   TestResponseConformance/deepseek/tool/stream=false
+=== RUN   TestResponseConformance/deepseek/tool/stream=true
+=== RUN   TestResponseConformance/deepseek/text/stream=false
+=== RUN   TestResponseConformance/deepseek/text/stream=true
+=== RUN   TestResponseConformance/together_ai/tool/stream=false
+=== RUN   TestResponseConformance/together_ai/tool/stream=true
+=== RUN   TestResponseConformance/together_ai/text/stream=false
+=== RUN   TestResponseConformance/together_ai/text/stream=true
+=== RUN   TestResponseConformance/fireworks_ai/tool/stream=false
+=== RUN   TestResponseConformance/fireworks_ai/tool/stream=true
+=== RUN   TestResponseConformance/fireworks_ai/text/stream=false
+=== RUN   TestResponseConformance/fireworks_ai/text/stream=true
+=== RUN   TestResponseConformance/mistral/tool/stream=false
+=== RUN   TestResponseConformance/mistral/tool/stream=true
+=== RUN   TestResponseConformance/mistral/text/stream=false
+=== RUN   TestResponseConformance/mistral/text/stream=true
+=== RUN   TestResponseConformance/openrouter/tool/stream=false
+=== RUN   TestResponseConformance/openrouter/tool/stream=true
+=== RUN   TestResponseConformance/openrouter/text/stream=false
+=== RUN   TestResponseConformance/openrouter/text/stream=true
+=== RUN   TestResponseConformance/xai/tool/stream=false
+=== RUN   TestResponseConformance/xai/tool/stream=true
+=== RUN   TestResponseConformance/xai/text/stream=false
+=== RUN   TestResponseConformance/xai/text/stream=true
+=== RUN   TestResponseConformance/cerebras/tool/stream=false
+=== RUN   TestResponseConformance/cerebras/tool/stream=true
+=== RUN   TestResponseConformance/cerebras/text/stream=false
+=== RUN   TestResponseConformance/cerebras/text/stream=true
+=== RUN   TestResponseConformance/nvidia_nim/tool/stream=false
+=== RUN   TestResponseConformance/nvidia_nim/tool/stream=true
+=== RUN   TestResponseConformance/nvidia_nim/text/stream=false
+=== RUN   TestResponseConformance/nvidia_nim/text/stream=true
+=== RUN   TestResponseConformance/hosted_vllm/tool/stream=false
+=== RUN   TestResponseConformance/hosted_vllm/tool/stream=true
+=== RUN   TestResponseConformance/hosted_vllm/text/stream=false
+=== RUN   TestResponseConformance/hosted_vllm/text/stream=true
+=== RUN   TestResponseConformance/ollama_chat/tool/stream=false
+=== RUN   TestResponseConformance/ollama_chat/tool/stream=true
+=== RUN   TestResponseConformance/ollama_chat/text/stream=false
+=== RUN   TestResponseConformance/ollama_chat/text/stream=true
+=== RUN   TestResponseConformance/anthropic/tool/stream=false
+=== RUN   TestResponseConformance/anthropic/tool/stream=true
+=== RUN   TestResponseConformance/anthropic/text/stream=false
+=== RUN   TestResponseConformance/anthropic/text/stream=true
+=== RUN   TestResponseConformance/gemini/tool/stream=false
+=== RUN   TestResponseConformance/gemini/tool/stream=true
+=== RUN   TestResponseConformance/gemini/text/stream=false
+=== RUN   TestResponseConformance/gemini/text/stream=true
+=== RUN   TestResponseConformance/bedrock/tool/stream=false
+=== RUN   TestResponseConformance/bedrock/tool/stream=true
+=== RUN   TestResponseConformance/bedrock/text/stream=false
+=== RUN   TestResponseConformance/bedrock/text/stream=true
+=== RUN   TestResponseConformance/cohere_chat/tool/stream=false
+=== RUN   TestResponseConformance/cohere_chat/tool/stream=true
+=== RUN   TestResponseConformance/cohere_chat/text/stream=false
+=== RUN   TestResponseConformance/cohere_chat/text/stream=true
+=== RUN   TestResponseConformance/llamagate/tool/stream=false
+=== RUN   TestResponseConformance/llamagate/tool/stream=true
+=== RUN   TestResponseConformance/llamagate/text/stream=false
+=== RUN   TestResponseConformance/llamagate/text/stream=true
+=== RUN   TestResponseConformance/sarvam/tool/stream=false
+=== RUN   TestResponseConformance/sarvam/tool/stream=true
+=== RUN   TestResponseConformance/sarvam/text/stream=false
+=== RUN   TestResponseConformance/sarvam/text/stream=true
+--- PASS: TestResponseConformance (0.36s)
+    --- PASS: TestResponseConformance/openai/tool/stream=false (0.00s)
+    --- PASS: TestResponseConformance/openai/tool/stream=true (0.00s)
+    --- PASS: TestResponseConformance/openai/text/stream=false (0.00s)
+    --- PASS: TestResponseConformance/openai/text/stream=true (0.00s)
+    --- PASS: TestResponseConformance/azure/tool/stream=false (0.00s)
+    --- PASS: TestResponseConformance/azure/tool/stream=true (0.00s)
+    --- PASS: TestResponseConformance/azure/text/stream=false (0.00s)
+    --- PASS: TestResponseConformance/azure/text/stream=true (0.00s)
+    --- PASS: TestResponseConformance/groq/tool/stream=false (0.00s)
+    --- PASS: TestResponseConformance/groq/tool/stream=true (0.00s)
+    --- PASS: TestResponseConformance/groq/text/stream=false (0.00s)
+    --- PASS: TestResponseConformance/groq/text/stream=true (0.00s)
+    --- PASS: TestResponseConformance/deepseek/tool/stream=false (0.00s)
+    --- PASS: TestResponseConformance/deepseek/tool/stream=true (0.00s)
+    --- PASS: TestResponseConformance/deepseek/text/stream=false (0.00s)
+    --- PASS: TestResponseConformance/deepseek/text/stream=true (0.00s)
+    --- PASS: TestResponseConformance/together_ai/tool/stream=false (0.00s)
+    --- PASS: TestResponseConformance/together_ai/tool/stream=true (0.00s)
+    --- PASS: TestResponseConformance/together_ai/text/stream=false (0.00s)
+    --- PASS: TestResponseConformance/together_ai/text/stream=true (0.00s)
+    --- PASS: TestResponseConformance/fireworks_ai/tool/stream=false (0.00s)
+    --- PASS: TestResponseConformance/fireworks_ai/tool/stream=true (0.00s)
+    --- PASS: TestResponseConformance/fireworks_ai/text/stream=false (0.00s)
+    --- PASS: TestResponseConformance/fireworks_ai/text/stream=true (0.01s)
+    --- PASS: TestResponseConformance/mistral/tool/stream=false (0.00s)
+    --- PASS: TestResponseConformance/mistral/tool/stream=true (0.00s)
+    --- PASS: TestResponseConformance/mistral/text/stream=false (0.00s)
+    --- PASS: TestResponseConformance/mistral/text/stream=true (0.00s)
+    --- PASS: TestResponseConformance/openrouter/tool/stream=false (0.00s)
+    --- PASS: TestResponseConformance/openrouter/tool/stream=true (0.00s)
+    --- PASS: TestResponseConformance/openrouter/text/stream=false (0.00s)
+    --- PASS: TestResponseConformance/openrouter/text/stream=true (0.01s)
+    --- PASS: TestResponseConformance/xai/tool/stream=false (0.00s)
+    --- PASS: TestResponseConformance/xai/tool/stream=true (0.00s)
+    --- PASS: TestResponseConformance/xai/text/stream=false (0.00s)
+    --- PASS: TestResponseConformance/xai/text/stream=true (0.00s)
+    --- PASS: TestResponseConformance/cerebras/tool/stream=false (0.01s)
+    --- PASS: TestResponseConformance/cerebras/tool/stream=true (0.00s)
+    --- PASS: TestResponseConformance/cerebras/text/stream=false (0.00s)
+    --- PASS: TestResponseConformance/cerebras/text/stream=true (0.00s)
+    --- PASS: TestResponseConformance/nvidia_nim/tool/stream=false (0.00s)
+    --- PASS: TestResponseConformance/nvidia_nim/tool/stream=true (0.01s)
+    --- PASS: TestResponseConformance/nvidia_nim/text/stream=false (0.00s)
+    --- PASS: TestResponseConformance/nvidia_nim/text/stream=true (0.00s)
+    --- PASS: TestResponseConformance/hosted_vllm/tool/stream=false (0.01s)
+    --- PASS: TestResponseConformance/hosted_vllm/tool/stream=true (0.00s)
+    --- PASS: TestResponseConformance/hosted_vllm/text/stream=false (0.00s)
+    --- PASS: TestResponseConformance/hosted_vllm/text/stream=true (0.00s)
+    --- PASS: TestResponseConformance/ollama_chat/tool/stream=false (0.00s)
+    --- PASS: TestResponseConformance/ollama_chat/tool/stream=true (0.00s)
+    --- PASS: TestResponseConformance/ollama_chat/text/stream=false (0.00s)
+    --- PASS: TestResponseConformance/ollama_chat/text/stream=true (0.00s)
+    --- PASS: TestResponseConformance/anthropic/tool/stream=false (0.01s)
+    --- PASS: TestResponseConformance/anthropic/tool/stream=true (0.00s)
+    --- PASS: TestResponseConformance/anthropic/text/stream=false (0.01s)
+    --- PASS: TestResponseConformance/anthropic/text/stream=true (0.00s)
+    --- PASS: TestResponseConformance/gemini/tool/stream=false (0.00s)
+    --- PASS: TestResponseConformance/gemini/tool/stream=true (0.01s)
+    --- PASS: TestResponseConformance/gemini/text/stream=false (0.00s)
+    --- PASS: TestResponseConformance/gemini/text/stream=true (0.00s)
+    --- PASS: TestResponseConformance/bedrock/tool/stream=false (0.01s)
+    --- PASS: TestResponseConformance/bedrock/tool/stream=true (0.00s)
+    --- PASS: TestResponseConformance/bedrock/text/stream=false (0.00s)
+    --- PASS: TestResponseConformance/bedrock/text/stream=true (0.00s)
+    --- PASS: TestResponseConformance/cohere_chat/tool/stream=false (0.01s)
+    --- PASS: TestResponseConformance/cohere_chat/tool/stream=true (0.01s)
+    --- PASS: TestResponseConformance/cohere_chat/text/stream=false (0.00s)
+    --- PASS: TestResponseConformance/cohere_chat/text/stream=true (0.00s)
+    --- PASS: TestResponseConformance/llamagate/tool/stream=false (0.00s)
+    --- PASS: TestResponseConformance/llamagate/tool/stream=true (0.00s)
+    --- PASS: TestResponseConformance/llamagate/text/stream=false (0.00s)
+    --- PASS: TestResponseConformance/llamagate/text/stream=true (0.00s)
+    --- PASS: TestResponseConformance/sarvam/tool/stream=false (0.01s)
+    --- PASS: TestResponseConformance/sarvam/tool/stream=true (0.00s)
+    --- PASS: TestResponseConformance/sarvam/text/stream=false (0.01s)
+    --- PASS: TestResponseConformance/sarvam/text/stream=true (0.00s)
+=== RUN   TestErrorNormalisation
+--- PASS: TestErrorNormalisation (0.04s)
+=== RUN   TestUnsupportedCapabilities
+--- PASS: TestUnsupportedCapabilities (0.00s)
+=== RUN   TestSpecAssertions
+    spec_test.go:225: openai.tool_message_follows_call         checked=56 litellm_violations=0 baton_violations=0
+    spec_test.go:225: ollama.history_keeps_tool_calls          checked=4 litellm_violations=2 baton_violations=0
+    spec_test.go:225: anthropic.no_system_role_in_messages     checked=4 litellm_violations=0 baton_violations=0
+    spec_test.go:225: gemini.roles_user_model                  checked=4 litellm_violations=0 baton_violations=0
+    spec_test.go:225: gemini.function_response_named           checked=4 litellm_violations=0 baton_violations=0
+    spec_test.go:225: cohere.tool_messages_have_ids            checked=4 litellm_violations=0 baton_violations=0
+    spec_test.go:225: anthropic.max_tokens_required            checked=4 litellm_violations=0 baton_violations=0
+    spec_test.go:225: anthropic.tool_result_matches_tool_use   checked=4 litellm_violations=0 baton_violations=0
+    spec_test.go:225: anthropic.version_header                 checked=4 litellm_violations=0 baton_violations=0
+    spec_test.go:225: bedrock.alternating_roles                checked=4 litellm_violations=0 baton_violations=0
+    spec_test.go:225: bedrock.sigv4_signed_headers             checked=4 litellm_violations=0 baton_violations=0
+--- PASS: TestSpecAssertions (0.03s)
+PASS
+ok  	github.com/yashlabs-opensource/baton/tests/providerconformance	0.596s

@@ -1,0 +1,15 @@
+{
+  "frozen_before_results": true,
+  "H1": "Baton lower gateway overhead than LiteLLM: NOT TESTED",
+  "H2": "Baton lower memory: NOT TESTED vs LiteLLM",
+  "H3": "correctness under high concurrency: LOCAL RACE ONLY",
+  "H4": "retry amplification: LOCAL PASS (6->3 unit scenario)",
+  "H5": "production MASI benefit: LIVE 15/16 vs 1/16 disabled; production activation applied 16/16",
+  "H6": "fresh MASI improvement: D7/16 vs E8/16; not significant",
+  "H7": "cache routing improves prefix reuse: SIMULATION ONLY",
+  "H8": "cache routing latency/overload: SIMULATION ONLY",
+  "H9": "tool integrity: HOSTED 15/15 pairs exact; GPU historical 15/16 E/F",
+  "H10": "agent outcomes/cost: NARROW historical improvement; fresh inconclusive",
+  "H11": "context estimates: prior 8.50% anchored / 2.75% calibrated n=29",
+  "H12": "tenant/original contract: LOCAL PASS; engine isolation not tested"
+}

@@ -1,0 +1,11 @@
+﻿{
+  "arm": "rust_gateway",
+  "version": "litellm 1.111.1 wheel",
+  "supported_slice": {"non_stream_no_tools": {"status": "200", "ok": 2}},
+  "declined": {
+    "tools_non_stream": {"status": "501", "ok": 0},
+    "stream_no_tools": {"status": "501", "ok": 0},
+    "stream_tools": {"status": "501", "ok": 0}
+  },
+  "note": "Measured on the vendored mock; non-supported routes are reported as not supported, not failed."
+}

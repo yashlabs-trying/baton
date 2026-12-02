@@ -1,0 +1,36 @@
+{
+ "schemas": [
+  200,
+  {
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"successful\":true,\"data\":{\"success\":true,\"tool_schemas\":{\"GITHUB_GET_A_REPOSITORY\":{\"toolkit\":\"GITHUB\",\"tool_slug\":\"GITHUB_GET_A_REPOSITORY\",\"description\":\"Retrieves detailed information about an existing and accessible GitHub repository.\",\"input_schema\":{\"type\":\"object\",\"required\":[\"owner\",\"repo\"],\"properties\":{\"repo\":{\"type\":\"string\",\"examples\":[\"Hello-World\",\"kubernetes\"],\"minLength\":1,\"description\":\"The name of the repository, without the `.git` extension. This field is case-insensitive.\"},\"owner\":{\"type\":\"string\",\"examples\":[\"octocat\",\"kubernetes\"],\"minLength\":1,\"description\":\"The username of the account that owns the repository. This field is case-insensitive.\"}}}}}},\"error\":null,\"log_id\":\"log_GW6-Vh2Rt--I\"}"
+     }
+    ],
+    "isError": false
+   },
+   "jsonrpc": "2.0",
+   "id": 4
+  },
+  "event: message\ndata: {\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"successful\\\":true,\\\"data\\\":{\\\"success\\\":true,\\\"tool_schemas\\\":{\\\"GITHUB_GET_A_REPOSITORY\\\":{\\\"toolkit\\\":\\\"GITHUB\\\",\\\"tool_slug\\\":\\\"GITHUB_GET_A_REPOSITORY\\\",\\\"description\\\":\\\"Retrieves detailed information about an existing and accessible GitHub repository.\\\",\\\"input_schema\\\":{\\\"type\\\":\\\"object\\\",\\\"required\\\":[\\\"owner\\\",\\\"repo\\\"],\\\"properties\\\":{\\\"repo\\\":{\\\"type\\\":\\\"string\\\",\\\"examples\\\":[\\\"Hello-World\\\",\\\"kubernetes\\\"],\\\"minLength\\\":1,\\\"description\\\":\\\"The name of the repository, without the `.git` extension. This field is case-insensitive.\\\"},\\\"owner\\\":{\\\"type\\\":\\\"string\\\",\\\"examples\\\":[\\\"octocat\\\",\\\"kubernetes\\\"],\\\"minLength\\\":1,\\\"description\\\":\\\"The username of the account that owns the repository. This field is case-insensitive.\\\"}}}}}},\\\"error\\\":null,\\\"log_id\\\":\\\"log_GW6-Vh2Rt--I\\\"}\"}],\"isError\":false},\"jsonrpc\":\"2.0\",\"id\":4}\n\n"
+ ],
+ "github": [
+  200,
+  {
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "MCP error -32602: Tool GITHUB_GET_A_REPOSITORY not found"
+     }
+    ],
+    "isError": true
+   },
+   "jsonrpc": "2.0",
+   "id": 5
+  },
+  "event: message\ndata: {\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"MCP error -32602: Tool GITHUB_GET_A_REPOSITORY not found\"}],\"isError\":true},\"jsonrpc\":\"2.0\",\"id\":5}\n\n"
+ ]
+}

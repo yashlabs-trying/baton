@@ -1,0 +1,53 @@
+{
+ "arm": "mock",
+ "mode": "okslow",
+ "level": 500,
+ "stream": true,
+ "seconds": 20,
+ "warmup": 5,
+ "result": {
+  "concurrency": 500,
+  "errors": {},
+  "finish": {
+   "stop": 18902
+  },
+  "label": "",
+  "lat_ms": {
+   "max": 1796.862,
+   "mean": 520.1806610411576,
+   "p50": 707.613,
+   "p95": 947.892,
+   "p99": 1119.39
+  },
+  "model": "okslow",
+  "ok": 18902,
+  "ok_rps": 933.639271798358,
+  "prompt_bytes": 256,
+  "rate": 0,
+  "request_bytes": 376,
+  "requests": 18902,
+  "saw_done": 18902,
+  "status": {
+   "200": 18902
+  },
+  "stream": true,
+  "tool": {
+   "calls": 0,
+   "requests_with_invalid": 0,
+   "requests_with_tools": 0,
+   "valid": 0
+  },
+  "ttft_ms": {
+   "p50": 707.467,
+   "p95": 947.775,
+   "p99": 1119.318
+  },
+  "url": "http://127.0.0.1:9000/m/okslow/v1/chat/completions",
+  "wall_s": 20.245506558
+ },
+ "cpu_s_total": 0,
+ "cpu_ms_per_request": 0.0,
+ "rss_peak": 0,
+ "fds_peak": 0,
+ "samples": []
+}

@@ -1,0 +1,4 @@
+{"result": "PASS", "test": "valid fragmented streamed call"}
+{"result": "PASS no call delivered", "test": "invalid extra property stream"}
+{"result": "PASS nothing delivered", "test": "parallel one invalid"}
+{"result": "NOT TESTED", "test": "live upstream stream"}

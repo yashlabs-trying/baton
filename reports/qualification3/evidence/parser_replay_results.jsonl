@@ -1,0 +1,7 @@
+{
+ "state": "NOT_TESTED",
+ "reason": "No GPU authorization and no GPU activation.",
+ "manifest": "q3_gpu_manifest.json",
+ "tasks": 160,
+ "note": "Parser replay and upstream replay require GPU/backend output capture."
+}

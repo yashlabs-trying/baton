@@ -1,0 +1,42 @@
+{
+ "allowed": {
+  "status": 200,
+  "body": {
+   "id": "gen-1796140535-492dkNtt6JkNsunt11Uq",
+   "object": "chat.completion",
+   "created": 1796140533,
+   "model": "qwen2.5-0.5b-instruct",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "OK"
+     },
+     "finish_reason": "stop"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 3,
+    "completion_tokens": 1,
+    "total_tokens": 4,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  }
+ },
+ "union": {
+  "status": 0
+ },
+ "denied": {
+  "status": 400,
+  "body": {
+   "error": {
+    "message": "invalid OpenAI chat request: json: unknown field \"bar\"",
+    "type": "gateway_error",
+    "code": "invalid_request"
+   }
+  }
+ }
+}

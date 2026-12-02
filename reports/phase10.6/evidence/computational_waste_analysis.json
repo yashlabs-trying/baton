@@ -1,0 +1,15 @@
+{
+  "regeneration_before": "2 physical attempts with identical body; intended correction absent",
+  "regeneration_after": "1 original + 1 correctly rebuilt corrective body when activation occurs; no ineffective retry when the change cannot be represented",
+  "sdk_retry_before": {
+    "client": "openai-python 3.19.2",
+    "max_retries": 2,
+    "physical_requests": 3
+  },
+  "sdk_retry_after": {
+    "same_client": 1,
+    "mechanism": "X-Should-Retry: false"
+  },
+  "demonstrated_request_count_reduction": "2 fewer physical requests for the tested 502 case",
+  "monetary_or_total_inference_savings": "NOT CLAIMED; error frequency not measured live"
+}

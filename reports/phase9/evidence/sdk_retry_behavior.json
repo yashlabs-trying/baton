@@ -1,0 +1,6 @@
+{
+ "openai_sdk_max_retries": 2,
+ "http_status": 502,
+ "mock_upstream_hits": 3,
+ "conclusion": "SDK retried 502 despite Baton executed=false metadata"
+}

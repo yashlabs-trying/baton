@@ -1,0 +1,1 @@
+{"id": "chatcmpl-fix-1", "object": "chat.completion", "created": 1700000000, "model": "{model}", "choices": [{"index": 0, "message": {"role": "assistant", "content": "Paris: 18C and cloudy."}, "finish_reason": "stop"}], "service_tier": "default", "usage": {"prompt_tokens": 42, "completion_tokens": 11, "total_tokens": 53}}

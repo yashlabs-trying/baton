@@ -1,0 +1,51 @@
+{
+ "profile": "qwen25-7b-awq.vllm-0.10.2.hermes.drop-root-ap-false",
+ "status": "experimental",
+ "gates": [
+  {
+   "gate": "causal mechanism established by direct-arm intervention (H1) and reverse intervention (H2)",
+   "state": "PENDING_GPU"
+  },
+  {
+   "gate": "runtime identity recorded: weights revision, chat template digest from the served tokenizer, vLLM version, env",
+   "state": "PENDING_GPU (Phase 9 lacks weights revision and served template digest)"
+  },
+  {
+   "gate": "original validation complete for affected constraints",
+   "state": "MET_LOCAL (gate + tests)"
+  },
+  {
+   "gate": "streaming integrity",
+   "state": "MET_LOCAL (validation barrier tests, stream and non-stream)"
+  },
+  {
+   "gate": "no unauthorized constraint relaxation (strict/required/named/response_format abstain)",
+   "state": "MET_LOCAL"
+  },
+  {
+   "gate": "fresh-task benefit (H4)",
+   "state": "PENDING_GPU"
+  },
+  {
+   "gate": "escape-control non-regression (H5)",
+   "state": "PENDING_GPU"
+  },
+  {
+   "gate": "general workload non-inferiority at 3pp",
+   "state": "NOT_ACHIEVABLE_WITH_CURRENT_PARTITIONS (needs ~440-880 paired tasks)"
+  },
+  {
+   "gate": "adversarial tests",
+   "state": "MET_LOCAL"
+  },
+  {
+   "gate": "resource overhead acceptable",
+   "state": "MET_LOCAL (disabled path unchanged; applied path +~28us transform)"
+  },
+  {
+   "gate": "rollback",
+   "state": "MET (mode off; config-only)"
+  }
+ ],
+ "automatic_selection": "forbidden until every gate is MET; mode auto is rejected by config validation"
+}

@@ -1,0 +1,8 @@
+34de58e180c7fcb6feb94bc37ebbb4d71c7bb4a122bf7822809ce17d5e95c436  /home/claude/work/baton/reports/phase9/evidence/gpu_causal/c30_native.jsonl
+408761493345555a8a5a91f0b2e1e3e53029a7869399ce1dfb5005fd1a8cf14d  /home/claude/work/baton/reports/phase9/evidence/gpu_causal/c30n.jsonl
+0f6907a85fc1ac026f450c7a44324cfe8e7816bf6fa878db10b6a8762f05748c  /home/claude/work/baton/reports/phase9/evidence/gpu_causal/direct.jsonl
+1ee94e61beb6b60265adbc95d8f9c7601f98c6c41697585252f1ad2ce1993901  /home/claude/work/baton/reports/phase9/evidence/gpu_causal/direct_native.jsonl
+efb7b22c9a2718a98249826939d8eb67e51c5af87c240bdca912a1257cc848b6  /home/claude/work/baton/reports/phase9/evidence/gpu_causal/litellm.jsonl
+08e84cc97e303957f710ce228099d83c6eee9c250a7f1697edd7b917f6042f62  /home/claude/work/baton/reports/phase9/evidence/gpu_causal/litellm_native.jsonl
+5df3cba87564638184283b2170fcb849246f7186a48db92d5d42544747d8df17  /home/claude/work/baton/reports/phase9/evidence/gpu_causal/p8_native.jsonl
+adbe214c625120824a08df5c1d6f72f9d6182190e5b88ae20c35afda9c163d79  /home/claude/work/baton/reports/phase9/evidence/gpu_causal/p8n.jsonl

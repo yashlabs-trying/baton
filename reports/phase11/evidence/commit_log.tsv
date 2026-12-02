@@ -1,0 +1,12 @@
+a7cd3664a4e63ef46accce375900d0ea3c052ca3	test(phase11): opt-in long-session and memory soak (BATON_SOAK=1)
+2caeed5ea2e1137c73995d92944c4a0b63e5e33b	test(phase11): replay, simulation and benchmark tooling
+79536a1f8ee5d3e029345bbf1725d114e5e2d72d	feat(routing): cost-model placement; estimator moves to affinity
+62c096ce7e1ce71e87651fe16b4782c72d6d734b	feat(reliability): unified physical-attempt accounting; one retry layer
+0c9455a35b7c72b2009d142e6e77e36ac32cca38	feat(security): tenant-scoped backend prefix-cache isolation
+f72b94fdb7eb73b44b1a86606c527a15e5ec9aef	feat(gateway): session context signals and admission-time placement
+6708ce58a7f3a0f79c25d1755413e2eedbf65f25	feat(backend): replica pool with bounded-load cache affinity
+6630e4850845ffd7219ff4e8a15f873b5886db60	feat(affinity): bounded session-state table and request shape fingerprints
+9718057c24a39a2d3486cc6715e90d8d16a24c0c	feat(sessions): accept agent-native session identity headers
+ac85e934931497bc65a7dc2b376a7fdf2f3796fa	fix(gateway): record backend usage for non-streaming native turns
+a1c30ae1a717e0ae943056a4a715c1440caa83b5	test: stop go test from rewriting frozen Phase 7 evidence
+1d6b94bb49c19de05c8464bf60477e9f5e297387	fix(backend): forward raw body when model override equals requested model

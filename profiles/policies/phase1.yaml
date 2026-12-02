@@ -1,0 +1,31 @@
+id: phase1-strict
+status: active-default
+mode: strict
+intent: "Commit tool calls only after structural parse and JSON Schema validation; stream text immediately."
+buffer:
+  max_response_bytes: 8388608
+  max_tool_calls: 32
+  max_json_depth: 64
+repair:
+  allowed:
+    - strip_utf8_bom
+    - trim_outer_whitespace
+    - escape_control_chars_in_strings
+    - remove_trailing_commas_before_close
+    - close_unclosed_containers_at_eof_when_no_partial_token
+  forbidden:
+    - guess_missing_paths
+    - guess_commands
+    - invent_destinations
+    - invent_required_arguments
+    - substitute_tool
+    - drop_conflicting_arguments
+    - choose_between_ambiguous_intents
+recovery:
+  r3_native: "retry with tool_choice=required, before any delivery"
+  r4_raw: "retry with an explicit tool-call instruction, before any delivery, only when enabled"
+  r5: "typed error with schema evidence; HTTP 502 before delivery, SSE error after text delivery"
+  post_commit: "never regenerate"
+sessions:
+  inference: explicit header/metadata or conservative hash; labeled inferred
+  signals: "identical tool call observed >=3 times; metric and log only, never suppressed"

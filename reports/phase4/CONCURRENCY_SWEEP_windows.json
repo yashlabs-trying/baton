@@ -1,0 +1,121 @@
+{
+  "1": {
+    "concurrency": 1,
+    "error_samples": null,
+    "errors": 0,
+    "goroutines_after": 2,
+    "goroutines_before": 2,
+    "heap_alloc_mb": 0.721038818359375,
+    "heap_growth_mb": 0.28258514404296875,
+    "p50_ms": 0,
+    "p95_ms": 0.9973,
+    "p99_ms": 1.133,
+    "requests": 200,
+    "rps": 4763.821632990417,
+    "wall_ms": 41
+  },
+  "10": {
+    "concurrency": 10,
+    "error_samples": null,
+    "errors": 0,
+    "goroutines_after": 2,
+    "goroutines_before": 2,
+    "heap_alloc_mb": 1.0452423095703125,
+    "heap_growth_mb": 0.6067886352539062,
+    "p50_ms": 0.383,
+    "p95_ms": 1.7926,
+    "p99_ms": 2.0042,
+    "requests": 200,
+    "rps": 16579.486201722608,
+    "wall_ms": 12
+  },
+  "100": {
+    "concurrency": 100,
+    "error_samples": null,
+    "errors": 0,
+    "goroutines_after": 2,
+    "goroutines_before": 2,
+    "heap_alloc_mb": 2.0536727905273438,
+    "heap_growth_mb": 1.6152191162109375,
+    "p50_ms": 3.0924,
+    "p95_ms": 38.6262,
+    "p99_ms": 43.9984,
+    "requests": 400,
+    "rps": 7998.57625342689,
+    "wall_ms": 50
+  },
+  "1000": {
+    "concurrency": 1000,
+    "error_samples": [
+      "Post \"http://127.0.0.1:56673/v1/chat/completions\": dial tcp 127.0.0.1:56673: connectex: No connection could be made because the target machine actively refused it.",
+      "Post \"http://127.0.0.1:56673/v1/chat/completions\": dial tcp 127.0.0.1:56673: connectex: No connection could be made because the target machine actively refused it.",
+      "Post \"http://127.0.0.1:56673/v1/chat/completions\": dial tcp 127.0.0.1:56673: connectex: No connection could be made because the target machine actively refused it."
+    ],
+    "errors": 980,
+    "goroutines_after": 2,
+    "goroutines_before": 2,
+    "heap_alloc_mb": 7.918403625488281,
+    "heap_growth_mb": 7.479949951171875,
+    "p50_ms": 473.3395,
+    "p95_ms": 2838.3384,
+    "p99_ms": 2855.0786,
+    "requests": 4000,
+    "rps": 1397.3998301879726,
+    "wall_ms": 2862
+  },
+  "250": {
+    "concurrency": 250,
+    "error_samples": null,
+    "errors": 0,
+    "goroutines_after": 2,
+    "goroutines_before": 2,
+    "heap_alloc_mb": 3.2974777221679688,
+    "heap_growth_mb": 2.8590240478515625,
+    "p50_ms": 12.6986,
+    "p95_ms": 106.769,
+    "p99_ms": 117.3518,
+    "requests": 1000,
+    "rps": 7047.608711126271,
+    "wall_ms": 141
+  },
+  "50": {
+    "concurrency": 50,
+    "error_samples": null,
+    "errors": 0,
+    "goroutines_after": 2,
+    "goroutines_before": 2,
+    "heap_alloc_mb": 1.5091323852539062,
+    "heap_growth_mb": 1.0706787109375,
+    "p50_ms": 4.1122,
+    "p95_ms": 26.1646,
+    "p99_ms": 31.6282,
+    "requests": 200,
+    "rps": 5421.670416655372,
+    "wall_ms": 36
+  },
+  "500": {
+    "concurrency": 500,
+    "error_samples": [
+      "Post \"http://127.0.0.1:61876/v1/chat/completions\": dial tcp 127.0.0.1:61876: connectex: No connection could be made because the target machine actively refused it.",
+      "Post \"http://127.0.0.1:61876/v1/chat/completions\": dial tcp 127.0.0.1:61876: connectex: No connection could be made because the target machine actively refused it.",
+      "Post \"http://127.0.0.1:61876/v1/chat/completions\": dial tcp 127.0.0.1:61876: connectex: No connection could be made because the target machine actively refused it."
+    ],
+    "errors": 1007,
+    "goroutines_after": 2,
+    "goroutines_before": 2,
+    "heap_alloc_mb": 3.6132736206054688,
+    "heap_growth_mb": 3.1748199462890625,
+    "p50_ms": 248.9045,
+    "p95_ms": 1406.9685,
+    "p99_ms": 1418.1142,
+    "requests": 2000,
+    "rps": 1404.2295112031536,
+    "wall_ms": 1424
+  },
+  "hardware": {
+    "gogc": "",
+    "gomaxprocs": 8,
+    "numcpu": 8
+  },
+  "note": "in-process mock backend; gateway overhead only"
+}

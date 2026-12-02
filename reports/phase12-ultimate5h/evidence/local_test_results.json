@@ -1,0 +1,16 @@
+{
+  "test_pass": 773,
+  "test_fail": 0,
+  "test_skip": 7,
+  "distinct_tests": 780,
+  "race": "pass",
+  "packages": "15 ok",
+  "providerbench": "803/805 pass, 2 unsupported",
+  "commands": [
+    "go mod verify",
+    "go build ./...",
+    "go vet ./...",
+    "go test ./...",
+    "go test -race ./..."
+  ]
+}

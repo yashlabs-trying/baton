@@ -1,0 +1,6 @@
+{
+ "state": "NOT_TESTED",
+ "paid_calls": 0,
+ "reason": "No credentials/authorization.",
+ "plan": "providerbench_live_plan.json"
+}

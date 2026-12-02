@@ -1,0 +1,55 @@
+server:
+  addr: "0.0.0.0:8122"
+  max_body_bytes: 16777216
+  read_header_timeout: 10s
+  read_timeout: 30s
+  request_timeout: 120s
+  max_header_bytes: 32768
+  profiles_dir: "/mnt/c/Users/yashs/baton-qual3/profiles/models"
+auth:
+  required: true
+  tokens:
+    - token: "sk-live-baton-local"
+      id: qual
+      tenant: qual
+model:
+  id: "qwen2.5-0.5b-instruct"
+  execution: native
+providers:
+  - name: anthproxy
+    provider: anthropic
+    base_url: "http://127.0.0.1:8141"
+    api_key_env: "AICREDITS_API_KEY"
+    upstream_model: "anthropic/claude-haiku-5.5"
+    capability_policy: allow_unknown
+  - name: gemproxy
+    provider: gemini
+    base_url: "http://127.0.0.1:8142/v1beta"
+    api_key_env: "AICREDITS_API_KEY"
+    upstream_model: "google/gemini-2.5-flash-lite"
+    capability_policy: allow_unknown
+routes:
+  - model: "out/anthropic"
+    provider: anthproxy
+    upstream_model: "anthropic/claude-haiku-5.5"
+  - model: "out/gemini"
+    provider: gemproxy
+    upstream_model: "google/gemini-2.5-flash-lite"
+reliability:
+  mode: strict
+  max_buffer_bytes: 8388608
+  max_tool_calls: 32
+  max_json_depth: 64
+  max_tools: 128
+  regeneration: {enabled: false, max_attempts: 0}
+  repair: {escape_control_chars: true, remove_trailing_comma: true, close_containers: true, max_closers: 8}
+  budgets: {enabled: false}
+security:
+  max_concurrent: 64
+  max_concurrent_per_tenant: 64
+  rate_limit_rps: 0
+  rate_limit_burst: 0
+  allowed_backend_hosts: ["127.0.0.1"]
+  max_tool_schema_bytes: 524288
+sessions: {enabled: false}
+telemetry: {log_level: "error", metrics: true}

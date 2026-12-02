@@ -1,0 +1,69 @@
+{
+ "results": [
+  {
+   "threat": "cross-tenant KV sharing in shared vLLM",
+   "tests": "TestTenantCacheIsolationEndToEnd, TestCacheSaltOnRawAndRebuiltBodies",
+   "result": "pass (local wire bytes); engine enforcement verified from vLLM source only"
+  },
+  {
+   "threat": "client-controlled cache_salt while isolation on",
+   "tests": "TestCacheIsolationConfigGuards",
+   "result": "pass (rejected at config load)"
+  },
+  {
+   "threat": "weak / missing salt key",
+   "tests": "TestCacheIsolationConfigGuards",
+   "result": "pass"
+  },
+  {
+   "threat": "session id aliasing across tenants (agent headers)",
+   "tests": "TestAgentSessionHeadersResolveIdentity",
+   "result": "pass"
+  },
+  {
+   "threat": "credential headers as session identity",
+   "tests": "TestSessionHeaderConfigRejectsCredentialHeaders",
+   "result": "pass"
+  },
+  {
+   "threat": "invalid session id values",
+   "tests": "TestAgentSessionHeadersResolveIdentity",
+   "result": "pass"
+  },
+  {
+   "threat": "prefix-group keys tenant scoped",
+   "tests": "TestShapeAndKeys",
+   "result": "pass"
+  },
+  {
+   "threat": "unbounded session state",
+   "tests": "TestTableBoundedLRU, soak C (200k sessions, cap 4096)",
+   "result": "pass"
+  },
+  {
+   "threat": "route change reusing transformed body on incompatible backend",
+   "tests": "TestPoolForwardsRawBodyRequiresAllReplicas",
+   "result": "pass (pool forwards raw only if every replica would)"
+  },
+  {
+   "threat": "down/stale replica selection",
+   "tests": "TestPoolCooldownAndFailOpen",
+   "result": "pass"
+  },
+  {
+   "threat": "MASI alias requests not broadened",
+   "tests": "TestMASIAbstainsWhenModelRewriteRequired",
+   "result": "pass"
+  },
+  {
+   "threat": "client RawBody mutation",
+   "tests": "TestCacheSaltOnRawAndRebuiltBodies",
+   "result": "pass"
+  }
+ ],
+ "open_items": [
+  "cache_salt enforcement must be confirmed on the target vLLM version (GPU run)",
+  "anonymous tenant (auth disabled) shares one salt by definition",
+  "timing side channels within a tenant remain by design"
+ ]
+}

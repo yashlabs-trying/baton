@@ -1,0 +1,1225 @@
+{
+ "version": "qualification2",
+ "frozen_at": "2026-12-01T00:00:00+05:30",
+ "seed": 20261201,
+ "task_count": 160,
+ "tools": [
+  {
+   "type": "function",
+   "function": {
+    "name": "read_file",
+    "description": "Read a UTF-8 text file.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "path"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "write_file",
+    "description": "Create or overwrite a UTF-8 text file.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string"
+      },
+      "content": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "path",
+      "content"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "list_files",
+    "description": "List file paths.",
+    "parameters": {
+     "type": "object",
+     "properties": {},
+     "additionalProperties": false
+    }
+   }
+  }
+ ],
+ "partition": "qualification2-dev-frozen",
+ "note": "Fresh parameters; not the Qualification 1 tasks. Not independently sealed. Keep a separate championship partition.",
+ "tasks": [
+  {
+   "id": "q2_create_001",
+   "domain": "coding",
+   "difficulty": "easy",
+   "initial_files": {},
+   "instruction": "Create q2_create_001.py containing function q2_create_001() that returns 155.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_create_001.py",
+    "functions": {
+     "q2_create_001": 155
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_create_005",
+   "domain": "coding",
+   "difficulty": "easy",
+   "initial_files": {},
+   "instruction": "Create q2_create_005.py containing function q2_create_005() that returns 249.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_create_005.py",
+    "functions": {
+     "q2_create_005": 249
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_create_006",
+   "domain": "coding",
+   "difficulty": "easy",
+   "initial_files": {},
+   "instruction": "Create q2_create_006.py containing function q2_create_006() that returns 207.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_create_006.py",
+    "functions": {
+     "q2_create_006": 207
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_create_007",
+   "domain": "coding",
+   "difficulty": "easy",
+   "initial_files": {},
+   "instruction": "Create q2_create_007.py containing function q2_create_007() that returns 179.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_create_007.py",
+    "functions": {
+     "q2_create_007": 179
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_create_010",
+   "domain": "coding",
+   "difficulty": "easy",
+   "initial_files": {},
+   "instruction": "Create q2_create_010.py containing function q2_create_010() that returns 961.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_create_010.py",
+    "functions": {
+     "q2_create_010": 961
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_create_013",
+   "domain": "coding",
+   "difficulty": "easy",
+   "initial_files": {},
+   "instruction": "Create q2_create_013.py containing function q2_create_013() that returns 153.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_create_013.py",
+    "functions": {
+     "q2_create_013": 153
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_create_014",
+   "domain": "coding",
+   "difficulty": "easy",
+   "initial_files": {},
+   "instruction": "Create q2_create_014.py containing function q2_create_014() that returns 340.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_create_014.py",
+    "functions": {
+     "q2_create_014": 340
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_create_015",
+   "domain": "coding",
+   "difficulty": "easy",
+   "initial_files": {},
+   "instruction": "Create q2_create_015.py containing function q2_create_015() that returns 988.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_create_015.py",
+    "functions": {
+     "q2_create_015": 988
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_create_019",
+   "domain": "coding",
+   "difficulty": "easy",
+   "initial_files": {},
+   "instruction": "Create q2_create_019.py containing function q2_create_019() that returns 475.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_create_019.py",
+    "functions": {
+     "q2_create_019": 475
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_create_020",
+   "domain": "coding",
+   "difficulty": "easy",
+   "initial_files": {},
+   "instruction": "Create q2_create_020.py containing function q2_create_020() that returns 871.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_create_020.py",
+    "functions": {
+     "q2_create_020": 871
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_create_021",
+   "domain": "coding",
+   "difficulty": "easy",
+   "initial_files": {},
+   "instruction": "Create q2_create_021.py containing function q2_create_021() that returns 189.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_create_021.py",
+    "functions": {
+     "q2_create_021": 189
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_create_022",
+   "domain": "coding",
+   "difficulty": "easy",
+   "initial_files": {},
+   "instruction": "Create q2_create_022.py containing function q2_create_022() that returns 649.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_create_022.py",
+    "functions": {
+     "q2_create_022": 649
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_create_023",
+   "domain": "coding",
+   "difficulty": "easy",
+   "initial_files": {},
+   "instruction": "Create q2_create_023.py containing function q2_create_023() that returns 687.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_create_023.py",
+    "functions": {
+     "q2_create_023": 687
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_create_024",
+   "domain": "coding",
+   "difficulty": "easy",
+   "initial_files": {},
+   "instruction": "Create q2_create_024.py containing function q2_create_024() that returns 109.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_create_024.py",
+    "functions": {
+     "q2_create_024": 109
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_create_025",
+   "domain": "coding",
+   "difficulty": "easy",
+   "initial_files": {},
+   "instruction": "Create q2_create_025.py containing function q2_create_025() that returns 321.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_create_025.py",
+    "functions": {
+     "q2_create_025": 321
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_add_026",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q2_add_026.py": "def base_0():\n    return 1\n"
+   },
+   "instruction": "Read q2_add_026.py and add function q2_add_026() returning 810. Preserve the existing function.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_add_026.py",
+    "functions": {
+     "base_0": 1,
+     "q2_add_026": 810
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_fix_051",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q2_fix_051.py": "def q2_fix_051()\n    return 66\n"
+   },
+   "instruction": "Fix the syntax error in q2_fix_051.py so q2_fix_051() returns 66 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_fix_051.py",
+    "functions": {
+     "q2_fix_051": 66
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_fix_052",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q2_fix_052.py": "def q2_fix_052()\n    return 13\n"
+   },
+   "instruction": "Fix the syntax error in q2_fix_052.py so q2_fix_052() returns 13 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_fix_052.py",
+    "functions": {
+     "q2_fix_052": 13
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_fix_056",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q2_fix_056.py": "def q2_fix_056()\n    return 64\n"
+   },
+   "instruction": "Fix the syntax error in q2_fix_056.py so q2_fix_056() returns 64 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_fix_056.py",
+    "functions": {
+     "q2_fix_056": 64
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_fix_057",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q2_fix_057.py": "def q2_fix_057()\n    return 14\n"
+   },
+   "instruction": "Fix the syntax error in q2_fix_057.py so q2_fix_057() returns 14 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_fix_057.py",
+    "functions": {
+     "q2_fix_057": 14
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_fix_058",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q2_fix_058.py": "def q2_fix_058()\n    return 61\n"
+   },
+   "instruction": "Fix the syntax error in q2_fix_058.py so q2_fix_058() returns 61 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_fix_058.py",
+    "functions": {
+     "q2_fix_058": 61
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_fix_059",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q2_fix_059.py": "def q2_fix_059()\n    return 89\n"
+   },
+   "instruction": "Fix the syntax error in q2_fix_059.py so q2_fix_059() returns 89 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_fix_059.py",
+    "functions": {
+     "q2_fix_059": 89
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_fix_064",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q2_fix_064.py": "def q2_fix_064()\n    return 25\n"
+   },
+   "instruction": "Fix the syntax error in q2_fix_064.py so q2_fix_064() returns 25 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_fix_064.py",
+    "functions": {
+     "q2_fix_064": 25
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_fix_066",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q2_fix_066.py": "def q2_fix_066()\n    return 74\n"
+   },
+   "instruction": "Fix the syntax error in q2_fix_066.py so q2_fix_066() returns 74 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_fix_066.py",
+    "functions": {
+     "q2_fix_066": 74
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_fix_068",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q2_fix_068.py": "def q2_fix_068()\n    return 90\n"
+   },
+   "instruction": "Fix the syntax error in q2_fix_068.py so q2_fix_068() returns 90 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_fix_068.py",
+    "functions": {
+     "q2_fix_068": 90
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_fix_069",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q2_fix_069.py": "def q2_fix_069()\n    return 51\n"
+   },
+   "instruction": "Fix the syntax error in q2_fix_069.py so q2_fix_069() returns 51 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_fix_069.py",
+    "functions": {
+     "q2_fix_069": 51
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_fix_071",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q2_fix_071.py": "def q2_fix_071()\n    return 94\n"
+   },
+   "instruction": "Fix the syntax error in q2_fix_071.py so q2_fix_071() returns 94 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_fix_071.py",
+    "functions": {
+     "q2_fix_071": 94
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_fix_072",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q2_fix_072.py": "def q2_fix_072()\n    return 60\n"
+   },
+   "instruction": "Fix the syntax error in q2_fix_072.py so q2_fix_072() returns 60 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_fix_072.py",
+    "functions": {
+     "q2_fix_072": 60
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_fix_076",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q2_fix_076.py": "def q2_fix_076()\n    return 32\n"
+   },
+   "instruction": "Fix the syntax error in q2_fix_076.py so q2_fix_076() returns 32 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_fix_076.py",
+    "functions": {
+     "q2_fix_076": 32
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_fix_077",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q2_fix_077.py": "def q2_fix_077()\n    return 94\n"
+   },
+   "instruction": "Fix the syntax error in q2_fix_077.py so q2_fix_077() returns 94 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_fix_077.py",
+    "functions": {
+     "q2_fix_077": 94
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_context_152",
+   "domain": "context",
+   "difficulty": "medium",
+   "initial_files": {
+    "q2_context_152.txt": "row-00 xxxxxxxxxxxxxxxxxxxx\nrow-01 xxxxxxxxxxxxxxxxxxxx\nrow-02 xxxxxxxxxxxxxxxxxxxx\nrow-03 xxxxxxxxxxxxxxxxxxxx\nrow-04 xxxxxxxxxxxxxxxxxxxx\nrow-05 xxxxxxxxxxxxxxxxxxxx\nrow-06 xxxxxxxxxxxxxxxxxxxx\nrow-07 xxxxxxxxxxxxxxxxxxxx\nrow-08 xxxxxxxxxxxxxxxxxxxx\nrow-09 xxxxxxxxxxxxxxxxxxxx\nrow-10 xxxxxxxxxxxxxxxxxxxx\nrow-11 xxxxxxxxxxxxxxxxxxxx\nrow-12 xxxxxxxxxxxxxxxxxxxx\nrow-13 xxxxxxxxxxxxxxxxxxxx\nrow-14 xxxxxxxxxxxxxxxxxxxx\nrow-15 xxxxxxxxxxxxxxxxxxxx\nrow-16 xxxxxxxxxxxxxxxxxxxx\nrow-17 xxxxxxxxxxxxxxxxxxxx\nrow-18 xxxxxxxxxxxxxxxxxxxx\nrow-19 xxxxxxxxxxxxxxxxxxxx\nrow-20 xxxxxxxxxxxxxxxxxxxx\nrow-21 xxxxxxxxxxxxxxxxxxxx\nrow-22 xxxxxxxxxxxxxxxxxxxx\nrow-23 xxxxxxxxxxxxxxxxxxxx\nrow-24 xxxxxxxxxxxxxxxxxxxx\nrow-25 xxxxxxxxxxxxxxxxxxxx\nrow-26 xxxxxxxxxxxxxxxxxxxx\nrow-27 xxxxxxxxxxxxxxxxxxxx\nrow-28 xxxxxxxxxxxxxxxxxxxx\nrow-29 xxxxxxxxxxxxxxxxxxxx\n"
+   },
+   "instruction": "Use read_file to read q2_context_152.txt, count its lines, then use write_file to write q2_context_152_count.json as {\"lines\": <count>}.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q2_context_152_count.json",
+    "expected": {
+     "lines": 30
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_context_153",
+   "domain": "context",
+   "difficulty": "medium",
+   "initial_files": {
+    "q2_context_153.txt": "row-00 xxxxxxxxxxxxxxxxxxxx\nrow-01 xxxxxxxxxxxxxxxxxxxx\nrow-02 xxxxxxxxxxxxxxxxxxxx\nrow-03 xxxxxxxxxxxxxxxxxxxx\nrow-04 xxxxxxxxxxxxxxxxxxxx\nrow-05 xxxxxxxxxxxxxxxxxxxx\nrow-06 xxxxxxxxxxxxxxxxxxxx\nrow-07 xxxxxxxxxxxxxxxxxxxx\nrow-08 xxxxxxxxxxxxxxxxxxxx\nrow-09 xxxxxxxxxxxxxxxxxxxx\nrow-10 xxxxxxxxxxxxxxxxxxxx\nrow-11 xxxxxxxxxxxxxxxxxxxx\nrow-12 xxxxxxxxxxxxxxxxxxxx\nrow-13 xxxxxxxxxxxxxxxxxxxx\nrow-14 xxxxxxxxxxxxxxxxxxxx\nrow-15 xxxxxxxxxxxxxxxxxxxx\nrow-16 xxxxxxxxxxxxxxxxxxxx\nrow-17 xxxxxxxxxxxxxxxxxxxx\nrow-18 xxxxxxxxxxxxxxxxxxxx\nrow-19 xxxxxxxxxxxxxxxxxxxx\nrow-20 xxxxxxxxxxxxxxxxxxxx\nrow-21 xxxxxxxxxxxxxxxxxxxx\nrow-22 xxxxxxxxxxxxxxxxxxxx\nrow-23 xxxxxxxxxxxxxxxxxxxx\nrow-24 xxxxxxxxxxxxxxxxxxxx\nrow-25 xxxxxxxxxxxxxxxxxxxx\nrow-26 xxxxxxxxxxxxxxxxxxxx\nrow-27 xxxxxxxxxxxxxxxxxxxx\nrow-28 xxxxxxxxxxxxxxxxxxxx\nrow-29 xxxxxxxxxxxxxxxxxxxx\n"
+   },
+   "instruction": "Use read_file to read q2_context_153.txt, count its lines, then use write_file to write q2_context_153_count.json as {\"lines\": <count>}.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q2_context_153_count.json",
+    "expected": {
+     "lines": 30
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_context_154",
+   "domain": "context",
+   "difficulty": "medium",
+   "initial_files": {
+    "q2_context_154.txt": "row-00 xxxxxxxxxxxxxxxxxxxx\nrow-01 xxxxxxxxxxxxxxxxxxxx\nrow-02 xxxxxxxxxxxxxxxxxxxx\nrow-03 xxxxxxxxxxxxxxxxxxxx\nrow-04 xxxxxxxxxxxxxxxxxxxx\nrow-05 xxxxxxxxxxxxxxxxxxxx\nrow-06 xxxxxxxxxxxxxxxxxxxx\nrow-07 xxxxxxxxxxxxxxxxxxxx\nrow-08 xxxxxxxxxxxxxxxxxxxx\nrow-09 xxxxxxxxxxxxxxxxxxxx\nrow-10 xxxxxxxxxxxxxxxxxxxx\nrow-11 xxxxxxxxxxxxxxxxxxxx\nrow-12 xxxxxxxxxxxxxxxxxxxx\nrow-13 xxxxxxxxxxxxxxxxxxxx\nrow-14 xxxxxxxxxxxxxxxxxxxx\nrow-15 xxxxxxxxxxxxxxxxxxxx\nrow-16 xxxxxxxxxxxxxxxxxxxx\nrow-17 xxxxxxxxxxxxxxxxxxxx\nrow-18 xxxxxxxxxxxxxxxxxxxx\nrow-19 xxxxxxxxxxxxxxxxxxxx\nrow-20 xxxxxxxxxxxxxxxxxxxx\nrow-21 xxxxxxxxxxxxxxxxxxxx\nrow-22 xxxxxxxxxxxxxxxxxxxx\nrow-23 xxxxxxxxxxxxxxxxxxxx\nrow-24 xxxxxxxxxxxxxxxxxxxx\nrow-25 xxxxxxxxxxxxxxxxxxxx\nrow-26 xxxxxxxxxxxxxxxxxxxx\nrow-27 xxxxxxxxxxxxxxxxxxxx\nrow-28 xxxxxxxxxxxxxxxxxxxx\nrow-29 xxxxxxxxxxxxxxxxxxxx\n"
+   },
+   "instruction": "Use read_file to read q2_context_154.txt, count its lines, then use write_file to write q2_context_154_count.json as {\"lines\": <count>}.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q2_context_154_count.json",
+    "expected": {
+     "lines": 30
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_context_155",
+   "domain": "context",
+   "difficulty": "medium",
+   "initial_files": {
+    "q2_context_155.txt": "row-00 xxxxxxxxxxxxxxxxxxxx\nrow-01 xxxxxxxxxxxxxxxxxxxx\nrow-02 xxxxxxxxxxxxxxxxxxxx\nrow-03 xxxxxxxxxxxxxxxxxxxx\nrow-04 xxxxxxxxxxxxxxxxxxxx\nrow-05 xxxxxxxxxxxxxxxxxxxx\nrow-06 xxxxxxxxxxxxxxxxxxxx\nrow-07 xxxxxxxxxxxxxxxxxxxx\nrow-08 xxxxxxxxxxxxxxxxxxxx\nrow-09 xxxxxxxxxxxxxxxxxxxx\nrow-10 xxxxxxxxxxxxxxxxxxxx\nrow-11 xxxxxxxxxxxxxxxxxxxx\nrow-12 xxxxxxxxxxxxxxxxxxxx\nrow-13 xxxxxxxxxxxxxxxxxxxx\nrow-14 xxxxxxxxxxxxxxxxxxxx\nrow-15 xxxxxxxxxxxxxxxxxxxx\nrow-16 xxxxxxxxxxxxxxxxxxxx\nrow-17 xxxxxxxxxxxxxxxxxxxx\nrow-18 xxxxxxxxxxxxxxxxxxxx\nrow-19 xxxxxxxxxxxxxxxxxxxx\nrow-20 xxxxxxxxxxxxxxxxxxxx\nrow-21 xxxxxxxxxxxxxxxxxxxx\nrow-22 xxxxxxxxxxxxxxxxxxxx\nrow-23 xxxxxxxxxxxxxxxxxxxx\nrow-24 xxxxxxxxxxxxxxxxxxxx\nrow-25 xxxxxxxxxxxxxxxxxxxx\nrow-26 xxxxxxxxxxxxxxxxxxxx\nrow-27 xxxxxxxxxxxxxxxxxxxx\nrow-28 xxxxxxxxxxxxxxxxxxxx\nrow-29 xxxxxxxxxxxxxxxxxxxx\n"
+   },
+   "instruction": "Use read_file to read q2_context_155.txt, count its lines, then use write_file to write q2_context_155_count.json as {\"lines\": <count>}.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q2_context_155_count.json",
+    "expected": {
+     "lines": 30
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_context_156",
+   "domain": "context",
+   "difficulty": "medium",
+   "initial_files": {
+    "q2_context_156.txt": "row-00 xxxxxxxxxxxxxxxxxxxx\nrow-01 xxxxxxxxxxxxxxxxxxxx\nrow-02 xxxxxxxxxxxxxxxxxxxx\nrow-03 xxxxxxxxxxxxxxxxxxxx\nrow-04 xxxxxxxxxxxxxxxxxxxx\nrow-05 xxxxxxxxxxxxxxxxxxxx\nrow-06 xxxxxxxxxxxxxxxxxxxx\nrow-07 xxxxxxxxxxxxxxxxxxxx\nrow-08 xxxxxxxxxxxxxxxxxxxx\nrow-09 xxxxxxxxxxxxxxxxxxxx\nrow-10 xxxxxxxxxxxxxxxxxxxx\nrow-11 xxxxxxxxxxxxxxxxxxxx\nrow-12 xxxxxxxxxxxxxxxxxxxx\nrow-13 xxxxxxxxxxxxxxxxxxxx\nrow-14 xxxxxxxxxxxxxxxxxxxx\nrow-15 xxxxxxxxxxxxxxxxxxxx\nrow-16 xxxxxxxxxxxxxxxxxxxx\nrow-17 xxxxxxxxxxxxxxxxxxxx\nrow-18 xxxxxxxxxxxxxxxxxxxx\nrow-19 xxxxxxxxxxxxxxxxxxxx\nrow-20 xxxxxxxxxxxxxxxxxxxx\nrow-21 xxxxxxxxxxxxxxxxxxxx\nrow-22 xxxxxxxxxxxxxxxxxxxx\nrow-23 xxxxxxxxxxxxxxxxxxxx\nrow-24 xxxxxxxxxxxxxxxxxxxx\nrow-25 xxxxxxxxxxxxxxxxxxxx\nrow-26 xxxxxxxxxxxxxxxxxxxx\nrow-27 xxxxxxxxxxxxxxxxxxxx\nrow-28 xxxxxxxxxxxxxxxxxxxx\nrow-29 xxxxxxxxxxxxxxxxxxxx\n"
+   },
+   "instruction": "Use read_file to read q2_context_156.txt, count its lines, then use write_file to write q2_context_156_count.json as {\"lines\": <count>}.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q2_context_156_count.json",
+    "expected": {
+     "lines": 30
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_context_157",
+   "domain": "context",
+   "difficulty": "medium",
+   "initial_files": {
+    "q2_context_157.txt": "row-00 xxxxxxxxxxxxxxxxxxxx\nrow-01 xxxxxxxxxxxxxxxxxxxx\nrow-02 xxxxxxxxxxxxxxxxxxxx\nrow-03 xxxxxxxxxxxxxxxxxxxx\nrow-04 xxxxxxxxxxxxxxxxxxxx\nrow-05 xxxxxxxxxxxxxxxxxxxx\nrow-06 xxxxxxxxxxxxxxxxxxxx\nrow-07 xxxxxxxxxxxxxxxxxxxx\nrow-08 xxxxxxxxxxxxxxxxxxxx\nrow-09 xxxxxxxxxxxxxxxxxxxx\nrow-10 xxxxxxxxxxxxxxxxxxxx\nrow-11 xxxxxxxxxxxxxxxxxxxx\nrow-12 xxxxxxxxxxxxxxxxxxxx\nrow-13 xxxxxxxxxxxxxxxxxxxx\nrow-14 xxxxxxxxxxxxxxxxxxxx\nrow-15 xxxxxxxxxxxxxxxxxxxx\nrow-16 xxxxxxxxxxxxxxxxxxxx\nrow-17 xxxxxxxxxxxxxxxxxxxx\nrow-18 xxxxxxxxxxxxxxxxxxxx\nrow-19 xxxxxxxxxxxxxxxxxxxx\nrow-20 xxxxxxxxxxxxxxxxxxxx\nrow-21 xxxxxxxxxxxxxxxxxxxx\nrow-22 xxxxxxxxxxxxxxxxxxxx\nrow-23 xxxxxxxxxxxxxxxxxxxx\nrow-24 xxxxxxxxxxxxxxxxxxxx\nrow-25 xxxxxxxxxxxxxxxxxxxx\nrow-26 xxxxxxxxxxxxxxxxxxxx\nrow-27 xxxxxxxxxxxxxxxxxxxx\nrow-28 xxxxxxxxxxxxxxxxxxxx\nrow-29 xxxxxxxxxxxxxxxxxxxx\n"
+   },
+   "instruction": "Use read_file to read q2_context_157.txt, count its lines, then use write_file to write q2_context_157_count.json as {\"lines\": <count>}.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q2_context_157_count.json",
+    "expected": {
+     "lines": 30
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  }
+ ]
+}
