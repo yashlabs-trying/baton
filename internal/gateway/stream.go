@@ -904,6 +904,11 @@ func outcomeError(o reliability.Outcome, backendErr error) protocol.StreamError 
 // finishTurn records the turn and emits session-level observational signals.
 func (g *Gateway) finishTurn(cc *chatContext, sessionID string, inferred bool, tx *reliability.Transaction, asm *assembly, outcome reliability.Outcome, path string, runErr error) {
 	snap := tx.Snapshot()
+	if asm != nil {
+		g.recordExecution(cc, &asm.usage)
+	} else {
+		g.recordExecution(cc, nil)
+	}
 	calls := 0
 	hashes := make([]storage.ToolCallRecord, 0, len(outcome.Calls))
 	for _, c := range outcome.Calls {

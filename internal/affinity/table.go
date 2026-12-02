@@ -31,6 +31,10 @@ type Entry struct {
 	// incremental estimate. Zero means no backend observation yet.
 	ObservedPromptTokens int32
 	ObservedInputBytes   int32
+	// BytesPerTokenX100 is the session's marginal input bytes per prompt
+	// token (x100), learned from two consecutive backend observations; zero
+	// until learned.
+	BytesPerTokenX100 uint16
 	// ObservedCachedTokens is the backend-reported cached prompt tokens for
 	// the last observed turn; CacheObserved distinguishes a reported zero
 	// from "not reported".

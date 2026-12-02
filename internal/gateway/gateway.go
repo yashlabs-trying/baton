@@ -20,6 +20,7 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/yashlabs-opensource/baton/internal/affinity"
 	"github.com/yashlabs-opensource/baton/internal/backend"
 	"github.com/yashlabs-opensource/baton/internal/controlplane"
 	"github.com/yashlabs-opensource/baton/internal/model"
@@ -54,6 +55,9 @@ type Gateway struct {
 	masi *schemaintel.Profile
 	// sessionHeaders are extra client session-identity headers, in order.
 	sessionHeaders []string
+	// sessions is the bounded per-session execution state; nil when neither
+	// context observation nor a replica pool is configured.
+	sessions *affinity.Table
 }
 
 // adapterSet holds stateless protocol adapters. Reusing them avoids per-request
@@ -124,6 +128,14 @@ func New(opt Options) (*Gateway, error) {
 		})
 	}
 	g.sessionHeaders = opt.Config.Sessions.SessionHeaders()
+	_, pooled := g.backends.Default().(*backend.Pool)
+	if opt.Config.Context.Mode == "observe" || pooled {
+		n := opt.Config.Context.TrackSessions
+		if n <= 0 {
+			n = 4096
+		}
+		g.sessions = affinity.NewTable(n, opt.Config.Context.SessionIdleTTL)
+	}
 	if g.masi, err = loadSchemaProfile(opt.Config, opt.Profile); err != nil {
 		return nil, err
 	}
@@ -246,6 +258,8 @@ type chatContext struct {
 	// toolSet is the compiled original contract when schema intelligence
 	// already built it; handlers reuse it instead of compiling twice.
 	toolSet *reliability.ToolSet
+	// exec holds Phase 11 shape, session-key and placement state.
+	exec execInfo
 }
 
 func (cc *chatContext) adapterOr() *protocolAdapter {

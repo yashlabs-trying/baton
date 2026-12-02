@@ -186,6 +186,7 @@ func (g *Gateway) prepare(w http.ResponseWriter, r *http.Request, ad *admission,
 	}
 	g.observeContext(w, ir)
 	cc := &chatContext{ctx: ad.ctx, span: ad.span, reqID: ad.reqID, identity: ad.identity, ir: ir, backend: selected, start: ad.start, adapter: a}
+	g.observeExecution(w, cc, sessionID, inferred)
 	if g.masi != nil {
 		g.applySchemaIntelligence(w, cc, a)
 	}
