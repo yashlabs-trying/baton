@@ -87,6 +87,11 @@ func BenchmarkP13Stage(b *testing.B) {
 // p13Gateway is an in-process gateway with a raw-forwarding mock backend;
 // withStore adds real SQLite session persistence (promptHash + RecordTurn).
 func p13Gateway(tb testing.TB, withStore bool, mutate func(*controlplane.Config)) http.Handler {
+	_, h := p13GatewayG(tb, withStore, mutate)
+	return h
+}
+
+func p13GatewayG(tb testing.TB, withStore bool, mutate func(*controlplane.Config)) (*Gateway, http.Handler) {
 	cfg := controlplane.Default()
 	cfg.Model.ID = "qwen2.5-7b-instruct-awq"
 	cfg.Model.Execution = "native"
@@ -118,7 +123,7 @@ func p13Gateway(tb testing.TB, withStore bool, mutate func(*controlplane.Config)
 	if err != nil {
 		tb.Fatal(err)
 	}
-	return g.Routes()
+	return g, g.Routes()
 }
 
 func BenchmarkP13Handler(b *testing.B) {
