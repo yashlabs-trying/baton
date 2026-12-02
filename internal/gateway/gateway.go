@@ -47,6 +47,7 @@ type Gateway struct {
 	gate           *security.Gate
 	bodyBudget     *bodyBudget
 	schemaCache    *reliability.SchemaCache
+	clock          func() time.Time // nil = time.Now (tests may inject)
 	log            *slog.Logger
 	hashKey        []byte
 	allowedUnknown map[string]bool
@@ -435,6 +436,13 @@ func (g *Gateway) scopeSessionModel(tenant, model, sessionID string) string {
 	mac.Write([]byte{0})
 	mac.Write([]byte(sessionID))
 	return "s_" + hex.EncodeToString(mac.Sum(nil)[:16])
+}
+
+func (g *Gateway) now() time.Time {
+	if g.clock != nil {
+		return g.clock()
+	}
+	return time.Now()
 }
 
 func (g *Gateway) promptHash(ir *protocol.Request) string {

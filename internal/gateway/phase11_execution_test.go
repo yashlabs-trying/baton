@@ -35,6 +35,8 @@ type fakeReplica struct {
 	ratio int
 	// lastTokens is the prompt token count reported for the last request.
 	lastTokens int
+	// evict makes the replica report no cached tokens (Phase 13.5 tests).
+	evict bool
 }
 
 func newFakeReplica(t *testing.T, name string) *fakeReplica {
@@ -65,9 +67,13 @@ func newFakeReplica(t *testing.T, name string) *fakeReplica {
 		pt := 120 + content/f.ratio
 		f.mu.Lock()
 		f.lastTokens = pt
+		cached := pt / 2
+		if f.evict {
+			cached = 0
+		}
 		f.mu.Unlock()
 		w.Header().Set("Content-Type", "application/json")
-		fmt.Fprintf(w, `{"id":"x","object":"chat.completion","model":"m","choices":[{"index":0,"message":{"role":"assistant","content":"ok"},"finish_reason":"stop"}],"usage":{"prompt_tokens":%d,"completion_tokens":2,"total_tokens":%d,"prompt_tokens_details":{"cached_tokens":%d}}}`, pt, pt+2, pt/2)
+		fmt.Fprintf(w, `{"id":"x","object":"chat.completion","model":"m","choices":[{"index":0,"message":{"role":"assistant","content":"ok"},"finish_reason":"stop"}],"usage":{"prompt_tokens":%d,"completion_tokens":2,"total_tokens":%d,"prompt_tokens_details":{"cached_tokens":%d}}}`, pt, pt+2, cached)
 	}))
 	t.Cleanup(f.srv.Close)
 	return f

@@ -47,7 +47,15 @@ type Entry struct {
 	// LastCompletedSeq is the admission sequence of the latest completion
 	// applied. Older completions must not overwrite newer state.
 	LastCompletedSeq uint64
-	lastSeen         int64
+	// ReplicaEpoch is the restart epoch of LastReplica when the last turn
+	// completed there. A different current epoch voids cache evidence.
+	ReplicaEpoch uint32
+	// EvictionSuspected is set when a turn placed for reuse observed far
+	// fewer cached tokens than expected; cleared by a confirming turn.
+	EvictionSuspected bool
+	// LastCompletedAt is the unix-nano time of the last applied completion.
+	LastCompletedAt int64
+	lastSeen        int64
 }
 
 const shardCount = 16

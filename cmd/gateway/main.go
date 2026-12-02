@@ -212,10 +212,24 @@ func buildDefaultBackend(cfg *controlplane.Config, profile *model.Profile, tr *b
 	}
 	metrics.Describe("baton_route_decisions_total", "Replica placements by replica and reason.")
 	rt := cfg.Backend.Routing
-	return backend.NewPool(backend.PoolOptions{
+	pool, err := backend.NewPool(backend.PoolOptions{
 		Name: cfg.Backend.Name, Replicas: reps, Names: names, Policy: rt.Policy,
 		SwitchMargin: rt.SwitchMarginTokens, Cooldown: rt.Cooldown,
 	})
+	if err == nil && rt.Telemetry.Enabled {
+		metrics.Describe("baton_backend_telemetry_scrapes_total", "Replica telemetry scrapes by outcome.")
+		metrics.Describe("baton_backend_restarts_detected_total", "Replica restarts detected from counter resets.")
+		pool.StartTelemetry(context.Background(), backend.TelemetryOptions{
+			Interval: rt.Telemetry.Interval, Path: rt.Telemetry.Path, StaleAfter: rt.Telemetry.StaleAfter,
+			OnScrape: func(replica string, ok, restarted bool) {
+				metrics.Inc("baton_backend_telemetry_scrapes_total", telemetry.Labels{"replica": replica, "ok": strconv.FormatBool(ok)})
+				if restarted {
+					metrics.Inc("baton_backend_restarts_detected_total", telemetry.Labels{"replica": replica})
+				}
+			},
+		})
+	}
+	return pool, err
 }
 
 // buildBackends compiles the provider catalog and binds each configured route
