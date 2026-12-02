@@ -76,7 +76,6 @@ def _base_command(workspace):
     cmd = [
         PRLIMIT,
         "--as=%d" % MAX_MEMORY_BYTES,
-        "--nproc=%d" % MAX_PROCESSES,
         "--cpu=%d" % MAX_CPU_SECONDS,
         "--nofile=64",
         "--",
@@ -128,7 +127,7 @@ def run_python(workspace, code, timeout=MAX_WALL_SECONDS):
     """Execute Python source inside the sandbox. Raises on any policy failure."""
     if not available():
         raise SandboxUnavailable("secure sandbox unavailable")
-    cmd = _base_command(workspace) + [PYTHON, "-I", "-c", code]
+    cmd = _base_command(workspace) + [PRLIMIT, "--nproc=%d" % MAX_PROCESSES, "--", PYTHON, "-I", "-c", code]
     proc = subprocess.Popen(
         cmd,
         stdin=subprocess.DEVNULL,
