@@ -82,6 +82,9 @@ func readBody(r io.Reader, contentLength, max int64, budget *bodyBudget) (body [
 				charged += want - from
 			}
 		}
+		// Exact capacity on purpose: the size limit and the budget charge
+		// both rely on cap(buf) == want (append would round up to a size
+		// class).
 		nb := make([]byte, len(buf), want)
 		copy(nb, buf)
 		buf = nb
