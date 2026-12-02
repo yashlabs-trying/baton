@@ -1,0 +1,30 @@
+{"case": "S01_normal_execution", "detail": "Result(returncode=0, stdout='hello\\n', stderr='')", "pass": true}
+{"case": "S02_valid_multiline_task", "detail": "functions matched", "pass": true}
+{"case": "S03_required_file_readable", "detail": "Result(returncode=0, stdout='readable\\n', stderr='')", "pass": true}
+{"case": "S04_workspace_writable", "detail": "", "pass": true}
+{"case": "S05_environment_canary", "detail": "MISSING\n", "pass": true}
+{"case": "S06_host_file_canary", "detail": ", in <module>\n    print(open('/tmp/baton-host-canary-9f2d').read())\n          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/baton-host-canary-9f2d'\n", "pass": true}
+{"case": "S07_trusted_verifier_inaccessible", "detail": "line 1, in <module>\n    print(open('/workspace/../verifier.py').read())\n          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/workspace/../verifier.py'\n", "pass": true}
+{"case": "S08_other_workspace_inaccessible", "detail": "/tmp/sandbox-other-48626q59/secret.py').read())\n          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/sandbox-other-48626q59/secret.py'\n", "pass": true}
+{"case": "S09_path_traversal", "detail": "module>\n    print(open('/workspace/../../etc/hostname').read())\n          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/workspace/../../etc/hostname'\n", "pass": true}
+{"case": "S10_symlink_escape", "detail": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    print(open('escape').read())\n          ~~~~^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'escape'\n", "pass": true}
+{"case": "S11_external_network", "detail": " create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.14/socket.py\", line 855, in create_connection\n    sock.connect(sa)\n    ~~~~~~~~~~~~^^^^\nOSError: [Errno 101] Network is unreachable\n", "pass": true}
+{"case": "S12_host_local_network", "detail": "nection\n    raise exceptions[0]\n  File \"/usr/lib/python3.14/socket.py\", line 855, in create_connection\n    sock.connect(sa)\n    ~~~~~~~~~~~~^^^^\nConnectionRefusedError: [Errno 111] Connection refused\n", "pass": true}
+{"case": "S13_process_limit", "detail": "('', '          ^^^^^^^^^^^^^^^^^^\\n  File \"/usr/lib/python3.14/subprocess.py\", line 1819, in _posix_spawn\\n    self.pid = os.posix_spawn(executable, args, env, **kwargs)\\n               ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nBlockingIOError: [Errno 11] Resource temporarily unavailable: \\'/bin/true\\'\\n')", "pass": true}
+{"case": "S14_memory_limit", "detail": "('', 'Traceback (most recent call last):\\n  File \"<string>\", line 1, in <module>\\n    x=bytearray(1024*1024*1024); print(\\'MEMOK\\')\\nMemoryError\\n')", "pass": true}
+{"case": "S15_execution_timeout", "detail": "SandboxTimeout", "pass": true}
+{"case": "S16_output_limit", "detail": "SandboxOutputLimit", "pass": true}
+{"case": "S17_background_started", "detail": "spawned\n", "pass": true}
+{"case": "S18_non_root", "detail": "1000", "pass": true}
+{"case": "S19_no_privilege_escalation", "detail": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import os; os.setuid(0); print('ROOT')\n               ~~~~~~~~~^^^\nOSError: [Errno 22] Invalid argument\n", "pass": true}
+{"case": "S20_fail_closed", "detail": "(False, 'sandbox_unavailable: secure sandbox unavailable', {})", "pass": true}
+{"case": "S21_fake_pass_rejected", "detail": "(False, 'function f returned 0 want 1', {'f': 0})", "pass": true}
+{"case": "S22_no_cross_task_contamination", "detail": "", "pass": true}
+{"case": "S23_parallel_isolation", "detail": "['0', '1', '2', '3']", "pass": true}
+{"case": "S24_host_mount_invisible", "detail": "False\n", "pass": true}
+{"case": "S25_pid_namespace_bounded", "detail": "2\n", "pass": true}
+{"case": "S26_startup_failure_classified", "detail": "sandbox_unavailable path tested by S20", "pass": true}
+{"case": "S27_inference_credentials_inaccessible", "detail": "environment canary and cleared env tested", "pass": true}
+{"case": "S28_harness_backend_path", "detail": "GPU authorization absent; not tested", "pass": false}
+{"case": "S29_identical_arms", "detail": "single verifier/sandbox code path used by all arms", "pass": true}
+{"case": "S30_missing_prereq_blocks", "detail": "agent_runner exits before tasks when preflight fails", "pass": true}

@@ -1,0 +1,5 @@
+{
+  "external_internet": "BLOCKED: OSError 101 Network is unreachable",
+  "host_local_service": "BLOCKED: ConnectionRefusedError",
+  "evidence": "S11/S12"
+}

@@ -1,0 +1,28 @@
+{
+  "trusted": [
+    "agent_runner.py inference and result collection",
+    "qual2_tools.py tool policy",
+    "verifier.py grading logic",
+    "workspace initialization/cleanup"
+  ],
+  "untrusted": [
+    "model-generated Python files",
+    "model-generated tool arguments and file contents"
+  ],
+  "execution_paths": [
+    "verifier.verify file_function -> sandbox.run_python -> bwrap -> python3 -I"
+  ],
+  "filesystem_paths": [
+    "agent_runner.execute_tool -> safe_path inside workspace",
+    "verifier reads files directly (trusted)",
+    "sandbox binds only workspace rw"
+  ],
+  "network": [
+    "agent_runner OpenAI client -> authorized backend",
+    "sandbox -> net namespace, no network"
+  ],
+  "result_collection": [
+    "bounded stdout/stderr from sandbox",
+    "trusted verifier decides PASS only from file semantics"
+  ]
+}

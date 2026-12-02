@@ -1,0 +1,9 @@
+{
+  "host_file_canary": "NOT_FOUND",
+  "trusted_verifier": "NOT_FOUND",
+  "other_workspace": "NOT_FOUND",
+  "absolute_host_path": "NOT_FOUND",
+  "symlink_escape": "NOT_FOUND",
+  "workspace_rw": "PASS",
+  "evidence": "S06-S10/S24; workspace_isolation_results.json"
+}

@@ -5,8 +5,8 @@ self-reported success.
 """
 import json
 import os
-import subprocess
-import sys
+
+import sandbox
 
 
 def _safe(workspace, rel):
@@ -25,18 +25,27 @@ def verify(task, workspace):
         if not os.path.exists(path):
             return False, "missing file " + spec["path"], {}
         funcs = spec["functions"]
+        rel = os.path.relpath(path, workspace)
+        if rel.startswith(".."):
+            return False, "sandbox_violation: verifier path escapes workspace", {}
+        sandbox_path = "/workspace/" + rel.replace(os.sep, "/")
         code = (
             "import importlib.util,json,sys\n"
             "spec=importlib.util.spec_from_file_location('taskmod',%r)\n"
             "mod=importlib.util.module_from_spec(spec)\n"
             "spec.loader.exec_module(mod)\n"
             "print(json.dumps({k:getattr(mod,k)() for k in %r}))\n"
-        ) % (path, list(funcs.keys()))
+        ) % (sandbox_path, list(funcs.keys()))
         try:
-            p = subprocess.run([sys.executable, "-c", code], cwd=workspace,
-                               capture_output=True, text=True, timeout=15)
-        except subprocess.TimeoutExpired:
-            return False, "function execution timeout", {}
+            p = sandbox.run_python(workspace, code, timeout=15)
+        except sandbox.SandboxUnavailable as exc:
+            return False, "sandbox_unavailable: %s" % exc, {}
+        except sandbox.SandboxTimeout as exc:
+            return False, "execution_timeout: %s" % exc, {}
+        except sandbox.SandboxOutputLimit as exc:
+            return False, "resource_limit_exceeded: %s" % exc, {}
+        except sandbox.SandboxViolation as exc:
+            return False, "sandbox_violation: %s" % exc, {}
         if p.returncode != 0:
             return False, "import/execution failed: " + (p.stderr[-300:] or ""), {}
         try:

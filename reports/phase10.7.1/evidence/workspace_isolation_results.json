@@ -1,0 +1,6 @@
+{
+  "traversal_rejected": true,
+  "absolute_path_rejected": true,
+  "symlink_rejected": true,
+  "parallel_workspaces_isolated": true
+}

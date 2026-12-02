@@ -18,6 +18,7 @@ from openai import OpenAI
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from verifier import verify  # noqa: E402
+import sandbox  # noqa: E402
 from qual2_tools import TOOLS  # noqa: E402
 
 
@@ -106,11 +107,23 @@ def run_task(client, model, task, root):
             messages.append({"role": "tool", "tool_call_id": c.id, "content": out})
     transcript = [{"role": m.get("role"), "content": (m.get("content") or "")[:2000],
                    "tool_calls": m.get("tool_calls")} for m in messages]
+    sandbox_status = "ok"
     try:
         ok, reason, observed = verify(task, workspace)
+        if reason.startswith("sandbox_unavailable"):
+            sandbox_status = "unavailable"
+            errors.append({"type": "sandbox_unavailable", "error": "SandboxUnavailable", "message": reason[:300]})
+        elif reason.startswith("execution_timeout"):
+            sandbox_status = "timeout"
+        elif reason.startswith("resource_limit_exceeded"):
+            sandbox_status = "resource_limit"
+        elif reason.startswith("sandbox_violation"):
+            sandbox_status = "violation"
     except Exception as exc:  # noqa: BLE001
+        sandbox_status = "harness_error"
         ok, reason, observed = False, "verifier exception: %s" % exc, {}
     return {
+        "sandbox_status": sandbox_status,
         "task_id": task["id"], "domain": task["domain"], "difficulty": task["difficulty"],
         "success": bool(ok), "reason": reason, "observed": observed,
         "turns": turns, "tool_calls": calls, "errors": errors,
@@ -136,6 +149,10 @@ def main():
     tasks = manifest["tasks"]
     if a.limit:
         tasks = tasks[: a.limit]
+    sandbox_ok, sandbox_detail = sandbox.preflight()
+    if not sandbox_ok:
+        print("SANDBOX_UNAVAILABLE: %s" % sandbox_detail, file=sys.stderr)
+        raise SystemExit(3)
     root = tempfile.mkdtemp(prefix="qual1-suite-")
     client = OpenAI(base_url=a.base_url, api_key=a.token, max_retries=0, timeout=120)
     rows = []

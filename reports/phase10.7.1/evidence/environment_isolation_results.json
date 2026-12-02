@@ -1,0 +1,13 @@
+{
+  "inherited_canary": "MISSING",
+  "allowed_vars": [
+    "HOME",
+    "LANG",
+    "PATH",
+    "PWD",
+    "PYTHONDONTWRITEBYTECODE",
+    "PYTHONHASHSEED",
+    "TMPDIR"
+  ],
+  "evidence": "S05/S27"
+}
