@@ -436,12 +436,46 @@ func (g *Gateway) scopeSessionModel(tenant, model, sessionID string) string {
 }
 
 func (g *Gateway) promptHash(ir *protocol.Request) string {
-	b, _ := json.Marshal(ir.Messages)
 	mac := hmac.New(sha256.New, g.hashKey)
 	mac.Write([]byte(ir.Model))
 	mac.Write([]byte{0})
-	mac.Write(b)
+	// Same bytes as json.Marshal(ir.Messages), streamed into the MAC instead
+	// of materialized: json.Encoder writes its pooled buffer directly, where
+	// json.Marshal copies the whole encoding out (1 MiB for a 1 MiB prompt).
+	// The encoder's trailing newline is held back and dropped.
+	hb := holdbackWriter{w: mac}
+	if err := json.NewEncoder(&hb).Encode(ir.Messages); err != nil || !hb.has || hb.last != '\n' {
+		// Unreachable for marshalable messages; keep the former behavior.
+		b, _ := json.Marshal(ir.Messages)
+		mac = hmac.New(sha256.New, g.hashKey)
+		mac.Write([]byte(ir.Model))
+		mac.Write([]byte{0})
+		mac.Write(b)
+	}
 	return hex.EncodeToString(mac.Sum(nil))
+}
+
+// holdbackWriter forwards everything except the final byte written so far.
+type holdbackWriter struct {
+	w    io.Writer
+	last byte
+	has  bool
+}
+
+func (h *holdbackWriter) Write(p []byte) (int, error) {
+	if len(p) == 0 {
+		return 0, nil
+	}
+	if h.has {
+		if _, err := h.w.Write([]byte{h.last}); err != nil {
+			return 0, err
+		}
+	}
+	if _, err := h.w.Write(p[:len(p)-1]); err != nil {
+		return 0, err
+	}
+	h.last, h.has = p[len(p)-1], true
+	return len(p), nil
 }
 
 func (g *Gateway) writeError(w http.ResponseWriter, status int, e protocol.StreamError) {
