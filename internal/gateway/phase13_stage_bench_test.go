@@ -42,6 +42,13 @@ func BenchmarkP13Stage(b *testing.B) {
 				b.Fatal(err)
 			}
 		})
+		run("0b_read_body_p13", func() {
+			rec := httptest.NewRecorder()
+			r := http.MaxBytesReader(rec, io.NopCloser(bytes.NewReader(body)), 64<<20)
+			if _, _, err := readBody(r, int64(len(body)), 64<<20, nil); err != nil {
+				b.Fatal(err)
+			}
+		})
 		run("1_strict_scan", func() {
 			sc := parser.NewScanner(parser.Limits{MaxDepth: 128, MaxBytes: len(body) + 1})
 			if err := sc.Feed(body, func(parser.Event) error { return nil }); err != nil {
