@@ -13,6 +13,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/yashlabs-opensource/baton/internal/affinity"
 	"github.com/yashlabs-opensource/baton/internal/backend"
 	"github.com/yashlabs-opensource/baton/internal/controlplane"
 	"github.com/yashlabs-opensource/baton/internal/model"
@@ -226,7 +227,7 @@ func TestContextEstimateCalibratesFromBackendUsage(t *testing.T) {
 	h := poolGateway(t, []*fakeReplica{rep}, nil)
 	hdr := map[string]string{"X-Session-Id": "ses_ctx"}
 	r1 := send(t, h, turnBody("sys", "task", 0), hdr)
-	if r1.Header().Get("X-Baton-Context-Estimate-Source") != estByteHeuristic || r1.Header().Get("X-Baton-Prefix-Stable") != "unknown" {
+	if r1.Header().Get("X-Baton-Context-Estimate-Source") != affinity.EstByteHeuristic || r1.Header().Get("X-Baton-Prefix-Stable") != "unknown" {
 		t.Fatalf("turn 1 headers: %v", r1.Header())
 	}
 	check := func(rec *httptest.ResponseRecorder, wantSrc string, tol float64) {
@@ -244,9 +245,9 @@ func TestContextEstimateCalibratesFromBackendUsage(t *testing.T) {
 		t.Logf("%s estimate=%d engine=%d", wantSrc, est, truth)
 	}
 	r2 := send(t, h, turnBody("sys", "task", 3), hdr)
-	check(r2, estSessionAnchored, 0.05)
+	check(r2, affinity.EstSessionAnchored, 0.05)
 	r2b := send(t, h, turnBody("sys", "task", 6), hdr)
-	check(r2b, estSessionCalibrated, 0.02)
+	check(r2b, affinity.EstSessionCalibrated, 0.02)
 	if r2.Header().Get("X-Baton-Prefix-Stable") != "true" || r2.Header().Get("X-Baton-Cache-Last-Observed") == "" {
 		t.Fatalf("turn 2 signals: %v", r2.Header())
 	}

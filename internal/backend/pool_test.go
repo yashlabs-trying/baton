@@ -55,7 +55,7 @@ func newTestPool(t *testing.T, n int, policy string) (*Pool, []*stubBackend) {
 		bs = append(bs, s)
 		names = append(names, s.name)
 	}
-	p, err := NewPool(PoolOptions{Name: "vllm", Replicas: bs, Names: names, Policy: policy, LoadFactor: 1.5, LoadGap: 1000})
+	p, err := NewPool(PoolOptions{Name: "vllm", Replicas: bs, Names: names, Policy: policy, SwitchMargin: 1000})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -105,26 +105,53 @@ func TestPoolRemovingReplicaMovesOnlyItsKeys(t *testing.T) {
 
 func TestPoolStickyUnlessOverloaded(t *testing.T) {
 	p, _ := newTestPool(t, 2, PolicyCacheLoad)
-	h := RouteHint{Key: 12345, Preferred: 1, Cost: 500}
+	// Session's previous turn ran on replica 1: a 20k-token prompt of which
+	// ~19k is likely cached there (warm cost 1.5k) versus 20.5k elsewhere.
+	h := RouteHint{Key: 12345, Preferred: 1, Cost: 20500, WarmCost: 1500}
 	if i, r := p.Select(h); i != 1 || r != RouteSticky {
 		t.Fatalf("got %d %s want sticky 1", i, r)
 	}
-	// Replica 1 is warm but far more loaded than replica 0: the guard wins.
-	p.AddLoad(1, 50000)
-	p.AddLoad(0, 1000)
+	// Warm replica busy with 15k tokens of new work: still cheaper than a
+	// cold prefill elsewhere (15k+1.5k < 0+20.5k).
+	p.AddLoad(1, 15000)
+	if i, r := p.Select(h); i != 1 || r != RouteSticky {
+		t.Fatalf("got %d %s want sticky under moderate load", i, r)
+	}
+	// Warm replica far more loaded: the cold, idle replica finishes sooner.
+	p.AddLoad(1, 30000)
 	if i, r := p.Select(h); i != 0 || r != RouteOverflow {
 		t.Fatalf("got %d %s want overflow to 0", i, r)
 	}
-	// Within the bound (1.5*min + gap) affinity is kept.
-	p.AddLoad(1, -50000+1600)
+	// Within the switch margin the session stays (hysteresis).
+	p.AddLoad(1, -45000+19500) // target 19.5k+1.5k=21k vs 20.5k: diff 500 < margin 1000
 	if i, r := p.Select(h); i != 1 || r != RouteSticky {
-		t.Fatalf("got %d %s want sticky within bound", i, r)
+		t.Fatalf("got %d %s want sticky within margin", i, r)
+	}
+	// Unknown warm cost is treated as cold cost: plain least-loaded with
+	// stickiness on ties.
+	p2, _ := newTestPool(t, 2, PolicyCacheLoad)
+	p2.AddLoad(1, 5000)
+	if i, _ := p2.Select(RouteHint{Key: 1, Preferred: 1, Cost: 2000}); i != 0 {
+		t.Fatal("without warm-cost evidence the lighter replica should win")
 	}
 	// The session policy ignores load entirely (ablation baseline).
 	ps, _ := newTestPool(t, 2, PolicySession)
 	ps.AddLoad(1, 1<<30)
 	if i, _ := ps.Select(h); i != 1 {
 		t.Fatal("session policy must ignore load")
+	}
+}
+
+func TestPoolChargesWarmCostOnTarget(t *testing.T) {
+	p, _ := newTestPool(t, 2, PolicyCacheLoad)
+	h := RouteHint{Key: 5, Preferred: 0, Cost: 10000, WarmCost: 800, Pinned: -1}
+	var res RouteResult
+	_, _ = p.Chat(WithRoute(context.Background(), h, &res), &protocol.Request{})
+	if res.Replica != 0 || res.Reason != RouteSticky {
+		t.Fatalf("%+v", res)
+	}
+	if p.Charge(h, 0, RouteSticky) != 800 || p.Charge(h, 1, RouteOverflow) != 10000 {
+		t.Fatal("warm cost must be charged only on the affinity target")
 	}
 }
 
@@ -208,7 +235,7 @@ func TestPoolValidation(t *testing.T) {
 		{Replicas: []Backend{s}, Names: []string{}},
 		{Replicas: []Backend{s, s}, Names: []string{"a", "a"}},
 		{Replicas: []Backend{s}, Names: []string{"a"}, Policy: "magic"},
-		{Replicas: []Backend{s}, Names: []string{"a"}, LoadFactor: 0.5},
+		{Replicas: []Backend{s}, Names: []string{"a"}, SwitchMargin: -1},
 	} {
 		if _, err := NewPool(o); err == nil {
 			t.Errorf("accepted %+v", o)

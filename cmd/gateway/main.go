@@ -213,7 +213,7 @@ func buildDefaultBackend(cfg *controlplane.Config, profile *model.Profile, tr *b
 	rt := cfg.Backend.Routing
 	return backend.NewPool(backend.PoolOptions{
 		Name: cfg.Backend.Name, Replicas: reps, Names: names, Policy: rt.Policy,
-		LoadFactor: rt.LoadFactor, LoadGap: rt.LoadGapTokens, Cooldown: rt.Cooldown,
+		SwitchMargin: rt.SwitchMarginTokens, Cooldown: rt.Cooldown,
 	})
 }
 

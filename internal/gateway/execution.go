@@ -23,41 +23,6 @@ type execInfo struct {
 	route     backend.RouteResult
 }
 
-// Estimate sources. Every token figure Baton reports carries one of these;
-// none is a tokenizer result.
-const (
-	// Anchored to the backend's own prompt_tokens for this session's previous
-	// turn, plus the byte delta at the session's learned marginal rate.
-	estSessionCalibrated = "session_calibrated"
-	// Anchored to the backend's count, with the delta at the default rate
-	// (marginal rate not yet learned).
-	estSessionAnchored = "session_anchored"
-	// No backend observation yet: 4 bytes/token rule of thumb.
-	estByteHeuristic = "byte_heuristic"
-)
-
-const defaultBytesPerTokenX100 = 400
-
-// estimateInputTokens returns an input-token estimate and its source. Prompt
-// tokens are affine in content bytes: a fixed chat-template and tool-rendering
-// overhead plus a marginal rate. The estimate therefore anchors on the last
-// backend-reported count for the session and adds only the byte delta, at the
-// session's learned marginal rate when known.
-func estimateInputTokens(bytes int, e affinity.Entry, known bool) (int, string) {
-	if !known || e.ObservedPromptTokens <= 0 {
-		return (bytes*100 + defaultBytesPerTokenX100 - 1) / defaultBytesPerTokenX100, estByteHeuristic
-	}
-	rate, src := int64(defaultBytesPerTokenX100), estSessionAnchored
-	if e.BytesPerTokenX100 > 0 {
-		rate, src = int64(e.BytesPerTokenX100), estSessionCalibrated
-	}
-	t := int64(e.ObservedPromptTokens) + (int64(bytes)-int64(e.ObservedInputBytes))*100/rate
-	if t < 0 {
-		t = 0
-	}
-	return int(t), src
-}
-
 // observeExecution computes the request shape once, resolves the session or
 // prefix-group key, emits advisory context signals (observe mode) and pins a
 // replica (pool backends). It never changes the request.
@@ -80,7 +45,7 @@ func (g *Gateway) observeExecution(w http.ResponseWriter, cc *chatContext, sessi
 		x.key, x.keySource = affinity.PrefixGroupKey(cc.identity.Tenant, ir.Model, x.shape, ir), "prefix_group"
 	}
 	e, known := g.sessions.Get(x.key)
-	est, src := estimateInputTokens(x.shape.InputBytes, e, known)
+	est, src := affinity.EstimateInputTokens(x.shape.InputBytes, e, known)
 	reserve := 0
 	if ir.Sampling.MaxTokens != nil && *ir.Sampling.MaxTokens > 0 {
 		reserve = *ir.Sampling.MaxTokens
@@ -127,11 +92,22 @@ func (g *Gateway) observeExecution(w http.ResponseWriter, cc *chatContext, sessi
 		if known {
 			pref = int(e.LastReplica)
 		}
-		cost := int64(est + reserve)
-		if reserve == 0 {
-			cost += 512 // unbounded output: reserve a nominal decode share
+		out := int64(reserve)
+		if out == 0 {
+			out = 512 // unbounded output: reserve a nominal decode share
 		}
-		hint, placed := pool.Place(backend.RouteHint{Key: x.key.Route64(), Cost: cost, Preferred: pref, Pinned: -1})
+		cost := int64(est) + out
+		// Warm cost: only the input added since the session's last
+		// backend-observed turn is new work where that prefix is cached.
+		var warm int64
+		if known && e.ObservedPromptTokens > 0 && pref >= 0 {
+			if d := int64(est) - int64(e.ObservedPromptTokens); d > 0 {
+				warm = d + out
+			} else {
+				warm = out
+			}
+		}
+		hint, placed := pool.Place(backend.RouteHint{Key: x.key.Route64(), Cost: cost, WarmCost: warm, Preferred: pref, Pinned: -1})
 		x.route = placed
 		x.routed = true
 		cc.ctx = backend.WithRoute(cc.ctx, hint, &x.route)
@@ -161,23 +137,7 @@ func (g *Gateway) recordExecution(cc *chatContext, u *protocol.Usage) {
 	routed, replica := x.routed, x.route.Replica
 	g.sessions.Update(x.key, func(e *affinity.Entry) {
 		if u != nil && u.Source == "backend" && u.PromptTokens > 0 {
-			// Learn the marginal rate from two consecutive observations.
-			db := int64(bytes) - int64(e.ObservedInputBytes)
-			dt := int64(u.PromptTokens) - int64(e.ObservedPromptTokens)
-			if e.ObservedPromptTokens > 0 && db >= 64 && dt > 0 {
-				r := db * 100 / dt
-				if r < 100 {
-					r = 100
-				}
-				if r > 1600 {
-					r = 1600
-				}
-				e.BytesPerTokenX100 = uint16(r)
-			}
-			e.ObservedPromptTokens = clamp32(u.PromptTokens)
-			e.ObservedInputBytes = clamp32(bytes)
-			e.CacheObserved = u.CacheObserved
-			e.ObservedCachedTokens = clamp32(u.CachedTokens)
+			affinity.Observe(e, bytes, u.PromptTokens, u.CachedTokens, u.CacheObserved)
 		}
 		if routed {
 			e.LastReplica = int16(replica)

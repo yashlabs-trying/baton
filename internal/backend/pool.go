@@ -36,9 +36,14 @@ const maxReplicas = 64
 type RouteHint struct {
 	// Key is the tenant-scoped session or prefix-group key; 0 means none.
 	Key uint64
-	// Cost is the estimated work in tokens (estimated input + reserved
-	// output). It is an estimate, used only to weigh load.
+	// Cost is the estimated new work, in tokens, if the request runs where
+	// none of its prefix is cached: estimated input + reserved output.
 	Cost int64
+	// WarmCost is the estimated new work on the affinity target, where the
+	// session's previous prompt is likely still cached: the input delta
+	// since the last observed turn + reserved output. Zero means unknown
+	// (treated as Cost). Both are estimates.
+	WarmCost int64
 	// Preferred is the replica that served this session's previous turn, or
 	// -1. It is the strongest available evidence of KV-cache residency short
 	// of backend telemetry, and still only an estimate.
@@ -110,10 +115,10 @@ type PoolOptions struct {
 	Replicas []Backend
 	Names    []string
 	Policy   string
-	// LoadFactor and LoadGap bound affinity: the affinity target is used
-	// only while its load <= LoadFactor*min(load) + LoadGap (tokens).
-	LoadFactor float64
-	LoadGap    int64
+	// SwitchMargin (tokens) is hysteresis: cache_load leaves the affinity
+	// target only when another replica's estimated cost is lower by more
+	// than this, which avoids oscillation between near-equal replicas.
+	SwitchMargin int64
 	// Cooldown removes a replica from selection after a transport-level or
 	// overload failure. The next request after it expires probes it again.
 	Cooldown time.Duration
@@ -129,8 +134,7 @@ type Pool struct {
 	name     string
 	replicas []*replica
 	policy   string
-	factor   float64
-	gap      int64
+	margin   int64
 	cooldown time.Duration
 	rr       atomic.Uint64
 	onSelect func(string, string)
@@ -155,14 +159,8 @@ func NewPool(o PoolOptions) (*Pool, error) {
 	default:
 		return nil, fmt.Errorf("pool: unknown policy %q", o.Policy)
 	}
-	if o.LoadFactor <= 0 {
-		o.LoadFactor = 1.5
-	}
-	if o.LoadFactor < 1 {
-		return nil, errors.New("pool: load_factor must be >= 1")
-	}
-	if o.LoadGap <= 0 {
-		o.LoadGap = 4096
+	if o.SwitchMargin < 0 {
+		return nil, errors.New("pool: switch_margin must be >= 0")
 	}
 	if o.Cooldown <= 0 {
 		o.Cooldown = 5 * time.Second
@@ -170,7 +168,7 @@ func NewPool(o PoolOptions) (*Pool, error) {
 	if o.now == nil {
 		o.now = time.Now
 	}
-	p := &Pool{name: o.Name, policy: o.Policy, factor: o.LoadFactor, gap: o.LoadGap,
+	p := &Pool{name: o.Name, policy: o.Policy, margin: o.SwitchMargin,
 		cooldown: o.Cooldown, onSelect: o.OnSelect, now: o.now}
 	seen := map[string]bool{}
 	for i, b := range o.Replicas {
@@ -330,27 +328,48 @@ func (p *Pool) selectFrom(cands []int, h RouteHint) (int, string) {
 		}
 		return order[0], RouteAffinity
 	}
-	// cache_load: bounded-load affinity.
-	minLoad := int64(-1)
-	for _, i := range cands {
-		if l := p.replicas[i].load.Load(); minLoad < 0 || l < minLoad {
-			minLoad = l
-		}
+	// cache_load: estimated completion cost. Each replica's in-flight load
+	// is the new work (uncached prefill + reserved decode) this gateway has
+	// placed there; this request adds its warm cost on the affinity target
+	// and its cold cost elsewhere. The target is kept unless another
+	// replica is cheaper by more than the switch margin, so a warm but
+	// overloaded replica loses to a cold, idle one.
+	target, reason := order[0], RouteAffinity
+	if pref >= 0 {
+		target, reason = pref, RouteSticky
 	}
-	bound := int64(p.factor*float64(minLoad)) + p.gap
-	if pref >= 0 && p.replicas[pref].load.Load() <= bound {
-		return pref, RouteSticky
+	warm := h.WarmCost
+	if warm <= 0 || warm > h.Cost {
+		warm = h.Cost
 	}
-	for k := 0; k < m; k++ {
+	targetScore := p.replicas[target].load.Load() + warm
+	alt, altScore := -1, int64(0)
+	for k := 0; k < m; k++ { // rendezvous order: ties spread by key
 		i := order[k]
-		if p.replicas[i].load.Load() <= bound {
-			if k == 0 && pref < 0 {
-				return i, RouteAffinity
-			}
-			return i, RouteOverflow
+		if i == target {
+			continue
+		}
+		if s := p.replicas[i].load.Load() + h.Cost; alt < 0 || s < altScore {
+			alt, altScore = i, s
 		}
 	}
-	return p.leastLoaded(cands), RouteOverflow
+	if alt >= 0 && altScore+p.margin < targetScore {
+		return alt, RouteOverflow
+	}
+	return target, reason
+}
+
+// chargeFor returns the work charged to replica i for hint h: the warm cost
+// on the affinity target, the cold cost elsewhere.
+func (p *Pool) chargeFor(h RouteHint, i int, reason string) int64 {
+	c := h.Cost
+	if h.WarmCost > 0 && h.WarmCost < c && (reason == RouteSticky || reason == RouteAffinity) {
+		c = h.WarmCost
+	}
+	if c < 1 {
+		c = 1
+	}
+	return c
 }
 
 func (p *Pool) acquire(ctx context.Context) (*replica, int64, *RouteResult) {
@@ -368,10 +387,7 @@ func (p *Pool) acquire(ctx context.Context) (*replica, int64, *RouteResult) {
 		i, reason = p.Select(h)
 	}
 	r := p.replicas[i]
-	cost := h.Cost
-	if cost < 1 {
-		cost = 1
-	}
+	cost := p.chargeFor(h, i, reason)
 	r.load.Add(cost)
 	r.active.Add(1)
 	if res != nil {
@@ -430,6 +446,10 @@ func (p *Pool) Load(i int) (tokens, requests int64) {
 	r := p.replicas[i]
 	return r.load.Load(), r.active.Load()
 }
+
+// Charge returns the work production code would charge for placing h on i
+// with reason (simulator).
+func (p *Pool) Charge(h RouteHint, i int, reason string) int64 { return p.chargeFor(h, i, reason) }
 
 // AddLoad adjusts a replica's estimated load. The simulator uses it to model
 // completions; production code uses acquire/release.

@@ -184,10 +184,12 @@ type ReplicaConfig struct {
 
 // RoutingConfig selects how a request is placed among replicas.
 type RoutingConfig struct {
-	Policy        string        `yaml:"policy"` // cache_load (default)|session|least_loaded|round_robin
-	LoadFactor    float64       `yaml:"load_factor"`
-	LoadGapTokens int64         `yaml:"load_gap_tokens"`
-	Cooldown      time.Duration `yaml:"cooldown"`
+	Policy string `yaml:"policy"` // cache_load (default)|session|least_loaded|round_robin
+	// SwitchMarginTokens is cache_load hysteresis: another replica must be
+	// cheaper than the affinity target by more than this many estimated
+	// tokens of work before a session moves.
+	SwitchMarginTokens int64         `yaml:"switch_margin_tokens"`
+	Cooldown           time.Duration `yaml:"cooldown"`
 }
 
 type CacheIsolationConfig struct {
@@ -675,10 +677,7 @@ func (b BackendConfig) validateReplicas(allowed []string) error {
 	default:
 		return fmt.Errorf("backend.routing.policy %q is not supported", b.Routing.Policy)
 	}
-	if b.Routing.LoadFactor != 0 && b.Routing.LoadFactor < 1 {
-		return fmt.Errorf("backend.routing.load_factor must be >= 1")
-	}
-	if b.Routing.LoadGapTokens < 0 || b.Routing.Cooldown < 0 {
+	if b.Routing.SwitchMarginTokens < 0 || b.Routing.Cooldown < 0 {
 		return fmt.Errorf("backend.routing: negative values are not allowed")
 	}
 	return nil
