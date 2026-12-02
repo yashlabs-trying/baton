@@ -484,13 +484,9 @@ func (s *Scanner) feedString(c byte, chunk []byte, i int) (int, error) {
 		if s.uniRemain == 0 && !s.escaped && s.utf8need == 0 {
 			j := i
 			for j < len(chunk) {
-				b := chunk[j]
-				if b < utf8.RuneSelf {
-					if b == '"' || b == '\\' || b < 0x20 {
-						break
-					}
-					j++
-					continue
+				j += plainRun(chunk[j:])
+				if j >= len(chunk) || chunk[j] < utf8.RuneSelf {
+					break // '"', '\\', a control byte, or end of chunk
 				}
 				r, size := utf8.DecodeRune(chunk[j:])
 				if r == utf8.RuneError && size <= 1 {
@@ -1197,18 +1193,23 @@ func UnquoteString(raw []byte) (string, error) {
 		return "", fmt.Errorf("not a JSON string literal")
 	}
 	inner := raw[1 : len(raw)-1]
-	if !utf8.Valid(inner) {
-		return "", fmt.Errorf("invalid UTF-8")
-	}
-	// One pass: plain runs are copied in bulk, escapes decoded in place.
-	// Escapes always produce valid UTF-8, so validating the input once is
-	// enough for the output.
+	// One pass: plain runs are skipped eight bytes at a time and copied in
+	// bulk, non-ASCII runes are validated where they occur, and escapes are
+	// decoded in place. Escapes always produce valid UTF-8.
 	var b strings.Builder
 	run := 0
 	for i := 0; i < len(inner); {
+		i += plainRun(inner[i:])
+		if i >= len(inner) {
+			break
+		}
 		c := inner[i]
-		if c >= 0x20 && c != '"' && c != '\\' {
-			i++
+		if c >= utf8.RuneSelf {
+			r, size := utf8.DecodeRune(inner[i:])
+			if r == utf8.RuneError && size == 1 {
+				return "", fmt.Errorf("invalid UTF-8")
+			}
+			i += size
 			continue
 		}
 		if c < 0x20 {
