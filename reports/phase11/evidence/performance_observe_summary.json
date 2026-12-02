@@ -1,0 +1,30 @@
+[
+ {
+  "bench": "BenchmarkP11_AgentLong_ContextObserve",
+  "base_median_us": 752.8635,
+  "head_median_us": 811.2905,
+  "delta_pct": 7.760636556294731,
+  "paired_ratio_median": 1.095905636676452,
+  "paired_ratio_min": 0.8908683678917808,
+  "paired_ratio_max": 1.2171451851217687,
+  "base_allocs": 1074.0,
+  "head_allocs": 1088.0,
+  "base_bytes": 581897.0,
+  "head_bytes": 584632.5,
+  "rounds": 10
+ },
+ {
+  "bench": "BenchmarkP11_AgentLong_ContextOff",
+  "base_median_us": 766.5055,
+  "head_median_us": 734.3645,
+  "delta_pct": -4.193185828412183,
+  "paired_ratio_median": 1.0078604664910984,
+  "paired_ratio_min": 0.8275096402969542,
+  "paired_ratio_max": 1.0678964023065813,
+  "base_allocs": 1056.0,
+  "head_allocs": 1056.0,
+  "base_bytes": 580404.5,
+  "head_bytes": 580588.5,
+  "rounds": 10
+ }
+]

@@ -1,0 +1,442 @@
+{
+ "generated": "phase11",
+ "note": "Repositories are shallow clones at the recorded commits; 'not reproduced' means no measurement was made in Phase 11.",
+ "repositories": [
+  {
+   "repository": "vllm-project/vllm",
+   "commit": "db3dae1d79fc",
+   "commit_date": "2026-12-02",
+   "license": "Apache License",
+   "files_examined": [
+    "vllm/v1/core/kv_cache_utils.py (hash_block_tokens, generate_block_hash_extra_keys, FreeKVCacheBlockQueue)",
+    "vllm/v1/core/kv_cache_manager.py (get_computed_blocks, prefix_cache_stats)",
+    "vllm/entrypoints/openai/chat_completion/protocol.py (cache_salt)",
+    "vllm/entrypoints/openai/chat_completion/serving.py (prompt_tokens_details.cached_tokens)",
+    "vllm/v1/metrics/loggers.py (num_requests_waiting, kv_cache_usage_perc, prefix_cache_queries/hits)",
+    "vllm/distributed/kv_events.py (BlockStored/BlockRemoved/AllBlocksCleared, ZmqEventPublisher)",
+    "vllm/entrypoints/openai/chat_completion/api_router.py (@with_cancellation)"
+   ],
+   "algorithm": "Automatic prefix caching: chained per-block hashes (parent hash, block token ids, extra keys incl. cache_salt on block 0, LoRA, multimodal); free-block LRU queue",
+   "data_structures": "doubly linked free-block queue; block-hash -> block map",
+   "runtime_requirements": "GPU engine",
+   "measured_evidence": "not reproduced here (published claims only)",
+   "known_limitations": "cache scope is per engine instance; cached_tokens reported only with enable_prompt_tokens_details",
+   "applicability_to_baton": "gateway cannot change caching but can: keep prefixes byte-stable, place sessions on the engine holding their blocks, isolate tenants with cache_salt, read cached_tokens/metrics",
+   "baton_comparable_mechanism": "Phase 11: cache_salt per tenant; reads cached_tokens; KV events not consumed"
+  },
+  {
+   "repository": "sgl-project/sglang (sgl-router)",
+   "commit": "80cd98f56c75",
+   "commit_date": "2026-12-02",
+   "license": "Apache License",
+   "files_examined": [
+    "sgl-router/src/policies/cache_aware.rs",
+    "sgl-router/src/config/types.rs (AffinityConfig defaults)",
+    "sgl-router/src/policies/sticky.rs",
+    "python/sglang/srt/mem_cache/radix_cache.py"
+   ],
+   "algorithm": "RadixAttention (radix tree KV reuse); router: soft cache affinity from an indexer, pressure guard (abs 1024 tokens, rel 1.5), cache_switch_margin_tokens 1024, min matched tokens 1024, power-of-two fallback, sticky sessions with idle eviction",
+   "data_structures": "radix tree; per-worker load; sticky store with sweeper",
+   "runtime_requirements": "Rust router + engines",
+   "measured_evidence": "not reproduced",
+   "known_limitations": "indexer requires engine integration",
+   "applicability_to_baton": "switch-margin hysteresis and pressure-guard ideas adopted in Baton cache_load",
+   "baton_comparable_mechanism": "Phase 11 cache_load (cost model + switch margin)"
+  },
+  {
+   "repository": "ai-dynamo/dynamo",
+   "commit": "a65403d1133e",
+   "commit_date": "2026-12-02",
+   "license": "MIT License",
+   "files_examined": [
+    "lib/router/scheduler/src/selector/reference.rs (DefaultWorkerScorer)",
+    "lib/router/scheduler/src/config.rs",
+    "lib/llm/src/kv_router/*"
+   ],
+   "algorithm": "KV router cost (logit) = prefill load (uncached blocks) - overlap credit (decays with prefill backlog) + decode blocks + active-request weight; softmax temperature",
+   "data_structures": "global KV index from engine events; per-worker load",
+   "runtime_requirements": "NATS/etcd-style control plane, engine KV events",
+   "measured_evidence": "not reproduced",
+   "known_limitations": "requires engine event publishing and a control plane",
+   "applicability_to_baton": "cost-model form adopted (queue + uncached prefill); event-driven residency not adopted",
+   "baton_comparable_mechanism": "Phase 11 cache_load uses a gateway-local estimate; no events"
+  },
+  {
+   "repository": "llm-d/llm-d-inference-scheduler (llm-d-router)",
+   "commit": "51738cb4f644",
+   "commit_date": "2026-12-02",
+   "license": "Apache License",
+   "files_examined": [
+    "pkg/epp/framework/plugins/scheduling/scorer/prefix/plugin.go",
+    "pkg/epp/framework/plugins/requesthandling/dataproducer/approximateprefix/types.go",
+    "pkg/epp/framework/plugins/scheduling/scorer/loadaware/load_aware.go",
+    "config/charts/routerlib/templates/_config.yaml (weights queue 2, kv-util 2, prefix 3)"
+   ],
+   "algorithm": "weighted scorers (queue, kv-cache utilization, prefix) + picker; approximate prefix index of 64-token blocks, LRU capacity 31,250 blocks per server",
+   "data_structures": "per-server LRU block-hash index",
+   "runtime_requirements": "Kubernetes Gateway API / Envoy ext-proc EPP",
+   "measured_evidence": "not reproduced",
+   "known_limitations": "tokenizes requests; Kubernetes-centric",
+   "applicability_to_baton": "bounded per-server index is the right shape; Baton avoids per-block state by using session-level affinity",
+   "baton_comparable_mechanism": "Phase 11 bounded session table (~121 B/session)"
+  },
+  {
+   "repository": "kubernetes-sigs/gateway-api-inference-extension",
+   "commit": "f6274684049e",
+   "commit_date": "2026-11-24",
+   "license": "Apache License",
+   "files_examined": [
+    "pkg/epp (endpoint picker)",
+    "site-src guides"
+   ],
+   "algorithm": "InferencePool + endpoint picker extension",
+   "data_structures": "",
+   "runtime_requirements": "Kubernetes",
+   "measured_evidence": "not reproduced",
+   "known_limitations": "",
+   "applicability_to_baton": "reference architecture",
+   "baton_comparable_mechanism": "none"
+  },
+  {
+   "repository": "vllm-project/production-stack",
+   "commit": "405a2fa79992",
+   "commit_date": "2026-11-06",
+   "license": "Apache License",
+   "files_examined": [
+    "src/vllm_router/routers/routing_logic.py (SessionRouter, KvawareRouter, PrefixAwareRouter)",
+    "src/vllm_router/prefix/hashtrie.py"
+   ],
+   "algorithm": "session routing via consistent hash ring; prefix-aware routing via 128-char xxhash chunk trie, longest match, random among ties, least-inflight below a minimum",
+   "data_structures": "HashTrie without eviction",
+   "runtime_requirements": "Python router",
+   "measured_evidence": "not reproduced",
+   "known_limitations": "trie has no eviction (unbounded); matched prefixes ignore load",
+   "applicability_to_baton": "SIMULATED comparator D: herding onto one replica when all sessions share a system prefix",
+   "baton_comparable_mechanism": "Baton uses bounded state and a load term"
+  },
+  {
+   "repository": "LMCache/LMCache",
+   "commit": "0a69f5ed9b71",
+   "commit_date": "2026-12-02",
+   "license": "Apache License",
+   "files_examined": [
+    "README",
+    "integration layout"
+   ],
+   "algorithm": "KV offload/sharing across engines (CacheGen/CacheBlend research lineage)",
+   "data_structures": "",
+   "runtime_requirements": "engine connector",
+   "measured_evidence": "not reproduced",
+   "known_limitations": "engine-side",
+   "applicability_to_baton": "backend mechanism; gateway can only route",
+   "baton_comparable_mechanism": "none"
+  },
+  {
+   "repository": "kvcache-ai/Mooncake",
+   "commit": "deaebdfb6667",
+   "commit_date": "2026-12-02",
+   "license": "Apache License",
+   "files_examined": [
+    "README",
+    "layout"
+   ],
+   "algorithm": "KVCache-centric disaggregated serving (transfer engine, store)",
+   "data_structures": "",
+   "runtime_requirements": "RDMA cluster",
+   "measured_evidence": "not reproduced",
+   "known_limitations": "infrastructure-level",
+   "applicability_to_baton": "not a gateway mechanism",
+   "baton_comparable_mechanism": "none"
+  },
+  {
+   "repository": "huggingface/text-generation-inference",
+   "commit": "b4adbf2f6e2e",
+   "commit_date": "2026-03-21",
+   "license": "Apache License",
+   "files_examined": [
+    "README (maintenance mode notice)"
+   ],
+   "algorithm": "",
+   "data_structures": "",
+   "runtime_requirements": "",
+   "measured_evidence": "",
+   "known_limitations": "README states maintenance mode",
+   "applicability_to_baton": "low relevance for new work",
+   "baton_comparable_mechanism": "none"
+  },
+  {
+   "repository": "BerriAI/litellm (v1.113.0)",
+   "commit": "b75475d2b6c6",
+   "commit_date": "2026-12-02",
+   "license": "MIT License",
+   "files_examined": [
+    "litellm/router_strategy/*",
+    "litellm/router_utils/pre_call_checks/prompt_caching_deployment_check.py",
+    "litellm/utils.py get_prompt_cache_min_tokens",
+    "litellm/router_rust/"
+   ],
+   "algorithm": "router strategies: simple-shuffle, least-busy, lowest latency/cost/tpm; prompt-caching deployment check pins cache_control prompts to a deployment; per-model cache minimums",
+   "data_structures": "in-memory/Redis caches",
+   "runtime_requirements": "Python proxy (now with a Rust router component)",
+   "measured_evidence": "not reproduced in Phase 11",
+   "known_limitations": "no token-load cost model in examined strategies",
+   "applicability_to_baton": "provider prompt-cache awareness is ahead of Baton (Baton has none for universal providers)",
+   "baton_comparable_mechanism": "Baton: none for providers"
+  },
+  {
+   "repository": "maximhq/bifrost",
+   "commit": "dbea386548ba",
+   "commit_date": "2026-12-01",
+   "license": "Apache License",
+   "files_examined": [
+    "core/schemas/provider.go (DefaultMaxRetries=0)",
+    "core/bifrost.go (weighted key rotation)",
+    "plugins/semanticcache",
+    "plugins/routing (complexity routing)",
+    "core/go.mod (fasthttp, sonic)"
+   ],
+   "algorithm": "Go gateway: weighted key pools, retries default 0, semantic cache plugin, LLM-classified complexity routing",
+   "data_structures": "",
+   "runtime_requirements": "Go",
+   "measured_evidence": "not reproduced",
+   "known_limitations": "semantic cache and LLM classifiers are out of Baton's scope by design",
+   "applicability_to_baton": "fasthttp/sonic hot path worth benchmarking against",
+   "baton_comparable_mechanism": "none"
+  },
+  {
+   "repository": "envoyproxy/ai-gateway",
+   "commit": "ed9813a2ada7",
+   "commit_date": "2026-12-01",
+   "license": "Apache License",
+   "files_examined": [
+    "api/v1beta1/ai_gateway_route.go (InferencePool backend refs)"
+   ],
+   "algorithm": "Envoy-based gateway delegating endpoint picking to GIEX EPP",
+   "data_structures": "",
+   "runtime_requirements": "Envoy + Kubernetes",
+   "measured_evidence": "",
+   "known_limitations": "",
+   "applicability_to_baton": "endpoint picking is external",
+   "baton_comparable_mechanism": "none"
+  },
+  {
+   "repository": "Portkey-AI/gateway",
+   "commit": "669825cbe89e",
+   "commit_date": "2026-05-25",
+   "license": "MIT License",
+   "files_examined": [
+    "src/handlers/handlerUtils.ts (retry attempts, on_status_codes)"
+   ],
+   "algorithm": "retries on configured status codes; fallback/loadbalance targets",
+   "data_structures": "",
+   "runtime_requirements": "TypeScript",
+   "measured_evidence": "",
+   "known_limitations": "",
+   "applicability_to_baton": "",
+   "baton_comparable_mechanism": "none"
+  },
+  {
+   "repository": "sst/opencode",
+   "commit": "8b3bb7dda472",
+   "commit_date": "2026-12-02",
+   "license": "MIT License",
+   "files_examined": [
+    "packages/core/src/session/model-request.ts (x-session-affinity, X-Session-Id, x-opencode-session-id headers)",
+    "packages/ai/src/protocols/shared.ts (prompt_cache_key derivation, 64-char clamp)",
+    "packages/ai/src/protocols/openai-chat.ts (prompt_cache_key off by default for strict providers)"
+   ],
+   "algorithm": "sends session headers on every request; prompt_cache_key only where the provider allows it",
+   "data_structures": "",
+   "runtime_requirements": "",
+   "measured_evidence": "",
+   "known_limitations": "",
+   "applicability_to_baton": "Baton can read the session headers without agent changes",
+   "baton_comparable_mechanism": "Phase 11 sessions.agent_headers"
+  },
+  {
+   "repository": "openai/codex",
+   "commit": "d62166e0c830",
+   "commit_date": "2026-12-02",
+   "license": "Apache",
+   "files_examined": [
+    "codex-rs/codex-api/src/requests/headers.rs (session-id, thread-id)",
+    "codex-rs/core/src/client.rs (prompt_cache_key)"
+   ],
+   "algorithm": "session-id/thread-id headers; prompt_cache_key in Responses requests",
+   "data_structures": "",
+   "runtime_requirements": "",
+   "measured_evidence": "",
+   "known_limitations": "",
+   "applicability_to_baton": "header-based session identity",
+   "baton_comparable_mechanism": "Phase 11 sessions.agent_headers"
+  },
+  {
+   "repository": "SWE-agent/mini-swe-agent",
+   "commit": "04d809ceab9d",
+   "commit_date": "2026-09-03",
+   "license": "MIT License",
+   "files_examined": [
+    "layout"
+   ],
+   "algorithm": "minimal bash-only agent",
+   "data_structures": "",
+   "runtime_requirements": "",
+   "measured_evidence": "",
+   "known_limitations": "",
+   "applicability_to_baton": "workload reference",
+   "baton_comparable_mechanism": "none"
+  },
+  {
+   "repository": "SWE-agent/SWE-agent",
+   "commit": "3ea751c087f3",
+   "commit_date": "2026-07-16",
+   "license": "MIT License",
+   "files_examined": [
+    "layout"
+   ],
+   "algorithm": "ACI agent; history processors",
+   "data_structures": "",
+   "runtime_requirements": "",
+   "measured_evidence": "",
+   "known_limitations": "",
+   "applicability_to_baton": "observation masking implemented here in JetBrains study",
+   "baton_comparable_mechanism": "none"
+  },
+  {
+   "repository": "All-Hands-AI/OpenHands",
+   "commit": "6bb06afaee41",
+   "commit_date": "2026-12-02",
+   "license": "MIT License",
+   "files_examined": [
+    "layout"
+   ],
+   "algorithm": "LLM summarization condensers",
+   "data_structures": "",
+   "runtime_requirements": "",
+   "measured_evidence": "",
+   "known_limitations": "",
+   "applicability_to_baton": "summarization is an agent-side choice",
+   "baton_comparable_mechanism": "none"
+  },
+  {
+   "repository": "Aider-AI/aider",
+   "commit": "5dc9490bb35f",
+   "commit_date": "2026-05-22",
+   "license": "Apache License",
+   "files_examined": [
+    "layout"
+   ],
+   "algorithm": "repo map; prompt caching flag",
+   "data_structures": "",
+   "runtime_requirements": "",
+   "measured_evidence": "",
+   "known_limitations": "",
+   "applicability_to_baton": "",
+   "baton_comparable_mechanism": "none"
+  },
+  {
+   "repository": "JetBrains-Research/the-complexity-trap",
+   "commit": "bf15b5fb7d27",
+   "commit_date": "2025-11-18",
+   "license": "MIT License",
+   "files_examined": [
+    "README"
+   ],
+   "algorithm": "observation masking vs LLM summarization in SWE-agent",
+   "data_structures": "",
+   "runtime_requirements": "",
+   "measured_evidence": "paper: masking halves cost vs raw agent while matching summarization solve rate (SWE-bench Verified)",
+   "known_limitations": "SWE-agent scaffold only",
+   "applicability_to_baton": "advisory-only for a gateway; masking must be agent-authorized",
+   "baton_comparable_mechanism": "none (not implemented)"
+  }
+ ],
+ "papers": [
+  {
+   "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+   "venue": "SOSP 2023",
+   "id": "arXiv:2309.06180",
+   "use": "KV block model"
+  },
+  {
+   "title": "SGLang: Efficient Execution of Structured Language Model Programs (RadixAttention)",
+   "venue": "NeurIPS 2024",
+   "id": "arXiv:2312.07104",
+   "use": "prefix reuse"
+  },
+  {
+   "title": "Preble: Efficient Distributed Prompt Scheduling for LLM Serving",
+   "venue": "ICLR 2025",
+   "id": "arXiv:2407.00023",
+   "use": "co-optimizing prefix reuse and load (E2)"
+  },
+  {
+   "title": "Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving",
+   "venue": "FAST 2025",
+   "id": "arXiv:2407.00079",
+   "use": "backend-only mechanism"
+  },
+  {
+   "title": "Consistent Hashing with Bounded Loads",
+   "venue": "SODA 2018",
+   "id": "arXiv:1608.01350",
+   "use": "affinity with capacity bounds"
+  },
+  {
+   "title": "Auditing Prompt Caching in Language Model APIs",
+   "venue": "ICML 2025",
+   "id": "arXiv:2502.07776",
+   "use": "cross-user cache timing leakage -> tenant isolation"
+  },
+  {
+   "title": "The Complexity Trap: Simple Observation Masking Is as Efficient as LLM Summarization for Agent Context Management",
+   "venue": "NeurIPS 2025 DL4C workshop",
+   "id": "arXiv:2508.21433",
+   "use": "context management evidence"
+  },
+  {
+   "title": "Don't Break the Cache: An Evaluation of Prompt Caching for Long-Horizon Agentic Tasks",
+   "venue": "preprint 2026",
+   "id": "arXiv:2601.06007",
+   "use": "prefix stability and cache boundary evidence"
+  },
+  {
+   "title": "The Power of Two Choices in Randomized Load Balancing",
+   "venue": "IEEE TPDS 2001 (Mitzenmacher)",
+   "id": "",
+   "use": "load-balancing baseline"
+  }
+ ],
+ "provider_documentation": [
+  {
+   "provider": "OpenAI",
+   "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+   "facts": "automatic; 1,024-token minimum (strict for GPT-5.6+; 1,024-2,048 for earlier models); prompt_cache_key; prompt_cache_retention in_memory|24h; cached_tokens in usage.prompt_tokens_details",
+   "retrieved": "2026-12-02"
+  },
+  {
+   "provider": "Anthropic",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "facts": "cache_control (block-level or top-level automatic); 5m default TTL, 1h option; writes 1.25x/2x, reads 0.1x base input; 20-block lookback; model-specific minimums",
+   "retrieved": "2026-12-02"
+  },
+  {
+   "provider": "Google Gemini",
+   "url": "https://ai.google.dev/gemini-api/docs/caching",
+   "facts": "implicit caching on 2.5+ models; minimum 2,048 (2.5) to 4,096 (3.x) tokens; explicit cachedContents with TTL (default 1h)",
+   "retrieved": "2026-12-02"
+  },
+  {
+   "provider": "Claude Code (client)",
+   "url": "https://code.claude.com/docs/en/llm-gateway",
+   "facts": "X-Claude-Code-Session-Id header on API requests for proxy session aggregation",
+   "retrieved": "2026-12-02"
+  },
+  {
+   "provider": "NVIDIA Dynamo (session ids)",
+   "url": "https://docs.nvidia.com/dynamo/agents/session-i-ds",
+   "facts": "maps x-claude-code-session-id, Codex session-id, OpenCode x-session-id to a session id",
+   "retrieved": "2026-12-02"
+  }
+ ]
+}

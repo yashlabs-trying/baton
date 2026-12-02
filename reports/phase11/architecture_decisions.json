@@ -1,0 +1,90 @@
+{
+ "decisions": [
+  {
+   "id": "AD-1",
+   "decision": "Fix MASI binding in ForwardsRawBody (identity unchanged, override == requested model forwards raw)",
+   "alternatives": [
+    "empty backend_model in production profile",
+    "rewrite model field in raw bytes"
+   ],
+   "why": "smallest change; does not broaden eligibility to alias requests",
+   "evidence": "masi_binding_replay"
+  },
+  {
+   "id": "AD-2",
+   "decision": "Replica Pool implements backend.Backend",
+   "alternatives": [
+    "new routing stage before backend",
+    "external router"
+   ],
+   "why": "single lifecycle unchanged; MASI/attempt loop/validation untouched",
+   "evidence": "TestPoolKeepsMASIActive"
+  },
+  {
+   "id": "AD-3",
+   "decision": "Placement once at admission (Place), pinned for all attempts while healthy",
+   "alternatives": [
+    "select per dispatch"
+   ],
+   "why": "retries reuse the same cache; headers report true placement",
+   "evidence": "TestPoolPinnedPlacementUsedUntilUnhealthy"
+  },
+  {
+   "id": "AD-4",
+   "decision": "Affinity target = last replica of session else rendezvous owner; cost model with switch margin",
+   "alternatives": [
+    "bounded-load guard on total tokens (rejected after simulation)",
+    "pure affinity",
+    "prefix trie"
+   ],
+   "why": "simulation: guard on total tokens spilled warm sessions; pure affinity collapses under skew",
+   "evidence": "cache_routing_results.jsonl"
+  },
+  {
+   "id": "AD-5",
+   "decision": "Bounded sharded LRU of fixed-size entries; no prompt text",
+   "alternatives": [
+    "map without bound",
+    "per-block index"
+   ],
+   "why": "~121 B/session, 0 allocs steady state, hard cap",
+   "evidence": "TestTableMemoryPerEntry, soak C"
+  },
+  {
+   "id": "AD-6",
+   "decision": "Token estimates are affine and anchored on backend counts, always labeled",
+   "alternatives": [
+    "tokenizer in gateway",
+    "proportional scaling (rejected)"
+   ],
+   "why": "no tokenizer dependency; 2.75% MAE when calibrated on real counts",
+   "evidence": "context_accounting_results.jsonl"
+  },
+  {
+   "id": "AD-7",
+   "decision": "cache_salt appended as last member after MASI",
+   "alternatives": [
+    "prepend",
+    "re-encode"
+   ],
+   "why": "model-facing bytes unchanged; per-tenant prefix reuse kept",
+   "evidence": "TestTenantCacheIsolationEndToEnd"
+  },
+  {
+   "id": "AD-8",
+   "decision": "Exactly one layer retries transport failures",
+   "alternatives": [
+    "shared retry budget object"
+   ],
+   "why": "smallest change removing multiplication",
+   "evidence": "phase11_attempts_test.go"
+  },
+  {
+   "id": "AD-9",
+   "decision": "All Phase 11 behaviour off by default",
+   "alternatives": [],
+   "why": "transparent fast path; explicit operator opt-in",
+   "evidence": "TestExecutionSignalsOffByDefault, TestAgentSessionHeadersOffByDefault"
+  }
+ ]
+}

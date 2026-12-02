@@ -1,0 +1,30 @@
+{
+ "hypotheses": [
+  {
+   "id": "H11-1",
+   "statement": "On 2+ identical vLLM replicas serving multi-turn agent sessions, cache_load yields higher vllm:prefix_cache_hits/queries and lower p95 TTFT than round_robin and least_loaded at matched offered load.",
+   "primary_metric": "prefix cache hit ratio from vLLM metrics; p95 TTFT",
+   "falsified_if": "hit ratio difference < 10 points or p95 TTFT not lower"
+  },
+  {
+   "id": "H11-2",
+   "statement": "Under a skewed load (hot parallel sessions), cache_load has lower p95 latency than pure session affinity.",
+   "primary_metric": "p95 end-to-end latency"
+  },
+  {
+   "id": "H11-3",
+   "statement": "With cache_isolation=tenant, two tenants sending identical prefixes show no cross-tenant cached_tokens while same-tenant repeats do.",
+   "primary_metric": "usage.prompt_tokens_details.cached_tokens"
+  },
+  {
+   "id": "H11-4",
+   "statement": "Session-calibrated estimates stay within 5% MAE of vLLM prompt_tokens on 20+ turn sessions.",
+   "primary_metric": "absolute percentage error"
+  },
+  {
+   "id": "H11-5",
+   "statement": "The production MASI profile (backend_model set) reproduces Arm E 15/16 on the historical partition.",
+   "primary_metric": "verified successes"
+  }
+ ]
+}

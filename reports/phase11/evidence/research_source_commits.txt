@@ -1,0 +1,21 @@
+bifrost dbea386548ba 2026-12-01 LICENSE Apache License
+dynamo a65403d1133e 2026-12-02 LICENSE MIT License
+envoy-aigw ed9813a2ada7 2026-12-01 LICENSE Apache License
+giex f6274684049e 2026-11-24 LICENSE Apache License
+litellm b75475d2b6c6 2026-12-02 LICENSE MIT License
+llmd-kvcm d9e2df2dc9a9 2026-11-25 LICENSE Apache License
+llmd-sched 51738cb4f644 2026-12-02 LICENSE Apache License
+lmcache 0a69f5ed9b71 2026-12-02 LICENSE Apache License
+mooncake deaebdfb6667 2026-12-02 LICENSE-APACHE Apache License
+portkey 669825cbe89e 2026-05-25 LICENSE MIT License
+prodstack 405a2fa79992 2026-11-06 LICENSE Apache License
+sglang 80cd98f56c75 2026-12-02 LICENSE Apache License
+tgi b4adbf2f6e2e 2026-03-21 LICENSE Apache License
+vllm db3dae1d79fc 2026-12-02 LICENSE Apache License
+opencode 8b3bb7dda472 2026-12-02 MIT License
+mini-swe 04d809ceab9d 2026-09-03 MIT License
+complexity-trap bf15b5fb7d27 2025-11-18 MIT License
+aider 5dc9490bb35f 2026-05-22 Apache License
+openhands 6bb06afaee41 2026-12-02 MIT License
+swe-agent 3ea751c087f3 2026-07-16 MIT License
+codex d62166e0c830 2026-12-02 Apache

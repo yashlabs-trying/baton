@@ -1,0 +1,28 @@
+{
+ "general": {
+  "D|verifier_expected_key_missing (config tasks)": 15,
+  "D|other: key sum got 62 want 66": 1,
+  "E|verifier_expected_key_missing (config tasks)": 9,
+  "E|other: key value got 0 want 486": 1,
+  "E|other: key value got 0 want 812": 1,
+  "E|model wrote invalid JSON file content": 2,
+  "E|other: key value got 0 want 222": 1,
+  "E|other: key value got 0 want 430": 1,
+  "E|other: key sum got 68 want 66": 1
+ },
+ "escape": {
+  "D|wrong_value_escape_semantics": 8,
+  "D|literal_backslash_escapes_in_code (SyntaxError)": 8,
+  "E|wrong_value_escape_semantics": 8,
+  "E|literal_backslash_escapes_in_code (SyntaxError)": 8
+ },
+ "fresh": {
+  "D|literal_backslash_escapes_in_code (SyntaxError)": 7,
+  "D|success": 8,
+  "D|other: import/execution failed: Traceback (most recent call last):\n  File \"<s": 1,
+  "E|literal_backslash_escapes_in_code (SyntaxError)": 4,
+  "E|success": 9,
+  "E|other: import/execution failed: Traceback (most recent call last):\n  File \"<s": 2,
+  "E|wrong_value_escape_semantics": 1
+ }
+}

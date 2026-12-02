@@ -1,0 +1,29 @@
+{
+ "head": {
+  "tests_pass": 770,
+  "tests_skip": 7,
+  "packages_pass": 15,
+  "race": true
+ },
+ "baseline": {
+  "tests_pass": 731,
+  "tests_skip": 6,
+  "race": false
+ },
+ "go_vet": "clean",
+ "gofmt": "clean for changed files (pre-existing gofmt drift in internal/compat/proto_*.go untouched)",
+ "binary_bytes": {
+  "baseline": 12726564,
+  "head": 12792100,
+  "note": "-trimpath -s -w, local module overlay"
+ },
+ "production_loc": {
+  "baseline": 20774,
+  "head": 22260
+ },
+ "test_loc": {
+  "baseline": 9074,
+  "head": 10904
+ },
+ "new_dependencies": 0
+}
