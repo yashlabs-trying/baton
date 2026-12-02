@@ -238,6 +238,43 @@ type SessionConfig struct {
 	SQLitePath    string `yaml:"sqlite_path"`
 	InferSessions bool   `yaml:"infer_sessions"`
 	HashKeyEnv    string `yaml:"hash_key_env"`
+	// IdentityHeaders lists additional request headers that carry a client
+	// session identifier, checked in order after X-Baton-Session-Id and
+	// metadata.session_id. Values are tenant-scoped exactly like the Baton
+	// header. Empty by default.
+	IdentityHeaders []string `yaml:"identity_headers"`
+	// AgentHeaders appends the session headers that common agents already
+	// send (AgentSessionHeaders) to IdentityHeaders.
+	AgentHeaders bool `yaml:"agent_headers"`
+}
+
+// AgentSessionHeaders are documented per-session identifiers sent by agent
+// clients without any client change: Claude Code (X-Claude-Code-Session-Id),
+// Codex (session-id) and OpenCode (X-Session-Id).
+var AgentSessionHeaders = []string{"X-Claude-Code-Session-Id", "Session-Id", "X-Session-Id"}
+
+// SessionHeaders returns the configured identity headers, agent headers
+// appended, de-duplicated case-insensitively, in precedence order.
+func (s SessionConfig) SessionHeaders() []string {
+	var out []string
+	seen := map[string]bool{}
+	add := func(h string) {
+		k := strings.ToLower(strings.TrimSpace(h))
+		if k == "" || seen[k] {
+			return
+		}
+		seen[k] = true
+		out = append(out, strings.TrimSpace(h))
+	}
+	for _, h := range s.IdentityHeaders {
+		add(h)
+	}
+	if s.AgentHeaders {
+		for _, h := range AgentSessionHeaders {
+			add(h)
+		}
+	}
+	return out
 }
 
 type TelemetryConfig struct {
@@ -505,6 +542,19 @@ func (c *Config) Validate() error {
 	if c.Sessions.Enabled && c.Sessions.SQLitePath == "" {
 		return fmt.Errorf("sessions.sqlite_path is required when sessions are enabled")
 	}
+	if hs := c.Sessions.SessionHeaders(); len(hs) > 8 {
+		return fmt.Errorf("sessions.identity_headers: at most 8 headers")
+	} else {
+		for _, h := range hs {
+			if !validHeaderName(h) {
+				return fmt.Errorf("sessions.identity_headers: invalid header name %q", h)
+			}
+			switch strings.ToLower(h) {
+			case "authorization", "proxy-authorization", "cookie", "x-api-key", "api-key":
+				return fmt.Errorf("sessions.identity_headers: credential header %q cannot be a session identity", h)
+			}
+		}
+	}
 	if c.Security.AllowPromptPersistence {
 		return fmt.Errorf("prompt persistence is not implemented; refusing unsafe configuration")
 	}
@@ -687,4 +737,21 @@ func (c *Config) validateSchemaIntelligence() error {
 		return fmt.Errorf("schema_intelligence experimental mode requires reliability.tool_argument_repair.enabled=false")
 	}
 	return nil
+}
+
+// validHeaderName accepts RFC 7230 token characters only.
+func validHeaderName(h string) bool {
+	if h == "" || len(h) > 64 {
+		return false
+	}
+	for i := 0; i < len(h); i++ {
+		c := h[i]
+		switch {
+		case c >= 'a' && c <= 'z', c >= 'A' && c <= 'Z', c >= '0' && c <= '9':
+		case strings.IndexByte("!#$%&'*+-.^_`|~", c) >= 0:
+		default:
+			return false
+		}
+	}
+	return true
 }

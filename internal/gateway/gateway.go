@@ -52,6 +52,8 @@ type Gateway struct {
 	adapters       adapterSet
 	// masi is the enabled model-aware schema profile; nil when off.
 	masi *schemaintel.Profile
+	// sessionHeaders are extra client session-identity headers, in order.
+	sessionHeaders []string
 }
 
 // adapterSet holds stateless protocol adapters. Reusing them avoids per-request
@@ -121,6 +123,7 @@ func New(opt Options) (*Gateway, error) {
 			MaxRepeatedCalls: b.MaxRepeatedCalls, MaxTracked: b.MaxTrackedSessions, IdleTTL: b.IdleTTL,
 		})
 	}
+	g.sessionHeaders = opt.Config.Sessions.SessionHeaders()
 	if g.masi, err = loadSchemaProfile(opt.Config, opt.Profile); err != nil {
 		return nil, err
 	}
@@ -332,6 +335,14 @@ func (g *Gateway) resolveSession(r *http.Request, ir *protocol.Request, id secur
 	explicit := r.Header.Get("X-Baton-Session-Id")
 	if explicit == "" && ir.Metadata != nil {
 		explicit = ir.Metadata["session_id"]
+	}
+	// Agent-native identifiers (operator-configured). They are scoped to the
+	// authenticated tenant by the caller exactly like the Baton header.
+	for _, h := range g.sessionHeaders {
+		if explicit != "" {
+			break
+		}
+		explicit = r.Header.Get(h)
 	}
 	if explicit != "" {
 		if !sessionIDRe.MatchString(explicit) {
