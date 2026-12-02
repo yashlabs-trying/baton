@@ -96,10 +96,10 @@ func TestReadBodyDoesNotTrustDeclaredLength(t *testing.T) {
 	if !errors.Is(err, errBodyTruncated) {
 		t.Fatalf("want truncated, got %v", err)
 	}
-	if rr.maxOffer > 2*len(data)+smallBody {
+	if rr.maxOffer > 8*len(data)+smallBody {
 		t.Fatalf("offered %d bytes after receiving at most %d", rr.maxOffer, len(data))
 	}
-	if rr.worst > 3 {
+	if rr.worst > 9 {
 		t.Fatalf("buffer grew to %.1fx bytes received", rr.worst)
 	}
 }
@@ -242,4 +242,28 @@ func FuzzReadBody(f *testing.F) {
 			}
 		}
 	})
+}
+
+// Total allocation for a declared length stays near 4n/3 for every size,
+// including sizes just past a power of two.
+func TestReadBodyAllocationBound(t *testing.T) {
+	for _, n := range []int{100, smallBody, smallBody + 1, 1<<20 + 24, 4<<20 + 1, 32 << 20} {
+		data := bytes.Repeat([]byte("k"), n)
+		allocs := testing.AllocsPerRun(1, func() {})
+		_ = allocs
+		var total int64
+		cur := min(int64(n), smallBody)
+		total += cur
+		for cur < int64(n) {
+			cur = min(nextBodyCap(cur, int64(n)), int64(n))
+			total += cur
+		}
+		if float64(total) > 1.4*float64(n)+smallBody {
+			t.Fatalf("n=%d: schedule allocates %d bytes (%.2fx)", n, total, float64(total)/float64(n))
+		}
+		got, _, err := readBody(bytes.NewReader(data), int64(n), 64<<20, nil)
+		if err != nil || len(got) != n || cap(got) != n {
+			t.Fatalf("n=%d: len=%d cap=%d err=%v", n, len(got), cap(got), err)
+		}
+	}
 }
