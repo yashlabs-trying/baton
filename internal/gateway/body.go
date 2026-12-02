@@ -54,12 +54,13 @@ func (b *bodyBudget) release(n int64) {
 // readBody reads a request body of at most max bytes.
 //
 // io.ReadAll grows its buffer by 1.25x once large, so a 1 MiB body costs about
-// 5 MiB of allocation and as many copies. Here the buffer doubles, and when
-// the client declared a Content-Length the last growth lands exactly on it, so
-// a body of n bytes costs at most 2n of allocation (n when it is small).
-// Capacity is only added after bytes arrive, so a client that declares a large
-// Content-Length and then stalls cannot make the gateway commit the declared
-// size up front.
+// 5 MiB of allocation and as many copies. Here, with a declared
+// Content-Length, the buffer grows 4x and its last step lands exactly on the
+// declared length (about 4n/3 of allocation for an n-byte body; exactly n up
+// to 64 KiB); without one it doubles (at most 2n). Capacity is only added
+// after bytes arrive, never beyond 8x the bytes received, so a client that
+// declares a large Content-Length and then stalls cannot make the gateway
+// commit the declared size up front.
 //
 // Bytes above smallBody are charged to budget as the buffer grows; the caller
 // releases the returned charge when the request ends, including on error.
@@ -113,10 +114,7 @@ func readBody(r io.Reader, contentLength, max int64, budget *bodyBudget) (body [
 			if int64(len(buf)) >= max || (contentLength >= 0 && int64(len(buf)) >= contentLength) {
 				return nil, charged, errBodyTooLarge
 			}
-			want := int64(cap(buf)) * 2
-			if contentLength > int64(len(buf)) {
-				want = min(want, contentLength)
-			}
+			want := nextBodyCap(int64(cap(buf)), contentLength)
 			want = min(max64(want, int64(len(buf))+1), max)
 			if err := grow(want); err != nil {
 				return nil, charged, err
@@ -145,6 +143,23 @@ func readBody(r io.Reader, contentLength, max int64, budget *bodyBudget) (body [
 			return nil, charged, rerr
 		}
 	}
+}
+
+// nextBodyCap is the growth schedule. With a declared length the buffer
+// grows 4x and snaps to exactly the declared length once that is within 2x
+// of the next step, so total allocation stays near 4/3 of the body and the
+// buffer never exceeds 8x the bytes actually received (a stalled client that
+// declared a huge length cannot make the gateway commit it). Without a
+// declared length it doubles.
+func nextBodyCap(cur, contentLength int64) int64 {
+	if contentLength <= cur {
+		return cur * 2
+	}
+	next := cur * 4
+	if next*2 >= contentLength {
+		return contentLength
+	}
+	return next
 }
 
 func max64(a, b int64) int64 {
