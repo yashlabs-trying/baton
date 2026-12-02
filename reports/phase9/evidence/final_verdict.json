@@ -1,21 +1,23 @@
 {
  "phase85": "pass_with_conditions",
- "phase9": "inconclusive_gpu_blocked",
+ "phase9": "q2_escaping_reproduced_gpu_pilot",
  "spend_round25_inr": 0.0105,
  "total_spend_inr": 5.67,
- "gpu_executed": false,
+ "gpu_executed": true,
+ "gpu_provider_cost": "not supplied; externally billed",
  "confirmed_findings": [
   "Responses outbound live works for tested text/tool/stream",
   "Gemini strict rejection prevents silent loss",
   "Phase8 allowlist not wired in frozen gateway.go",
   "OpenAI SDK retries 502 three attempts",
-  "Q2 cause still unresolved"
+  "Q2 escaping gap reproduced: direct/Baton 1/16 vs LiteLLM 15/16",
+  "LiteLLM strips additionalProperties:false; Qwen2.5-7B-AWQ then emits normal newlines, strict-schema direct/Baton emit literal backslash-n"
  ],
  "blockers": [
-  "GPU causal campaign",
-  "allowlist wiring fix",
+  "Allowlist wiring fix",
   "SDK retry-safe error status",
   "Responses live breadth",
-  "Composio external tools"
+  "Composio external tools",
+  "Direct sanitized-schema isolation and full historical stack reproduction"
  ]
 }

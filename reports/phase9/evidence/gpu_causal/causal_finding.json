@@ -1,0 +1,88 @@
+{
+  "environment": {
+    "gpu": "NVIDIA RTX 4000 Ada Generation 20475 MiB",
+    "vllm": "0.10.2",
+    "torch": "2.8.0+cu129",
+    "transformers": "4.56.2",
+    "model": "Qwen2.5-7B-Instruct-AWQ",
+    "served_model": "qwen2.5-7b-instruct-awq",
+    "max_model_len": 16384,
+    "tool_parser": "hermes",
+    "gpu_memory_utilization": 0.85
+  },
+  "conditions": {
+    "direct": {
+      "tasks": 16,
+      "success": 1,
+      "success_rate": 0.0625,
+      "failure_classes": {
+        "literal_backslash_n": 15,
+        "functions matched": 1
+      },
+      "captured_requests": 49,
+      "sample": {
+        "request_sha256": "2a74929e950a76e9bed467dbebcf0c5a6a72a658d349ce1327e7cd52e1948408",
+        "request_bytes": 1010,
+        "response_sha256": "29871c053d6c0a06192e33b077bba4751ff814b51e29310f6be88a9633fe6e53",
+        "has_additionalProperties_false": true,
+        "raw_arguments": "{\"path\": \"q2_create_001.py\", \"content\": \"def q2_create_001():\\\\n    return 155\"}",
+        "decoded_content": "def q2_create_001():\\n    return 155"
+      }
+    },
+    "litellm": {
+      "tasks": 16,
+      "success": 15,
+      "success_rate": 0.9375,
+      "failure_classes": {
+        "functions matched": 15,
+        "import/execution failed: Traceback (most recent call last):": 1
+      },
+      "captured_requests": 48,
+      "sample": {
+        "request_sha256": "bf289f7721e7a0ef3719d586ebfccde6c91324c793ec3ea59e95904672d0d63b",
+        "request_bytes": 990,
+        "response_sha256": "527225e4d7b537a1e3a2d6dbc4a3b51bc9bec81c7941a31ea413015af67fb7bc",
+        "has_additionalProperties_false": false,
+        "raw_arguments": "{\"path\": \"q2_create_001.py\", \"content\": \"def q2_create_001():\\n    return 155\"}",
+        "decoded_content": "def q2_create_001():\n    return 155"
+      }
+    },
+    "c30n": {
+      "tasks": 16,
+      "success": 1,
+      "success_rate": 0.0625,
+      "failure_classes": {
+        "literal_backslash_n": 15,
+        "functions matched": 1
+      },
+      "captured_requests": 49,
+      "sample": {
+        "request_sha256": "e3ba8ce226cd1138bc8c3f1bea194f06a21f0d15401543f7b7a8627e04a803ed",
+        "request_bytes": 1010,
+        "response_sha256": "3f5e23105c6cd55a15819a6661a093177c5299f54ed0e90a6b3ff7187ba6c38f",
+        "has_additionalProperties_false": true,
+        "raw_arguments": "{\"path\": \"q2_create_001.py\", \"content\": \"def q2_create_001():\\\\n    return 155\"}",
+        "decoded_content": "def q2_create_001():\\n    return 155"
+      }
+    },
+    "p8n": {
+      "tasks": 16,
+      "success": 1,
+      "success_rate": 0.0625,
+      "failure_classes": {
+        "literal_backslash_n": 15,
+        "functions matched": 1
+      },
+      "captured_requests": 49,
+      "sample": {
+        "request_sha256": "e3ba8ce226cd1138bc8c3f1bea194f06a21f0d15401543f7b7a8627e04a803ed",
+        "request_bytes": 1010,
+        "response_sha256": "d7a4b2d71a300dc1ee2be532422c961b83297bf53900978ad729c6b8db2fd5b9",
+        "has_additionalProperties_false": true,
+        "raw_arguments": "{\"path\": \"q2_create_001.py\", \"content\": \"def q2_create_001():\\\\n    return 155\"}",
+        "decoded_content": "def q2_create_001():\\n    return 155"
+      }
+    }
+  },
+  "sample_task": "q2_create_001"
+}
