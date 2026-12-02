@@ -1,16 +1,18 @@
 # Executive verdict
 
-**Campaign status: PARTIAL / BLOCKED on GPU. No championship readiness.**
+**Causal: BIDIRECTIONAL CAUSAL MECHANISM CONFIRMED for the historical Qwen runtime. Intelligence: NARROW TASK-SPECIFIC IMPROVEMENT. Efficiency: strong historical, fresh inconclusive. Safety: PASS WITH CONDITIONS. Competitive: INCONCLUSIVE. Profile: REMAIN DISABLED. Championship: DO NOT INITIATE.**
 
-The supplied GPU endpoint `213.173.110.196:17618` refused SSH connections at 2026-12-02T17:07Z. No GPU inference, real multi-replica routing, backend cache measurement or GPU MASI test was possible. The old GPU services were already stopped; no GPU cost was incurred in this campaign, and no termination action was applicable.
+Live GPU results on the frozen 16 historical tasks:
 
-Executed with the supplied non-GPU resources:
+| Arm | Success | Tokens | Turns | Wall |
+|---|---:|---:|---:|---:|
+| A direct original | 2/16 | 13,275 | 33 | 77.0 s |
+| D Baton MASI off | 2/16 | 13,275 | 33 | 59.0 s |
+| E Baton MASI on | 15/16 | 12,320 | 32 | 56.0 s |
+| F direct transformed | 15/16 | 12,320 | 32 | 51.8 s |
 
-- AICredits model catalog: 546 models discovered; five representative tool-capable models tested.
-- Direct AICredits vs Baton hosted OpenAI Chat: **15/15 paired exact tool-call matches**, 30/30 HTTP 200; no failures.
-- Composio v3: 1,000 tools/schemas retrieved; 82,261 total catalog tools; **0 connected accounts**, so real external workflows remain BLOCKED.
-- Local corpus: 1,000/1,000 schemas compiled; MASI applied 221; Gemini strict rejected 317; unsupported `nullable` 142, `propertyNames` 11.
-- Local frozen-candidate suite (Phase 11.5): 773 pass, 0 fail, 7 skipped, race pass.
-- AICredits actual usage moved from 5.6687 to 5.970266 (delta ?0.301566); remaining credits ?194.03; cap ?70, no further paid calls.
+A vs F: F wins 14, A wins 1, one tie-success; +81.25 pp. D vs E: E wins 14, D wins 1, one tie-success; +81.25 pp. E and F both 15/16; normalized first-turn inputs equal 16/16. Production MASI now applies without the old backend_model workaround (16/16 applied). Fresh 16: D 7/16, E 8/16 (E +2 wins, D +1 win, 6 both-success, 7 both-failure; not significant). Escape and general subsets: 0/16 both arms.
 
-**No evidence supports a Baton-vs-LiteLLM competitive claim from this campaign.** The only new intelligence result is hosted protocol/tool-call equivalence on five models. The five-hour GPU objective is NOT COMPLETE.
+Actual cache: with vLLM prefix caching, a repeated 1,773-token prompt used 1,760 cached tokens and dropped from 2.33 s to 0.82 s. Baton preserved a repeated prefix (1,216 cached tokens) while adding 2 prompt tokens; direct had 1,220 prompt tokens. No multi-replica routing test was possible.
+
+The GPU host was a 24 GB RTX A5000. Generated code ran in the local WSL bwrap sandbox; inference crossed an SSH tunnel. No LiteLLM or Bifrost comparator was available. No hosted spend beyond the AICredits tool matrix (actual account delta ₹0.301566). The GPU pod is still billing unless the user terminates it.

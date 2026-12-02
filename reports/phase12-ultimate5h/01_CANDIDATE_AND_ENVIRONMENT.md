@@ -1,5 +1,5 @@
 # Candidate and environment
 
-Frozen candidate: Phase 11.5 tag `e61a34b`, production code `ac9281b`, tree `a2c0af4...`. Local binary rebuilt from the frozen tree; hash `40270f30...32ec4` (the hash differs from the earlier delivery only because the build artifacts were rebuilt from the tagged source).
+Frozen candidate: Phase 11.5 tag `e61a34b`, production code `ac9281b`, tree `a2c0af4...`. Qualification branch `qualification/phase12-ultimate-five-hour`; worktree `C:\Users\yashs\baton-qual7-ultimate5h`.
 
-Environment: Windows host + WSL Ubuntu; Go 1.24.7; secure local bwrap sandbox; AICredits API; Composio v3 API. GPU: unavailable (SSH refused).
+Local: Windows + WSL Ubuntu, Go 1.24.7; GPU inference through SSH tunnel; generated-code execution in local bwrap. GPU: RTX A5000 24,564 MiB, 96 CPUs, 503 GiB RAM, driver 595.112.07.

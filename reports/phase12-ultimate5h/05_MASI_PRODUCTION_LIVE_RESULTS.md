@@ -1,5 +1,5 @@
 # MASI production live results
 
-**NOT RUN LIVE.** GPU unavailable.
+Production profile applied to **16/16** first-turn historical requests. A/D sent 3 root `additionalProperties:false` members; E/F sent 0. E/F normalized effective inputs were equal on **16/16**. Direct transformed was 15/16, Baton MASI on 15/16; MASI disabled was 2/16; direct original was 2/16.
 
-Prior Phase 11.5 local replay remains: production profile MASI applied 16/16, outbound bytes equal live Arm E/F 16/16, HTTP 200 16/16. This is replay evidence, not a new live model result.
+No profile copy or empty backend_model workaround was used.

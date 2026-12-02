@@ -1,3 +1,3 @@
 # Failure root-cause analysis
 
-Primary blocker: GPU SSH endpoint refused; no runtime identity or inference. Secondary blockers: Composio has zero connected accounts, so no real external workflow; LiteLLM/Bifrost was not installed; no GPU cache/cancellation measurements. Hosted tool calling itself worked across five models with exact Direct/Baton equivalence.
+Confirmed: A/D strict-schema generation produced literal-backslash syntax failures; a direct schema removal and production MASI both yielded 15/16. E/F effective inputs matched. Fresh failures were dominated by invented undeclared tools and task/model limitations; escape/general were floor-limited. Cache-routing and LiteLLM remain unresolved because the experiment was single-backend and LiteLLM was unavailable.

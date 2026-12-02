@@ -1,6 +1,40 @@
 {
-  "hosted_pairs": 15,
-  "exact_tool_calls": 15,
-  "agent_tasks": "NOT TESTED",
-  "gpu": "BLOCKED"
+  "historical": {
+    "A_vs_F": {
+      "F_wins": 14,
+      "A_wins": 1,
+      "both_success": 1,
+      "both_failure": 0
+    },
+    "D_vs_E": {
+      "E_wins": 14,
+      "D_wins": 1,
+      "both_success": 1,
+      "both_failure": 0
+    },
+    "E_vs_F": {
+      "E_wins": 0,
+      "F_wins": 0,
+      "both_success": 15,
+      "both_failure": 1
+    }
+  },
+  "fresh": {
+    "D_vs_E": {
+      "E_wins": 2,
+      "D_wins": 1,
+      "both_success": 6,
+      "both_failure": 7
+    }
+  },
+  "escape": {
+    "D_vs_E": {
+      "both_failure": 16
+    }
+  },
+  "general": {
+    "D_vs_E": {
+      "both_failure": 16
+    }
+  }
 }

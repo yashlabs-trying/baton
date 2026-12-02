@@ -1,13 +1,9 @@
 # Final qualification verdict
 
-**Campaign: PARTIAL / BLOCKED. No championship readiness.**
+**Causal: BIDIRECTIONAL CAUSAL MECHANISM CONFIRMED for the tested Qwen/vLLM historical runtime. Intelligence: NARROW TASK-SPECIFIC IMPROVEMENT. Efficiency: clear historical gain, fresh inconclusive. Safety: PASS WITH CONDITIONS. Competitive: INCONCLUSIVE. Profile: REMAIN DISABLED. Championship: DO NOT INITIATE.**
 
-- GPU: **BLOCKED** ? endpoint refused; no live runtime identity, MASI, cache, prefill, multi-replica or cancellation evidence.
-- Hosted AICredits: **PASS for a small OpenAI Chat tool matrix** (5 models, 30 calls, 15/15 Direct/Baton exact tool-call pairs); other protocols NOT TESTED.
-- Composio: catalog/schema retrieval **PASS** (1,000 schemas, 82,261 total tools); real workflows **BLOCKED** (0 connected accounts); MCP NOT TESTED.
-- Local frozen candidate: 773 pass, 0 fail, 7 skip; race pass; no new GPU claim.
-- Competitive: **INCONCLUSIVE**; LiteLLM and Bifrost NOT TESTED.
-- Safety: local conditions pass; live tenant/cache-sandbox enforcement not verified.
-- Spend: GPU ?0; AICredits actual delta ?0.301566; no paid Composio tools.
+Live historical: A 2/16, D 2/16, E 15/16, F 15/16. A/F and D/E each +81.25 pp on paired tasks; E/F normalized inputs equal 16/16 and outcomes both 15/16. Production MASI applied 16/16 without a workaround. Fresh first 16: D 7/16 vs E 8/16; not significant. Escape/general 0/16 both.
 
-The correct next action is to re-establish the GPU endpoint and connect disposable read-only Composio accounts, then execute the prepared GPU/routing and external-workflow plans. Do not initiate the final championship.
+Native prefix caching: 1,760/1,773 cached tokens on a repeated prompt; 2.33 s → 0.82 s. Baton preserved 1,216 cached tokens on a repeated prefix. Real multi-replica routing was NOT TESTED. Hosted Direct/Baton tool calls: 15/15 exact pairs across five models. Composio: 1,000 schemas, 0 connected accounts; external workflows BLOCKED.
+
+GPU observed 34.12 min; service memory stopped at 1 MiB; **pod termination not confirmed**. AICredits actual delta ₹0.301566; no paid Composio. GPU provider cost is not available. No LiteLLM/Bifrost comparison, concurrency, soak or live cache-salt enforcement was completed. The candidate is not ready for the championship.

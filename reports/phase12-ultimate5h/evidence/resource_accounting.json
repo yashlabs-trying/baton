@@ -1,10 +1,14 @@
 {
-  "gpu_inr": 0,
-  "gpu_minutes": 0,
-  "hosted_inr": 0.101523,
-  "composio_inr": 0,
-  "paid_tools": 0,
+  "gpu_provider": "RunPod",
+  "gpu": "RTX A5000 24GB",
+  "rental_start_utc": "2026-12-02T12:08:46Z",
+  "services_stop_utc": "2026-12-02T12:42:53Z",
+  "gpu_active_minutes": 34.12,
+  "gpu_cost_inr": null,
+  "gpu_memory_after_stop_mib": 1,
+  "termination": "services stopped; pod termination NOT confirmed - user must terminate",
   "hosted_total_inr": 0.301566,
-  "hosted_latest_batch_inr": 0.101523,
-  "credits_remaining_inr": 194.02971924553935
+  "hosted_credits_remaining_inr": 194.029719,
+  "composio_inr": 0,
+  "paid_tools": 0
 }

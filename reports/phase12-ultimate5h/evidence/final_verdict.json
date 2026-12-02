@@ -1,12 +1,13 @@
 {
-  "campaign": "PARTIAL: GPU blocked; hosted/local/Composio schema executed",
-  "causal": "PRIOR REPLAY ONLY; no new GPU",
-  "intelligence": "NOT TESTED live",
-  "efficiency": "NOT TESTED live",
-  "safety": "PASS WITH CONDITIONS locally; live blocked",
-  "competitive": "INCONCLUSIVE",
-  "championship_readiness": "BLOCKED",
-  "gpu_cost_inr": 0,
-  "hosted_cost_inr": 0.101523,
-  "termination": "N/A: no GPU instance connected"
+  "campaign": "PARTIAL: real GPU historical/fresh/cache executed; hosted/composio schema executed; LiteLLM/multi-replica/concurrency/soak blocked or not run",
+  "causal": "BIDIRECTIONAL CAUSAL CONFIRMED for historical Qwen runtime",
+  "intelligence": "NARROW TASK-SPECIFIC IMPROVEMENT; fresh +1/16",
+  "efficiency": "historical strong; fresh inconclusive",
+  "safety": "PASS WITH CONDITIONS; local sandbox, production MASI activation verified",
+  "competitive": "INCONCLUSIVE vs LiteLLM",
+  "profile_promotion": "REMAIN DISABLED",
+  "gpu_rental_minutes": 34.12,
+  "gpu_cost_inr": null,
+  "termination_confirmed": false,
+  "hosted_cost_inr": 0.301566
 }

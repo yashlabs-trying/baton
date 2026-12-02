@@ -1,3 +1,3 @@
 # Real Composio agent workflows
 
-**BLOCKED.** Connected accounts: **0**. Gmail, GitHub, Sheets, Drive and similar external executions cannot be performed without user-connected accounts. Catalog discovery and schema retrieval are real; external workflows are not.
+**BLOCKED.** The supplied key has **0 connected accounts**. Catalog discovery and schema retrieval are real; Gmail/GitHub/Sheets/Drive or other external workflows cannot execute without user-connected accounts. No fabricated external result is reported.

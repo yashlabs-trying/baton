@@ -1,7 +1,12 @@
 {
-  "GPU_ACCESS_BLOCKED": "SSH refused; no GPU experiment",
-  "COMPOSIO_AUTH_BLOCKED": "0 connected accounts; no external workflows",
-  "LITELLM_NOT_TESTED": "no verified pinned competitor installed",
+  "GPU_MEASUREMENT": "executed 34.12 min; GPU services stopped; pod termination NOT confirmed",
   "HOSTED_TOOL_FAILURES": 0,
-  "COMPOSIO_SCHEMA_REJECTIONS": 317
+  "COMPOSIO_AUTH_BLOCKED": "0 connected accounts; external workflows blocked",
+  "LITELLM_NOT_TESTED": "no verified pinned competitor",
+  "HISTORICAL_FAILURES": {
+    "A/D": "literal-backslash syntax failures",
+    "E/F": "one failure each"
+  },
+  "FRESH_FAILURES": "2 gateway errors/arm from invented tool names",
+  "ESCAPE_GENERAL": "both arms 0/16"
 }

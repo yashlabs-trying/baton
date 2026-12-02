@@ -1,14 +1,58 @@
 {
-  "gateway_speed": "NOT TESTED in Phase 12 (prior local data only)",
-  "memory": "NOT TESTED vs LiteLLM",
-  "throughput": "NOT TESTED",
-  "cache": "SIMULATION ONLY",
-  "prefill": "NOT TESTED",
-  "agent_intelligence": "NOT TESTED live",
-  "universal_tool_calling": "15/15 hosted pairs exact match",
-  "schema_validation": "local corpus only",
-  "provider_compatibility": "AICredits OpenAI Chat only",
-  "real_composio": "BLOCKED",
-  "live_inference": "BLOCKED",
-  "baton_vs_litellm": "INCONCLUSIVE"
+  "historical": {
+    "A": {
+      "success": 2,
+      "tokens": 13275,
+      "turns": 33,
+      "wall_s": 77.1
+    },
+    "D": {
+      "success": 2,
+      "tokens": 13275,
+      "turns": 33,
+      "wall_s": 59.0
+    },
+    "E": {
+      "success": 15,
+      "tokens": 12320,
+      "turns": 32,
+      "wall_s": 56.0
+    },
+    "F": {
+      "success": 15,
+      "tokens": 12320,
+      "turns": 32,
+      "wall_s": 51.8
+    }
+  },
+  "fresh": {
+    "D": {
+      "success": 7,
+      "tokens": 16866
+    },
+    "E": {
+      "success": 8,
+      "tokens": 18139
+    }
+  },
+  "escape": {
+    "D": 0,
+    "E": 0
+  },
+  "general": {
+    "D": 0,
+    "E": 0
+  },
+  "cache": {
+    "direct_repeat_cached_tokens": 1760,
+    "baton_repeat_cached_tokens": 1216
+  },
+  "hosted": {
+    "pairs": 15,
+    "exact": 15,
+    "models": 5
+  },
+  "competitive": "LiteLLM/Bifrost NOT TESTED; no superiority claim",
+  "gpu": "REAL GPU MEASUREMENT",
+  "hosted_class": "REAL HOSTED"
 }

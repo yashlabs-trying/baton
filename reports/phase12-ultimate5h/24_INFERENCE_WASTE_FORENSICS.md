@@ -1,3 +1,3 @@
 # Inference waste forensics
 
-Hosted matrix: 30 calls, no HTTP failures, no retries observed. GPU failed-trajectory expenditure was not measurable because no GPU/model task execution occurred. Historical Phase 10.7 waste evidence remains separate. No new percentage is claimed.
+Historical failed trajectories dominate A/D expenditure: 14/16 failures for both; E/F had one failure each. Fresh D/E each had two gateway rejections from model-invented undeclared tool names; these were not delivered. Escape/general both failed 16/16. Exact failed-token percentage is not separately instrumented; token totals are reported whole.

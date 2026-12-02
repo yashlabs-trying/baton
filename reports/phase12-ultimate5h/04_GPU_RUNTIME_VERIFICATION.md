@@ -1,5 +1,5 @@
 # GPU runtime verification
 
-**BLOCKED.** Direct SSH to `213.173.110.196:17618` returned `Connection refused`. No model, backend, vLLM version, template digest, parser or weight revision could be verified. The expected runtime remains Qwen2.5-7B-Instruct-AWQ / vLLM 0.10.2 / Hermes / template `cd8e9439...527f`.
+Verified: RTX A5000 24 GB, driver 595.112.07, Python 3.12.3, vLLM **0.10.2**, torch **2.8.0+cu128**, transformers **4.56.2**, Qwen2.5-7B-Instruct-AWQ AWQ 4-bit, tokenizer template SHA-256 `cd8e9439...527f`, Hermes parser, max model length 16,384, prefix caching and prompt-token details enabled.
 
-No GPU service was started and no GPU rental was incurred by this campaign.
+Weight revision was not pinned; this is a **matched-runtime replication**, not a byte-identical historical reproduction. Production MASI activated 16/16 without a profile workaround.

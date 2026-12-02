@@ -1,3 +1,3 @@
 # Experimental methodology
 
-The planned five-hour campaign was timeboxed. Because the GPU gate failed, the campaign used only independent non-GPU evidence: hosted AICredits tool calls, Composio catalog/schema retrieval, local frozen-candidate tests and prior Phase 11.5 evidence. Arm comparisons are explicitly labeled by evidence class. No simulation is presented as a GPU measurement. No task results were fabricated or copied into GPU arms.
+The campaign prioritized the reachable GPU: runtime verification, historical MASI, fresh tasks, escape/general controls and native prefix-cache probes. The local WSL sandbox was used because the GPU container did not permit a secure generated-code sandbox; the same sandbox policy applied to every arm. Hosted AICredits and Composio catalog work ran afterward. No paid competitor or multi-replica experiment was fabricated.

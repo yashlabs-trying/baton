@@ -1,3 +1,3 @@
 # Independent ablation results
 
-**NOT RUN live.** Only prior local/simulation evidence is available. No arm-specific GPU or hosted ablation can be interpreted as causal because the GPU runtime was unavailable and LiteLLM was absent.
+Partial: A vs F and D vs E establish the schema intervention on the historical partition; E vs F establishes Baton's reproduction of the direct transformation. B/G reversal, cache-routing fleet ablation, regeneration and LiteLLM ablation are NOT RUN. Fresh D/E is a small paired subset, not a general ablation.
