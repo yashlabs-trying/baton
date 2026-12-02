@@ -35,6 +35,7 @@ type Telemetry struct {
 	Running       float64
 	KVUsage       float64 // 0..1
 	PromptTokens  float64 // counter
+	CachedPrompt  float64 // counter: prompt tokens served from prefix cache
 	GenTokens     float64 // counter
 	Requests      float64 // counter (finished requests)
 	PrefixHits    float64 // counter (vLLM)
@@ -42,9 +43,12 @@ type Telemetry struct {
 	HitRate       float64 // gauge (SGLang)
 	// Derived from the previous scrape of the same epoch.
 	AvgPromptTokens float64
-	AvgGenTokens    float64
-	WindowHitRatio  float64
-	Epoch           uint32
+	// AvgUncachedPrompt is the mean prompt tokens per request that actually
+	// needed prefill (prompt minus cached). Queue work is uncached work.
+	AvgUncachedPrompt float64
+	AvgGenTokens      float64
+	WindowHitRatio    float64
+	Epoch             uint32
 }
 
 var metricAliases = map[string]string{
@@ -56,6 +60,8 @@ var metricAliases = map[string]string{
 	"vllm:gpu_cache_usage_perc":       "kv", // older vLLM name
 	"sglang:token_usage":              "kv",
 	"vllm:prompt_tokens_total":        "prompt",
+	"vllm:prompt_tokens_cached_total": "cachedprompt",
+	"sglang:cached_tokens_total":      "cachedprompt",
 	"sglang:prompt_tokens_total":      "prompt",
 	"vllm:generation_tokens_total":    "gen",
 	"sglang:generation_tokens_total":  "gen",
@@ -71,8 +77,8 @@ var metricAliases = map[string]string{
 // behind one endpoint). It ignores everything else and never fails: an
 // unparsable line is skipped.
 func ParsePrometheus(body []byte, at time.Time) Telemetry {
-	t := Telemetry{At: at, Waiting: -1, Running: -1, KVUsage: -1, PromptTokens: -1, GenTokens: -1,
-		Requests: -1, PrefixHits: -1, PrefixQueries: -1, HitRate: -1, AvgPromptTokens: -1, AvgGenTokens: -1, WindowHitRatio: -1}
+	t := Telemetry{At: at, Waiting: -1, Running: -1, KVUsage: -1, PromptTokens: -1, CachedPrompt: -1, GenTokens: -1,
+		Requests: -1, PrefixHits: -1, PrefixQueries: -1, HitRate: -1, AvgPromptTokens: -1, AvgUncachedPrompt: -1, AvgGenTokens: -1, WindowHitRatio: -1}
 	kvN := 0
 	sc := bufio.NewScanner(bytes.NewReader(body))
 	sc.Buffer(make([]byte, 0, 4096), 64<<10)
@@ -121,6 +127,8 @@ func ParsePrometheus(body []byte, at time.Time) Telemetry {
 			kvN++
 		case "prompt":
 			add(&t.PromptTokens)
+		case "cachedprompt":
+			add(&t.CachedPrompt)
 		case "gen":
 			add(&t.GenTokens)
 		case "requests":
@@ -163,8 +171,11 @@ func derive(prev, cur *Telemetry) {
 		if cur.GenTokens >= 0 && prev.GenTokens >= 0 {
 			cur.AvgGenTokens = (cur.GenTokens - prev.GenTokens) / dr
 		}
+		if cur.AvgPromptTokens >= 0 && cur.CachedPrompt >= 0 && prev.CachedPrompt >= 0 {
+			cur.AvgUncachedPrompt = cur.AvgPromptTokens - (cur.CachedPrompt-prev.CachedPrompt)/dr
+		}
 	} else {
-		cur.AvgPromptTokens, cur.AvgGenTokens = prev.AvgPromptTokens, prev.AvgGenTokens
+		cur.AvgPromptTokens, cur.AvgGenTokens, cur.AvgUncachedPrompt = prev.AvgPromptTokens, prev.AvgGenTokens, prev.AvgUncachedPrompt
 	}
 	if dq := cur.PrefixQueries - prev.PrefixQueries; prev.PrefixQueries >= 0 && dq > 0 {
 		cur.WindowHitRatio = (cur.PrefixHits - prev.PrefixHits) / dq
@@ -287,14 +298,23 @@ func (p *Pool) CacheView(i int) CacheView {
 }
 
 // telemetryBacklog estimates the work queued on a replica in tokens from a
-// fresh scrape: waiting requests need their whole prefill; running requests
-// still owe about half of their decode. It returns -1 without fresh data.
+// fresh scrape, in the same units as local accounting (uncached prefill +
+// decode): waiting requests owe their uncached prefill and their decode;
+// running requests about half their decode. Charging waiting requests their
+// full prompt overstates cache-warm replicas and pushes sessions off their
+// caches (cachesim, Phase 13.5). It returns -1 without fresh data.
 func (p *Pool) telemetryBacklog(i int, fallbackPrompt float64) float64 {
 	t, fresh := p.Telemetry(i)
 	if !fresh || t.Waiting < 0 {
 		return -1
 	}
-	prompt := t.AvgPromptTokens
+	prompt := t.AvgUncachedPrompt
+	if prompt < 0 && t.AvgPromptTokens > 0 && t.WindowHitRatio >= 0 {
+		prompt = t.AvgPromptTokens * (1 - t.WindowHitRatio)
+	}
+	if prompt < 0 {
+		prompt = t.AvgPromptTokens
+	}
 	if prompt <= 0 {
 		prompt = fallbackPrompt
 	}
@@ -306,7 +326,7 @@ func (p *Pool) telemetryBacklog(i int, fallbackPrompt float64) float64 {
 	if running < 0 {
 		running = 0
 	}
-	return t.Waiting*prompt + running*gen/2
+	return t.Waiting*(prompt+gen) + running*gen/2
 }
 
 var _ sync.Locker = (*sync.Mutex)(nil)

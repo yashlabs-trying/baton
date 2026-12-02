@@ -10,7 +10,7 @@ func TestAssessReuseLevelsAndInvalidation(t *testing.T) {
 	base := Entry{LastReplica: 1, ObservedPromptTokens: 10000, LastCompletedAt: now.Add(-time.Minute).UnixNano(), ReplicaEpoch: 3}
 	view := CacheView{Epoch: 3, KVUsage: -1}
 	h := 10 * time.Minute
-	if r := AssessReuse(base, true, true, now, h, view); r.Level != EvidencePlacement || r.Tokens <= 0 || r.Tokens >= 5000 {
+	if r := AssessReuse(base, true, true, now, h, view); r.Level != EvidencePlacement || r.Tokens != 10000 || r.Confidence >= confObserved {
 		t.Fatalf("placement: %+v", r)
 	}
 	obs := base
@@ -20,16 +20,16 @@ func TestAssessReuseLevelsAndInvalidation(t *testing.T) {
 		t.Fatalf("observed: %+v", ro)
 	}
 	rt := AssessReuse(obs, true, true, now, h, CacheView{Epoch: 3, TelemetryFresh: true, KVUsage: 0.4})
-	if rt.Level != EvidenceTelemetry || rt.Tokens <= ro.Tokens {
+	if rt.Level != EvidenceTelemetry || rt.Confidence <= ro.Confidence {
 		t.Fatalf("telemetry: %+v vs %+v", rt, ro)
 	}
 	rp := AssessReuse(obs, true, true, now, h, CacheView{Epoch: 3, TelemetryFresh: true, KVUsage: 0.97})
-	if rp.Tokens >= ro.Tokens {
+	if rp.Confidence >= ro.Confidence {
 		t.Fatalf("KV pressure must lower confidence: %+v", rp)
 	}
 	ev := obs
 	ev.EvictionSuspected = true
-	if r := AssessReuse(ev, true, true, now, h, view); r.Confidence > confEvicted {
+	if r := AssessReuse(ev, true, true, now, h, view); r.Confidence > confEvicted || r.Tokens != 10000 {
 		t.Fatalf("eviction suspicion not applied: %+v", r)
 	}
 	for name, c := range map[string]struct {
@@ -50,7 +50,7 @@ func TestAssessReuseLevelsAndInvalidation(t *testing.T) {
 	young := AssessReuse(obs, true, true, now, h, view)
 	old := obs
 	old.LastCompletedAt = now.Add(-8 * time.Minute).UnixNano()
-	if r := AssessReuse(old, true, true, now, h, view); r.Tokens >= young.Tokens {
+	if r := AssessReuse(old, true, true, now, h, view); r.Confidence >= young.Confidence || r.Tokens != young.Tokens {
 		t.Fatalf("no decay: %+v vs %+v", r, young)
 	}
 }
