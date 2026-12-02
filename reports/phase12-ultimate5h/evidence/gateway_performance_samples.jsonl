@@ -1,0 +1,9 @@
+{"metric": "ShapeOf", "ns_per_op": 47556, "bytes_per_op": 0, "allocs": 0, "throughput_mb_s": 3154}
+{"metric": "TableUpdate", "ns_per_op": 101.9, "bytes_per_op": 0, "allocs": 0}
+{"metric": "PoolSelect_2_replicas", "ns_per_op": 65.7, "bytes_per_op": 0, "allocs": 0}
+{"metric": "PoolSelect_8_replicas", "ns_per_op": 154.3, "bytes_per_op": 0, "allocs": 0}
+{"metric": "MASI_disabled_nonstream", "ns_per_op": 50300, "bytes_per_op": 40590, "allocs": 446}
+{"metric": "MASI_applied_nonstream", "ns_per_op": 82000, "bytes_per_op": 65090, "allocs": 853}
+{"metric": "AgentLong_context_off", "ns_per_op": 693000, "bytes_per_op": 581057, "allocs": 1056}
+{"metric": "AgentLong_context_observe", "ns_per_op": 742000, "bytes_per_op": 585370, "allocs": 1089}
+{"metric": "AgentLong_pool3", "ns_per_op": 739000, "bytes_per_op": 584400, "allocs": 1078}

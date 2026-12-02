@@ -1,0 +1,12 @@
+{
+  "source": "Composio v3 tools catalog, first 1000",
+  "compile_ok": 1000,
+  "compile_no_unenforced_keyword": 847,
+  "masi_applied": 221,
+  "gemini_rejected": 317,
+  "root_additionalProperties_false": 223,
+  "unsupported_keywords": {
+    "nullable": 142,
+    "propertyNames": 11
+  }
+}

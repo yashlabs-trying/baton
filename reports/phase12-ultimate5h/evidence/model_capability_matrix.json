@@ -1,0 +1,14 @@
+{
+  "catalog_models": 546,
+  "tested_models": 5,
+  "models": [
+    "google/gemini-3.1-flash-lite",
+    "mistralai/ministral-3b-2512",
+    "qwen/qwen3.5-9b",
+    "deepseek/deepseek-v4-flash",
+    "openai/gpt-5.4-nano"
+  ],
+  "hosted_tool_pairs": 15,
+  "http_200": 30,
+  "exact_tool_call_match": 15
+}

@@ -1,0 +1,12 @@
+{
+  "campaign": "PARTIAL: GPU blocked; hosted/local/Composio schema executed",
+  "causal": "PRIOR REPLAY ONLY; no new GPU",
+  "intelligence": "NOT TESTED live",
+  "efficiency": "NOT TESTED live",
+  "safety": "PASS WITH CONDITIONS locally; live blocked",
+  "competitive": "INCONCLUSIVE",
+  "championship_readiness": "BLOCKED",
+  "gpu_cost_inr": 0,
+  "hosted_cost_inr": 0.101523,
+  "termination": "N/A: no GPU instance connected"
+}

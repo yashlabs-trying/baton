@@ -1,0 +1,7 @@
+{
+  "GPU_ACCESS_BLOCKED": "SSH refused; no GPU experiment",
+  "COMPOSIO_AUTH_BLOCKED": "0 connected accounts; no external workflows",
+  "LITELLM_NOT_TESTED": "no verified pinned competitor installed",
+  "HOSTED_TOOL_FAILURES": 0,
+  "COMPOSIO_SCHEMA_REJECTIONS": 317
+}
