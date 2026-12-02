@@ -1,4 +1,58 @@
 {
-  "status": "NOT RUN",
-  "reason": "No GPU authorization; live campaign not executed"
+  "A_vs_F": {
+    "paired": 16,
+    "b_wins": 14,
+    "b_losses": 1,
+    "both_success": 1,
+    "both_failure": 0,
+    "delta_pp": 81.25
+  },
+  "D_vs_E": {
+    "paired": 16,
+    "b_wins": 15,
+    "b_losses": 1,
+    "both_success": 0,
+    "both_failure": 0,
+    "delta_pp": 87.5
+  },
+  "E_vs_F": {
+    "paired": 16,
+    "b_wins": 0,
+    "b_losses": 0,
+    "both_success": 15,
+    "both_failure": 1,
+    "delta_pp": 0.0
+  },
+  "A_vs_D": {
+    "paired": 16,
+    "b_wins": 0,
+    "b_losses": 1,
+    "both_success": 1,
+    "both_failure": 14,
+    "delta_pp": -6.25
+  },
+  "fresh_D_vs_E": {
+    "paired": 16,
+    "b_wins": 1,
+    "b_losses": 0,
+    "both_success": 8,
+    "both_failure": 7,
+    "delta_pp": 6.25
+  },
+  "escape_D_vs_E": {
+    "paired": 16,
+    "b_wins": 0,
+    "b_losses": 0,
+    "both_success": 0,
+    "both_failure": 16,
+    "delta_pp": 0.0
+  },
+  "general_D_vs_E": {
+    "paired": 16,
+    "b_wins": 0,
+    "b_losses": 0,
+    "both_success": 0,
+    "both_failure": 16,
+    "delta_pp": 0.0
+  }
 }

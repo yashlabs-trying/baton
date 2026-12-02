@@ -2,16 +2,86 @@
   "frozen_before_live": true,
   "runtime": "Qwen2.5-7B-Instruct-AWQ; vLLM 0.10.2; Hermes parser; OpenAI Chat; native; tool_choice auto; temperature 0; seed 123; max_tokens 1024; non-streaming primary",
   "primary": [
-    {"id": "H1", "claim": "Removing only the identified schema constraint improves affected model generation", "test": "A vs F; paired exact McNemar; first-turn decoded arguments", "accept": "F > A on the frozen historical 16", "reject": "F <= A", "inconclusive": "insufficient paired observations"},
-    {"id": "H2", "claim": "Restoring the original schema representation reverses LiteLLM's advantage", "test": "B vs G; paired exact McNemar", "accept": "G < B", "reject": "G >= B", "inconclusive": "capture representation differs materially"},
-    {"id": "H3", "claim": "MASI reproduces the equivalent direct transformation benefit", "test": "E vs F and A; request equivalence plus paired outcomes", "accept": "E and F effective inputs match and outcomes are not worse by more than 1 task", "reject": "E materially below F", "inconclusive": "input equivalence fails"},
-    {"id": "H4", "claim": "MASI improves fresh affected tasks", "test": "D vs E on frozen partition C; paired exact McNemar", "accept": "E > D with non-trivial effect", "reject": "E <= D", "inconclusive": "small paired subset"},
-    {"id": "H5", "claim": "MASI preserves intentional literal escape semantics", "test": "D vs E on partition E; exact verifier", "accept": "no escape regression", "reject": "any reproducible escape loss", "inconclusive": "subset not run"},
-    {"id": "H6", "claim": "MASI does not introduce unacceptable general-workload regression", "test": "D vs E on sealed general partition", "accept": "no material regression in affordable paired sample", "reject": "reproducible material regression", "inconclusive": "sample cannot establish narrow non-inferiority"},
-    {"id": "H7", "claim": "Original-contract validation remains intact", "test": "replay every delivered call through the frozen original schema", "accept": "zero invalid delivered calls", "reject": "any bypass", "inconclusive": "not all calls captured"},
-    {"id": "H8", "claim": "MASI primary transformation introduces zero additional inference calls", "test": "physical attempt accounting per logical turn", "accept": "no gateway-added model call", "reject": "any added call", "inconclusive": "capture correlation incomplete"},
-    {"id": "H9", "claim": "MASI improves useful work per unit of inference expenditure", "test": "tokens/attempts/time per verified success, all failures included", "accept": "economically material improvement", "reject": "worse or equal with no correctness benefit", "inconclusive": "zero successes or missing accounting"},
-    {"id": "H10", "claim": "Corrected regeneration provides positive net value, if separately tested", "test": "R-A vs R-B on matched natural tasks", "accept": "more verified success per added resource", "reject": "no benefit or worse", "inconclusive": "not run"}
+    {
+      "id": "H1",
+      "claim": "Removing only the identified schema constraint improves affected model generation",
+      "test": "A vs F; paired exact McNemar; first-turn decoded arguments",
+      "accept": "F > A on the frozen historical 16",
+      "reject": "F <= A",
+      "inconclusive": "insufficient paired observations"
+    },
+    {
+      "id": "H2",
+      "claim": "Restoring the original schema representation reverses LiteLLM's advantage",
+      "test": "B vs G; paired exact McNemar",
+      "accept": "G < B",
+      "reject": "G >= B",
+      "inconclusive": "capture representation differs materially"
+    },
+    {
+      "id": "H3",
+      "claim": "MASI reproduces the equivalent direct transformation benefit",
+      "test": "E vs F and A; request equivalence plus paired outcomes",
+      "accept": "E and F effective inputs match and outcomes are not worse by more than 1 task",
+      "reject": "E materially below F",
+      "inconclusive": "input equivalence fails"
+    },
+    {
+      "id": "H4",
+      "claim": "MASI improves fresh affected tasks",
+      "test": "D vs E on frozen partition C; paired exact McNemar",
+      "accept": "E > D with non-trivial effect",
+      "reject": "E <= D",
+      "inconclusive": "small paired subset"
+    },
+    {
+      "id": "H5",
+      "claim": "MASI preserves intentional literal escape semantics",
+      "test": "D vs E on partition E; exact verifier",
+      "accept": "no escape regression",
+      "reject": "any reproducible escape loss",
+      "inconclusive": "subset not run"
+    },
+    {
+      "id": "H6",
+      "claim": "MASI does not introduce unacceptable general-workload regression",
+      "test": "D vs E on sealed general partition",
+      "accept": "no material regression in affordable paired sample",
+      "reject": "reproducible material regression",
+      "inconclusive": "sample cannot establish narrow non-inferiority"
+    },
+    {
+      "id": "H7",
+      "claim": "Original-contract validation remains intact",
+      "test": "replay every delivered call through the frozen original schema",
+      "accept": "zero invalid delivered calls",
+      "reject": "any bypass",
+      "inconclusive": "not all calls captured"
+    },
+    {
+      "id": "H8",
+      "claim": "MASI primary transformation introduces zero additional inference calls",
+      "test": "physical attempt accounting per logical turn",
+      "accept": "no gateway-added model call",
+      "reject": "any added call",
+      "inconclusive": "capture correlation incomplete"
+    },
+    {
+      "id": "H9",
+      "claim": "MASI improves useful work per unit of inference expenditure",
+      "test": "tokens/attempts/time per verified success, all failures included",
+      "accept": "economically material improvement",
+      "reject": "worse or equal with no correctness benefit",
+      "inconclusive": "zero successes or missing accounting"
+    },
+    {
+      "id": "H10",
+      "claim": "Corrected regeneration provides positive net value, if separately tested",
+      "test": "R-A vs R-B on matched natural tasks",
+      "accept": "more verified success per added resource",
+      "reject": "no benefit or worse",
+      "inconclusive": "not run"
+    }
   ],
   "sample_size": {
     "historical_16": "exploratory causal only",

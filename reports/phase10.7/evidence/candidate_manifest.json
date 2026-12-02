@@ -1,15 +1,23 @@
 {
-  "tag": "ff891ed",
-  "code_candidate": "31b8a5e",
-  "tag_tree": "8f675f4a62ec836e9266c516e224ab5475c2ffad",
-  "code_tree": "3b849c437dfac2bdf9afb0949abc2b8c7a9102a5",
-  "source_diff_tag_vs_code": "none; only reports/evidence/test aliases and docs differ",
-  "binary": "bin/baton_p10.7_linux_amd64",
-  "binary_sha256": "ec32c454000d1fc02e55cac024d023b7cb692749de170a6588bb6b4b37a65f30",
-  "capture_proxy_sha256": "448060823d4dddd5ad60726962ff8da1e383ba65f5f27667d0e9958978613e54",
-  "configs": {
-    "baton_p10_masi_off.yaml": "53ec5fd1fe03919e33538df180dcb657f5e086b004e4d2fcd1b9077c58222ca6",
-    "baton_p10_masi_on.yaml": "2d6a68a31043519312bcbe9df7e83a11f66e8e6aad11ceb76b7082be54306a2f",
-    "baton_p8_native.yaml": "f7d2353ab704bc3e9529eca8f282c3a49ec3555d5170d0deb7f9ed9ef841b842"
-  }
+  "base": "da4e28a45e94d41d9ca5e2ff3489bac8ae509f8e",
+  "candidate_after_code_fixes": "31b8a5e",
+  "production_code": {
+    "schema": "a8fb076efc39e07b20b04ded3a923db4ae3ae4cf",
+    "masi_binding": "a5f2e8581bf3946b270430484283fc8cdbe459f8",
+    "gateway": "58bdca967ff9263cdd2d54d1e785aa2f4fd0e1a8",
+    "regen_wire_preservation": "31b8a5e"
+  },
+  "source_hashes": {
+    "internal/schema/schema.go": "3b6743e9f74dc64a469fc4dc4d96e48b57ffb45e344ecd7efdea6f7d8f820ccb",
+    "internal/gateway/schemaintel.go": "c93ce00b53be1123c334cca2f12db38bdd82c2cf128fd06cc565217dc11c03f0",
+    "internal/gateway/stream.go": "33fd3adb206ee15a298bd7a978c2a9caaee2fb6e9241b4b7183fb5f66290e3b3",
+    "internal/schema/phase106_test.go": "031bd118695a50305203265d460af3bfd5ecbf77412ee1a6f407b619cb743699",
+    "internal/schema/phase106_fuzz_test.go": "c0ff1ccd0f2c07f7b3c1a2ca6defed6211c7c2f7bdb42a138bf0e870a394ca98",
+    "internal/schemaintel/phase106_test.go": "2bb0c213aba3119b373906688dff671e5e69a800f410531536143702accca090",
+    "internal/gateway/phase106_test.go": "c331ad26e17e7a7a703059f0aeba3c1f2faddaad5763ebeec8940ce43f255356",
+    "internal/gateway/phase106_retry_test.go": "785301a09a00debfc7689fb90e008e7b7aecfce309cda12fd08aca8000889436"
+  },
+  "reports_commit": "210640d",
+  "phase10_7_bundle_sha256": "53796efe6d97c7e8405b78c66728e6021e4e1dd65e6a25657b95913189fba818",
+  "qualification_worktree": "C:/Users/yashs/baton-qual6-masi-live"
 }

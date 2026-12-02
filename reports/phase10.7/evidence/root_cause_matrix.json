@@ -1,16 +1,17 @@
 {
-  "local_preflight": {
-    "validator": "PASS WITH LIMITATIONS",
-    "masi_binding": "PASS WITH CONDITIONS",
-    "regeneration": "PASS LOCAL",
-    "sdk_retry": "PASS OPENAI 3.19.2",
-    "capture_proxy": "PASS LOCAL"
-  },
-  "live": {
-    "causal": "NOT RUN",
-    "fresh": "NOT RUN",
-    "general": "NOT RUN",
-    "efficiency": "NOT RUN"
-  },
-  "sandbox": "BLOCKED"
+  "confirmed": [
+    "direct schema removal improves historical Qwen generation",
+    "MASI and direct F effective inputs normalize equal; both 15/16",
+    "A/D produce literal backslash-n; E/F actual newlines",
+    "frozen production profile would abstain because main sets ModelOverride=profile.BackendModel; E used qualification profile copy"
+  ],
+  "unresolved": [
+    "fresh generalization is +1 task only",
+    "LiteLLM B/G not tested",
+    "escape/general tasks zero-floor",
+    "exact weight revision not pinned"
+  ],
+  "refuted": [
+    "MASI unique model intelligence; F matches E"
+  ]
 }

@@ -1,14 +1,33 @@
 {
-  "status": "NOT VERIFIED - NO GPU",
-  "expected": {
-    "model": "Qwen2.5-7B-Instruct-AWQ",
-    "backend": "vLLM 0.10.2",
-    "parser": "hermes",
-    "template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
-    "context": 16384,
-    "temperature": 0,
-    "seed": 123,
-    "max_tokens": 1024
+  "gpu": "NVIDIA RTX 2000 Ada Generation",
+  "vram_mib": 16380,
+  "driver": "595.112.07",
+  "python": "3.12.3",
+  "vllm": "0.10.2",
+  "torch": "2.8.0+cu128",
+  "transformers": "4.56.2",
+  "model_path": "/root/qwen7b",
+  "model_config_sha256": "ec0c1f5f875ad8bc1f78c5140c22dbdde1b55478442ad358e7a4d9ecf947a327",
+  "quantization": {
+    "bits": 4,
+    "group_size": 128,
+    "quant_method": "awq",
+    "version": "gemm",
+    "zero_point": true
   },
-  "actual": "none: no serving instance was authorized or contacted"
+  "template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+  "parser": "hermes",
+  "launch": [
+    "--max-model-len",
+    "16384",
+    "--enable-auto-tool-choice",
+    "--tool-call-parser",
+    "hermes",
+    "--gpu-memory-utilization",
+    "0.85"
+  ],
+  "weight_revision": "not pinned; HF snapshot downloaded; matched-runtime replication",
+  "served_model": "qwen2.5-7b-instruct-awq",
+  "gpu_host_sandbox": "BLOCKED: bwrap user namespaces denied",
+  "execution_architecture": "remote GPU inference via SSH tunnel; generated code executed in local WSL bwrap sandbox"
 }

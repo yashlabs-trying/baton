@@ -1,1 +1,3 @@
-{"reason": "No live GPU campaign", "status": "NOT_RUN"}
+{"confidence": "CONFIRMED", "observation": "A/D first-turn arguments contain literal backslash-n; E/F contain actual newlines", "partition": "historical"}
+{"confidence": "CONFIRMED", "observation": "2 gateway errors per arm from undeclared run_function/call_function; not MASI-specific", "partition": "fresh"}
+{"confidence": "UNRESOLVED", "observation": "both arms zero; no causal divergence established", "partition": "escape"}

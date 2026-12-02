@@ -1,15 +1,30 @@
 {
-  "causal": "BLOCKED / NOT RUN",
-  "intelligence": "INCONCLUSIVE",
-  "efficiency": "INCONCLUSIVE",
-  "safety": "PASS WITH CONDITIONS LOCALLY; LIVE BLOCKED",
-  "profile_promotion": "REMAIN DISABLED",
-  "championship": "DO NOT INITIATE",
-  "gpu_used": false,
-  "hosted_spend_inr": 0.0,
-  "live_blockers": [
-    "no explicit GPU authorization",
-    "generated-code verifier sandbox",
-    "actual runtime identity not verified"
-  ]
+  "causal": "BIDIRECTIONAL CAUSAL MECHANISM CONFIRMED for the tested Qwen/vLLM history",
+  "intelligence": "NARROW TASK-SPECIFIC IMPROVEMENT (historical 15/16 vs 1/16; fresh +1/16 only)",
+  "efficiency": {
+    "historical_tokens_per_success": {
+      "A": 6637.5,
+      "D": 13275,
+      "E": 821.3,
+      "F": 821.3
+    },
+    "historical_calls_per_success": {
+      "A": 8.5,
+      "D": 17,
+      "E": 1.067,
+      "F": 1.067
+    },
+    "fresh_tokens_per_success": {
+      "D": 2090.4,
+      "E": 2019.2
+    },
+    "zero_success_partitions": "undefined"
+  },
+  "safety": "PASS WITH CONDITIONS: local sandbox; GPU host bwrap unavailable; production profile binding defect",
+  "competitive": "NOT TESTED vs LiteLLM (B/G unavailable)",
+  "profile_promotion": "REMAIN DISABLED; fix ModelOverride binding and run larger fresh qualification",
+  "gpu_provider": "RunPod",
+  "gpu_rental_minutes": 40.68,
+  "gpu_cost_inr": null,
+  "termination_confirmed": false
 }

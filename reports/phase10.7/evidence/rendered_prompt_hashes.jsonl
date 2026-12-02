@@ -1,1 +1,1 @@
-{"reason": "No live GPU campaign", "status": "NOT_CAPTURED"}
+{"reason": "vLLM tokenizer/template internals not exposed; token counts recorded", "status": "NOT_CAPTURED"}
