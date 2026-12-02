@@ -39,6 +39,11 @@ type ChatRequest struct {
 	Extra map[string]json.RawMessage `json:"-"`
 
 	raw *rawStore // zero-copy string contents for cross-protocol encoding (fastdecode.go)
+
+	// schemaPolicy and schemaChanges carry the provider schema-translation
+	// policy into EncodeRequest and the recorded changes back out.
+	schemaPolicy  geminiPolicy
+	schemaChanges []SchemaChange
 }
 
 type StreamOptions struct {

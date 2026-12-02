@@ -155,12 +155,19 @@ func (geminiEngine) EncodeRequest(dst []byte, req *ChatRequest, p *Provider, mod
 	if len(req.Tools) > 0 {
 		decls := make([]gemFuncDecl, 0, len(req.Tools))
 		for _, t := range req.Tools {
-			params, err := cleanSchema(t.Function.Parameters, t.Function.Name)
+			// Exact translations always (each rewrite accepts exactly the same
+			// instances); relaxations only as the configured policy allows.
+			// Anything else is refused before any network call.
+			tr, err := translateGeminiSchema(t.Function.Parameters, t.Function.Name, req.schemaPolicy)
 			if err != nil {
 				return nil, err
 			}
+			for _, ch := range tr.Changes {
+				ch.Path = "tools/" + t.Function.Name + ch.Path
+				req.schemaChanges = append(req.schemaChanges, ch)
+			}
 			decls = append(decls, gemFuncDecl{Name: t.Function.Name, Description: t.Function.Description,
-				Parameters: params})
+				Parameters: tr.Schema})
 		}
 		gr.Tools = []gemTool{{FunctionDeclarations: decls}}
 		fc := map[string]any{}
