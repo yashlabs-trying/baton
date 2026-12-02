@@ -37,8 +37,46 @@ func (v Violation) String() string {
 type Schema struct {
 	root     *node
 	defs     map[string]*node
+	dialect  dialect
 	Warnings []string
 	IDs      []string
+}
+
+// dialect selects reference-sibling semantics. Absent $schema and the
+// 2019-09/2020-12 declarations use siblings (the internal default). Draft-07
+// keeps its historical rule that $ref siblings are ignored.
+type dialect uint8
+
+const (
+	dialect2020 dialect = iota
+	dialectDraft7
+)
+
+func detectDialect(v *parser.Value) (dialect, error) {
+	if v.Kind != parser.VObject {
+		return dialect2020, nil
+	}
+	for _, m := range v.Obj {
+		if m.Key != "$schema" {
+			continue
+		}
+		if m.Value.Kind != parser.VString {
+			return 0, fmt.Errorf("$schema: must be a string")
+		}
+		switch m.Value.Str {
+		case "https://json-schema.org/draft/2020-12/schema",
+			"https://json-schema.org/draft/2019-09/schema":
+			return dialect2020, nil
+		case "http://json-schema.org/draft-07/schema#",
+			"https://json-schema.org/draft-07/schema#",
+			"http://json-schema.org/draft-07/schema",
+			"https://json-schema.org/draft-07/schema":
+			return dialectDraft7, nil
+		default:
+			return 0, fmt.Errorf("dialect: unsupported $schema %q", m.Value.Str)
+		}
+	}
+	return dialect2020, nil
 }
 
 // Compile parses and compiles a JSON Schema document.
@@ -64,15 +102,21 @@ func Compile(raw []byte) (*Schema, error) {
 		return nil, fmt.Errorf("schema must be an object or boolean")
 	}
 	c := &compiler{defs: map[string]*node{}}
+	d, err := detectDialect(v)
+	if err != nil {
+		return nil, err
+	}
+	c.dialect = d
 	root, err := c.compile(v, "$")
 	if err != nil {
 		return nil, err
 	}
-	return &Schema{root: root, defs: c.defs, Warnings: c.warnings, IDs: c.ids}, nil
+	return &Schema{root: root, defs: c.defs, dialect: c.dialect, Warnings: c.warnings, IDs: c.ids}, nil
 }
 
 type compiler struct {
 	defs     map[string]*node
+	dialect  dialect
 	warnings []string
 	ids      []string
 }
@@ -261,9 +305,19 @@ func (c *compiler) compile(v *parser.Value, path string) (*node, error) {
 				return nil, fmt.Errorf("%s.$ref: must be a string", path)
 			}
 			n.ref = m.Value.Str
+			if !supportedLocalRef(n.ref) {
+				c.warnings = append(c.warnings, fmt.Sprintf("%s.$ref: unsupported reference %q", path, n.ref))
+			}
 		case "$defs", "definitions":
 			if m.Value.Kind != parser.VObject {
 				return nil, fmt.Errorf("%s.%s: must be an object", path, m.Key)
+			}
+			// Only document-root definitions are addressable by the supported
+			// #/$defs/name and #/definitions/name pointers. Nested definitions
+			// are annotations in this subset; registering every definition in
+			// one global map caused same-name collisions across resources.
+			if path != "$" {
+				continue
 			}
 			for _, d := range m.Value.Obj {
 				child, err := c.compile(d.Value, path+"."+m.Key+"."+d.Key)
@@ -272,10 +326,18 @@ func (c *compiler) compile(v *parser.Value, path string) (*node, error) {
 				}
 				c.defs[d.Key] = child
 			}
-		case "$schema", "$id", "title", "description", "default", "examples",
+		case "$schema":
+			if path != "$" {
+				c.warnings = append(c.warnings, fmt.Sprintf("%s: nested $schema is not a dialect switch", path))
+			}
+			c.ids = append(c.ids, m.Key)
+		case "$id", "title", "description", "default", "examples",
 			"deprecated", "readOnly", "writeOnly", "$comment", "format",
 			"contentMediaType", "contentEncoding", "contentSchema":
 			c.ids = append(c.ids, m.Key)
+			if m.Key == "$id" {
+				c.warnings = append(c.warnings, fmt.Sprintf("%s: $id base resolution is unsupported", path))
+			}
 		default:
 			c.warnings = append(c.warnings, fmt.Sprintf("%s: unsupported keyword %q (not enforced)", path, m.Key))
 		}
@@ -365,7 +427,12 @@ func (s *Schema) validate(n *node, v *parser.Value, path string, depth int, out 
 			return
 		}
 		s.validate(target, v, path, depth+1, out)
-		return
+		if s.dialect == dialectDraft7 {
+			// Draft-07 ignores siblings next to $ref.
+			return
+		}
+		// 2019-09/2020-12 (and the internal absent-$schema default) apply
+		// siblings in addition to the referenced schema.
 	}
 	if len(n.types) > 0 && !typeMatches(n.types, v) {
 		*out = append(*out, Violation{Path: path, Code: "schema_type", Detail: "expected " + typeList(n.types) + ", got " + v.KindName()})
@@ -505,15 +572,26 @@ func (s *Schema) validate(n *node, v *parser.Value, path string, depth int, out 
 	}
 }
 
-func (s *Schema) resolve(ref string) *node {
+func supportedLocalRef(ref string) bool {
 	if !strings.HasPrefix(ref, "#/") {
+		return false
+	}
+	parts := strings.Split(strings.TrimPrefix(ref, "#/"), "/")
+	if len(parts) != 2 || parts[1] == "" {
+		return false
+	}
+	if strings.ContainsAny(parts[1], "~/") {
+		return false
+	}
+	return parts[0] == "$defs" || parts[0] == "definitions"
+}
+
+func (s *Schema) resolve(ref string) *node {
+	if !supportedLocalRef(ref) {
 		return nil
 	}
 	parts := strings.Split(strings.TrimPrefix(ref, "#/"), "/")
-	if len(parts) == 2 && (parts[0] == "$defs" || parts[0] == "definitions") {
-		return s.defs[parts[1]]
-	}
-	return nil
+	return s.defs[parts[1]]
 }
 
 func typeMatches(types map[string]bool, v *parser.Value) bool {
