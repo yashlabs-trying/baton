@@ -50,6 +50,9 @@ type Outbound struct {
 	Translated bool
 	// DroppedParams are reported back to the caller (Baton can surface them as a header).
 	DroppedParams []string
+	// SchemaChanges lists tool-schema translations and relaxations applied
+	// for the target protocol (none on the passthrough path).
+	SchemaChanges []SchemaChange
 
 	buf *[]byte // pooled body buffer, released by Release()
 }
@@ -76,6 +79,15 @@ type Options struct {
 	// skips a redundant full-body json.Valid on the same-protocol fast path.
 	// It does not skip duplicate top-level key detection in this package.
 	TrustedIngress bool
+	// SchemaRelaxation selects what a provider adapter may drop from a tool's
+	// *generation* schema when the provider dialect cannot express it:
+	//   ""/"none"        exact translations only (default);
+	//   "closed_objects" additionally drop "additionalProperties": false.
+	// Every relaxation is recorded in Outbound.SchemaChanges. Baton's gateway
+	// always validates returned calls against the client's original schema
+	// (reliability.mode is strict or strict_full), so a relaxed generation
+	// schema never relaxes the contract the client sees.
+	SchemaRelaxation string
 }
 
 type Compat struct {
@@ -117,10 +129,14 @@ func (c *Compat) Prepare(p *Provider, upstreamModel string, body []byte, cred *C
 		if err != nil {
 			return nil, fmt.Errorf("decode request: %w", err)
 		}
+		if c.Opts.SchemaRelaxation == "closed_objects" {
+			req.schemaPolicy = geminiRelaxClosedObjects
+		}
 		skeleton, err := p.engine.EncodeRequest(nil, req, p, upstreamModel)
 		if err != nil {
 			return nil, err
 		}
+		out.SchemaChanges = req.schemaChanges
 		bp := bufPool.Get().(*[]byte)
 		nb := req.raw.splice(skeleton, (*bp)[:0])
 		*bp = nb
