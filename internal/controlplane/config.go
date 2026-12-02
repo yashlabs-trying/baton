@@ -117,6 +117,13 @@ type ContextConfig struct {
 	SessionIdleTTL time.Duration `yaml:"session_idle_ttl"`
 }
 
+type MemoryAdmissionConfig struct {
+	BudgetBytes int64         `yaml:"budget_bytes"`
+	CostFactor  int64         `yaml:"cost_factor"` // default 4
+	MaxWait     time.Duration `yaml:"max_wait"`    // default 2s
+	MaxWaiters  int           `yaml:"max_waiters"` // default 128
+}
+
 type ServerConfig struct {
 	Addr         string `yaml:"addr"`
 	MaxBodyBytes int64  `yaml:"max_body_bytes"`
@@ -125,9 +132,15 @@ type ServerConfig struct {
 	// budget is refused with 503 overloaded. Bodies up to 64 KiB are not
 	// counted, so small requests are never starved by large ones. Zero
 	// disables the budget (max_concurrent x max_body_bytes still bounds it).
-	MaxInflightBodyBytes int64         `yaml:"max_inflight_body_bytes"`
-	ReadHeaderTimeout    time.Duration `yaml:"read_header_timeout"`
-	ReadTimeout          time.Duration `yaml:"read_timeout"`
+	MaxInflightBodyBytes int64 `yaml:"max_inflight_body_bytes"`
+	// MemoryAdmission (Phase 13.5) bounds estimated request memory (body x
+	// cost_factor) instead of body bytes, reserving before the body is read
+	// and queueing briefly (max_wait, at most max_waiters) instead of
+	// rejecting at once. Bodies up to 64 KiB are exempt. Mutually exclusive
+	// with max_inflight_body_bytes. budget_bytes 0 disables it.
+	MemoryAdmission   MemoryAdmissionConfig `yaml:"memory_admission"`
+	ReadHeaderTimeout time.Duration         `yaml:"read_header_timeout"`
+	ReadTimeout       time.Duration         `yaml:"read_timeout"`
 	// WriteTimeout bounds the whole response including streamed bodies. It is
 	// disabled by default because agent turns can legitimately stream for
 	// minutes; set it only for non-streaming deployments.
@@ -477,6 +490,13 @@ func (c *Config) Validate() error {
 	}
 	if c.Server.MaxBodyBytes <= 0 {
 		return fmt.Errorf("server.max_body_bytes must be positive")
+	}
+	if ma := c.Server.MemoryAdmission; ma.BudgetBytes < 0 || ma.CostFactor < 0 || ma.MaxWait < 0 || ma.MaxWaiters < 0 {
+		return fmt.Errorf("server.memory_admission values must not be negative")
+	} else if ma.BudgetBytes > 0 && c.Server.MaxInflightBodyBytes > 0 {
+		return fmt.Errorf("server.memory_admission and server.max_inflight_body_bytes are mutually exclusive")
+	} else if ma.BudgetBytes > 0 && ma.BudgetBytes < c.Server.MaxBodyBytes {
+		return fmt.Errorf("server.memory_admission.budget_bytes must be at least server.max_body_bytes")
 	}
 	if c.Server.MaxInflightBodyBytes < 0 {
 		return fmt.Errorf("server.max_inflight_body_bytes must not be negative")

@@ -64,7 +64,13 @@ func (b *bodyBudget) release(n int64) {
 //
 // Bytes above smallBody are charged to budget as the buffer grows; the caller
 // releases the returned charge when the request ends, including on error.
-func readBody(r io.Reader, contentLength, max int64, budget *bodyBudget) (body []byte, charged int64, err error) {
+// bodyCharger is charged as the body buffer grows beyond smallBody.
+type bodyCharger interface {
+	reserve(n int64) bool
+	release(n int64)
+}
+
+func readBody(r io.Reader, contentLength, max int64, budget bodyCharger) (body []byte, charged int64, err error) {
 	if contentLength > max {
 		return nil, 0, errBodyTooLarge
 	}

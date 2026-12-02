@@ -82,6 +82,32 @@ func (g *Gateway) admit(w http.ResponseWriter, r *http.Request, a *protocolAdapt
 		a.writeError(w, http.StatusTooManyRequests, protocol.StreamError{Code: "rate_limit_exceeded", Message: "request rate limit exceeded"})
 		return nil, false
 	}
+	// Memory admission runs before the concurrency gate, so requests waiting
+	// for memory never hold gate slots that small requests need.
+	if g.memAdmit != nil && r.ContentLength > smallBody && r.ContentLength <= g.cfg.Server.MaxBodyBytes {
+		need := g.memAdmit.cost(r.ContentLength)
+		waited, merr := g.memAdmit.acquire(ctx, need)
+		if waited > 0 {
+			w.Header().Set("X-Baton-Admission-Wait-Ms", strconv.FormatInt(waited.Milliseconds(), 10))
+			g.metrics.Observe("baton_memory_admission_wait_ms", float64(waited.Microseconds())/1000, nil)
+		}
+		if merr != nil {
+			if cancel != nil {
+				cancel()
+			}
+			g.metrics.Inc("baton_memory_admission_rejected_total", telemetry.Labels{"tenant": identity.Tenant})
+			w.Header().Set("Retry-After", "1")
+			span.Finish(nil)
+			release()
+			a.writeError(w, http.StatusServiceUnavailable, protocol.StreamError{Code: "overloaded", Message: "request memory budget exhausted", Retryable: true})
+			return nil, false
+		}
+		inner := release
+		release = func() {
+			g.memAdmit.release(need)
+			inner()
+		}
+	}
 	gateRelease, err := g.gate.Acquire(ctx, identity.Tenant)
 	if err != nil {
 		if cancel != nil {
@@ -107,11 +133,18 @@ func (g *Gateway) admit(w http.ResponseWriter, r *http.Request, a *protocolAdapt
 		a.writeError(w, status, e)
 	}
 	limited := http.MaxBytesReader(w, r.Body, g.cfg.Server.MaxBodyBytes)
-	body, charged, err := readBody(limited, r.ContentLength, g.cfg.Server.MaxBodyBytes, g.bodyBudget)
+	var charger bodyCharger
+	switch {
+	case g.bodyBudget != nil:
+		charger = g.bodyBudget
+	case g.memAdmit != nil && r.ContentLength < 0:
+		charger = memBudgetAdapter{g.memAdmit} // unknown length: charge as it grows, no wait
+	}
+	body, charged, err := readBody(limited, r.ContentLength, g.cfg.Server.MaxBodyBytes, charger)
 	if charged > 0 {
 		inner := done
 		done = func() {
-			g.bodyBudget.release(charged)
+			charger.release(charged)
 			inner()
 		}
 	}
@@ -119,7 +152,7 @@ func (g *Gateway) admit(w http.ResponseWriter, r *http.Request, a *protocolAdapt
 		var maxErr *http.MaxBytesError
 		if errors.As(err, &maxErr) || errors.Is(err, errBodyTooLarge) {
 			fail(http.StatusRequestEntityTooLarge, protocol.StreamError{Code: "request_too_large", Message: "request body exceeds limit"})
-		} else if errors.Is(err, errBodyBudget) {
+		} else if errors.Is(err, errBodyBudget) || errors.Is(err, errMemoryBudget) {
 			g.metrics.Inc("baton_body_budget_rejected_total", telemetry.Labels{"tenant": identity.Tenant})
 			w.Header().Set("Retry-After", "1")
 			fail(http.StatusServiceUnavailable, protocol.StreamError{Code: "overloaded", Message: "too many large request bodies in flight", Retryable: true})
