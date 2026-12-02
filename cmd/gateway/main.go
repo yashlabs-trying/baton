@@ -78,18 +78,10 @@ func run() error {
 		Timeout: cfg.Backend.Timeout, Retries: cfg.Backend.MaxRetries,
 		RetryBackoff: cfg.Backend.RetryBackoff, MaxResponseBytes: cfg.Backend.MaxResponseBytes,
 	})
-	var bk backend.Backend
-	if cfg.Backend.BaseURL != "" {
-		bk, err = backend.NewOpenAIBackend(backend.OpenAIOptions{
-			Name: cfg.Backend.Name, BaseURL: cfg.Backend.BaseURL, APIKey: cfg.Backend.APIKey,
-			Timeout: cfg.Backend.Timeout, Caps: cfg.BackendCaps(), Model: cfg.Backend.Model,
-			ModelOverride: profile.BackendModel, MaxResponseBytes: cfg.Backend.MaxResponseBytes,
-			Retries: cfg.Backend.MaxRetries, RetryBackoff: cfg.Backend.RetryBackoff,
-			Transport: sharedTransport,
-		})
-		if err != nil {
-			return err
-		}
+	metrics := telemetry.NewMetrics()
+	bk, err := buildDefaultBackend(cfg, profile, sharedTransport, metrics)
+	if err != nil {
+		return err
 	}
 
 	var store *storage.Store
@@ -101,7 +93,6 @@ func run() error {
 		defer store.Close()
 	}
 
-	metrics := telemetry.NewMetrics()
 	metrics.Describe("baton_requests_total", "Inference requests handled by the gateway.")
 	metrics.Describe("baton_ttft_ms", "Time to first content byte delivered to the client, including backend latency.")
 	metrics.Describe("baton_gateway_prebackend_ms", "Gateway work before the backend call returns headers.")
@@ -183,6 +174,43 @@ func run() error {
 	_ = srv.Shutdown(shutdownCtx)
 	tracer.Flush()
 	return nil
+}
+
+// buildDefaultBackend builds the default model's backend: one OpenAI-
+// compatible server, or a replica pool of identically configured servers
+// sharing one transport. It returns nil when only universal routes exist.
+func buildDefaultBackend(cfg *controlplane.Config, profile *model.Profile, tr *backend.Transport, metrics *telemetry.Metrics) (backend.Backend, error) {
+	one := func(baseURL string) (*backend.OpenAIBackend, error) {
+		return backend.NewOpenAIBackend(backend.OpenAIOptions{
+			Name: cfg.Backend.Name, BaseURL: baseURL, APIKey: cfg.Backend.APIKey,
+			Timeout: cfg.Backend.Timeout, Caps: cfg.BackendCaps(), Model: cfg.Backend.Model,
+			ModelOverride: profile.BackendModel, MaxResponseBytes: cfg.Backend.MaxResponseBytes,
+			Retries: cfg.Backend.MaxRetries, RetryBackoff: cfg.Backend.RetryBackoff,
+			Transport: tr,
+		})
+	}
+	if len(cfg.Backend.Replicas) == 0 {
+		if cfg.Backend.BaseURL == "" {
+			return nil, nil
+		}
+		return one(cfg.Backend.BaseURL)
+	}
+	reps := make([]backend.Backend, 0, len(cfg.Backend.Replicas))
+	names := make([]string, 0, len(cfg.Backend.Replicas))
+	for _, r := range cfg.Backend.Replicas {
+		b, err := one(r.BaseURL)
+		if err != nil {
+			return nil, err
+		}
+		reps = append(reps, b)
+		names = append(names, r.Name)
+	}
+	metrics.Describe("baton_route_decisions_total", "Replica placements by replica and reason.")
+	rt := cfg.Backend.Routing
+	return backend.NewPool(backend.PoolOptions{
+		Name: cfg.Backend.Name, Replicas: reps, Names: names, Policy: rt.Policy,
+		LoadFactor: rt.LoadFactor, LoadGap: rt.LoadGapTokens, Cooldown: rt.Cooldown,
+	})
 }
 
 // buildBackends compiles the provider catalog and binds each configured route

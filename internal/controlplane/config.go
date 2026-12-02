@@ -106,6 +106,11 @@ type RouteConfig struct {
 // bound on token count, so it must not reject early.
 type ContextConfig struct {
 	Mode string `yaml:"mode"` // off|observe
+	// TrackSessions bounds the per-session state used for incremental token
+	// estimates, prefix-stability signals and replica stickiness (about
+	// 120 bytes per session). Zero uses 4096.
+	TrackSessions  int           `yaml:"track_sessions"`
+	SessionIdleTTL time.Duration `yaml:"session_idle_ttl"`
 }
 
 type ServerConfig struct {
@@ -161,6 +166,42 @@ type BackendConfig struct {
 	MaxRetries   int                       `yaml:"max_retries"`
 	RetryBackoff time.Duration             `yaml:"retry_backoff"`
 	Capabilities BackendCapabilitiesConfig `yaml:"capabilities"`
+	// Replicas lists interchangeable servers for the default model. When
+	// set, base_url must be empty. Every replica must run the same model,
+	// weights, chat template, parser and engine version: the pool only
+	// chooses where a request runs, never what runs.
+	Replicas []ReplicaConfig `yaml:"replicas"`
+	Routing  RoutingConfig   `yaml:"routing"`
+	// CacheIsolation scopes backend prefix-cache reuse to the authenticated
+	// tenant. "tenant" adds a per-tenant vLLM cache_salt to every request.
+	CacheIsolation CacheIsolationConfig `yaml:"cache_isolation"`
+}
+
+type ReplicaConfig struct {
+	Name    string `yaml:"name"`
+	BaseURL string `yaml:"base_url"`
+}
+
+// RoutingConfig selects how a request is placed among replicas.
+type RoutingConfig struct {
+	Policy        string        `yaml:"policy"` // cache_load (default)|session|least_loaded|round_robin
+	LoadFactor    float64       `yaml:"load_factor"`
+	LoadGapTokens int64         `yaml:"load_gap_tokens"`
+	Cooldown      time.Duration `yaml:"cooldown"`
+}
+
+type CacheIsolationConfig struct {
+	Mode string `yaml:"mode"` // off (default)|tenant
+	// KeyEnv names the environment variable holding the salt-derivation
+	// secret. It must be stable across restarts and gateway instances, or
+	// every restart would discard all reusable cache.
+	KeyEnv string `yaml:"key_env"`
+}
+
+// HasDefaultBackend reports whether a default (non-universal) backend is
+// configured, as one base_url or a replica list.
+func (b BackendConfig) HasDefaultBackend() bool {
+	return b.BaseURL != "" || len(b.Replicas) > 0
 }
 
 type BackendCapabilitiesConfig struct {
@@ -436,18 +477,26 @@ func (c *Config) Validate() error {
 		return fmt.Errorf("model.execution must be auto, native, or raw")
 	}
 	useUniversal := len(c.Providers) > 0 || len(c.Routes) > 0
-	if c.Backend.BaseURL == "" && !useUniversal {
+	if !c.Backend.HasDefaultBackend() && !useUniversal {
 		return fmt.Errorf("backend.base_url is required when no providers are configured")
 	}
-	if c.Backend.BaseURL != "" {
+	if c.Backend.BaseURL != "" && len(c.Backend.Replicas) > 0 {
+		return fmt.Errorf("backend: set either base_url or replicas, not both")
+	}
+	if c.Backend.HasDefaultBackend() {
 		switch c.Backend.Type {
 		case "openai", "":
 		default:
 			return fmt.Errorf("backend.type %q is not supported; only openai-compatible servers are implemented", c.Backend.Type)
 		}
-		if err := security.ValidateBackendURL(c.Backend.BaseURL, c.Security.AllowedBackendHosts); err != nil {
-			return err
+		if c.Backend.BaseURL != "" {
+			if err := security.ValidateBackendURL(c.Backend.BaseURL, c.Security.AllowedBackendHosts); err != nil {
+				return err
+			}
 		}
+	}
+	if err := c.Backend.validateReplicas(c.Security.AllowedBackendHosts); err != nil {
+		return err
 	}
 	if c.Backend.Timeout <= 0 {
 		return fmt.Errorf("backend.timeout must be positive")
@@ -461,10 +510,10 @@ func (c *Config) Validate() error {
 	if c.Backend.RetryBackoff < 0 {
 		return fmt.Errorf("backend.retry_backoff must not be negative")
 	}
-	if c.Model.Execution == "native" && c.Backend.BaseURL != "" && !c.Backend.Capabilities.NativeToolParsing {
+	if c.Model.Execution == "native" && c.Backend.HasDefaultBackend() && !c.Backend.Capabilities.NativeToolParsing {
 		return fmt.Errorf("model.execution=native requires backend.capabilities.native_tool_parsing")
 	}
-	if c.Model.Execution == "raw" && c.Backend.BaseURL != "" && !c.Backend.Capabilities.RawCompletion {
+	if c.Model.Execution == "raw" && c.Backend.HasDefaultBackend() && !c.Backend.Capabilities.RawCompletion {
 		return fmt.Errorf("model.execution=raw requires backend.capabilities.raw_completion")
 	}
 	if err := c.validateProviders(); err != nil {
@@ -573,10 +622,64 @@ func (c *Config) Validate() error {
 	if err := validateUnknownFieldAllowlist(c.Security.AllowedUnknownRequestFields); err != nil {
 		return err
 	}
+	switch c.Backend.CacheIsolation.Mode {
+	case "", "off":
+	case "tenant":
+		if !c.Backend.HasDefaultBackend() {
+			return fmt.Errorf("backend.cache_isolation requires a default backend")
+		}
+		if c.Backend.CacheIsolation.KeyEnv == "" || len(os.Getenv(c.Backend.CacheIsolation.KeyEnv)) < 32 {
+			return fmt.Errorf("backend.cache_isolation.key_env must name an environment variable holding at least 32 bytes")
+		}
+		for _, f := range c.Security.AllowedUnknownRequestFields {
+			if strings.EqualFold(f, "cache_salt") {
+				return fmt.Errorf("security.allowed_unknown_fields: cache_salt is gateway-owned when backend.cache_isolation is tenant")
+			}
+		}
+	default:
+		return fmt.Errorf("backend.cache_isolation.mode must be off or tenant")
+	}
 	switch c.Context.Mode {
 	case "", "off", "observe":
 	default:
 		return fmt.Errorf("context.mode must be off or observe; early rejection requires a tokenizer and is not implemented")
+	}
+	if c.Context.TrackSessions < 0 || c.Context.TrackSessions > 1<<22 {
+		return fmt.Errorf("context.track_sessions must be between 0 and %d", 1<<22)
+	}
+	return nil
+}
+
+func (b BackendConfig) validateReplicas(allowed []string) error {
+	if len(b.Replicas) == 0 {
+		if b.Routing != (RoutingConfig{}) {
+			return fmt.Errorf("backend.routing requires backend.replicas")
+		}
+		return nil
+	}
+	if len(b.Replicas) > 64 {
+		return fmt.Errorf("backend.replicas: at most 64")
+	}
+	seen := map[string]bool{}
+	for i, r := range b.Replicas {
+		if r.Name == "" || seen[r.Name] {
+			return fmt.Errorf("backend.replicas[%d]: name must be unique and non-empty", i)
+		}
+		seen[r.Name] = true
+		if err := security.ValidateBackendURL(r.BaseURL, allowed); err != nil {
+			return fmt.Errorf("backend.replicas[%d]: %w", i, err)
+		}
+	}
+	switch b.Routing.Policy {
+	case "", "cache_load", "session", "least_loaded", "round_robin":
+	default:
+		return fmt.Errorf("backend.routing.policy %q is not supported", b.Routing.Policy)
+	}
+	if b.Routing.LoadFactor != 0 && b.Routing.LoadFactor < 1 {
+		return fmt.Errorf("backend.routing.load_factor must be >= 1")
+	}
+	if b.Routing.LoadGapTokens < 0 || b.Routing.Cooldown < 0 {
+		return fmt.Errorf("backend.routing: negative values are not allowed")
 	}
 	return nil
 }
