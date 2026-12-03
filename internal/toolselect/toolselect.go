@@ -61,11 +61,15 @@ func Select(ir *protocol.Request, opt Options) Decision {
 			df[w]++
 		}
 	}
-	query := map[string]int{}
+	query := map[string]bool{}
 	for _, m := range ir.Messages {
-		for w, n := range wordSet(m.Text()) {
-			query[w] += n
+		if m.Role != protocol.RoleUser {
+			continue
 		}
+		for w := range wordSet(m.Text()) {
+			query[w] = true
+		}
+		break
 	}
 	n := len(ir.Tools)
 	avg := 0.0
@@ -81,13 +85,13 @@ func Select(ir *protocol.Request, opt Options) Decision {
 	scores := make([]scored, 0, n)
 	for i, t := range ir.Tools {
 		s := 0.0
-		for w, qn := range query {
+		for w := range query {
 			tf := docs[i][w]
 			if tf == 0 {
 				continue
 			}
 			idf := math.Log(1 + (float64(n-df[w])+0.5)/(float64(df[w])+0.5))
-			s += float64(qn) * idf * float64(tf) * 2.2 / (float64(tf) + 1.2*(1-0.75+0.75*float64(len(docs[i]))/math.Max(avg, 1)))
+			s += idf * float64(tf) * 2.2 / (float64(tf) + 1.2*(1-0.75+0.75*float64(len(docs[i]))/math.Max(avg, 1)))
 		}
 		scores = append(scores, scored{i, t.Name, s})
 	}
@@ -114,18 +118,41 @@ func Select(ir *protocol.Request, opt Options) Decision {
 		keep[s.idx] = true
 		added++
 	}
-	out := make([]protocol.Tool, 0, len(keep))
 	order := make([]string, 0, len(keep))
-	for i, t := range ir.Tools {
-		if keep[i] {
-			out = append(out, t)
-			order = append(order, t.Name)
+	coreNames := make([]string, 0, len(core))
+	for n := range core {
+		coreNames = append(coreNames, n)
+	}
+	sort.Strings(coreNames)
+	for _, n := range coreNames {
+		if idx, ok := idxByName(ir.Tools, n); ok && keep[idx] {
+			order = append(order, n)
+		}
+	}
+	for _, s := range scores {
+		if keep[s.idx] && !core[s.name] {
+			order = append(order, s.name)
+		}
+	}
+	out := make([]protocol.Tool, 0, len(order))
+	for _, n := range order {
+		if idx, ok := idxByName(ir.Tools, n); ok {
+			out = append(out, ir.Tools[idx])
 		}
 	}
 	if len(out) >= len(ir.Tools) {
 		return Decision{Reason: "shortlist_not_smaller"}
 	}
 	return Decision{Applied: true, Reason: "selected", Selected: out, Order: order}
+}
+
+func idxByName(tools []protocol.Tool, name string) (int, bool) {
+	for i, t := range tools {
+		if t.Name == name {
+			return i, true
+		}
+	}
+	return 0, false
 }
 
 // StableIdentity returns a deterministic digest of the original authorized
