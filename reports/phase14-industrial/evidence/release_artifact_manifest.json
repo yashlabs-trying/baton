@@ -1,8 +1,8 @@
 {
  "container": "NOT_BUILT",
  "linux_binary": "dist/baton_phase14_linux_amd64",
- "linux_sha256": "a8fed9b23f2664c4782da3f1bbdb02b731bd2521fe8a21bbc8514689ceddad95",
+ "linux_sha256": "76379926bcac70635ca892f72201f749a64a5a973034ac13a3a342baa69c7a87",
  "platforms": "build-only; not runtime tested",
  "windows_binary": "dist/baton_phase14_windows_amd64.exe",
- "windows_sha256": "1cd5768732a91136ab6dd64a6624c431869163e61784ac447304737aa98eb7f0"
+ "windows_sha256": "e76ba6d8dad8324fe3c1e8c00d7840ca897395f4d28eebd6a21c5b181095b5bd"
 }

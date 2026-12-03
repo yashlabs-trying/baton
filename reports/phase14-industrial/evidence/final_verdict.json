@@ -7,7 +7,7 @@
  "guided_generation": "NOT INTEGRATED",
  "mod_verify": "PASS",
  "original_contract": "PRESERVED via OriginalTools",
- "production_candidate": "27ba496",
+ "production_candidate": "fdbc602",
  "production_integration": "NO",
  "provider_name_defect": "UNRESOLVED",
  "race_tests": "PASS (Docker CGO_ENABLED=1)",

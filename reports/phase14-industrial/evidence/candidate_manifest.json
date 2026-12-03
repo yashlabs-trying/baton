@@ -1,16 +1,17 @@
 {
  "binary": {
   "linux": {
-   "bytes": 19638392,
+   "bytes": 19639672,
    "file": "dist/baton_phase14_linux_amd64"
   },
   "windows": {
-   "bytes": 19895296,
+   "bytes": 19898368,
    "file": "dist/baton_phase14_windows_amd64.exe"
   }
  },
  "branch": "feature/phase14-industrial-intelligence",
- "commit": "e6d8f3d",
+ "code_candidate": "e6d8f3d",
+ "commit": "fdbc602",
  "production_source": "Phase 13.7 production source plus Phase 14 opt-in tool_catalog integration",
- "tree": "f6e2bb887e3bdd3df4091d405e3e4318b1f23c66"
+ "tree": "7028645a4723b11b58adab912e64fe742ea257a8"
 }
