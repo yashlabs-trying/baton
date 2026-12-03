@@ -153,7 +153,7 @@ func TestResponseFormatVLLMToolInteraction(t *testing.T) {
 }
 
 func TestResponseFormatInvalidSchemaRejected(t *testing.T) {
-	_, srv, calls := rfGateway(t, `{}`, structuredCaps, nil)
+	_, srv, calls := rfGateway(t, `{}`, structuredCaps, func(c *controlplane.Config) { c.Generation.Validation = "enforce" })
 	resp, body := post(t, srv, rfBody(false, `{"type":"strng"}`, ""), nil)
 	if resp.StatusCode != 400 || errCode(t, body) != "invalid_schema" || calls.Load() != 0 {
 		t.Fatalf("status %d body %s", resp.StatusCode, body)
@@ -170,5 +170,21 @@ func TestPlainRequestUntouchedByStructuredPath(t *testing.T) {
 	defer mb.mu.Unlock()
 	if mb.chatReqs[0].ResponseFormat != nil {
 		t.Fatal("response_format invented for a plain request")
+	}
+}
+
+// Observe mode never rejects: a schema the validator cannot compile (here an
+// unsupported dialect) is forwarded and reported, exactly as before Apex.
+func TestResponseFormatObserveForwardsUncompilableSchema(t *testing.T) {
+	schema := `{"$schema":"http://json-schema.org/draft-03/schema#","type":"object"}`
+	mb, srv, calls := rfGateway(t, `{"a":1}`, structuredCaps, nil)
+	resp, body := post(t, srv, rfBody(false, schema, ""), nil)
+	if resp.StatusCode != 200 || calls.Load() != 1 || resp.Header.Get("X-Baton-Response-Validation") != "unsupported_schema" {
+		t.Fatalf("status %d calls %d header %q body %s", resp.StatusCode, calls.Load(), resp.Header.Get("X-Baton-Response-Validation"), body)
+	}
+	mb.mu.Lock()
+	defer mb.mu.Unlock()
+	if string(mb.chatReqs[0].ResponseFormat.Schema) != schema {
+		t.Fatal("schema not forwarded unchanged")
 	}
 }

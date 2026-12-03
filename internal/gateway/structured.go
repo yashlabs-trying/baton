@@ -51,7 +51,9 @@ func (g *Gateway) checkStructuredEligibility(ir *protocol.Request, b backend.Bac
 		return &protocol.StreamError{Code: "unsupported_capability",
 			Message: "vLLM 0.10 applies one guided-decoding constraint per request: with tools, response_format is overridden by the tool schema (required/named) or makes tool calls unreachable (auto)"}
 	}
-	if rf.Mode == protocol.ResponseFormatJSONSchema && g.responseValidation() != "off" {
+	// Only enforce mode must be able to check the schema; observe and off
+	// forward any schema the client sends, as before.
+	if rf.Mode == protocol.ResponseFormatJSONSchema && g.responseValidation() == "enforce" {
 		if _, err := schema.Compile(rf.Schema); err != nil {
 			return &protocol.StreamError{Code: "invalid_schema", Message: "response_format.json_schema.schema: " + err.Error()}
 		}
@@ -65,6 +67,7 @@ const (
 	rfInvalid    = "invalid"
 	rfUnverified = "unverified" // passed every enforced keyword; some keywords are not enforced
 	rfNotJSON    = "not_json"
+	rfNoSchema   = "unsupported_schema" // the validator cannot compile the client schema
 )
 
 // validateResponseFormat checks text against the original contract.
@@ -81,7 +84,7 @@ func validateResponseFormat(rf *protocol.ResponseFormat, text string) (string, s
 	}
 	s, err := schema.Compile(rf.Schema)
 	if err != nil {
-		return rfInvalid, "schema: " + err.Error()
+		return rfNoSchema, "schema: " + err.Error()
 	}
 	if vs := s.Validate(v); len(vs) > 0 {
 		return rfInvalid, schema.Summary(vs)

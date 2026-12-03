@@ -1,0 +1,16 @@
+{"source": "qualsmoke", "arm": "A", "case": "plain", "physical_calls": 1}
+{"source": "qualsmoke", "arm": "A", "case": "plain_stream", "physical_calls": 1}
+{"source": "qualsmoke", "arm": "A", "case": "catalog_30", "physical_calls": 1}
+{"source": "qualsmoke", "arm": "A", "case": "catalog_19", "physical_calls": 1}
+{"source": "qualsmoke", "arm": "A", "case": "catalog_restore", "physical_calls": 1}
+{"source": "qualsmoke", "arm": "A", "case": "structured", "physical_calls": 1}
+{"source": "qualsmoke", "arm": "A", "case": "structured_stream", "physical_calls": 1}
+{"source": "qualsmoke", "arm": "A", "case": "structured_with_tools", "physical_calls": 1}
+{"source": "qualsmoke", "arm": "G", "case": "plain", "physical_calls": 1}
+{"source": "qualsmoke", "arm": "G", "case": "plain_stream", "physical_calls": 1}
+{"source": "qualsmoke", "arm": "G", "case": "catalog_30", "physical_calls": 1}
+{"source": "qualsmoke", "arm": "G", "case": "catalog_19", "physical_calls": 1}
+{"source": "qualsmoke", "arm": "G", "case": "catalog_restore", "physical_calls": 1}
+{"source": "qualsmoke", "arm": "G", "case": "structured", "physical_calls": 1}
+{"source": "qualsmoke", "arm": "G", "case": "structured_stream", "physical_calls": 1}
+{"source": "TestResponseFormatEnforceNonStreamNoRegeneration", "physical_calls": 1, "note": "regeneration enabled, max_attempts=2, violation not regenerated (stub build)"}

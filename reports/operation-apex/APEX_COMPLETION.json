@@ -1,0 +1,646 @@
+{
+ "assignment": "Operation Apex",
+ "source_commit": "bd52030",
+ "gates": [
+  {
+   "id": "A1",
+   "title": "Starting source identity verified",
+   "status": "FAIL",
+   "source": "",
+   "acceptance_command": "go version -m dist/baton_phase14_linux_amd64",
+   "evidence": "upload has no .git; e94b8e2 and bundle hashes unverifiable; shipped binary built from a3c5492 (dirty, go1.27)",
+   "known_limitation": "baseline = apex-baseline 09400e7 (snapshot as uploaded)",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "A2",
+   "title": "Historical critical fixes preserved",
+   "status": "PASS",
+   "source": "",
+   "acceptance_command": "go test -race ./internal/backend",
+   "evidence": "internal/backend TestP137* replay/stale/unknown-dispatch tests green with real deps (-race)",
+   "known_limitation": "lab commit 9846f62 not in snapshot history; behavior asserted by tests",
+   "verdict": "PASS"
+  },
+  {
+   "id": "A3",
+   "title": "Exact dependency identities recorded",
+   "status": "PASS",
+   "source": "",
+   "acceptance_command": "cat go.mod go.sum",
+   "evidence": "go.mod/go.sum: gopkg.in/yaml.v3 v3.0.1 only (h1 hashes unchanged)",
+   "known_limitation": "go mod tidy not runnable offline; confirm on a networked machine",
+   "verdict": "PASS"
+  },
+  {
+   "id": "A4",
+   "title": "Final source identity frozen",
+   "status": "PASS",
+   "source": "",
+   "acceptance_command": "git rev-parse baton-apex-rc1",
+   "evidence": "tag baton-apex-rc1 -> bd52030",
+   "known_limitation": "",
+   "verdict": "PASS"
+  },
+  {
+   "id": "B1",
+   "title": "Tool selector differential verification",
+   "status": "PASS",
+   "source": "internal/toolselect",
+   "acceptance_command": "python3 -I tools/apex/seldiff/pyref.py ...",
+   "evidence": "13,000 cases vs unmodified Python reference, 0 mismatches; 4/4 mutations detected; corpus test in go test",
+   "known_limitation": "declared deviations: duplicate names, non-JSON params, multipart query",
+   "verdict": "PASS"
+  },
+  {
+   "id": "B2",
+   "title": "Sticky state correct and bounded",
+   "status": "PASS",
+   "source": "internal/toolselect",
+   "acceptance_command": "go test ./internal/toolselect",
+   "evidence": "state removed; shortlist pure function of first user message + catalog (TestStatelessStickyAcrossTurns); index cache bounded (TestCacheBounds)",
+   "known_limitation": "history compaction can change the shortlist",
+   "verdict": "PASS"
+  },
+  {
+   "id": "B3",
+   "title": "Restoration semantics implemented and documented",
+   "status": "PASS",
+   "source": "internal/toolselect, internal/gateway/toolcatalog.go",
+   "acceptance_command": "go test ./internal/toolselect",
+   "evidence": "research flow traced (episode.py): next-turn restore, no re-issue; Plan restores on history call (13,000 cases incl. 5,584 restores)",
+   "known_limitation": "gateway-level test LV-stub",
+   "verdict": "PASS"
+  },
+  {
+   "id": "B4",
+   "title": "Original tool authorization preserved",
+   "status": "IMPLEMENTED_UNVERIFIED",
+   "source": "",
+   "acceptance_command": "go test ./internal/gateway",
+   "evidence": "gateway tests pass under yaml stub only",
+   "known_limitation": "proxy.golang.org blocked; yaml.v3 unavailable in sandbox",
+   "verdict": "IMPLEMENTED_UNVERIFIED"
+  },
+  {
+   "id": "B5",
+   "title": "Native generation integrated within declared scope",
+   "status": "IMPLEMENTED_UNVERIFIED",
+   "source": "",
+   "acceptance_command": "go test -run ResponseFormat ./internal/gateway",
+   "evidence": "response_format forwarding + vLLM 0.10.2 contract verified from source; 9 gateway tests (stub build)",
+   "known_limitation": "proxy.golang.org blocked; yaml.v3 unavailable in sandbox; no live quality evidence",
+   "verdict": "IMPLEMENTED_UNVERIFIED"
+  },
+  {
+   "id": "B6",
+   "title": "Runtime eligibility enforced",
+   "status": "IMPLEMENTED_UNVERIFIED",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "TestResponseFormatVLLMToolInteraction, RefusedWhenBackendCannotEnforce (stub build)",
+   "known_limitation": "proxy.golang.org blocked; yaml.v3 unavailable in sandbox",
+   "verdict": "IMPLEMENTED_UNVERIFIED"
+  },
+  {
+   "id": "B7",
+   "title": "Provider-specific reversible tool-name mapping verified",
+   "status": "PASS",
+   "source": "",
+   "acceptance_command": "go test ./internal/compat ./internal/backend",
+   "evidence": "compat + backend tests with real deps; FuzzGeminiToolName; stream and non-stream round trip; 2/2 mutations detected",
+   "known_limitation": "Gemini only",
+   "verdict": "PASS"
+  },
+  {
+   "id": "B8",
+   "title": "Specialized MASI protections preserved",
+   "status": "IMPLEMENTED_UNVERIFIED",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "MASI tests pass under stub; mutual exclusion with tool_catalog unchanged",
+   "known_limitation": "proxy.golang.org blocked; yaml.v3 unavailable in sandbox",
+   "verdict": "IMPLEMENTED_UNVERIFIED"
+  },
+  {
+   "id": "B9",
+   "title": "Normalization safely scoped or excluded",
+   "status": "EXCLUDED_WITH_JUSTIFICATION",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "M14a rewrites write_file content for .json paths: agent-artifact semantics, outside gateway boundary",
+   "known_limitation": "",
+   "verdict": "EXCLUDED_WITH_JUSTIFICATION"
+  },
+  {
+   "id": "B10",
+   "title": "Disabled intelligence preserves transparent behavior",
+   "status": "IMPLEMENTED_UNVERIFIED",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "TestToolCatalogOffIsTransparent, TestPlainRequestUntouchedByStructuredPath (stub build)",
+   "known_limitation": "proxy.golang.org blocked; yaml.v3 unavailable in sandbox",
+   "verdict": "IMPLEMENTED_UNVERIFIED"
+  },
+  {
+   "id": "C1",
+   "title": "Matched starting baseline captured",
+   "status": "BLOCKED",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "baseline gateway needs modernc sqlite + yaml (unavailable); selector baseline matched (same hardware, same catalogs)",
+   "known_limitation": "proxy.golang.org blocked; yaml.v3 unavailable in sandbox",
+   "verdict": "BLOCKED"
+  },
+  {
+   "id": "C2",
+   "title": "Actual integrated product profiled",
+   "status": "BLOCKED",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "binary cannot start without YAML profiles; selector hot path profiled (pprof)",
+   "known_limitation": "proxy.golang.org blocked; yaml.v3 unavailable in sandbox",
+   "verdict": "BLOCKED"
+  },
+  {
+   "id": "C3",
+   "title": "Main measured bottlenecks investigated",
+   "status": "PASS",
+   "source": "",
+   "acceptance_command": "reports/operation-apex/evidence/performance_samples.jsonl",
+   "evidence": "selector: SHA-256 digest 60% CPU -> maphash; tokenization -> cached inverted index",
+   "known_limitation": "",
+   "verdict": "PASS"
+  },
+  {
+   "id": "C4",
+   "title": "Small-request performance measured",
+   "status": "IMPLEMENTED_UNVERIFIED",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "in-process gateway benchmark (stub build); see 05",
+   "known_limitation": "not binary-level",
+   "verdict": "IMPLEMENTED_UNVERIFIED"
+  },
+  {
+   "id": "C5",
+   "title": "Large-request performance measured",
+   "status": "IMPLEMENTED_UNVERIFIED",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "in-process gateway benchmark (stub build); see 05",
+   "known_limitation": "not binary-level",
+   "verdict": "IMPLEMENTED_UNVERIFIED"
+  },
+  {
+   "id": "C6",
+   "title": "Streaming performance measured",
+   "status": "BLOCKED",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "no binary-level streaming benchmark possible",
+   "known_limitation": "proxy.golang.org blocked; yaml.v3 unavailable in sandbox",
+   "verdict": "BLOCKED"
+  },
+  {
+   "id": "C7",
+   "title": "Concurrency performance measured",
+   "status": "BLOCKED",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "soak latencies are CPU-contended; not a performance result",
+   "known_limitation": "proxy.golang.org blocked; yaml.v3 unavailable in sandbox",
+   "verdict": "BLOCKED"
+  },
+  {
+   "id": "C8",
+   "title": "Catalog intelligence overhead measured",
+   "status": "PASS",
+   "source": "",
+   "acceptance_command": "reports/operation-apex/evidence/performance_samples.jsonl",
+   "evidence": "20..5000 tools, baseline vs candidate, 5 runs each",
+   "known_limitation": "",
+   "verdict": "PASS"
+  },
+  {
+   "id": "C9",
+   "title": "Disabled-intelligence overhead measured",
+   "status": "IMPLEMENTED_UNVERIFIED",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "off path allocates nothing (nil index; nil-checks); not benchmarked at binary level",
+   "known_limitation": "proxy.golang.org blocked; yaml.v3 unavailable in sandbox",
+   "verdict": "IMPLEMENTED_UNVERIFIED"
+  },
+  {
+   "id": "C10",
+   "title": "Allocation and memory changes measured",
+   "status": "PASS",
+   "source": "",
+   "acceptance_command": "reports/operation-apex/evidence/complexity_before_after.json",
+   "evidence": "selector allocations; session store 7 allocs/turn; binary size",
+   "known_limitation": "",
+   "verdict": "PASS"
+  },
+  {
+   "id": "C11",
+   "title": "Important regressions resolved or justified",
+   "status": "PASS",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "uncached selector 1.3-1.6x slower than baseline (exact json.dumps emulation); cache hits 26-35x faster",
+   "known_limitation": "",
+   "verdict": "PASS"
+  },
+  {
+   "id": "D1",
+   "title": "Dead and redundant code investigated",
+   "status": "PASS",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "dead sticky State removed; SQLite store replaced; 216 MB history out of source",
+   "known_limitation": "",
+   "verdict": "PASS"
+  },
+  {
+   "id": "D2",
+   "title": "Safe simplifications implemented",
+   "status": "PASS",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "13 modules removed; selector state removed",
+   "known_limitation": "",
+   "verdict": "PASS"
+  },
+  {
+   "id": "D3",
+   "title": "Dependencies justified",
+   "status": "PASS",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "yaml.v3 only (strict config); docs/DEPENDENCIES.md",
+   "known_limitation": "",
+   "verdict": "PASS"
+  },
+  {
+   "id": "D4",
+   "title": "No unnecessary parallel execution architecture",
+   "status": "PASS",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "no new transport/lifecycle; features hook prepare/commit",
+   "known_limitation": "",
+   "verdict": "PASS"
+  },
+  {
+   "id": "D5",
+   "title": "Before-and-after complexity measured",
+   "status": "PASS",
+   "source": "",
+   "acceptance_command": "reports/operation-apex/evidence/complexity_before_after.json",
+   "evidence": "complexity_before_after.json",
+   "known_limitation": "",
+   "verdict": "PASS"
+  },
+  {
+   "id": "E1",
+   "title": "Original-schema oracle verification",
+   "status": "BLOCKED",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "independent JSON Schema validator not available offline; existing schema fuzz ran",
+   "known_limitation": "no jsonschema library in sandbox",
+   "verdict": "BLOCKED"
+  },
+  {
+   "id": "E2",
+   "title": "Unsupported semantics safely handled",
+   "status": "PASS",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "unenforced keywords -> 'unverified' (TestResponseFormatUnenforcedKeywordIsUnverified); selector abstains on non-JSON params",
+   "known_limitation": "",
+   "verdict": "PASS"
+  },
+  {
+   "id": "E3",
+   "title": "Transport fault injection",
+   "status": "IMPLEMENTED_UNVERIFIED",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "existing P137 transport tests re-run green; full section-35 matrix not re-run",
+   "known_limitation": "",
+   "verdict": "IMPLEMENTED_UNVERIFIED"
+  },
+  {
+   "id": "E4",
+   "title": "Ambiguous replay regression",
+   "status": "PASS",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "TestP137LateCloseOnReusedConnNotReplayed, TestP137UnknownDispatchNotRetried (real deps, -race)",
+   "known_limitation": "",
+   "verdict": "PASS"
+  },
+  {
+   "id": "E5",
+   "title": "Physical-attempt accounting",
+   "status": "IMPLEMENTED_UNVERIFIED",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "no regeneration on response_format violation (1 call); harness counts calls; stub build",
+   "known_limitation": "proxy.golang.org blocked; yaml.v3 unavailable in sandbox",
+   "verdict": "IMPLEMENTED_UNVERIFIED"
+  },
+  {
+   "id": "E6",
+   "title": "Streaming terminal behavior",
+   "status": "IMPLEMENTED_UNVERIFIED",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "enforce-stream holds bytes (stub build)",
+   "known_limitation": "proxy.golang.org blocked; yaml.v3 unavailable in sandbox",
+   "verdict": "IMPLEMENTED_UNVERIFIED"
+  },
+  {
+   "id": "E7",
+   "title": "Cancellation and resource release",
+   "status": "IMPLEMENTED_UNVERIFIED",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "soak: goroutines recover after load (stub build)",
+   "known_limitation": "proxy.golang.org blocked; yaml.v3 unavailable in sandbox",
+   "verdict": "IMPLEMENTED_UNVERIFIED"
+  },
+  {
+   "id": "E8",
+   "title": "Tenant isolation",
+   "status": "PASS",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "catalog cache keyed by tenant (real deps test); session ids HMAC-scoped (verified in source)",
+   "known_limitation": "",
+   "verdict": "PASS"
+  },
+  {
+   "id": "E9",
+   "title": "Credential redaction",
+   "status": "PASS",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "internal/security tests re-run green; journal hashes only, 0600",
+   "known_limitation": "",
+   "verdict": "PASS"
+  },
+  {
+   "id": "E10",
+   "title": "No unresolved confirmed critical/high defect in scope",
+   "status": "PASS",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "D1-D3 fixed; no open critical/high found",
+   "known_limitation": "",
+   "verdict": "PASS"
+  },
+  {
+   "id": "F1",
+   "title": "Full build",
+   "status": "BLOCKED",
+   "source": "",
+   "acceptance_command": "scripts/verify.sh",
+   "evidence": "build of 15 packages with real deps PASS; controlplane/model/gateway/cmd only with yaml stub",
+   "known_limitation": "proxy.golang.org blocked; yaml.v3 unavailable in sandbox",
+   "verdict": "BLOCKED"
+  },
+  {
+   "id": "F2",
+   "title": "Full Linux regression",
+   "status": "BLOCKED",
+   "source": "",
+   "acceptance_command": "scripts/verify.sh",
+   "evidence": "real-deps packages PASS; stub-built gateway PASS; 10 YAML tests fail under stub by construction",
+   "known_limitation": "proxy.golang.org blocked; yaml.v3 unavailable in sandbox",
+   "verdict": "BLOCKED"
+  },
+  {
+   "id": "F3",
+   "title": "Full supported race testing",
+   "status": "BLOCKED",
+   "source": "",
+   "acceptance_command": "scripts/verify.sh",
+   "evidence": "race PASS on real-deps packages + stub-built gateway",
+   "known_limitation": "proxy.golang.org blocked; yaml.v3 unavailable in sandbox",
+   "verdict": "BLOCKED"
+  },
+  {
+   "id": "F4",
+   "title": "Vet",
+   "status": "BLOCKED",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "vet PASS real-deps packages; whole module with stub",
+   "known_limitation": "proxy.golang.org blocked; yaml.v3 unavailable in sandbox",
+   "verdict": "BLOCKED"
+  },
+  {
+   "id": "F5",
+   "title": "Module verification",
+   "status": "BLOCKED",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "go mod verify needs module cache",
+   "known_limitation": "proxy.golang.org blocked; yaml.v3 unavailable in sandbox",
+   "verdict": "BLOCKED"
+  },
+  {
+   "id": "F6",
+   "title": "Focused fuzzing",
+   "status": "PASS",
+   "source": "",
+   "acceptance_command": "reports/operation-apex/evidence/fuzz_results.json",
+   "evidence": "20 targets x 90s, 33,619,810 execs; 2 harness defects fixed + re-fuzzed clean; 0 production defects",
+   "known_limitation": "",
+   "verdict": "PASS"
+  },
+  {
+   "id": "F7",
+   "title": "Protocol conformance",
+   "status": "PASS",
+   "source": "",
+   "acceptance_command": "go test ./tests/providerconformance",
+   "evidence": "tests/providerconformance green (pure Go, no YAML)",
+   "known_limitation": "",
+   "verdict": "PASS"
+  },
+  {
+   "id": "F8",
+   "title": "Sustained load",
+   "status": "IMPLEMENTED_UNVERIFIED",
+   "source": "",
+   "acceptance_command": "reports/operation-apex/evidence/soak_results.jsonl",
+   "evidence": "40 min (30 mixed + 10 adversarial), 1,300,004 successes; goroutines 3->3; cache and session state at bounds; TestApexSoak PASS",
+   "known_limitation": "in-process, stub build, CPU contended",
+   "verdict": "IMPLEMENTED_UNVERIFIED"
+  },
+  {
+   "id": "F9",
+   "title": "Resource-state recovery after load",
+   "status": "IMPLEMENTED_UNVERIFIED",
+   "source": "",
+   "acceptance_command": "reports/operation-apex/evidence/soak_results.jsonl",
+   "evidence": "TestApexSoak idle_after assertions",
+   "known_limitation": "stub build",
+   "verdict": "IMPLEMENTED_UNVERIFIED"
+  },
+  {
+   "id": "G1",
+   "title": "Working release binary",
+   "status": "BLOCKED",
+   "source": "",
+   "acceptance_command": "make release",
+   "evidence": "not buildable with real yaml here",
+   "known_limitation": "proxy.golang.org blocked; yaml.v3 unavailable in sandbox",
+   "verdict": "BLOCKED"
+  },
+  {
+   "id": "G2",
+   "title": "Working production container",
+   "status": "BLOCKED",
+   "source": "",
+   "acceptance_command": "docker build .",
+   "evidence": "docker daemon absent; go mod download blocked",
+   "known_limitation": "proxy.golang.org blocked; yaml.v3 unavailable in sandbox",
+   "verdict": "BLOCKED"
+  },
+  {
+   "id": "G3",
+   "title": "Actual container runtime verification",
+   "status": "BLOCKED",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "",
+   "known_limitation": "proxy.golang.org blocked; yaml.v3 unavailable in sandbox",
+   "verdict": "BLOCKED"
+  },
+  {
+   "id": "G4",
+   "title": "Quickstart verified",
+   "status": "BLOCKED",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "",
+   "known_limitation": "proxy.golang.org blocked; yaml.v3 unavailable in sandbox",
+   "verdict": "BLOCKED"
+  },
+  {
+   "id": "G5",
+   "title": "Configuration examples validated",
+   "status": "BLOCKED",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "YAML parsing unavailable; keys checked against struct tags only",
+   "known_limitation": "proxy.golang.org blocked; yaml.v3 unavailable in sandbox",
+   "verdict": "BLOCKED"
+  },
+  {
+   "id": "G6",
+   "title": "Accurate documentation",
+   "status": "PASS",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "SQLite docs corrected; repeat-budget doc corrected; reports 01-08",
+   "known_limitation": "",
+   "verdict": "PASS"
+  },
+  {
+   "id": "G7",
+   "title": "Release checksums",
+   "status": "PASS",
+   "source": "",
+   "acceptance_command": "sha256sum -c SHA256SUMS",
+   "evidence": "SHA256SUMS over delivered artifacts",
+   "known_limitation": "",
+   "verdict": "PASS"
+  },
+  {
+   "id": "G8",
+   "title": "Build and dependency manifests",
+   "status": "PASS",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "release_artifact_manifest.json; build_release.sh writes BUILD_MANIFEST.txt",
+   "known_limitation": "",
+   "verdict": "PASS"
+  },
+  {
+   "id": "H1",
+   "title": "Actual integrated Go binary used by harness",
+   "status": "IMPLEMENTED_UNVERIFIED",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "qualsmoke launches the baton binary; not executable here",
+   "known_limitation": "proxy.golang.org blocked; yaml.v3 unavailable in sandbox",
+   "verdict": "IMPLEMENTED_UNVERIFIED"
+  },
+  {
+   "id": "H2",
+   "title": "All supported local qualification arms execute",
+   "status": "BLOCKED",
+   "source": "",
+   "acceptance_command": "reports/operation-apex/evidence/qualification_smoke_results.jsonl",
+   "evidence": "A and G executed (15/15 checks); C-F need the binary",
+   "known_limitation": "proxy.golang.org blocked; yaml.v3 unavailable in sandbox",
+   "verdict": "BLOCKED"
+  },
+  {
+   "id": "H3",
+   "title": "Independent verifier works",
+   "status": "IMPLEMENTED_UNVERIFIED",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "recording mock + per-arm checks; direct arms pass",
+   "known_limitation": "",
+   "verdict": "IMPLEMENTED_UNVERIFIED"
+  },
+  {
+   "id": "H4",
+   "title": "Activation evidence collected",
+   "status": "BLOCKED",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "",
+   "known_limitation": "proxy.golang.org blocked; yaml.v3 unavailable in sandbox",
+   "verdict": "BLOCKED"
+  },
+  {
+   "id": "H5",
+   "title": "Actual attempt accounting collected",
+   "status": "IMPLEMENTED_UNVERIFIED",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "physical_calls per request in smoke output (direct arms)",
+   "known_limitation": "",
+   "verdict": "IMPLEMENTED_UNVERIFIED"
+  },
+  {
+   "id": "H6",
+   "title": "Original sealed holdout preserved",
+   "status": "PASS",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "never opened; moved byte-identical (SHA-256 verified)",
+   "known_limitation": "",
+   "verdict": "PASS"
+  },
+  {
+   "id": "H7",
+   "title": "Frozen candidate ready for live qualification",
+   "status": "BLOCKED",
+   "source": "",
+   "acceptance_command": "",
+   "evidence": "requires F1-F5, G1-G5, H2 on a networked machine first",
+   "known_limitation": "",
+   "verdict": "BLOCKED"
+  }
+ ]
+}

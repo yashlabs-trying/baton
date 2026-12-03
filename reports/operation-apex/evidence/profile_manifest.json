@@ -1,0 +1,10 @@
+{
+ "profiles": [
+  {
+   "what": "selector warm path cpu+mem",
+   "command": "go test -bench BenchmarkPlanCached/tools=5000 -cpuprofile -memprofile ./internal/toolselect",
+   "finding": "sha256 digest 60% CPU / 80% allocs -> O2"
+  }
+ ],
+ "not_profiled": "integrated binary (cannot start without yaml.v3)"
+}

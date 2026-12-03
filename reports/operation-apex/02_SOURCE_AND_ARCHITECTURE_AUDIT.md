@@ -58,6 +58,8 @@ one tool-set builder (always from `OriginalTools` when a shortlist is active).
 | D10 | Low | `make race`/CI race covered 5–7 packages | Fixed (`./...`) |
 | D11 | Low | Two reliability tests silently skipped once `reports/` moved (corpus path) | Fixed (testdata) |
 | D12 | Doc | Architecture doc claimed repeat signals never suppress calls; with `max_repeated_calls` they reject the session | Fixed |
+| D13 | Medium (own) | Final self-review: Apex's eligibility check rejected schemas the validator cannot compile even in default observe mode (a regression vs pre-Apex forwarding) | Fixed (enforce-only), regression test added |
+| D14 | Low (own) | Sessions computed a conversation-wide HMAC (~3 ms/MiB) that only the optional journal uses | Fixed (05) |
 | — | Retracted | Initial suspicion of cross-tenant repeat-count collision: session ids are HMAC-scoped by tenant+model before storage | Not a defect |
 
 Not audited in depth this run: admission scheduler, cache-affinity estimator, MASI

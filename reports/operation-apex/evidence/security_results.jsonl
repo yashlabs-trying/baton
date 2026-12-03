@@ -1,0 +1,9 @@
+{"test": "TestAuthenticator", "result": "PASS", "build": "real"}
+{"test": "TestBackendURL", "result": "PASS", "build": "real"}
+{"test": "TestGate", "result": "PASS", "build": "real"}
+{"test": "TestLimiter", "result": "PASS", "build": "real"}
+{"test": "TestRedact", "result": "PASS", "build": "real"}
+{"test": "TestRedactUpstreamTopology", "result": "PASS", "build": "real"}
+{"test": "TestToolAllowlist", "result": "PASS", "build": "real"}
+{"test": "TestCacheMatchesUncachedAndIsTenantScoped", "result": "PASS", "build": "real"}
+{"test": "TestJournalAppendsJSONL (0600, no prompts)", "result": "PASS", "build": "real"}

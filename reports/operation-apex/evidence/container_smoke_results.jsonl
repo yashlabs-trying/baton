@@ -1,0 +1,1 @@
+{"status": "BLOCKED", "reason": "docker daemon absent and go mod download blocked inside the build stage"}

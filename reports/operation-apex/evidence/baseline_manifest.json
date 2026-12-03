@@ -1,0 +1,17 @@
+{
+ "tag": "apex-baseline",
+ "commit": "09400e78578b69f7d89211fbba15ad48d4d5d560",
+ "source": "baton-phase14-completion-current.zip (sha256 36a11044429c9aa4618667dd8f325a61142a8d8abf2eb5d766d5c9818b52a08e)",
+ "reported_head": "e94b8e2 (unverifiable: no .git)",
+ "shipped_binary_vcs": "a3c549251acdae807472766fdd3f6f22bd18e486 dirty, go1.27.0",
+ "complexity": {
+  "files": 2870,
+  "tracked_bytes": 189887384,
+  "production_loc": 26108,
+  "test_loc": 13752,
+  "production_packages": 19,
+  "direct_deps": 2,
+  "indirect_deps": 13,
+  "tracked_bytes_plus_untracked_dist": 229460723
+ }
+}

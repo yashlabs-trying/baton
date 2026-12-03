@@ -93,7 +93,13 @@ did not request, makes no auxiliary model call and has no second transport. Adde
   `not_json` or `unverified` (the schema uses keywords Baton does not enforce).
   Enforce buffers streams, so no invalid byte reaches the client, and violations are
   never regenerated.
-- An invalid schema is 400 `invalid_schema` before dispatch.
+- In enforce mode only, a schema the validator cannot compile is 400
+  `invalid_schema` before dispatch. Observe mode forwards it unchanged and
+  reports `unsupported_schema`; it never rejects.
+- **Breaking change:** a `response_format` request to a backend that can neither
+  enforce nor receive it now gets 422 instead of silently losing the constraint.
+  To migrate, declare `structured_output` only for backends that support it, or
+  stop sending `response_format` to them.
 
 Structural validity, semantic correctness and backend schema support are reported
 separately. Mock tests show the parameters and enforcement work. They do not show

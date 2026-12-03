@@ -1,0 +1,17 @@
+{"test": "TestMASIAbstainsAndForwardsOriginal", "result": "PASS", "build": "yaml-stub"}
+{"test": "TestMASIAbstainsWhenModelRewriteRequired", "result": "PASS", "build": "yaml-stub"}
+{"test": "TestPlainRequestUntouchedByStructuredPath", "result": "PASS", "build": "yaml-stub"}
+{"test": "TestResponseFormatEnforceNonStreamNoRegeneration", "result": "PASS", "build": "yaml-stub"}
+{"test": "TestResponseFormatEnforceStreamHoldsBytes", "result": "PASS", "build": "yaml-stub"}
+{"test": "TestResponseFormatForwardedAndObserved", "result": "PASS", "build": "yaml-stub"}
+{"test": "TestResponseFormatInvalidSchemaRejected", "result": "PASS", "build": "yaml-stub"}
+{"test": "TestResponseFormatObserveNeverRejects", "result": "PASS", "build": "yaml-stub"}
+{"test": "TestResponseFormatRefusedWhenBackendCannotEnforce", "result": "PASS", "build": "yaml-stub"}
+{"test": "TestResponseFormatUnenforcedKeywordIsUnverified", "result": "PASS", "build": "yaml-stub"}
+{"test": "TestResponseFormatVLLMToolInteraction", "result": "PASS", "build": "yaml-stub"}
+{"test": "TestSchemaCacheServesRepeatedToolCatalogs", "result": "PASS", "build": "yaml-stub"}
+{"test": "TestToolCatalogAbstentionsKeepRequestTransparent", "result": "PASS", "build": "yaml-stub"}
+{"test": "TestToolCatalogOffIsTransparent", "result": "PASS", "build": "yaml-stub"}
+{"test": "TestToolCatalogPrunedCallAcceptedThenRestored", "result": "PASS", "build": "yaml-stub"}
+{"test": "TestToolCatalogPrunesModelFacingOnly", "result": "PASS", "build": "yaml-stub"}
+{"test": "TestToolCatalogRejectsUnauthorizedName", "result": "PASS", "build": "yaml-stub"}

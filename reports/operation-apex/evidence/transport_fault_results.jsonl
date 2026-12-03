@@ -1,0 +1,11 @@
+{"test": "TestIncompleteStreamIsRejected", "result": "PASS", "build": "real"}
+{"test": "TestP137DialFailureIsNotDispatched", "result": "PASS", "build": "real"}
+{"test": "TestP137LateCloseOnReusedConnNotReplayed", "result": "PASS", "build": "real"}
+{"test": "TestP137ReplayBudgetBoundedAndShared", "result": "PASS", "build": "real"}
+{"test": "TestP137RetryUnknownDispatchOptIn", "result": "PASS", "build": "real"}
+{"test": "TestP137StaleConnectionReplayedOnce", "result": "PASS", "build": "real"}
+{"test": "TestP137StreamingStaleReplayNoConcatenation", "result": "PASS", "build": "real"}
+{"test": "TestP137UnknownDispatchNotRetried", "result": "PASS", "build": "real"}
+{"test": "TestRetryBackoffIsBounded", "result": "PASS", "build": "real"}
+{"test": "TestRetryHonorsContextCancellation", "result": "PASS", "build": "real"}
+{"test": "TestRetryOn503BeforeHeaders", "result": "PASS", "build": "real"}

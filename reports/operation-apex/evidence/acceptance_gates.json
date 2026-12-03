@@ -1,0 +1,258 @@
+{
+ "A1": {
+  "status": "FAIL",
+  "evidence": "upload has no .git; e94b8e2 and bundle hashes unverifiable; shipped binary built from a3c5492 (dirty, go1.27)"
+ },
+ "A2": {
+  "status": "PASS",
+  "evidence": "internal/backend TestP137* replay/stale/unknown-dispatch tests green with real deps (-race)"
+ },
+ "A3": {
+  "status": "PASS",
+  "evidence": "go.mod/go.sum: gopkg.in/yaml.v3 v3.0.1 only (h1 hashes unchanged)"
+ },
+ "A4": {
+  "status": "PASS",
+  "evidence": "tag baton-apex-rc1 -> bd52030"
+ },
+ "B1": {
+  "status": "PASS",
+  "evidence": "13,000 cases vs unmodified Python reference, 0 mismatches; 4/4 mutations detected; corpus test in go test"
+ },
+ "B2": {
+  "status": "PASS",
+  "evidence": "state removed; shortlist pure function of first user message + catalog (TestStatelessStickyAcrossTurns); index cache bounded (TestCacheBounds)"
+ },
+ "B3": {
+  "status": "PASS",
+  "evidence": "research flow traced (episode.py): next-turn restore, no re-issue; Plan restores on history call (13,000 cases incl. 5,584 restores)"
+ },
+ "B4": {
+  "status": "IMPLEMENTED_UNVERIFIED",
+  "evidence": "gateway tests pass under yaml stub only"
+ },
+ "B5": {
+  "status": "IMPLEMENTED_UNVERIFIED",
+  "evidence": "response_format forwarding + vLLM 0.10.2 contract verified from source; 9 gateway tests (stub build)"
+ },
+ "B6": {
+  "status": "IMPLEMENTED_UNVERIFIED",
+  "evidence": "TestResponseFormatVLLMToolInteraction, RefusedWhenBackendCannotEnforce (stub build)"
+ },
+ "B7": {
+  "status": "PASS",
+  "evidence": "compat + backend tests with real deps; FuzzGeminiToolName; stream and non-stream round trip; 2/2 mutations detected"
+ },
+ "B8": {
+  "status": "IMPLEMENTED_UNVERIFIED",
+  "evidence": "MASI tests pass under stub; mutual exclusion with tool_catalog unchanged"
+ },
+ "B9": {
+  "status": "EXCLUDED_WITH_JUSTIFICATION",
+  "evidence": "M14a rewrites write_file content for .json paths: agent-artifact semantics, outside gateway boundary"
+ },
+ "B10": {
+  "status": "IMPLEMENTED_UNVERIFIED",
+  "evidence": "TestToolCatalogOffIsTransparent, TestPlainRequestUntouchedByStructuredPath (stub build)"
+ },
+ "C1": {
+  "status": "BLOCKED",
+  "evidence": "baseline gateway needs modernc sqlite + yaml (unavailable); selector baseline matched (same hardware, same catalogs)"
+ },
+ "C2": {
+  "status": "BLOCKED",
+  "evidence": "binary cannot start without YAML profiles; selector hot path profiled (pprof)"
+ },
+ "C3": {
+  "status": "PASS",
+  "evidence": "selector: SHA-256 digest 60% CPU -> maphash; tokenization -> cached inverted index"
+ },
+ "C4": {
+  "status": "IMPLEMENTED_UNVERIFIED",
+  "evidence": "in-process gateway benchmark (stub build); see 05"
+ },
+ "C5": {
+  "status": "IMPLEMENTED_UNVERIFIED",
+  "evidence": "in-process gateway benchmark (stub build); see 05"
+ },
+ "C6": {
+  "status": "BLOCKED",
+  "evidence": "no binary-level streaming benchmark possible"
+ },
+ "C7": {
+  "status": "BLOCKED",
+  "evidence": "soak latencies are CPU-contended; not a performance result"
+ },
+ "C8": {
+  "status": "PASS",
+  "evidence": "20..5000 tools, baseline vs candidate, 5 runs each"
+ },
+ "C9": {
+  "status": "IMPLEMENTED_UNVERIFIED",
+  "evidence": "off path allocates nothing (nil index; nil-checks); not benchmarked at binary level"
+ },
+ "C10": {
+  "status": "PASS",
+  "evidence": "selector allocations; session store 7 allocs/turn; binary size"
+ },
+ "C11": {
+  "status": "PASS",
+  "evidence": "uncached selector 1.3-1.6x slower than baseline (exact json.dumps emulation); cache hits 26-35x faster"
+ },
+ "D1": {
+  "status": "PASS",
+  "evidence": "dead sticky State removed; SQLite store replaced; 216 MB history out of source"
+ },
+ "D2": {
+  "status": "PASS",
+  "evidence": "13 modules removed; selector state removed"
+ },
+ "D3": {
+  "status": "PASS",
+  "evidence": "yaml.v3 only (strict config); docs/DEPENDENCIES.md"
+ },
+ "D4": {
+  "status": "PASS",
+  "evidence": "no new transport/lifecycle; features hook prepare/commit"
+ },
+ "D5": {
+  "status": "PASS",
+  "evidence": "complexity_before_after.json"
+ },
+ "E1": {
+  "status": "BLOCKED",
+  "evidence": "independent JSON Schema validator not available offline; existing schema fuzz ran"
+ },
+ "E2": {
+  "status": "PASS",
+  "evidence": "unenforced keywords -> 'unverified' (TestResponseFormatUnenforcedKeywordIsUnverified); selector abstains on non-JSON params"
+ },
+ "E3": {
+  "status": "IMPLEMENTED_UNVERIFIED",
+  "evidence": "existing P137 transport tests re-run green; full section-35 matrix not re-run"
+ },
+ "E4": {
+  "status": "PASS",
+  "evidence": "TestP137LateCloseOnReusedConnNotReplayed, TestP137UnknownDispatchNotRetried (real deps, -race)"
+ },
+ "E5": {
+  "status": "IMPLEMENTED_UNVERIFIED",
+  "evidence": "no regeneration on response_format violation (1 call); harness counts calls; stub build"
+ },
+ "E6": {
+  "status": "IMPLEMENTED_UNVERIFIED",
+  "evidence": "enforce-stream holds bytes (stub build)"
+ },
+ "E7": {
+  "status": "IMPLEMENTED_UNVERIFIED",
+  "evidence": "soak: goroutines recover after load (stub build)"
+ },
+ "E8": {
+  "status": "PASS",
+  "evidence": "catalog cache keyed by tenant (real deps test); session ids HMAC-scoped (verified in source)"
+ },
+ "E9": {
+  "status": "PASS",
+  "evidence": "internal/security tests re-run green; journal hashes only, 0600"
+ },
+ "E10": {
+  "status": "PASS",
+  "evidence": "D1-D3 fixed; no open critical/high found"
+ },
+ "F1": {
+  "status": "BLOCKED",
+  "evidence": "build of 15 packages with real deps PASS; controlplane/model/gateway/cmd only with yaml stub"
+ },
+ "F2": {
+  "status": "BLOCKED",
+  "evidence": "real-deps packages PASS; stub-built gateway PASS; 10 YAML tests fail under stub by construction"
+ },
+ "F3": {
+  "status": "BLOCKED",
+  "evidence": "race PASS on real-deps packages + stub-built gateway"
+ },
+ "F4": {
+  "status": "BLOCKED",
+  "evidence": "vet PASS real-deps packages; whole module with stub"
+ },
+ "F5": {
+  "status": "BLOCKED",
+  "evidence": "go mod verify needs module cache"
+ },
+ "F6": {
+  "status": "PASS",
+  "evidence": "20 targets x 90s, 33,619,810 execs; 2 harness defects fixed + re-fuzzed clean; 0 production defects"
+ },
+ "F7": {
+  "status": "PASS",
+  "evidence": "tests/providerconformance green (pure Go, no YAML)"
+ },
+ "F8": {
+  "status": "IMPLEMENTED_UNVERIFIED",
+  "evidence": "40 min (30 mixed + 10 adversarial), 1,300,004 successes; goroutines 3->3; cache and session state at bounds; TestApexSoak PASS"
+ },
+ "F9": {
+  "status": "IMPLEMENTED_UNVERIFIED",
+  "evidence": "TestApexSoak idle_after assertions"
+ },
+ "G1": {
+  "status": "BLOCKED",
+  "evidence": "not buildable with real yaml here"
+ },
+ "G2": {
+  "status": "BLOCKED",
+  "evidence": "docker daemon absent; go mod download blocked"
+ },
+ "G3": {
+  "status": "BLOCKED",
+  "evidence": ""
+ },
+ "G4": {
+  "status": "BLOCKED",
+  "evidence": ""
+ },
+ "G5": {
+  "status": "BLOCKED",
+  "evidence": "YAML parsing unavailable; keys checked against struct tags only"
+ },
+ "G6": {
+  "status": "PASS",
+  "evidence": "SQLite docs corrected; repeat-budget doc corrected; reports 01-08"
+ },
+ "G7": {
+  "status": "PASS",
+  "evidence": "SHA256SUMS over delivered artifacts"
+ },
+ "G8": {
+  "status": "PASS",
+  "evidence": "release_artifact_manifest.json; build_release.sh writes BUILD_MANIFEST.txt"
+ },
+ "H1": {
+  "status": "IMPLEMENTED_UNVERIFIED",
+  "evidence": "qualsmoke launches the baton binary; not executable here"
+ },
+ "H2": {
+  "status": "BLOCKED",
+  "evidence": "A and G executed (15/15 checks); C-F need the binary"
+ },
+ "H3": {
+  "status": "IMPLEMENTED_UNVERIFIED",
+  "evidence": "recording mock + per-arm checks; direct arms pass"
+ },
+ "H4": {
+  "status": "BLOCKED",
+  "evidence": ""
+ },
+ "H5": {
+  "status": "IMPLEMENTED_UNVERIFIED",
+  "evidence": "physical_calls per request in smoke output (direct arms)"
+ },
+ "H6": {
+  "status": "PASS",
+  "evidence": "never opened; moved byte-identical (SHA-256 verified)"
+ },
+ "H7": {
+  "status": "BLOCKED",
+  "evidence": "requires F1-F5, G1-G5, H2 on a networked machine first"
+ }
+}

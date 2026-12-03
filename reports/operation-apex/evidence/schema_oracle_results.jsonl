@@ -1,0 +1,1 @@
+{"status": "BLOCKED", "reason": "no independent JSON Schema validator installable in sandbox (pip install denied)", "existing_coverage": "FuzzPhase106Compile 3.08M execs; schema package tests"}

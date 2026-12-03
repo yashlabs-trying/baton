@@ -1,0 +1,42 @@
+[
+ {
+  "id": "O1",
+  "change": "cached immutable per-(tenant,catalog) BM25 inverted index",
+  "problem": "selector tokenized the whole catalog per request (11.6 ms at 1,000 tools)",
+  "before_after": "1,000 tools 11.6 ms -> 0.30 ms warm",
+  "correctness": "13,000-case differential on indexed path",
+  "decision": "kept"
+ },
+ {
+  "id": "O2",
+  "change": "maphash 128-bit catalog digest instead of SHA-256",
+  "problem": "digest = 60% CPU, 80% allocs of warm path",
+  "before_after": "5,000 tools 3.47 ms -> 1.95 ms; allocs 5,039 -> 39",
+  "correctness": "collision only affects shortlist quality, never authorization; tenant-keyed",
+  "decision": "kept"
+ },
+ {
+  "id": "O3",
+  "change": "in-memory session counters replace SQLite",
+  "problem": "3+ SQL statements per tool call per turn; 11 MB of deps",
+  "before_after": "~200 us (historical, unmatched) -> 0.8 us",
+  "correctness": "same signal semantics (tests); bounded",
+  "decision": "kept"
+ },
+ {
+  "id": "O4",
+  "change": "skip conversation HMAC without journal",
+  "problem": "~3 ms/MiB computed and discarded",
+  "before_after": "1 MiB 9.09 -> 5.66 ms; 8 MiB 62.5 -> 39.0 ms",
+  "correctness": "hash only consumed by journal; journal path unchanged",
+  "decision": "kept"
+ },
+ {
+  "id": "O5",
+  "change": "strip release builds (-s -w), drop SQLite",
+  "problem": "19.66 MB shipped binary",
+  "before_after": "8.69 MB stripped (yaml stub)",
+  "correctness": "no runtime effect",
+  "decision": "kept"
+ }
+]

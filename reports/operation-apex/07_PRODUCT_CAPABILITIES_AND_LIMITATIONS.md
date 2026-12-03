@@ -17,7 +17,7 @@ qualified · **UNS** unsupported.
 | Native constrained generation (vLLM 0.10.2) | IMPL (forwarding), **UNQ** live | Via client `response_format`. Runtime contract verified from v0.10.2 source only |
 | response_format eligibility (refuse silent drop) | IMPL, LV-stub | 422 `unsupported_capability` |
 | vLLM 0.10 response_format + tools rule | IMPL, LV-stub | Only when `generation.runtime: vllm-0.10` is declared |
-| response_format validation | IMPL, LV-stub | `observe` default; `enforce` opt-in; `unverified` for unenforced keywords |
+| response_format validation | IMPL, LV-stub | `observe` default (never rejects; `unsupported_schema` for schemas the validator cannot compile); `enforce` opt-in; `unverified` for unenforced keywords |
 | Specialized MASI | EXP, unchanged | Exact runtime match only; mutually exclusive with tool_catalog |
 | Deterministic normalization (M14a) | **UNS** (excluded) | Agent-artifact semantics; see 03 |
 | Session repeat counters | IMPL, LV-real | In memory, LRU 65,536 keys, reset on restart |

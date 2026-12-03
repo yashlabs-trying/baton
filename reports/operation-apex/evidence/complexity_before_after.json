@@ -1,0 +1,32 @@
+{
+ "baseline": {
+  "files": 2870,
+  "tracked_bytes": 189887384,
+  "production_loc": 26108,
+  "test_loc": 13752,
+  "production_packages": 19,
+  "direct_deps": 2,
+  "indirect_deps": 13,
+  "tracked_bytes_plus_untracked_dist": 229460723
+ },
+ "candidate": {
+  "files": 647,
+  "tracked_bytes": 10555019,
+  "production_loc": 27153,
+  "test_loc": 15170,
+  "production_packages": 19,
+  "direct_deps": 1,
+  "indirect_deps": 0
+ },
+ "binary": {
+  "shipped_phase14_linux_amd64_bytes": 19657563,
+  "shipped_build": "go1.27.0, vcs a3c5492 dirty, unstripped",
+  "candidate_unstripped_bytes_yamlstub": 12554421,
+  "candidate_stripped_bytes_yamlstub": 8691896,
+  "note": "candidate built with go1.24.7 and a compile-only yaml stub; real yaml.v3 adds roughly 0.3 MiB (its symbols are 0.14 MB in the shipped binary plus metadata). Different Go versions: not a matched comparison."
+ },
+ "source_archive": {
+  "baseline_zip_bytes": 65016363,
+  "candidate_git_archive_zip_bytes": null
+ }
+}

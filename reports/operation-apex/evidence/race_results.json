@@ -1,0 +1,15 @@
+{
+ "source_commit": "bd52030",
+ "go": "go1.24.7",
+ "command": "CGO_ENABLED=1 go test -race -count=1 <pkgs>",
+ "real_dependencies": {
+  "packages": "15 internal + tests + benchmarks + tools/apex/seldiff",
+  "exit": 0
+ },
+ "yaml_stub_whole_module": {
+  "exit": 1,
+  "failing_tests": 10,
+  "all_failures_yaml_stub": true
+ },
+ "status": "BLOCKED for the full real-dependency suite"
+}
