@@ -10,15 +10,15 @@ import (
 func TestGeminiToolNameProperties(t *testing.T) {
 	long := strings.Repeat("a/b", 40)
 	cases := map[string]string{
-		"read_file":   "read_file",
-		"ns.tool-v2":  "ns.tool-v2",
-		"1tool":       "_e.1tool",
-		"tool/run":    "_e.tool-2frun",
-		"a-b c":       "_e.a--b-20c",
-		"_e.x":        "_e._e.x",
-		"_h.y":        "_e._h.y",
-		"ツール":         "_e.-e3-83-84-e3-83-bc-e3-83-ab",
-		"x:y":         "_e.x-3ay",
+		"read_file":  "read_file",
+		"ns.tool-v2": "ns.tool-v2",
+		"1tool":      "_e.1tool",
+		"tool/run":   "_e.tool-2frun",
+		"a-b c":      "_e.a--b-20c",
+		"_e.x":       "_e._e.x",
+		"_h.y":       "_e._h.y",
+		"ツール":        "_e.-e3-83-84-e3-83-bc-e3-83-ab",
+		"x:y":        "_e.x-3ay",
 	}
 	for in, want := range cases {
 		if got := geminiToolName(in); got != want {

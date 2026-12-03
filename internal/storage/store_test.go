@@ -116,3 +116,15 @@ func TestJournalAppendsJSONL(t *testing.T) {
 		t.Fatal("journal must not contain prompts")
 	}
 }
+
+func TestJournalingReportsPersistence(t *testing.T) {
+	mem, _ := Open("")
+	if mem.Journaling() {
+		t.Fatal("in-memory store must not report journaling")
+	}
+	j, _ := Open(filepath.Join(t.TempDir(), "j.jsonl"))
+	defer j.Close()
+	if !j.Journaling() {
+		t.Fatal("journal store must report journaling")
+	}
+}

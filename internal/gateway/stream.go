@@ -996,8 +996,13 @@ func (g *Gateway) finishTurn(cc *chatContext, sessionID string, inferred bool, t
 			SessionID: sessionID, Tenant: cc.identity.Tenant, RequestID: cc.reqID,
 			Model: g.profile.ID, ToolCalls: calls, Repaired: outcome.Repaired,
 			Recovery: recoverySummary(snap), LatencyMS: time.Since(cc.start).Milliseconds(),
-			PromptHash: g.promptHash(cc.ir), InferredSession: inferred, ToolCallHashes: hashes,
+			InferredSession: inferred, ToolCallHashes: hashes,
 			FinishReason: finish, FailureCode: failureCode(outcome),
+		}
+		// The prompt HMAC covers the whole conversation (~3 ms per MiB) and is
+		// only ever written to the journal; skip it when none is configured.
+		if g.store.Journaling() {
+			rec.PromptHash = g.promptHash(cc.ir)
 		}
 		signals, err := g.store.RecordTurn(ctx, rec)
 		if err != nil {

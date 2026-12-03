@@ -83,7 +83,8 @@ func NewUniversalBackend(opt UniversalOptions) (*UniversalBackend, error) {
 	}, nil
 }
 
-func (b *UniversalBackend) Name() string               { return b.name }
+func (b *UniversalBackend) Name() string { return b.name }
+
 // Capabilities reports StructuredOutput only when response_format is actually
 // forwarded, so the gateway refuses a contract this backend would drop.
 func (b *UniversalBackend) Capabilities() Capabilities {

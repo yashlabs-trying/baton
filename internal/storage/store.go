@@ -205,6 +205,14 @@ func (s *Store) SignalCount(_ context.Context, sessionID, kind string) (int, err
 	return n, nil
 }
 
+// Journaling reports whether turn records are persisted. Callers skip
+// computing journal-only fields (such as the prompt hash) when it is false.
+func (s *Store) Journaling() bool {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.w != nil
+}
+
 // Tracked is the number of call keys currently held.
 func (s *Store) Tracked() int {
 	s.mu.Lock()
