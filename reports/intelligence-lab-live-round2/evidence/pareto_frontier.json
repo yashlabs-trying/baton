@@ -1,0 +1,23 @@
+{
+ "note": "Confirmation cohort, 24 tasks; oracle is diagnostic.",
+ "points": [
+  {
+   "calls_per_success": 3.6,
+   "mechanism": "direct",
+   "success_rate": 0.625,
+   "tokens_per_success": 31894.6
+  },
+  {
+   "calls_per_success": 3.0,
+   "mechanism": "lexical_prune",
+   "success_rate": 1.0,
+   "tokens_per_success": 10500.8
+  },
+  {
+   "calls_per_success": 3.0,
+   "mechanism": "oracle",
+   "success_rate": 1.0,
+   "tokens_per_success": 1696.0
+  }
+ ]
+}

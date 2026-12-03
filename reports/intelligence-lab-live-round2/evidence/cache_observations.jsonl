@@ -1,0 +1,1 @@
+{"reason": "vLLM usage objects did not return cached-token details; prefix-cache metrics were not captured before shutdown.", "status": "UNKNOWN"}

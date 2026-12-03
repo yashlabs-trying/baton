@@ -1,0 +1,83 @@
+[
+ {
+  "arm": "D+field_weighted_prune_k12",
+  "baseline": "A_direct",
+  "paired_units": 24,
+  "intervention_wins": 8,
+  "baseline_wins": 0,
+  "both_success": 15,
+  "both_failure": 1,
+  "diff": 0.3333,
+  "ci95": [
+   0.1104,
+   0.5324
+  ],
+  "mcnemar_p": 0.0078125,
+  "noninferior_at_margin": true,
+  "margin": -0.05,
+  "tokens_per_success": {
+   "intervention": 16431.956521739132,
+   "baseline": 31894.6,
+   "ratio": 0.5151955667021731,
+   "ratio_ci95": [
+    0.420608210579066,
+    0.6387869007787286
+   ]
+  },
+  "holm_p": 0.01171875
+ },
+ {
+  "arm": "D+lexical_prune_k8_restore",
+  "baseline": "A_direct",
+  "paired_units": 24,
+  "intervention_wins": 9,
+  "baseline_wins": 0,
+  "both_success": 15,
+  "both_failure": 0,
+  "diff": 0.375,
+  "ci95": [
+   0.1611,
+   0.5729
+  ],
+  "mcnemar_p": 0.00390625,
+  "noninferior_at_margin": true,
+  "margin": -0.05,
+  "tokens_per_success": {
+   "intervention": 10500.833333333334,
+   "baseline": 31894.6,
+   "ratio": 0.3292354609662242,
+   "ratio_ci95": [
+    0.26773291207569533,
+    0.40960149071638263
+   ]
+  },
+  "holm_p": 0.01171875
+ },
+ {
+  "arm": "D+token_budget_prune_6k",
+  "baseline": "A_direct",
+  "paired_units": 24,
+  "intervention_wins": 9,
+  "baseline_wins": 0,
+  "both_success": 15,
+  "both_failure": 0,
+  "diff": 0.375,
+  "ci95": [
+   0.1611,
+   0.5729
+  ],
+  "mcnemar_p": 0.00390625,
+  "noninferior_at_margin": true,
+  "margin": -0.05,
+  "tokens_per_success": {
+   "intervention": 19929.25,
+   "baseline": 31894.6,
+   "ratio": 0.6248471528095665,
+   "ratio_ci95": [
+    0.5591389575069938,
+    0.7197323460117155
+   ]
+  },
+  "holm_p": 0.01171875
+ }
+]

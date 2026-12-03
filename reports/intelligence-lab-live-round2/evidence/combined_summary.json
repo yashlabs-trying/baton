@@ -1,0 +1,56 @@
+{
+ "A_direct": {
+  "calls": 44,
+  "calls_per_success": 4.4,
+  "success": 10,
+  "tasks": 24,
+  "tokens": 217635,
+  "tokens_per_success": 21763.5,
+  "wall_s": 86.0
+ },
+ "D+field_weighted_prune_k12": {
+  "calls": 70,
+  "calls_per_success": 3.18,
+  "success": 22,
+  "tasks": 24,
+  "tokens": 356358,
+  "tokens_per_success": 16198.1,
+  "wall_s": 138.0
+ },
+ "D+json_reminder": {
+  "calls": 43,
+  "calls_per_success": 4.78,
+  "success": 9,
+  "tasks": 24,
+  "tokens": 189803,
+  "tokens_per_success": 21089.2,
+  "wall_s": 85.2
+ },
+ "D+json_reminder+field": {
+  "calls": 67,
+  "calls_per_success": 3.19,
+  "success": 21,
+  "tasks": 24,
+  "tokens": 347705,
+  "tokens_per_success": 16557.4,
+  "wall_s": 119.7
+ },
+ "D+json_reminder+lexical": {
+  "calls": 70,
+  "calls_per_success": 3.04,
+  "success": 23,
+  "tasks": 24,
+  "tokens": 241416,
+  "tokens_per_success": 10496.3,
+  "wall_s": 101.5
+ },
+ "D+lexical_prune_k8_restore": {
+  "calls": 71,
+  "calls_per_success": 3.09,
+  "success": 23,
+  "tasks": 24,
+  "tokens": 248335,
+  "tokens_per_success": 10797.2,
+  "wall_s": 107.8
+ }
+}

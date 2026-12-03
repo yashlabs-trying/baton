@@ -1,0 +1,48 @@
+{
+ "cross_model": "NOT_TESTED",
+ "holdout": "SEALED",
+ "runs": {
+  "combined": [
+   "A_direct",
+   "D+field_weighted_prune_k12",
+   "D+json_reminder",
+   "D+json_reminder+field",
+   "D+json_reminder+lexical",
+   "D+lexical_prune_k8_restore"
+  ],
+  "generation-variants": [
+   "A_direct",
+   "D+json_reminder",
+   "D+json_reminder_minimal",
+   "D+json_reminder_parameter",
+   "D+json_reminder_precise",
+   "D+python_literal_json"
+  ],
+  "oracle": [
+   "D+oracle_subset"
+  ],
+  "stage-c": [
+   "A_direct",
+   "D+json_reminder",
+   "D+lexical_prune_k8_restore",
+   "D+python_literal_json"
+  ],
+  "tool-confirmation": [
+   "A_direct",
+   "D+field_weighted_prune_k12",
+   "D+lexical_prune_k8_restore",
+   "D+token_budget_prune_6k"
+  ],
+  "tool-variants": [
+   "A_direct",
+   "D+field_weighted_prune_k12",
+   "D+lexical_prune_k8_restore",
+   "D+oracle_subset",
+   "D+token_budget_prune_6k"
+  ]
+ },
+ "structured_adversarial": [
+  "ordinary",
+  "guided_json"
+ ]
+}

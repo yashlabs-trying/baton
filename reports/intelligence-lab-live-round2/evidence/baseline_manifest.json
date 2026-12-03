@@ -1,0 +1,8 @@
+{
+ "base_commit": "c6e96a8",
+ "branch": "research/intelligence-discovery-round2",
+ "round1_bundle_sha256": "20882730c2736dcb5e5e6b28870460561cffc578e31c2926e57af2b2ef1f151e",
+ "round1_evidence_sha256": "eccdd0da34f7534c7af6f223b42c1febb20cb39ddd18669358df451b69244f87",
+ "round1_reports_sha256": "25f3c900f107711d911d4c8de6393a29341e84b88160fb297c27655dc1955ed6",
+ "worktree": "C:\\Users\\yashs\\baton-intelligence-lab-round2"
+}

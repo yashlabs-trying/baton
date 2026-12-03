@@ -1,0 +1,56 @@
+{
+ "A_direct": {
+  "calls": 68,
+  "calls_per_success": 9.71,
+  "success": 7,
+  "tasks": 24,
+  "tokens": 100898,
+  "tokens_per_success": 14414.0,
+  "wall_s": 77.5
+ },
+ "D+json_reminder": {
+  "calls": 70,
+  "calls_per_success": 6.36,
+  "success": 11,
+  "tasks": 24,
+  "tokens": 99856,
+  "tokens_per_success": 9077.8,
+  "wall_s": 77.0
+ },
+ "D+json_reminder_minimal": {
+  "calls": 69,
+  "calls_per_success": 6.9,
+  "success": 10,
+  "tasks": 24,
+  "tokens": 98927,
+  "tokens_per_success": 9892.7,
+  "wall_s": 73.9
+ },
+ "D+json_reminder_parameter": {
+  "calls": 71,
+  "calls_per_success": 6.45,
+  "success": 11,
+  "tasks": 24,
+  "tokens": 115711,
+  "tokens_per_success": 10519.2,
+  "wall_s": 90.8
+ },
+ "D+json_reminder_precise": {
+  "calls": 63,
+  "calls_per_success": 7.0,
+  "success": 9,
+  "tasks": 24,
+  "tokens": 95265,
+  "tokens_per_success": 10585.0,
+  "wall_s": 67.2
+ },
+ "D+python_literal_json": {
+  "calls": 68,
+  "calls_per_success": 8.5,
+  "success": 8,
+  "tasks": 24,
+  "tokens": 100905,
+  "tokens_per_success": 12613.1,
+  "wall_s": 68.0
+ }
+}

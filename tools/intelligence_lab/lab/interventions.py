@@ -338,6 +338,137 @@ class ObservationMask(Intervention):
         return req
 
 
+@register
+class JSONReminderMinimal(Intervention):
+    """G2: minimal representation reminder."""
+    name, hypothesis, level = "json_reminder_minimal", "G2", 2
+    TEXT = " For .json files, write valid JSON."
+
+    def transform_request(self, req, ctx):
+        req = copy.deepcopy(req)
+        for t in _tools(req):
+            if t["function"]["name"] == "write_file":
+                t["function"]["description"] = t["function"].get("description", "") + self.TEXT
+                ctx["edits"].append({"op": "append_description_minimal", "tool": "write_file"})
+        return req
+
+
+@register
+class JSONReminderPrecise(Intervention):
+    """G6: explicitly distinguish JSON from Python dict expression syntax."""
+    name, hypothesis, level = "json_reminder_precise", "G6", 2
+    TEXT = " For .json paths, content must be JSON with double-quoted keys and strings; do not use Python dict syntax."
+
+    def transform_request(self, req, ctx):
+        req = copy.deepcopy(req)
+        for t in _tools(req):
+            if t["function"]["name"] == "write_file":
+                t["function"]["description"] = t["function"].get("description", "") + self.TEXT
+                ctx["edits"].append({"op": "append_description_precise", "tool": "write_file"})
+        return req
+
+
+@register
+class JSONReminderParameter(Intervention):
+    """G4: put the reminder in the content parameter description, not the tool description."""
+    name, hypothesis, level = "json_reminder_parameter", "G4", 2
+    TEXT = " For .json paths this string must be valid JSON (double quotes, not Python dict syntax)."
+
+    def transform_request(self, req, ctx):
+        req = copy.deepcopy(req)
+        for t in _tools(req):
+            if t["function"]["name"] != "write_file":
+                continue
+            p = t["function"].get("parameters") or {}
+            props = p.get("properties") or {}
+            if "content" in props and isinstance(props["content"], dict):
+                props["content"]["description"] = props["content"].get("description", "") + self.TEXT
+                ctx["edits"].append({"op": "append_content_parameter", "tool": "write_file"})
+        return req
+
+
+@register
+class FieldWeightedPrune(Intervention):
+    """T3/T14: BM25 with tool-name and description field weighting, sticky per episode, restore on miss."""
+    name, hypothesis, level = "field_weighted_prune", "T3", 2
+
+    def transform_request(self, req, ctx):
+        st = ctx["episode"]
+        k = self.params.get("k", 8)
+        if st.get("full_catalog_restored"):
+            return req
+        core = set(self.params.get("core", ["read_file", "write_file", "list_files", "run_python"]))
+        tools = _tools(req)
+        if "kept" not in st:
+            query = next((m["content"] for m in req["messages"] if m["role"] == "user"), "") or ""
+            docs = {}
+            for t in tools:
+                f = t["function"]
+                name = f["name"]
+                desc = f.get("description", "")
+                docs[name] = _words(name) * 3 + _words(desc) + _words(json.dumps(f.get("parameters", {})))
+            st["kept"] = sorted(core & set(docs)) + [n for n, _ in _bm25(_words(query), docs, k) if n not in core]
+            st["catalog_names"] = list(docs)
+        keep = set(st["kept"]) | set(st.get("called", []))
+        req = copy.deepcopy(req)
+        before = len(_tools(req))
+        req["tools"] = [t for t in _tools(req) if t["function"]["name"] in keep]
+        ctx["edits"].append({"op": "field_weighted_prune", "from": before, "to": len(req["tools"]), "k": k})
+        return req
+
+    def transform_response(self, msg, ctx):
+        st = ctx["episode"]
+        for c in msg.get("tool_calls") or []:
+            st.setdefault("called", []).append(c["function"]["name"])
+            if self.params.get("restore", True) and c["function"]["name"] not in st.get("kept", []) \
+                    and c["function"]["name"] in st.get("catalog_names", []):
+                st["full_catalog_restored"] = True
+        return msg
+
+
+@register
+class TokenBudgetPrune(Intervention):
+    """T15: greedy BM25 shortlist under an approximate token budget, with sticky restore."""
+    name, hypothesis, level = "token_budget_prune", "T15", 2
+
+    def transform_request(self, req, ctx):
+        st = ctx["episode"]
+        budget = self.params.get("budget_tokens", 6000)
+        if st.get("full_catalog_restored"):
+            return req
+        core = set(self.params.get("core", ["read_file", "write_file", "list_files", "run_python"]))
+        tools = _tools(req)
+        if "kept" not in st:
+            query = next((m["content"] for m in req["messages"] if m["role"] == "user"), "") or ""
+            docs = {t["function"]["name"]: _words(_tool_text(t)) for t in tools}
+            ranked = [n for n, _ in _bm25(_words(query), docs, len(docs))]
+            keep = [n for n in core if n in docs]
+            used = sum(len(json.dumps(t)) // 4 for t in tools if t["function"]["name"] in keep)
+            for n in ranked:
+                if n in keep:
+                    continue
+                cost = len(json.dumps(next(t for t in tools if t["function"]["name"] == n))) // 4
+                if used + cost <= budget:
+                    keep.append(n)
+                    used += cost
+            st["kept"] = keep
+            st["catalog_names"] = list(docs)
+        keep = set(st["kept"]) | set(st.get("called", []))
+        req = copy.deepcopy(req)
+        before = len(_tools(req))
+        req["tools"] = [t for t in _tools(req) if t["function"]["name"] in keep]
+        ctx["edits"].append({"op": "token_budget_prune", "from": before, "to": len(req["tools"]), "budget_tokens": budget})
+        return req
+
+    def transform_response(self, msg, ctx):
+        st = ctx["episode"]
+        for c in msg.get("tool_calls") or []:
+            st.setdefault("called", []).append(c["function"]["name"])
+            if c["function"]["name"] not in st.get("kept", []) and c["function"]["name"] in st.get("catalog_names", []):
+                st["full_catalog_restored"] = True
+        return msg
+
+
 def build(spec):
     """spec: list of names or {"name":..., params...}"""
     out = []

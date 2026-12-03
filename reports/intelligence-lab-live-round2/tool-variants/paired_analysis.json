@@ -1,0 +1,110 @@
+[
+ {
+  "arm": "D+field_weighted_prune_k12",
+  "baseline": "A_direct",
+  "paired_units": 24,
+  "intervention_wins": 14,
+  "baseline_wins": 0,
+  "both_success": 10,
+  "both_failure": 0,
+  "diff": 0.5833,
+  "ci95": [
+   0.3445,
+   0.7553
+  ],
+  "mcnemar_p": 0.0001220703125,
+  "noninferior_at_margin": true,
+  "margin": -0.05,
+  "tokens_per_success": {
+   "intervention": 15748.458333333334,
+   "baseline": 21763.5,
+   "ratio": 0.7236179076588478,
+   "ratio_ci95": [
+    0.5221395299164494,
+    1.0565928660858013
+   ]
+  },
+  "holm_p": 0.00048828125
+ },
+ {
+  "arm": "D+lexical_prune_k8_restore",
+  "baseline": "A_direct",
+  "paired_units": 24,
+  "intervention_wins": 14,
+  "baseline_wins": 0,
+  "both_success": 10,
+  "both_failure": 0,
+  "diff": 0.5833,
+  "ci95": [
+   0.3445,
+   0.7553
+  ],
+  "mcnemar_p": 0.0001220703125,
+  "noninferior_at_margin": true,
+  "margin": -0.05,
+  "tokens_per_success": {
+   "intervention": 10593.833333333334,
+   "baseline": 21763.5,
+   "ratio": 0.4867706634196399,
+   "ratio_ci95": [
+    0.3580877339624633,
+    0.7084411384217335
+   ]
+  },
+  "holm_p": 0.00048828125
+ },
+ {
+  "arm": "D+oracle_subset",
+  "baseline": "A_direct",
+  "paired_units": 24,
+  "intervention_wins": 13,
+  "baseline_wins": 0,
+  "both_success": 10,
+  "both_failure": 1,
+  "diff": 0.5417,
+  "ci95": [
+   0.289,
+   0.717
+  ],
+  "mcnemar_p": 0.000244140625,
+  "noninferior_at_margin": true,
+  "margin": -0.05,
+  "tokens_per_success": {
+   "intervention": 1664.3478260869565,
+   "baseline": 21763.5,
+   "ratio": 0.07647427234070607,
+   "ratio_ci95": [
+    0.054990784747399754,
+    0.11193276477130608
+   ]
+  },
+  "holm_p": 0.00048828125
+ },
+ {
+  "arm": "D+token_budget_prune_6k",
+  "baseline": "A_direct",
+  "paired_units": 24,
+  "intervention_wins": 13,
+  "baseline_wins": 0,
+  "both_success": 10,
+  "both_failure": 1,
+  "diff": 0.5417,
+  "ci95": [
+   0.289,
+   0.717
+  ],
+  "mcnemar_p": 0.000244140625,
+  "noninferior_at_margin": true,
+  "margin": -0.05,
+  "tokens_per_success": {
+   "intervention": 19297.304347826088,
+   "baseline": 21763.5,
+   "ratio": 0.8866820294449922,
+   "ratio_ci95": [
+    0.684422502416007,
+    1.243553224490396
+   ]
+  },
+  "holm_p": 0.00048828125
+ }
+]

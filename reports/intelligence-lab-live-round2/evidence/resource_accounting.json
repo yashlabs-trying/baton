@@ -1,0 +1,10 @@
+{
+ "aicredits_inr": 0,
+ "composio_inr": 0,
+ "gpu": "NVIDIA RTX A5000",
+ "gpu_cost_inr": null,
+ "note": "Services stopped; pod still present; user must terminate.",
+ "observed_minutes": 63.35,
+ "physical_calls": 2125,
+ "termination_confirmed": false
+}

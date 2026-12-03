@@ -1,0 +1,17 @@
+{
+ "combined": "No additive benefit; JSON reminder + lexical 23/24 vs lexical 23/24; JSON alone 9/24.",
+ "cross_model": "NOT TESTED",
+ "holdout": "SEALED",
+ "json_reminder": "Round 1 screening signal did not replicate; do not promote.",
+ "normalization": "Narrow deterministic recovery; zero extra calls; task-specific.",
+ "production": "NO PRODUCTION INTEGRATION; research candidate only",
+ "stage_c": {
+  "json_reminder": "FAILED (0 wins, 3 losses)",
+  "lexical_prune": "3 wins, 0 losses on 12 lc units",
+  "python_literal_json": "3 wins, 0 losses on 72 units (one task family)"
+ },
+ "strongest_replicated_mechanism": "Lexical tool-catalog pruning with restore",
+ "structured_generation": "Ordinary 0/8 valid JSON; guided_json 7/8 valid and semantic; one transient connection error.",
+ "termination_confirmed": false,
+ "tool_intelligence": "Discovery 24/24 vs 10/24; confirmation 24/24 vs 15/24; tokens/success 10,501 vs 31,895; oracle 1,696."
+}

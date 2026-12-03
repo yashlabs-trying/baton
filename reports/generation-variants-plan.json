@@ -1,0 +1,112 @@
+{
+    "description":  "Stage B screening on the screening partition, Qwen2.5-7B-AWQ local. Arm D = Direct + lab-applied intervention.",
+    "arms":  {
+                 "direct":  {
+                                "base_url":  "http://127.0.0.1:18000/v1",
+                                "model":  "qwen2.5-7b-instruct-awq",
+                                "local":  true,
+                                "qwen_tokenizer":  true
+                            }
+             },
+    "conditions":  [
+                       {
+                           "label":  "A_direct",
+                           "arm":  "direct",
+                           "interventions":  [
+
+                                             ],
+                           "families":  [
+                                            "ja",
+                                            "lr",
+                                            "dp",
+                                            "tc",
+                                            "er",
+                                            "lc"
+                                        ],
+                           "repeats":  1
+                       },
+                       {
+                           "label":  "D+json_reminder",
+                           "arm":  "direct",
+                           "interventions":  [
+                                                 "json_reminder"
+                                             ],
+                           "families":  [
+                                            "ja",
+                                            "lr",
+                                            "dp",
+                                            "tc",
+                                            "er",
+                                            "lc"
+                                        ],
+                           "repeats":  1
+                       },
+                       {
+                           "label":  "D+json_reminder_minimal",
+                           "arm":  "direct",
+                           "interventions":  [
+                                                 "json_reminder_minimal"
+                                             ],
+                           "families":  [
+                                            "ja",
+                                            "lr",
+                                            "dp",
+                                            "tc",
+                                            "er",
+                                            "lc"
+                                        ],
+                           "repeats":  1
+                       },
+                       {
+                           "label":  "D+json_reminder_precise",
+                           "arm":  "direct",
+                           "interventions":  [
+                                                 "json_reminder_precise"
+                                             ],
+                           "families":  [
+                                            "ja",
+                                            "lr",
+                                            "dp",
+                                            "tc",
+                                            "er",
+                                            "lc"
+                                        ],
+                           "repeats":  1
+                       },
+                       {
+                           "label":  "D+json_reminder_parameter",
+                           "arm":  "direct",
+                           "interventions":  [
+                                                 "json_reminder_parameter"
+                                             ],
+                           "families":  [
+                                            "ja",
+                                            "lr",
+                                            "dp",
+                                            "tc",
+                                            "er",
+                                            "lc"
+                                        ],
+                           "repeats":  1
+                       },
+                       {
+                           "label":  "D+python_literal_json",
+                           "arm":  "direct",
+                           "interventions":  [
+                                                 "python_literal_json"
+                                             ],
+                           "families":  [
+                                            "ja",
+                                            "lr",
+                                            "dp",
+                                            "tc",
+                                            "er",
+                                            "lc"
+                                        ],
+                           "repeats":  1
+                       }
+                   ],
+    "partition_file":  "reports/intelligence-lab/evidence/development_partition.json",
+    "partition":  "screening",
+    "repeats":  1
+}

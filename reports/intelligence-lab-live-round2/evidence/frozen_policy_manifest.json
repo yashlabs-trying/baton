@@ -1,0 +1,44 @@
+{
+ "activation": {
+  "catalog_tools_max_observed": 80,
+  "catalog_tools_min": 20,
+  "explicit_client_authorization_required": true,
+  "preserve_core_tools": true,
+  "restore_on_missing_tool": true
+ },
+ "guarantees": [
+  "original tool schemas remain authoritative",
+  "original validation remains authoritative",
+  "full catalog restored on a call to a pruned tool",
+  "no hidden task labels or verifier data",
+  "no additional model calls solely for selection"
+ ],
+ "limitations": [
+  "only local lookup workflows tested",
+  "behavior under ambiguous/multi-step catalogs unproven",
+  "restore adds calls",
+  "no external Composio execution",
+  "no cross-model evidence"
+ ],
+ "mechanism": {
+  "core": [
+   "read_file",
+   "write_file",
+   "list_files",
+   "run_python"
+  ],
+  "restore": true,
+  "retrieval": "BM25 over tool name, description and parameters",
+  "sticky_subset": true,
+  "top_k": 8
+ },
+ "name": "round2_large_catalog_lexical_prune_v1",
+ "not_included": [
+  "json_reminder (failed replication)",
+  "completion_contract (negative economics)",
+  "typed_json_tool (no net gain)",
+  "failure-conditioned MASI on fresh tasks (no gain)",
+  "dependency expansion (not tested)"
+ ],
+ "status": "FROZEN CANDIDATE FOR LATER SEALED VALIDATION - NOT PRODUCTION"
+}

@@ -1,0 +1,29 @@
+{
+ "D+json_reminder": {
+  "baseline_success": 6,
+  "baseline_tokens": 244138,
+  "intervention_success": 3,
+  "intervention_tokens": 198612,
+  "losses": 3,
+  "units": 72,
+  "wins": 0
+ },
+ "D+lexical_prune_k8_restore": {
+  "baseline_success": 0,
+  "baseline_tokens": 60117,
+  "intervention_success": 3,
+  "intervention_tokens": 108057,
+  "losses": 0,
+  "units": 12,
+  "wins": 3
+ },
+ "D+python_literal_json": {
+  "baseline_success": 6,
+  "baseline_tokens": 244138,
+  "intervention_success": 9,
+  "intervention_tokens": 244164,
+  "losses": 0,
+  "units": 72,
+  "wins": 3
+ }
+}

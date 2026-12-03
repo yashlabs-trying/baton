@@ -1,0 +1,38 @@
+{
+ "A_direct": {
+  "calls": 246,
+  "calls_per_success": 27.33,
+  "success": 9,
+  "tasks": 84,
+  "tokens": 271318,
+  "tokens_per_success": 30146.4,
+  "wall_s": 342.8
+ },
+ "D+json_reminder": {
+  "calls": 180,
+  "calls_per_success": 60.0,
+  "success": 3,
+  "tasks": 72,
+  "tokens": 198612,
+  "tokens_per_success": 66204.0,
+  "wall_s": 248.2
+ },
+ "D+lexical_prune_k8_restore": {
+  "calls": 33,
+  "calls_per_success": 11.0,
+  "success": 3,
+  "tasks": 12,
+  "tokens": 108057,
+  "tokens_per_success": 36019.0,
+  "wall_s": 37.6
+ },
+ "D+python_literal_json": {
+  "calls": 207,
+  "calls_per_success": 23.0,
+  "success": 9,
+  "tasks": 72,
+  "tokens": 244164,
+  "tokens_per_success": 27129.3,
+  "wall_s": 264.9
+ }
+}

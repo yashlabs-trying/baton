@@ -1,0 +1,137 @@
+[
+ {
+  "arm": "D+json_reminder",
+  "baseline": "A_direct",
+  "paired_units": 24,
+  "intervention_wins": 5,
+  "baseline_wins": 1,
+  "both_success": 6,
+  "both_failure": 12,
+  "diff": 0.1667,
+  "ci95": [
+   -0.0381,
+   0.3506
+  ],
+  "mcnemar_p": 0.21875,
+  "noninferior_at_margin": true,
+  "margin": -0.05,
+  "tokens_per_success": {
+   "intervention": 9077.818181818182,
+   "baseline": 14414.0,
+   "ratio": 0.6297917428762441,
+   "ratio_ci95": [
+    0.2883762358599804,
+    1.0182280598787046
+   ]
+  },
+  "holm_p": 1.0
+ },
+ {
+  "arm": "D+json_reminder_minimal",
+  "baseline": "A_direct",
+  "paired_units": 24,
+  "intervention_wins": 4,
+  "baseline_wins": 1,
+  "both_success": 6,
+  "both_failure": 13,
+  "diff": 0.125,
+  "ci95": [
+   -0.0661,
+   0.3029
+  ],
+  "mcnemar_p": 0.375,
+  "noninferior_at_margin": false,
+  "margin": -0.05,
+  "tokens_per_success": {
+   "intervention": 9892.7,
+   "baseline": 14414.0,
+   "ratio": 0.6863257943665881,
+   "ratio_ci95": [
+    0.32587621446563514,
+    1.1148800084459274
+   ]
+  },
+  "holm_p": 1.0
+ },
+ {
+  "arm": "D+json_reminder_parameter",
+  "baseline": "A_direct",
+  "paired_units": 24,
+  "intervention_wins": 5,
+  "baseline_wins": 1,
+  "both_success": 6,
+  "both_failure": 12,
+  "diff": 0.1667,
+  "ci95": [
+   -0.0381,
+   0.3506
+  ],
+  "mcnemar_p": 0.21875,
+  "noninferior_at_margin": true,
+  "margin": -0.05,
+  "tokens_per_success": {
+   "intervention": 10519.181818181818,
+   "baseline": 14414.0,
+   "ratio": 0.7297892200764409,
+   "ratio_ci95": [
+    0.3619740030843798,
+    1.2174620390455533
+   ]
+  },
+  "holm_p": 1.0
+ },
+ {
+  "arm": "D+json_reminder_precise",
+  "baseline": "A_direct",
+  "paired_units": 24,
+  "intervention_wins": 3,
+  "baseline_wins": 1,
+  "both_success": 6,
+  "both_failure": 14,
+  "diff": 0.0833,
+  "ci95": [
+   -0.0931,
+   0.2529
+  ],
+  "mcnemar_p": 0.625,
+  "noninferior_at_margin": false,
+  "margin": -0.05,
+  "tokens_per_success": {
+   "intervention": 10585.0,
+   "baseline": 14414.0,
+   "ratio": 0.7343554877202719,
+   "ratio_ci95": [
+    0.36556152602396874,
+    1.1313590960651079
+   ]
+  },
+  "holm_p": 1.0
+ },
+ {
+  "arm": "D+python_literal_json",
+  "baseline": "A_direct",
+  "paired_units": 24,
+  "intervention_wins": 1,
+  "baseline_wins": 0,
+  "both_success": 7,
+  "both_failure": 16,
+  "diff": 0.0417,
+  "ci95": [
+   -0.0759,
+   0.1602
+  ],
+  "mcnemar_p": 1.0,
+  "noninferior_at_margin": false,
+  "margin": -0.05,
+  "tokens_per_success": {
+   "intervention": 12613.125,
+   "baseline": 14414.0,
+   "ratio": 0.875060704870265,
+   "ratio_ci95": [
+    0.572356512528731,
+    1.0005017941507843
+   ]
+  },
+  "holm_p": 1.0
+ }
+]

@@ -1,0 +1,11 @@
+{
+ "D+oracle_subset": {
+  "calls": 72,
+  "calls_per_success": 3.0,
+  "success": 24,
+  "tasks": 24,
+  "tokens": 40705,
+  "tokens_per_success": 1696.0,
+  "wall_s": 75.5
+ }
+}

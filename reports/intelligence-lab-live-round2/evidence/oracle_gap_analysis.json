@@ -1,0 +1,18 @@
+{
+ "baseline": {
+  "calls": 54,
+  "success": 15,
+  "tokens": 478419
+ },
+ "lexical": {
+  "calls": 72,
+  "success": 24,
+  "tokens": 252020
+ },
+ "n": 24,
+ "oracle": {
+  "calls": 72,
+  "success": 24,
+  "tokens": 40705
+ }
+}

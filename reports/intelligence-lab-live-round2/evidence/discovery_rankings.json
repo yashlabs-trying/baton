@@ -1,0 +1,69 @@
+{
+ "note": "The sealed holdout remains untouched.",
+ "rankings": [
+  {
+   "evidence": "Discovery 24/24 vs 10/24; confirmation 24/24 vs 15/24; Stage C lc 3/12 vs 0/12",
+   "mechanism": "lexical_prune_k8_restore",
+   "note": "Catalog pruning dramatically helps this lookup workload; not yet a general tool policy.",
+   "rank": 1,
+   "status": "INDEPENDENTLY CONFIRMED DEVELOPMENT RESULT",
+   "tokens_per_success": "10,501 vs 31,895 (confirmation)"
+  },
+  {
+   "evidence": "Confirmation 24/24, 40,705 tokens, 3.0 calls/success",
+   "mechanism": "oracle_subset",
+   "note": "Not deployable; privileged oracle tool list.",
+   "rank": 2,
+   "status": "DIAGNOSTIC UPPER BOUND ONLY",
+   "tokens_per_success": "1,696 vs 31,895"
+  },
+  {
+   "evidence": "Stage C 3 wins/0 losses, all on R_dp01; no extra calls",
+   "mechanism": "python_literal_json",
+   "note": "Safe normalization; only one task family.",
+   "rank": 3,
+   "status": "REPLICATED DEVELOPMENT SIGNAL (NARROW)",
+   "tokens_per_success": "neutral"
+  },
+  {
+   "evidence": "Stage C 0 wins/3 losses; screening 5 wins/1 loss in Round 1",
+   "mechanism": "json_reminder",
+   "note": "Do not promote; regression R_lr03 in all 3 repeats.",
+   "rank": 4,
+   "status": "FAILED EXACT STAGE C REPLICATION",
+   "tokens_per_success": "lower because it failed faster"
+  },
+  {
+   "evidence": "Screening 11/24 vs 7/24, but no replication",
+   "mechanism": "json_reminder_parameter",
+   "note": "Same success as original reminder; not independently established.",
+   "rank": 5,
+   "status": "SCREENING ONLY",
+   "tokens_per_success": "10,519"
+  },
+  {
+   "evidence": "0/8 ordinary valid JSON vs 7/8 guided valid/semantic; one transient connection error",
+   "mechanism": "guided_json (adversarial)",
+   "note": "Structural formatting improvement; needs semantic controls and repeated cohorts.",
+   "rank": 6,
+   "status": "STRONG DEVELOPMENT SIGNAL",
+   "tokens_per_success": "n/a"
+  },
+  {
+   "evidence": "9 activations, 0 rescues, +31,006 tokens, +11 calls",
+   "mechanism": "completion_contract",
+   "note": "Do not repeat.",
+   "rank": 7,
+   "status": "REJECTED (Round 1 negative)",
+   "tokens_per_success": "worse"
+  },
+  {
+   "evidence": "Field 24/24 or 23/24 but more tokens; token-budget 23-24/24",
+   "mechanism": "field_weighted_prune / token_budget",
+   "note": "Keep lexical as the simple policy.",
+   "rank": 8,
+   "status": "SCREENING ONLY; NOT BETTER THAN LEXICAL",
+   "tokens_per_success": "worse than lexical"
+  }
+ ]
+}

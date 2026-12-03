@@ -1,0 +1,549 @@
+{
+ "combined": [
+  {
+   "arm": "D+field_weighted_prune_k12",
+   "baseline": "A_direct",
+   "baseline_wins": 1,
+   "both_failure": 1,
+   "both_success": 9,
+   "ci95": [
+    0.2313,
+    0.6851
+   ],
+   "diff": 0.5,
+   "holm_p": 0.00390625,
+   "intervention_wins": 13,
+   "margin": -0.05,
+   "mcnemar_p": 0.0018310546875,
+   "noninferior_at_margin": true,
+   "paired_units": 24,
+   "tokens_per_success": {
+    "baseline": 21763.5,
+    "intervention": 16198.09090909091,
+    "ratio": 0.7442778463524208,
+    "ratio_ci95": [
+     0.5490670469525792,
+     1.0759082187090145
+    ]
+   }
+  },
+  {
+   "arm": "D+json_reminder",
+   "baseline": "A_direct",
+   "baseline_wins": 1,
+   "both_failure": 14,
+   "both_success": 9,
+   "ci95": [
+    -0.1507,
+    0.0692
+   ],
+   "diff": -0.0417,
+   "holm_p": 1.0,
+   "intervention_wins": 0,
+   "margin": -0.05,
+   "mcnemar_p": 1.0,
+   "noninferior_at_margin": false,
+   "paired_units": 24,
+   "tokens_per_success": {
+    "baseline": 21763.5,
+    "intervention": 21089.222222222223,
+    "ratio": 0.9690179530968007,
+    "ratio_ci95": [
+     0.9019828368693186,
+     1.0226046197373422
+    ]
+   }
+  },
+  {
+   "arm": "D+json_reminder+field",
+   "baseline": "A_direct",
+   "baseline_wins": 0,
+   "both_failure": 3,
+   "both_success": 10,
+   "ci95": [
+    0.2166,
+    0.634
+   ],
+   "diff": 0.4583,
+   "holm_p": 0.00390625,
+   "intervention_wins": 11,
+   "margin": -0.05,
+   "mcnemar_p": 0.0009765625,
+   "noninferior_at_margin": true,
+   "paired_units": 24,
+   "tokens_per_success": {
+    "baseline": 21763.5,
+    "intervention": 16557.380952380954,
+    "ratio": 0.7607866819390702,
+    "ratio_ci95": [
+     0.5395739688075671,
+     1.12193664565769
+    ]
+   }
+  },
+  {
+   "arm": "D+json_reminder+lexical",
+   "baseline": "A_direct",
+   "baseline_wins": 1,
+   "both_failure": 0,
+   "both_success": 9,
+   "ci95": [
+    0.26,
+    0.7251
+   ],
+   "diff": 0.5417,
+   "holm_p": 0.00390625,
+   "intervention_wins": 14,
+   "margin": -0.05,
+   "mcnemar_p": 0.0009765625,
+   "noninferior_at_margin": true,
+   "paired_units": 24,
+   "tokens_per_success": {
+    "baseline": 21763.5,
+    "intervention": 10496.347826086956,
+    "ratio": 0.4822913513950861,
+    "ratio_ci95": [
+     0.35449976283952517,
+     0.6963220821234385
+    ]
+   }
+  },
+  {
+   "arm": "D+lexical_prune_k8_restore",
+   "baseline": "A_direct",
+   "baseline_wins": 0,
+   "both_failure": 1,
+   "both_success": 10,
+   "ci95": [
+    0.289,
+    0.717
+   ],
+   "diff": 0.5417,
+   "holm_p": 0.001220703125,
+   "intervention_wins": 13,
+   "margin": -0.05,
+   "mcnemar_p": 0.000244140625,
+   "noninferior_at_margin": true,
+   "paired_units": 24,
+   "tokens_per_success": {
+    "baseline": 21763.5,
+    "intervention": 10797.173913043478,
+    "ratio": 0.49611385636701255,
+    "ratio_ci95": [
+     0.36344333476306095,
+     0.7202626502448435
+    ]
+   }
+  }
+ ],
+ "generation-variants": [
+  {
+   "arm": "D+json_reminder",
+   "baseline": "A_direct",
+   "baseline_wins": 1,
+   "both_failure": 12,
+   "both_success": 6,
+   "ci95": [
+    -0.0381,
+    0.3506
+   ],
+   "diff": 0.1667,
+   "holm_p": 1.0,
+   "intervention_wins": 5,
+   "margin": -0.05,
+   "mcnemar_p": 0.21875,
+   "noninferior_at_margin": true,
+   "paired_units": 24,
+   "tokens_per_success": {
+    "baseline": 14414.0,
+    "intervention": 9077.818181818182,
+    "ratio": 0.6297917428762441,
+    "ratio_ci95": [
+     0.2883762358599804,
+     1.0182280598787046
+    ]
+   }
+  },
+  {
+   "arm": "D+json_reminder_minimal",
+   "baseline": "A_direct",
+   "baseline_wins": 1,
+   "both_failure": 13,
+   "both_success": 6,
+   "ci95": [
+    -0.0661,
+    0.3029
+   ],
+   "diff": 0.125,
+   "holm_p": 1.0,
+   "intervention_wins": 4,
+   "margin": -0.05,
+   "mcnemar_p": 0.375,
+   "noninferior_at_margin": false,
+   "paired_units": 24,
+   "tokens_per_success": {
+    "baseline": 14414.0,
+    "intervention": 9892.7,
+    "ratio": 0.6863257943665881,
+    "ratio_ci95": [
+     0.32587621446563514,
+     1.1148800084459274
+    ]
+   }
+  },
+  {
+   "arm": "D+json_reminder_parameter",
+   "baseline": "A_direct",
+   "baseline_wins": 1,
+   "both_failure": 12,
+   "both_success": 6,
+   "ci95": [
+    -0.0381,
+    0.3506
+   ],
+   "diff": 0.1667,
+   "holm_p": 1.0,
+   "intervention_wins": 5,
+   "margin": -0.05,
+   "mcnemar_p": 0.21875,
+   "noninferior_at_margin": true,
+   "paired_units": 24,
+   "tokens_per_success": {
+    "baseline": 14414.0,
+    "intervention": 10519.181818181818,
+    "ratio": 0.7297892200764409,
+    "ratio_ci95": [
+     0.3619740030843798,
+     1.2174620390455533
+    ]
+   }
+  },
+  {
+   "arm": "D+json_reminder_precise",
+   "baseline": "A_direct",
+   "baseline_wins": 1,
+   "both_failure": 14,
+   "both_success": 6,
+   "ci95": [
+    -0.0931,
+    0.2529
+   ],
+   "diff": 0.0833,
+   "holm_p": 1.0,
+   "intervention_wins": 3,
+   "margin": -0.05,
+   "mcnemar_p": 0.625,
+   "noninferior_at_margin": false,
+   "paired_units": 24,
+   "tokens_per_success": {
+    "baseline": 14414.0,
+    "intervention": 10585.0,
+    "ratio": 0.7343554877202719,
+    "ratio_ci95": [
+     0.36556152602396874,
+     1.1313590960651079
+    ]
+   }
+  },
+  {
+   "arm": "D+python_literal_json",
+   "baseline": "A_direct",
+   "baseline_wins": 0,
+   "both_failure": 16,
+   "both_success": 7,
+   "ci95": [
+    -0.0759,
+    0.1602
+   ],
+   "diff": 0.0417,
+   "holm_p": 1.0,
+   "intervention_wins": 1,
+   "margin": -0.05,
+   "mcnemar_p": 1.0,
+   "noninferior_at_margin": false,
+   "paired_units": 24,
+   "tokens_per_success": {
+    "baseline": 14414.0,
+    "intervention": 12613.125,
+    "ratio": 0.875060704870265,
+    "ratio_ci95": [
+     0.572356512528731,
+     1.0005017941507843
+    ]
+   }
+  }
+ ],
+ "stage-c": [
+  {
+   "arm": "D+json_reminder",
+   "baseline": "A_direct",
+   "baseline_wins": 3,
+   "both_failure": 66,
+   "both_success": 3,
+   "ci95": [
+    -0.1164,
+    0.0193
+   ],
+   "diff": -0.0417,
+   "holm_p": 0.75,
+   "intervention_wins": 0,
+   "margin": -0.05,
+   "mcnemar_p": 0.25,
+   "noninferior_at_margin": false,
+   "paired_units": 72,
+   "tokens_per_success": {
+    "baseline": 40689.666666666664,
+    "intervention": 66204.0,
+    "ratio": 1.6270469980093227,
+    "ratio_ci95": [
+     0.7635853533830643,
+     3.0380250486051454
+    ]
+   }
+  },
+  {
+   "arm": "D+lexical_prune_k8_restore",
+   "baseline": "A_direct",
+   "baseline_wins": 0,
+   "both_failure": 9,
+   "both_success": 0,
+   "ci95": [
+    -0.0411,
+    0.5323
+   ],
+   "diff": 0.25,
+   "holm_p": 0.75,
+   "intervention_wins": 3,
+   "margin": -0.05,
+   "mcnemar_p": 0.25,
+   "noninferior_at_margin": true,
+   "paired_units": 12,
+   "tokens_per_success": {
+    "baseline": Infinity,
+    "intervention": 36019.0,
+    "ratio": null,
+    "ratio_ci95": null
+   }
+  },
+  {
+   "arm": "D+python_literal_json",
+   "baseline": "A_direct",
+   "baseline_wins": 0,
+   "both_failure": 63,
+   "both_success": 6,
+   "ci95": [
+    -0.0186,
+    0.1124
+   ],
+   "diff": 0.0417,
+   "holm_p": 0.75,
+   "intervention_wins": 3,
+   "margin": -0.05,
+   "mcnemar_p": 0.25,
+   "noninferior_at_margin": true,
+   "paired_units": 72,
+   "tokens_per_success": {
+    "baseline": 40689.666666666664,
+    "intervention": 27129.333333333332,
+    "ratio": 0.6667376647633716,
+    "ratio_ci95": [
+     0.33334172298218456,
+     1.0001995211492418
+    ]
+   }
+  }
+ ],
+ "tool-confirmation": [
+  {
+   "arm": "D+field_weighted_prune_k12",
+   "baseline": "A_direct",
+   "baseline_wins": 0,
+   "both_failure": 1,
+   "both_success": 15,
+   "ci95": [
+    0.1104,
+    0.5324
+   ],
+   "diff": 0.3333,
+   "holm_p": 0.01171875,
+   "intervention_wins": 8,
+   "margin": -0.05,
+   "mcnemar_p": 0.0078125,
+   "noninferior_at_margin": true,
+   "paired_units": 24,
+   "tokens_per_success": {
+    "baseline": 31894.6,
+    "intervention": 16431.956521739132,
+    "ratio": 0.5151955667021731,
+    "ratio_ci95": [
+     0.420608210579066,
+     0.6387869007787286
+    ]
+   }
+  },
+  {
+   "arm": "D+lexical_prune_k8_restore",
+   "baseline": "A_direct",
+   "baseline_wins": 0,
+   "both_failure": 0,
+   "both_success": 15,
+   "ci95": [
+    0.1611,
+    0.5729
+   ],
+   "diff": 0.375,
+   "holm_p": 0.01171875,
+   "intervention_wins": 9,
+   "margin": -0.05,
+   "mcnemar_p": 0.00390625,
+   "noninferior_at_margin": true,
+   "paired_units": 24,
+   "tokens_per_success": {
+    "baseline": 31894.6,
+    "intervention": 10500.833333333334,
+    "ratio": 0.3292354609662242,
+    "ratio_ci95": [
+     0.26773291207569533,
+     0.40960149071638263
+    ]
+   }
+  },
+  {
+   "arm": "D+token_budget_prune_6k",
+   "baseline": "A_direct",
+   "baseline_wins": 0,
+   "both_failure": 0,
+   "both_success": 15,
+   "ci95": [
+    0.1611,
+    0.5729
+   ],
+   "diff": 0.375,
+   "holm_p": 0.01171875,
+   "intervention_wins": 9,
+   "margin": -0.05,
+   "mcnemar_p": 0.00390625,
+   "noninferior_at_margin": true,
+   "paired_units": 24,
+   "tokens_per_success": {
+    "baseline": 31894.6,
+    "intervention": 19929.25,
+    "ratio": 0.6248471528095665,
+    "ratio_ci95": [
+     0.5591389575069938,
+     0.7197323460117155
+    ]
+   }
+  }
+ ],
+ "tool-variants": [
+  {
+   "arm": "D+field_weighted_prune_k12",
+   "baseline": "A_direct",
+   "baseline_wins": 0,
+   "both_failure": 0,
+   "both_success": 10,
+   "ci95": [
+    0.3445,
+    0.7553
+   ],
+   "diff": 0.5833,
+   "holm_p": 0.00048828125,
+   "intervention_wins": 14,
+   "margin": -0.05,
+   "mcnemar_p": 0.0001220703125,
+   "noninferior_at_margin": true,
+   "paired_units": 24,
+   "tokens_per_success": {
+    "baseline": 21763.5,
+    "intervention": 15748.458333333334,
+    "ratio": 0.7236179076588478,
+    "ratio_ci95": [
+     0.5221395299164494,
+     1.0565928660858013
+    ]
+   }
+  },
+  {
+   "arm": "D+lexical_prune_k8_restore",
+   "baseline": "A_direct",
+   "baseline_wins": 0,
+   "both_failure": 0,
+   "both_success": 10,
+   "ci95": [
+    0.3445,
+    0.7553
+   ],
+   "diff": 0.5833,
+   "holm_p": 0.00048828125,
+   "intervention_wins": 14,
+   "margin": -0.05,
+   "mcnemar_p": 0.0001220703125,
+   "noninferior_at_margin": true,
+   "paired_units": 24,
+   "tokens_per_success": {
+    "baseline": 21763.5,
+    "intervention": 10593.833333333334,
+    "ratio": 0.4867706634196399,
+    "ratio_ci95": [
+     0.3580877339624633,
+     0.7084411384217335
+    ]
+   }
+  },
+  {
+   "arm": "D+oracle_subset",
+   "baseline": "A_direct",
+   "baseline_wins": 0,
+   "both_failure": 1,
+   "both_success": 10,
+   "ci95": [
+    0.289,
+    0.717
+   ],
+   "diff": 0.5417,
+   "holm_p": 0.00048828125,
+   "intervention_wins": 13,
+   "margin": -0.05,
+   "mcnemar_p": 0.000244140625,
+   "noninferior_at_margin": true,
+   "paired_units": 24,
+   "tokens_per_success": {
+    "baseline": 21763.5,
+    "intervention": 1664.3478260869565,
+    "ratio": 0.07647427234070607,
+    "ratio_ci95": [
+     0.054990784747399754,
+     0.11193276477130608
+    ]
+   }
+  },
+  {
+   "arm": "D+token_budget_prune_6k",
+   "baseline": "A_direct",
+   "baseline_wins": 0,
+   "both_failure": 1,
+   "both_success": 10,
+   "ci95": [
+    0.289,
+    0.717
+   ],
+   "diff": 0.5417,
+   "holm_p": 0.00048828125,
+   "intervention_wins": 13,
+   "margin": -0.05,
+   "mcnemar_p": 0.000244140625,
+   "noninferior_at_margin": true,
+   "paired_units": 24,
+   "tokens_per_success": {
+    "baseline": 21763.5,
+    "intervention": 19297.304347826088,
+    "ratio": 0.8866820294449922,
+    "ratio_ci95": [
+     0.684422502416007,
+     1.243553224490396
+    ]
+   }
+  }
+ ]
+}

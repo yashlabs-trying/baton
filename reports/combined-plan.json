@@ -1,0 +1,100 @@
+{
+    "description":  "Stage B screening on the screening partition, Qwen2.5-7B-AWQ local. Arm D = Direct + lab-applied intervention.",
+    "arms":  {
+                 "direct":  {
+                                "base_url":  "http://127.0.0.1:18000/v1",
+                                "model":  "qwen2.5-7b-instruct-awq",
+                                "local":  true,
+                                "qwen_tokenizer":  true
+                            }
+             },
+    "conditions":  [
+                       {
+                           "label":  "A_direct",
+                           "arm":  "direct",
+                           "interventions":  [
+
+                                             ],
+                           "families":  [
+                                            "lc"
+                                        ],
+                           "repeats":  1
+                       },
+                       {
+                           "label":  "D+lexical_prune_k8_restore",
+                           "arm":  "direct",
+                           "interventions":  [
+                                                 {
+                                                     "name":  "lexical_prune",
+                                                     "k":  8,
+                                                     "restore":  true
+                                                 }
+                                             ],
+                           "families":  [
+                                            "lc"
+                                        ],
+                           "repeats":  1
+                       },
+                       {
+                           "label":  "D+field_weighted_prune_k12",
+                           "arm":  "direct",
+                           "interventions":  [
+                                                 {
+                                                     "name":  "field_weighted_prune",
+                                                     "k":  12,
+                                                     "restore":  true
+                                                 }
+                                             ],
+                           "families":  [
+                                            "lc"
+                                        ],
+                           "repeats":  1
+                       },
+                       {
+                           "label":  "D+json_reminder",
+                           "arm":  "direct",
+                           "interventions":  [
+                                                 "json_reminder"
+                                             ],
+                           "families":  [
+                                            "lc"
+                                        ],
+                           "repeats":  1
+                       },
+                       {
+                           "label":  "D+json_reminder+lexical",
+                           "arm":  "direct",
+                           "interventions":  [
+                                                 "json_reminder",
+                                                 {
+                                                     "name":  "lexical_prune",
+                                                     "k":  8,
+                                                     "restore":  true
+                                                 }
+                                             ],
+                           "families":  [
+                                            "lc"
+                                        ],
+                           "repeats":  1
+                       },
+                       {
+                           "label":  "D+json_reminder+field",
+                           "arm":  "direct",
+                           "interventions":  [
+                                                 "json_reminder",
+                                                 {
+                                                     "name":  "field_weighted_prune",
+                                                     "k":  12,
+                                                     "restore":  true
+                                                 }
+                                             ],
+                           "families":  [
+                                            "lc"
+                                        ],
+                           "repeats":  1
+                       }
+                   ],
+    "partition_file":  "reports/intelligence-lab-live-round2/new_tool_manifest.json",
+    "partition":  "D2",
+    "repeats":  1
+}

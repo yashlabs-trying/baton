@@ -1,0 +1,80 @@
+[
+ {
+  "arm": "D+json_reminder",
+  "baseline": "A_direct",
+  "paired_units": 72,
+  "intervention_wins": 0,
+  "baseline_wins": 3,
+  "both_success": 3,
+  "both_failure": 66,
+  "diff": -0.0417,
+  "ci95": [
+   -0.1164,
+   0.0193
+  ],
+  "mcnemar_p": 0.25,
+  "noninferior_at_margin": false,
+  "margin": -0.05,
+  "tokens_per_success": {
+   "intervention": 66204.0,
+   "baseline": 40689.666666666664,
+   "ratio": 1.6270469980093227,
+   "ratio_ci95": [
+    0.7635853533830643,
+    3.0380250486051454
+   ]
+  },
+  "holm_p": 0.75
+ },
+ {
+  "arm": "D+lexical_prune_k8_restore",
+  "baseline": "A_direct",
+  "paired_units": 12,
+  "intervention_wins": 3,
+  "baseline_wins": 0,
+  "both_success": 0,
+  "both_failure": 9,
+  "diff": 0.25,
+  "ci95": [
+   -0.0411,
+   0.5323
+  ],
+  "mcnemar_p": 0.25,
+  "noninferior_at_margin": true,
+  "margin": -0.05,
+  "tokens_per_success": {
+   "intervention": 36019.0,
+   "baseline": Infinity,
+   "ratio": null,
+   "ratio_ci95": null
+  },
+  "holm_p": 0.75
+ },
+ {
+  "arm": "D+python_literal_json",
+  "baseline": "A_direct",
+  "paired_units": 72,
+  "intervention_wins": 3,
+  "baseline_wins": 0,
+  "both_success": 6,
+  "both_failure": 63,
+  "diff": 0.0417,
+  "ci95": [
+   -0.0186,
+   0.1124
+  ],
+  "mcnemar_p": 0.25,
+  "noninferior_at_margin": true,
+  "margin": -0.05,
+  "tokens_per_success": {
+   "intervention": 27129.333333333332,
+   "baseline": 40689.666666666664,
+   "ratio": 0.6667376647633716,
+   "ratio_ci95": [
+    0.33334172298218456,
+    1.0001995211492418
+   ]
+  },
+  "holm_p": 0.75
+ }
+]
