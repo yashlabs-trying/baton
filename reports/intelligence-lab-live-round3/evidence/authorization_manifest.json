@@ -1,0 +1,22 @@
+{
+    "max_prompt_tokens":  30000000,
+    "max_completion_tokens":  2000000,
+    "expires":  "2026-12-04T00:00:00Z",
+    "endpoints":  {
+                      "direct":  "http://127.0.0.1:18000/v1",
+                      "litellm":  "http://127.0.0.1:18001/v1",
+                      "baton_masi":  "http://127.0.0.1:18003/v1",
+                      "baton":  "http://127.0.0.1:18002/v1"
+                  },
+    "max_inr":  0,
+    "prices_inr_per_token":  {
+
+                             },
+    "max_physical_calls":  5000,
+    "models":  [
+                   "qwen2.5-7b-instruct-awq",
+                   "qwen-local"
+               ],
+    "authorized_by":  "user (explicit Round 3 live frontier)",
+    "confirm":  "I authorize this resource use"
+}

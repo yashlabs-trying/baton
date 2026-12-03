@@ -1,0 +1,25 @@
+{
+ "note": "Evaluation-only required-tool metadata; k8 selects all required tools in this constructed cohort; k2 does not.",
+ "overall_by_k": {
+  "12": {
+   "all_required_rate": 1.0,
+   "n": 60
+  },
+  "2": {
+   "all_required_rate": 0.7833,
+   "n": 60
+  },
+  "4": {
+   "all_required_rate": 0.9667,
+   "n": 60
+  },
+  "6": {
+   "all_required_rate": 0.9833,
+   "n": 60
+  },
+  "8": {
+   "all_required_rate": 1.0,
+   "n": 60
+  }
+ }
+}

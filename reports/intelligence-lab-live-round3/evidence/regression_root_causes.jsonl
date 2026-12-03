@@ -1,0 +1,3 @@
+{"category": "MODEL_ORCHESTRATION_FAILURE", "detail": "1/60 full catalog and 11/60 oracle; model often failed to complete constructed multi-step/ambiguous tasks even with privileged tools; not attributable to lexical selector", "task_id": "G_*"}
+{"category": "TOOL_SELECTION_FAILURE", "detail": "k8 recall was 100% on required_tools but model task success remained 2/60; selection availability is not sufficient", "task_id": "G_*"}
+{"category": "RECALL_RISK", "detail": "k2 required-tool recall 78.3%; multistep 60%", "task_id": "shortlist"}

@@ -1,0 +1,12 @@
+{
+ "arms": [
+  "Direct",
+  "LiteLLM",
+  "Baton transparent",
+  "Baton frozen lexical policy",
+  "Direct equivalent policy"
+ ],
+ "authorization": "separate; no access in Round3",
+ "holdout": "sealed_holdout.json commitment from Stage A",
+ "status": "PREPARED, NOT EXECUTED"
+}

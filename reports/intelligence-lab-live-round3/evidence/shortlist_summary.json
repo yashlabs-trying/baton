@@ -1,0 +1,38 @@
+{
+ "D+lexical_prune_k12": {
+  "calls": 72,
+  "calls_per_success": 3.0,
+  "success": 24,
+  "tasks": 24,
+  "tokens": 398644,
+  "tokens_per_success": 16610.2,
+  "wall_s": 181.1
+ },
+ "D+lexical_prune_k2": {
+  "calls": 72,
+  "calls_per_success": 3.0,
+  "success": 24,
+  "tasks": 24,
+  "tokens": 92409,
+  "tokens_per_success": 3850.4,
+  "wall_s": 103.7
+ },
+ "D+lexical_prune_k4": {
+  "calls": 72,
+  "calls_per_success": 3.0,
+  "success": 24,
+  "tasks": 24,
+  "tokens": 169717,
+  "tokens_per_success": 7071.5,
+  "wall_s": 105.2
+ },
+ "D+lexical_prune_k6": {
+  "calls": 72,
+  "calls_per_success": 3.0,
+  "success": 24,
+  "tasks": 24,
+  "tokens": 203342,
+  "tokens_per_success": 8472.6,
+  "wall_s": 116.7
+ }
+}

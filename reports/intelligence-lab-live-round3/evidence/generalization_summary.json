@@ -1,0 +1,29 @@
+{
+ "A_direct": {
+  "calls": 158,
+  "calls_per_success": 158.0,
+  "success": 1,
+  "tasks": 60,
+  "tokens": 614410,
+  "tokens_per_success": 614410.0,
+  "wall_s": 475.5
+ },
+ "D+lexical_prune_k8_restore": {
+  "calls": 171,
+  "calls_per_success": 85.5,
+  "success": 2,
+  "tasks": 60,
+  "tokens": 451680,
+  "tokens_per_success": 225840.0,
+  "wall_s": 402.0
+ },
+ "D+oracle_subset": {
+  "calls": 210,
+  "calls_per_success": 19.09,
+  "success": 11,
+  "tasks": 60,
+  "tokens": 147218,
+  "tokens_per_success": 13383.5,
+  "wall_s": 445.0
+ }
+}

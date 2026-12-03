@@ -1,0 +1,78 @@
+[
+ {
+  "arm": "D+lexical_prune_k12",
+  "baseline": "A_direct",
+  "paired_units": 0,
+  "intervention_wins": 0,
+  "baseline_wins": 0,
+  "both_success": 0,
+  "both_failure": 0,
+  "diff": 0.0,
+  "ci95": [
+   -1.0,
+   1.0
+  ],
+  "mcnemar_p": 1.0,
+  "noninferior_at_margin": false,
+  "margin": -0.05,
+  "tokens_per_success": null,
+  "holm_p": 1.0
+ },
+ {
+  "arm": "D+lexical_prune_k2",
+  "baseline": "A_direct",
+  "paired_units": 0,
+  "intervention_wins": 0,
+  "baseline_wins": 0,
+  "both_success": 0,
+  "both_failure": 0,
+  "diff": 0.0,
+  "ci95": [
+   -1.0,
+   1.0
+  ],
+  "mcnemar_p": 1.0,
+  "noninferior_at_margin": false,
+  "margin": -0.05,
+  "tokens_per_success": null,
+  "holm_p": 1.0
+ },
+ {
+  "arm": "D+lexical_prune_k4",
+  "baseline": "A_direct",
+  "paired_units": 0,
+  "intervention_wins": 0,
+  "baseline_wins": 0,
+  "both_success": 0,
+  "both_failure": 0,
+  "diff": 0.0,
+  "ci95": [
+   -1.0,
+   1.0
+  ],
+  "mcnemar_p": 1.0,
+  "noninferior_at_margin": false,
+  "margin": -0.05,
+  "tokens_per_success": null,
+  "holm_p": 1.0
+ },
+ {
+  "arm": "D+lexical_prune_k6",
+  "baseline": "A_direct",
+  "paired_units": 0,
+  "intervention_wins": 0,
+  "baseline_wins": 0,
+  "both_success": 0,
+  "both_failure": 0,
+  "diff": 0.0,
+  "ci95": [
+   -1.0,
+   1.0
+  ],
+  "mcnemar_p": 1.0,
+  "noninferior_at_margin": false,
+  "margin": -0.05,
+  "tokens_per_success": null,
+  "holm_p": 1.0
+ }
+]

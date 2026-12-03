@@ -1,0 +1,42 @@
+[
+ {
+  "detail": "2/60 vs 1/60 direct; 1 win/1 loss; both-failure 57",
+  "mechanism": "lexical pruning generalization",
+  "result": "NO MEANINGFUL SUCCESS GAIN"
+ },
+ {
+  "detail": "4/60 vs 1/60; required recall 78.3% overall; multistep 60%",
+  "mechanism": "k2 shortlist on diverse tasks",
+  "result": "INSUFFICIENT/UNSAFE"
+ },
+ {
+  "detail": "all 24/24 on homogeneous lookup; required recall 96.7/98.3/100%; not tested on diverse success",
+  "mechanism": "k4/k6/k12 shortlist",
+  "result": "SCREENING ON CONFIRMATION ONLY"
+ },
+ {
+  "detail": "full restoration only",
+  "mechanism": "selective restoration",
+  "result": "NOT_TESTED"
+ },
+ {
+  "detail": "no trusted dependency metadata",
+  "mechanism": "dependency expansion",
+  "result": "NOT_TESTED"
+ },
+ {
+  "detail": "no hosted authorization",
+  "mechanism": "cross-model",
+  "result": "NOT_TESTED"
+ },
+ {
+  "detail": "no connected accounts",
+  "mechanism": "real enterprise tools",
+  "result": "BLOCKED"
+ },
+ {
+  "detail": "no cached_tokens and zero prefix metric deltas in probe",
+  "mechanism": "cache computation",
+  "result": "UNKNOWN"
+ }
+]

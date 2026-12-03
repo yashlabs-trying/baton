@@ -1,0 +1,20 @@
+[
+ {
+  "request": 1,
+  "prompt_tokens": 284,
+  "completion_tokens": 4,
+  "latency_ms": 1388.9,
+  "prefix_queries_delta": 0,
+  "prefix_hits_delta": 0,
+  "usage_cached": 0
+ },
+ {
+  "request": 2,
+  "prompt_tokens": 284,
+  "completion_tokens": 4,
+  "latency_ms": 839.5,
+  "prefix_queries_delta": 0,
+  "prefix_hits_delta": 0,
+  "usage_cached": 0
+ }
+]

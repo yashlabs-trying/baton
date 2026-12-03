@@ -1,0 +1,27 @@
+{
+ "generalization": [
+  "A_direct",
+  "D+lexical_prune_k8_restore",
+  "D+oracle_subset"
+ ],
+ "guided_generation": [
+  "ordinary",
+  "guided_json"
+ ],
+ "k2_generalization": [
+  "D+lexical_prune_k2"
+ ],
+ "not_tested": [
+  "cross-model",
+  "real enterprise",
+  "selective restoration",
+  "dependency expansion",
+  "combined Baton"
+ ],
+ "shortlist_confirmation": [
+  "k2",
+  "k4",
+  "k6",
+  "k12"
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "normalization": "not re-executed in Round3 live; Round2 boundaries retained",
+ "propertyNames_fix": "preserved from 13.6",
+ "sealed_holdout": "untouched",
+ "tool_authorization": "local fixtures only; no external accounts; original validation preserved",
+ "transport_duplicate_replay": "lab fix 9846f62 preserved and tested in Round1/2"
+}

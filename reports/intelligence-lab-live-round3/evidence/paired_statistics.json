@@ -1,0 +1,75 @@
+{
+ "generalization": [
+  {
+   "arm": "D+lexical_prune_k8_restore",
+   "baseline": "A_direct",
+   "baseline_wins": 1,
+   "both_failure": 57,
+   "both_success": 0,
+   "ci95": [
+    -0.0597,
+    0.0985
+   ],
+   "diff": 0.0167,
+   "holm_p": 1.0,
+   "intervention_wins": 2,
+   "margin": -0.05,
+   "mcnemar_p": 1.0,
+   "noninferior_at_margin": false,
+   "paired_units": 60,
+   "tokens_per_success": {
+    "baseline": 614410.0,
+    "intervention": 225840.0,
+    "ratio": 0.3675721423804951,
+    "ratio_ci95": [
+     0.15625789220465341,
+     2.0327819339250035
+    ]
+   }
+  },
+  {
+   "arm": "D+oracle_subset",
+   "baseline": "A_direct",
+   "baseline_wins": 1,
+   "both_failure": 48,
+   "both_success": 0,
+   "ci95": [
+    0.0576,
+    0.2842
+   ],
+   "diff": 0.1667,
+   "holm_p": 0.0126953125,
+   "intervention_wins": 11,
+   "margin": -0.05,
+   "mcnemar_p": 0.00634765625,
+   "noninferior_at_margin": true,
+   "paired_units": 60,
+   "tokens_per_success": {
+    "baseline": 614410.0,
+    "intervention": 13383.454545454546,
+    "ratio": 0.021782611847877713,
+    "ratio_ci95": [
+     0.014000008968419748,
+     0.10422642827871864
+    ]
+   }
+  }
+ ],
+ "guided": {
+  "guided_json": {
+   "errors": 0,
+   "n": 24,
+   "semantic": 20,
+   "tokens": 1836,
+   "valid": 23
+  },
+  "ordinary": {
+   "errors": 0,
+   "n": 24,
+   "semantic": 0,
+   "tokens": 1572,
+   "valid": 0
+  }
+ },
+ "shortlist_pairs": "NO BASELINE IN SHORTLIST RUN; compare confirmation A from Round 2"
+}

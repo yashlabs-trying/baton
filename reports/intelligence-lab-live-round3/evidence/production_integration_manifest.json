@@ -1,0 +1,11 @@
+{
+ "proposal_only": true,
+ "required_before_integration": [
+  "sealed qualification",
+  "authorization contract",
+  "catalog recall guard",
+  "cache tests",
+  "cross-model evidence"
+ ],
+ "status": "NO PRODUCTION CODE CHANGED"
+}

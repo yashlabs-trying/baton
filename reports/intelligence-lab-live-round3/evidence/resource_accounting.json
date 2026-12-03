@@ -1,0 +1,12 @@
+{
+ "aicredits_inr": 0,
+ "composio_inr": 0,
+ "gpu": "RTX 2000 Ada 16GB",
+ "gpu_cost_inr": null,
+ "observed_minutes": 54.4,
+ "observed_window_utc": [
+  "2026-12-03T11:40:00Z",
+  "2026-12-03T12:34:25Z"
+ ],
+ "termination_confirmed": false
+}

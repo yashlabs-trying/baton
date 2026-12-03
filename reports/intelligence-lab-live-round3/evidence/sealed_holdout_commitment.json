@@ -1,0 +1,23 @@
+{
+ "schema": "baton.intelligence_lab.holdout_commitment/1",
+ "sha256_of_sealed_file": "2a3d601c3fac5f5dc67bc88918a4265bacb0f5a68eaa859c40c4deb10d1e3ca2",
+ "task_count": 42,
+ "families": [
+  "cf",
+  "dp",
+  "er",
+  "ja",
+  "lc",
+  "lr",
+  "tc"
+ ],
+ "per_family": 6,
+ "validated": "reference passes and initial workspace fails for every task (Bubblewrap sandbox for code)",
+ "rules": [
+  "Do not open before Stage D.",
+  "Only mechanisms frozen after Stage C may be evaluated.",
+  "One evaluation run per mechanism; no tuning afterwards.",
+  "The template pools are visible in tasks_gen.py; instance values come from a secret seed stored only in the sealed file."
+ ],
+ "limitation": "The lab author wrote the H template pools; independence is from instance values and phrasing pools, not authorship."
+}

@@ -1,0 +1,11 @@
+{
+ "D+lexical_prune_k2": {
+  "calls": 191,
+  "calls_per_success": 47.75,
+  "success": 4,
+  "tasks": 60,
+  "tokens": 212897,
+  "tokens_per_success": 53224.2,
+  "wall_s": 441.6
+ }
+}

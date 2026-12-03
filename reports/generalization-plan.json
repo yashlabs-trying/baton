@@ -1,0 +1,65 @@
+{
+    "description":  "Stage B screening on the screening partition, Qwen2.5-7B-AWQ local. Arm D = Direct + lab-applied intervention.",
+    "arms":  {
+                 "direct":  {
+                                "base_url":  "http://127.0.0.1:18000/v1",
+                                "model":  "qwen2.5-7b-instruct-awq",
+                                "local":  true,
+                                "qwen_tokenizer":  true
+                            }
+             },
+    "conditions":  [
+                       {
+                           "label":  "A_direct",
+                           "arm":  "direct",
+                           "interventions":  [
+
+                                             ],
+                           "families":  [
+                                            "ambiguous",
+                                            "similar",
+                                            "multistep",
+                                            "cross-app",
+                                            "long-horizon"
+                                        ],
+                           "repeats":  1
+                       },
+                       {
+                           "label":  "D+lexical_prune_k8_restore",
+                           "arm":  "direct",
+                           "interventions":  [
+                                                 {
+                                                     "name":  "lexical_prune",
+                                                     "k":  8,
+                                                     "restore":  true
+                                                 }
+                                             ],
+                           "families":  [
+                                            "ambiguous",
+                                            "similar",
+                                            "multistep",
+                                            "cross-app",
+                                            "long-horizon"
+                                        ],
+                           "repeats":  1
+                       },
+                       {
+                           "label":  "D+oracle_subset",
+                           "arm":  "direct",
+                           "interventions":  [
+                                                 "oracle_subset"
+                                             ],
+                           "families":  [
+                                            "ambiguous",
+                                            "similar",
+                                            "multistep",
+                                            "cross-app",
+                                            "long-horizon"
+                                        ],
+                           "repeats":  1
+                       }
+                   ],
+    "partition_file":  "reports/intelligence-lab-live-round3/generalization_manifest.json",
+    "partition":  "G",
+    "repeats":  1
+}

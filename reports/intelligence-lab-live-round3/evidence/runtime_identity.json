@@ -1,0 +1,13 @@
+{
+ "context_limit": 16384,
+ "cuda": "13.2",
+ "driver": "595.91.07",
+ "gpu": "NVIDIA RTX 2000 Ada Generation",
+ "model": "Qwen2.5-7B-Instruct-AWQ",
+ "prefix_caching": true,
+ "template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+ "termination_confirmed": false,
+ "tool_parser": "hermes",
+ "vllm": "0.10.2",
+ "vram_mib": 16380
+}

@@ -1,0 +1,14 @@
+{
+ "artifact_identity": "VERIFIED",
+ "cache": "UNKNOWN",
+ "championship": "DO NOT INITIATE",
+ "cross_model": "NOT_TESTED",
+ "final_policy": "ROUND2 LEXICAL k8 REFERENCE RETAINED; NO NEW UNIVERSAL POLICY",
+ "frozen_policy_generalization": "FAILED TO SHOW GAIN on constructed ambiguous/multistep cohort; Round2 lookup result remains workload-specific",
+ "gpu_termination_confirmed": false,
+ "guided_generation": "REPLICATED STRUCTURAL SIGNAL: ordinary 0/24 valid/semantic, guided 23/24 valid and 20/24 semantic",
+ "production": "NO INTEGRATION",
+ "real_tools": "BLOCKED",
+ "sealed_holdout": "UNTOUCHED",
+ "shortlist": "k2/k4/k6 all 24/24 on homogeneous confirmation; k2 required recall 78.3% and 4/60 on diverse cohort; not safe universal policy"
+}

@@ -1,0 +1,90 @@
+{
+ "generalization": {
+  "full": {
+   "calls": 158,
+   "calls_per_success": 158.0,
+   "success": 1,
+   "tasks": 60,
+   "tokens": 614410,
+   "tokens_per_success": 614410.0,
+   "wall_s": 475.5
+  },
+  "k2": {
+   "calls": 191,
+   "calls_per_success": 47.75,
+   "success": 4,
+   "tasks": 60,
+   "tokens": 212897,
+   "tokens_per_success": 53224.2,
+   "wall_s": 441.6
+  },
+  "lexical_k8": {
+   "calls": 171,
+   "calls_per_success": 85.5,
+   "success": 2,
+   "tasks": 60,
+   "tokens": 451680,
+   "tokens_per_success": 225840.0,
+   "wall_s": 402.0
+  },
+  "oracle": {
+   "calls": 210,
+   "calls_per_success": 19.09,
+   "success": 11,
+   "tasks": 60,
+   "tokens": 147218,
+   "tokens_per_success": 13383.5,
+   "wall_s": 445.0
+  }
+ },
+ "shortlist_confirmation": {
+  "frozen_k8_round2": {
+   "success": 24,
+   "tasks": 24,
+   "tokens": 252020,
+   "tokens_per_success": 10500.8
+  },
+  "k12": {
+   "calls": 72,
+   "calls_per_success": 3.0,
+   "success": 24,
+   "tasks": 24,
+   "tokens": 398644,
+   "tokens_per_success": 16610.2,
+   "wall_s": 181.1
+  },
+  "k2": {
+   "calls": 72,
+   "calls_per_success": 3.0,
+   "success": 24,
+   "tasks": 24,
+   "tokens": 92409,
+   "tokens_per_success": 3850.4,
+   "wall_s": 103.7
+  },
+  "k4": {
+   "calls": 72,
+   "calls_per_success": 3.0,
+   "success": 24,
+   "tasks": 24,
+   "tokens": 169717,
+   "tokens_per_success": 7071.5,
+   "wall_s": 105.2
+  },
+  "k6": {
+   "calls": 72,
+   "calls_per_success": 3.0,
+   "success": 24,
+   "tasks": 24,
+   "tokens": 203342,
+   "tokens_per_success": 8472.6,
+   "wall_s": 116.7
+  },
+  "oracle_round2": {
+   "success": 24,
+   "tasks": 24,
+   "tokens": 40705,
+   "tokens_per_success": 1696.0
+  }
+ }
+}
