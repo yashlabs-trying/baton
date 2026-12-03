@@ -100,7 +100,8 @@ func New(opt Options) (*Gateway, error) {
 		gate:       security.NewGate(opt.Config.Security.MaxConcurrent, opt.Config.Security.MaxConcurrentPerTenant),
 		bodyBudget: newBodyBudget(opt.Config.Server.MaxInflightBodyBytes),
 		memAdmit: newMemAdmission(opt.Config.Server.MemoryAdmission.BudgetBytes, opt.Config.Server.MemoryAdmission.CostFactor,
-			opt.Config.Server.MemoryAdmission.MaxWait, opt.Config.Server.MemoryAdmission.MaxWaiters),
+			opt.Config.Server.MemoryAdmission.MaxWait, opt.Config.Server.MemoryAdmission.MaxWaiters,
+			memBypassDefault(opt.Config.Server.MemoryAdmission.MaxBypass), opt.Config.Server.MemoryAdmission.MaxTenantWaiters),
 		schemaCache: reliability.NewSchemaCache(opt.Config.Reliability.SchemaCacheEntries, opt.Config.Reliability.SchemaCacheBytes),
 		log:         opt.Logger, hashKey: opt.HashKey,
 	}

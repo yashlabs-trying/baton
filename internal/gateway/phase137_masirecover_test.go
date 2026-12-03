@@ -21,9 +21,9 @@ import (
 const (
 	// Text placed inside the response's "arguments" JSON string (two decode
 	// levels: response JSON, then arguments JSON).
-	p137Bad  = `def f():\\\\n    return 1`        // decoded content: literal backslash-n + indentation
-	p137Good = `def f():\\n    return 1`            // decoded content: real line break
-	p137Code = `print(\\\"a\\\\nb\\\")` // decoded content: print("a\nb"), a legitimate escape
+	p137Bad  = `def f():\\\\n    return 1` // decoded content: literal backslash-n + indentation
+	p137Good = `def f():\\n    return 1`   // decoded content: real line break
+	p137Code = `print(\\\"a\\\\nb\\\")`    // decoded content: print("a\nb"), a legitimate escape
 )
 
 func p137Reply(content string) string {
@@ -140,14 +140,14 @@ func TestP137RecoverSignatureIgnoresLegitimateEscapes(t *testing.T) {
 
 func TestP137EscapeSignatureUnit(t *testing.T) {
 	for s, want := range map[string]bool{
-		`def f():\n    return 1`:          true,
-		"def f():\n    return 1":          false, // real newline
-		`print("a\nb")`:                   false, // escape without indentation
-		"x = 1\\n\ty = 2":                 true,
-		`short\n  `:                       true,
-		`a\n b`:                           false, // one space
-		"mixed\\n    x\nreal":             false,
-		`C:\new  folder`:                  false, // no backslash-n followed by two spaces? "\n" then "ew"
+		`def f():\n    return 1`: true,
+		"def f():\n    return 1": false, // real newline
+		`print("a\nb")`:          false, // escape without indentation
+		"x = 1\\n\ty = 2":        true,
+		`short\n  `:              true,
+		`a\n b`:                  false, // one space
+		"mixed\\n    x\nreal":    false,
+		`C:\new  folder`:         false, // no backslash-n followed by two spaces? "\n" then "ew"
 	} {
 		if got := escapedIndentation(s); got != want {
 			t.Errorf("%q: got %v want %v", s, got, want)

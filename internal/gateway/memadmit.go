@@ -18,30 +18,44 @@ import (
 // of being rejected at once; it is refused with 503 when the wait would be
 // unbounded. Bodies up to smallBody are never charged and never wait, so
 // small requests are not starved by large ones.
+//
+// Phase 13.7 size-aware admission: a strict FIFO made a 1 MiB request wait
+// behind an 8 MiB head even when it fitted in the free budget (head-of-line
+// blocking measured in Phase 13.5). A waiter (or a new arrival) that fits
+// may now overtake a head that does not, at most maxBypass times per head
+// and only while the head has waited less than maxWait/2; after that the
+// queue is strict FIFO again so the head accumulates the memory it needs.
+// maxTenantWaiters (0 = unlimited) bounds the queue slots one tenant holds.
 type memAdmission struct {
-	limit      int64
-	factor     int64
-	maxWait    time.Duration
-	maxWaiters int
+	limit            int64
+	factor           int64
+	maxWait          time.Duration
+	maxWaiters       int
+	maxBypass        int
+	maxTenantWaiters int
 
-	mu      sync.Mutex
-	used    int64
-	waiters []*memWaiter
+	mu       sync.Mutex
+	used     int64
+	waiters  []*memWaiter
+	byTenant map[string]int
 
 	// counters (read under mu)
-	admitted, waited, rejected int64
-	waitNanos                  int64
+	admitted, waited, rejected, bypasses int64
+	waitNanos                            int64
 }
 
 type memWaiter struct {
-	need  int64
-	ready chan struct{}
-	done  bool // granted or abandoned
+	need     int64
+	tenant   string
+	since    time.Time
+	bypassed int
+	ready    chan struct{}
+	done     bool // granted or abandoned
 }
 
 var errMemoryBudget = errors.New("in-flight request memory budget exhausted")
 
-func newMemAdmission(limit, factor int64, maxWait time.Duration, maxWaiters int) *memAdmission {
+func newMemAdmission(limit, factor int64, maxWait time.Duration, maxWaiters int, maxBypass ...int) *memAdmission {
 	if limit <= 0 {
 		return nil
 	}
@@ -54,7 +68,24 @@ func newMemAdmission(limit, factor int64, maxWait time.Duration, maxWaiters int)
 	if maxWaiters <= 0 {
 		maxWaiters = 128
 	}
-	return &memAdmission{limit: limit, factor: factor, maxWait: maxWait, maxWaiters: maxWaiters}
+	m := &memAdmission{limit: limit, factor: factor, maxWait: maxWait, maxWaiters: maxWaiters, maxBypass: 32, byTenant: map[string]int{}}
+	if len(maxBypass) > 0 {
+		m.maxBypass = maxBypass[0] // negative disables bypass (strict FIFO)
+	}
+	if len(maxBypass) > 1 {
+		m.maxTenantWaiters = maxBypass[1]
+	}
+	return m
+}
+
+// headBypassableLocked reports whether a fitting request may go ahead of a
+// head waiter that does not fit.
+func (m *memAdmission) headBypassableLocked() bool {
+	if len(m.waiters) == 0 || m.maxBypass <= 0 {
+		return false
+	}
+	h := m.waiters[0]
+	return h.bypassed < m.maxBypass && time.Since(h.since) < m.maxWait/2
 }
 
 // cost is the memory charged for a body of n bytes (0 for small bodies).
@@ -71,28 +102,37 @@ func (m *memAdmission) cost(n int64) int64 {
 
 // acquire reserves need bytes, waiting FIFO for up to maxWait. It returns
 // the time spent waiting.
-func (m *memAdmission) acquire(ctx context.Context, need int64) (time.Duration, error) {
+func (m *memAdmission) acquire(ctx context.Context, need int64, tenant ...string) (time.Duration, error) {
 	if m == nil || need <= 0 {
 		return 0, nil
 	}
+	t := ""
+	if len(tenant) > 0 {
+		t = tenant[0]
+	}
 	m.mu.Lock()
-	if len(m.waiters) == 0 && m.used+need <= m.limit {
+	if m.used+need <= m.limit && (len(m.waiters) == 0 || m.headBypassableLocked()) {
+		if len(m.waiters) > 0 {
+			m.waiters[0].bypassed++
+			m.bypasses++
+		}
 		m.used += need
 		m.admitted++
 		m.mu.Unlock()
 		return 0, nil
 	}
-	if m.maxWait == 0 || len(m.waiters) >= m.maxWaiters {
+	if m.maxWait == 0 || len(m.waiters) >= m.maxWaiters || (m.maxTenantWaiters > 0 && m.byTenant[t] >= m.maxTenantWaiters) {
 		m.rejected++
 		m.mu.Unlock()
 		return 0, errMemoryBudget
 	}
-	w := &memWaiter{need: need, ready: make(chan struct{})}
+	w := &memWaiter{need: need, tenant: t, since: time.Now(), ready: make(chan struct{})}
 	m.waiters = append(m.waiters, w)
+	m.byTenant[t]++
 	m.mu.Unlock()
-	start := time.Now()
-	t := time.NewTimer(m.maxWait)
-	defer t.Stop()
+	start := w.since
+	timer := time.NewTimer(m.maxWait)
+	defer timer.Stop()
 	select {
 	case <-w.ready:
 		waited := time.Since(start)
@@ -101,7 +141,7 @@ func (m *memAdmission) acquire(ctx context.Context, need int64) (time.Duration, 
 		m.waitNanos += int64(waited)
 		m.mu.Unlock()
 		return waited, nil
-	case <-t.C:
+	case <-timer.C:
 	case <-ctx.Done():
 	}
 	m.mu.Lock()
@@ -146,19 +186,43 @@ func (m *memAdmission) release(n int64) {
 	m.mu.Unlock()
 }
 
-// grantLocked admits waiters strictly in arrival order while they fit, so
-// a large waiter at the head is not overtaken indefinitely.
+// grantLocked admits waiters in arrival order while they fit; then, while
+// the head may still be bypassed, admits later waiters that fit.
 func (m *memAdmission) grantLocked() {
 	for len(m.waiters) > 0 {
 		w := m.waiters[0]
 		if m.used+w.need > m.limit {
-			return
+			break
 		}
-		m.used += w.need
-		m.admitted++
-		w.done = true
+		m.admitLocked(w)
 		m.waiters = m.waiters[1:]
-		close(w.ready)
+	}
+	for i := 1; i < len(m.waiters) && m.headBypassableLocked(); {
+		w := m.waiters[i]
+		if m.used+w.need > m.limit {
+			i++
+			continue
+		}
+		m.admitLocked(w)
+		m.waiters = append(m.waiters[:i], m.waiters[i+1:]...)
+		m.waiters[0].bypassed++
+		m.bypasses++
+	}
+}
+
+func (m *memAdmission) admitLocked(w *memWaiter) {
+	m.used += w.need
+	m.admitted++
+	w.done = true
+	m.dropTenantLocked(w)
+	close(w.ready)
+}
+
+func (m *memAdmission) dropTenantLocked(w *memWaiter) {
+	if n := m.byTenant[w.tenant]; n > 1 {
+		m.byTenant[w.tenant] = n - 1
+	} else {
+		delete(m.byTenant, w.tenant)
 	}
 }
 
@@ -166,6 +230,7 @@ func (m *memAdmission) removeWaiter(w *memWaiter) {
 	for i, x := range m.waiters {
 		if x == w {
 			m.waiters = append(m.waiters[:i], m.waiters[i+1:]...)
+			m.dropTenantLocked(w)
 			return
 		}
 	}
@@ -187,3 +252,11 @@ type memBudgetAdapter struct{ m *memAdmission }
 
 func (a memBudgetAdapter) reserve(n int64) bool { return a.m.tryAcquire(n * a.m.factor) }
 func (a memBudgetAdapter) release(n int64)      { a.m.release(n * a.m.factor) }
+
+// memBypassDefault maps the config value (0 = default) to the bypass bound.
+func memBypassDefault(v int) int {
+	if v == 0 {
+		return 32
+	}
+	return v
+}

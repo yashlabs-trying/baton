@@ -15,7 +15,7 @@ import (
 )
 
 func TestMemAdmissionFIFOWaitAndBounds(t *testing.T) {
-	m := newMemAdmission(100<<20, 4, 300*time.Millisecond, 2)
+	m := newMemAdmission(100<<20, 4, 300*time.Millisecond, 2, -1) // strict FIFO (max_bypass: -1)
 	if m.cost(smallBody) != 0 || m.cost(1<<20) != 4<<20 || m.cost(1<<30) != 100<<20 {
 		t.Fatal("cost model")
 	}

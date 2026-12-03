@@ -87,7 +87,7 @@ func (g *Gateway) admit(w http.ResponseWriter, r *http.Request, a *protocolAdapt
 	// for memory never hold gate slots that small requests need.
 	if g.memAdmit != nil && r.ContentLength > smallBody && r.ContentLength <= g.cfg.Server.MaxBodyBytes {
 		need := g.memAdmit.cost(r.ContentLength)
-		waited, merr := g.memAdmit.acquire(ctx, need)
+		waited, merr := g.memAdmit.acquire(ctx, need, identity.Tenant)
 		if waited > 0 {
 			w.Header().Set("X-Baton-Admission-Wait-Ms", strconv.FormatInt(waited.Milliseconds(), 10))
 			g.metrics.Observe("baton_memory_admission_wait_ms", float64(waited.Microseconds())/1000, nil)

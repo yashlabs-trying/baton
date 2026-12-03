@@ -122,6 +122,13 @@ type MemoryAdmissionConfig struct {
 	CostFactor  int64         `yaml:"cost_factor"` // default 4
 	MaxWait     time.Duration `yaml:"max_wait"`    // default 2s
 	MaxWaiters  int           `yaml:"max_waiters"` // default 128
+	// MaxBypass bounds how often a fitting request may overtake a queue
+	// head that does not fit (default 32; -1 = strict FIFO). Bypass also
+	// stops once the head has waited max_wait/2.
+	MaxBypass int `yaml:"max_bypass"`
+	// MaxTenantWaiters bounds the queue slots one tenant may hold
+	// (default 0 = unlimited).
+	MaxTenantWaiters int `yaml:"max_tenant_waiters"`
 }
 
 type ServerConfig struct {

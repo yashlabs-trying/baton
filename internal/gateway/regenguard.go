@@ -27,11 +27,11 @@ import (
 // State is per request: at most a few 32-byte fingerprints. Nothing is
 // computed until a regeneration is about to happen.
 type regenGuard struct {
-	enabled  bool
+	enabled bool
 	// deterministic: the runtime is attested batch-invariant.
 	deterministic bool
-	failures map[[32]byte]bool
-	requests map[[32]byte]bool
+	failures      map[[32]byte]bool
+	requests      map[[32]byte]bool
 }
 
 func newRegenGuard(enabled, deterministicRuntime bool) *regenGuard {
