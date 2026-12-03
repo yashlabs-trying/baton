@@ -1,0 +1,18 @@
+{"arm": "A", "case": "plain", "status": 200, "physical_calls": 1, "upstream_tools": 0, "upstream_response_format": false, "baton_headers": {}, "failed_checks": [], "pass": true, "source": "e573bb3"}
+{"arm": "A", "case": "plain_stream", "status": 200, "physical_calls": 1, "upstream_tools": 0, "upstream_response_format": false, "baton_headers": {}, "failed_checks": [], "pass": true, "source": "e573bb3"}
+{"arm": "A", "case": "catalog_30", "status": 200, "physical_calls": 1, "upstream_tools": 30, "upstream_response_format": false, "baton_headers": {}, "failed_checks": [], "pass": true, "source": "e573bb3"}
+{"arm": "A", "case": "catalog_19", "status": 200, "physical_calls": 1, "upstream_tools": 19, "upstream_response_format": false, "baton_headers": {}, "failed_checks": [], "pass": true, "source": "e573bb3"}
+{"arm": "A", "case": "catalog_restore", "status": 200, "physical_calls": 1, "upstream_tools": 30, "upstream_response_format": false, "baton_headers": {}, "failed_checks": [], "pass": true, "source": "e573bb3"}
+{"arm": "A", "case": "structured", "status": 200, "physical_calls": 1, "upstream_tools": 0, "upstream_response_format": true, "baton_headers": {}, "failed_checks": [], "pass": true, "source": "e573bb3"}
+{"arm": "A", "case": "structured_stream", "status": 200, "physical_calls": 1, "upstream_tools": 0, "upstream_response_format": true, "baton_headers": {}, "failed_checks": [], "pass": true, "source": "e573bb3"}
+{"arm": "A", "case": "structured_unenforceable", "status": 200, "physical_calls": 1, "upstream_tools": 0, "upstream_response_format": true, "baton_headers": {}, "failed_checks": [], "pass": true, "source": "e573bb3"}
+{"arm": "A", "case": "structured_with_tools", "status": 200, "physical_calls": 1, "upstream_tools": 3, "upstream_response_format": true, "baton_headers": {}, "failed_checks": [], "pass": true, "source": "e573bb3"}
+{"arm": "G", "case": "plain", "status": 200, "physical_calls": 1, "upstream_tools": 0, "upstream_response_format": false, "baton_headers": {}, "failed_checks": [], "pass": true, "source": "e573bb3"}
+{"arm": "G", "case": "plain_stream", "status": 200, "physical_calls": 1, "upstream_tools": 0, "upstream_response_format": false, "baton_headers": {}, "failed_checks": [], "pass": true, "source": "e573bb3"}
+{"arm": "G", "case": "catalog_30", "status": 200, "physical_calls": 1, "upstream_tools": 30, "upstream_response_format": false, "baton_headers": {}, "failed_checks": [], "pass": true, "source": "e573bb3"}
+{"arm": "G", "case": "catalog_19", "status": 200, "physical_calls": 1, "upstream_tools": 19, "upstream_response_format": false, "baton_headers": {}, "failed_checks": [], "pass": true, "source": "e573bb3"}
+{"arm": "G", "case": "catalog_restore", "status": 200, "physical_calls": 1, "upstream_tools": 30, "upstream_response_format": false, "baton_headers": {}, "failed_checks": [], "pass": true, "source": "e573bb3"}
+{"arm": "G", "case": "structured", "status": 200, "physical_calls": 1, "upstream_tools": 0, "upstream_response_format": true, "baton_headers": {}, "failed_checks": [], "pass": true, "source": "e573bb3"}
+{"arm": "G", "case": "structured_stream", "status": 200, "physical_calls": 1, "upstream_tools": 0, "upstream_response_format": true, "baton_headers": {}, "failed_checks": [], "pass": true, "source": "e573bb3"}
+{"arm": "G", "case": "structured_unenforceable", "status": 200, "physical_calls": 1, "upstream_tools": 0, "upstream_response_format": true, "baton_headers": {}, "failed_checks": [], "pass": true, "source": "e573bb3"}
+{"arms": "C,D,E,F", "status": "BLOCKED", "reason": "binary cannot load YAML here"}

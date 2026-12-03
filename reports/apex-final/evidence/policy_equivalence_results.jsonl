@@ -1,0 +1,3 @@
+{"cases": 3000, "eligible": 2384, "below_min": 616, "match": 3000, "mismatch": 0, "go_abstain_ambiguous": 0, "restored": 1273, "applied_turn1": 2209, "seed": 1, "source": "e573bb3", "reference": "LexicalPrune(restore=True), unmodified"}
+{"cases": 5000, "eligible": 3988, "below_min": 1012, "match": 5000, "mismatch": 0, "go_abstain_ambiguous": 0, "restored": 2099, "applied_turn1": 3718, "seed": 2, "source": "e573bb3", "reference": "LexicalPrune(restore=True), unmodified"}
+{"cases": 5000, "eligible": 4065, "below_min": 935, "match": 5000, "mismatch": 0, "go_abstain_ambiguous": 0, "restored": 2212, "applied_turn1": 3761, "seed": 3, "source": "e573bb3", "reference": "LexicalPrune(restore=True), unmodified"}

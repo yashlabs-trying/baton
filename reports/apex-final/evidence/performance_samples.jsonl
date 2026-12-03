@@ -1,0 +1,2 @@
+{"source": "e573bb3", "status": "BLOCKED", "reason": "sandbox cannot download gopkg.in/yaml.v3; no user computer attached", "plan": "executable benchmarks scripted (performance step)"}
+{"note": "loadgen self-validation against benchmarks/mockvllm (direct only, not a Baton measurement)", "direct_small_c8_rps": 30416.7, "direct_small_p99_ms": 1.414, "direct_stream_c8_rps": 19534.7}

@@ -90,8 +90,9 @@ generation:
   # "vllm-0.10" refuses response_format combined with active tools, which
   # vLLM 0.10.x cannot honor together. Leave empty when unsure.
   runtime: ""
-  # off | observe (header + metric) | enforce (reject non-conforming output;
-  # streams are buffered until validated). Never triggers regeneration.
+  # off | observe (header + metric, never rejects) | enforce (refuse schemas
+  # with unenforceable semantics before dispatch with 422; accept only fully
+  # verified output; streams are buffered until validated). Never regenerates.
   response_format_validation: observe
 
 # Experimental, explicitly authorized large-catalog shortlist (frozen research

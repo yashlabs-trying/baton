@@ -1,0 +1,664 @@
+{
+ "assignment": "Operation Apex II",
+ "source_commit": "e573bb3",
+ "source_tree": "b96c75eb799e63062871952847931ea107a747d0",
+ "gates": [
+  {
+   "id": "A1",
+   "title": "Starting source identity verified",
+   "previous_status": "FAIL",
+   "status": "FAIL",
+   "source": "e573bb3",
+   "evidence": "Phase 14 git history still unavailable; ancestry to e94b8e2 not reconstructed (not manufactured). Apex RC1 identity verified: bundle 935639e / tree adfd8ba, source zip == bundle tree, SHA256SUMS OK.",
+   "verification": "go version -m dist/baton_phase14_linux_amd64"
+  },
+  {
+   "id": "A2",
+   "title": "Historical critical fixes preserved",
+   "previous_status": "PASS",
+   "status": "PASS",
+   "source": "e573bb3",
+   "evidence": "internal/backend TestP137* replay/stale/unknown-dispatch tests green with real deps (-race)",
+   "verification": "go test -race ./internal/backend"
+  },
+  {
+   "id": "A3",
+   "title": "Exact dependency identities recorded",
+   "previous_status": "PASS",
+   "status": "PASS",
+   "source": "e573bb3",
+   "evidence": "go.mod/go.sum: gopkg.in/yaml.v3 v3.0.1 only (h1 hashes unchanged)",
+   "verification": "cat go.mod go.sum"
+  },
+  {
+   "id": "A4",
+   "title": "Final source identity frozen",
+   "previous_status": "PASS",
+   "status": "PASS",
+   "source": "e573bb3",
+   "evidence": "candidate frozen as tag baton-apex-final-candidate -> e573bb3 (tree b96c75eb799e63062871952847931ea107a747d0)",
+   "verification": "git rev-parse baton-apex-rc1"
+  },
+  {
+   "id": "B1",
+   "title": "Tool selector differential verification",
+   "previous_status": "PASS",
+   "status": "PASS",
+   "source": "e573bb3",
+   "evidence": "13,000 cases vs unmodified Python reference, 0 mismatches; 4/4 mutations detected; corpus test in go test",
+   "verification": "python3 -I tools/apex/seldiff/pyref.py ..."
+  },
+  {
+   "id": "B2",
+   "title": "Sticky state correct and bounded",
+   "previous_status": "PASS",
+   "status": "PASS",
+   "source": "e573bb3",
+   "evidence": "state removed; shortlist pure function of first user message + catalog (TestStatelessStickyAcrossTurns); index cache bounded (TestCacheBounds)",
+   "verification": "go test ./internal/toolselect"
+  },
+  {
+   "id": "B3",
+   "title": "Restoration semantics implemented and documented",
+   "previous_status": "PASS",
+   "status": "PASS",
+   "source": "e573bb3",
+   "evidence": "research flow traced (episode.py): next-turn restore, no re-issue; Plan restores on history call (13,000 cases incl. 5,584 restores)",
+   "verification": "go test ./internal/toolselect"
+  },
+  {
+   "id": "B4",
+   "title": "Original tool authorization preserved",
+   "previous_status": "IMPLEMENTED_UNVERIFIED",
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "gateway tests incl. large catalogs (500/1000/5000) and Gemini end-to-end authorization pass only in stub build; pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "go test ./internal/gateway"
+  },
+  {
+   "id": "B5",
+   "title": "Native generation integrated within declared scope",
+   "previous_status": "IMPLEMENTED_UNVERIFIED",
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "response_format path + strict enforcement implemented; stub-built tests only; pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "go test -run ResponseFormat ./internal/gateway"
+  },
+  {
+   "id": "B6",
+   "title": "Runtime eligibility enforced",
+   "previous_status": "IMPLEMENTED_UNVERIFIED",
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "runtime rule now scoped to primary backend (test); stub build; pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "B7",
+   "title": "Provider-specific reversible tool-name mapping verified",
+   "previous_status": "PASS",
+   "status": "PASS",
+   "source": "e573bb3",
+   "evidence": "compat + backend tests with real deps; FuzzGeminiToolName; stream and non-stream round trip; 2/2 mutations detected",
+   "verification": "go test ./internal/compat ./internal/backend"
+  },
+  {
+   "id": "B8",
+   "title": "Specialized MASI protections preserved",
+   "previous_status": "IMPLEMENTED_UNVERIFIED",
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "MASI abstains on any schema warning (source) and with response_format (test); stub build; pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "B9",
+   "title": "Normalization safely scoped or excluded",
+   "previous_status": "EXCLUDED_WITH_JUSTIFICATION",
+   "status": "EXCLUDED_WITH_JUSTIFICATION",
+   "source": "e573bb3",
+   "evidence": "M14a rewrites write_file content for .json paths: agent-artifact semantics, outside gateway boundary",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "B10",
+   "title": "Disabled intelligence preserves transparent behavior",
+   "previous_status": "IMPLEMENTED_UNVERIFIED",
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "off-path tests stub-built; binary overhead measured by scripts/apex_final_verify.sh (perf step); pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "C1",
+   "title": "Matched starting baseline captured",
+   "previous_status": "BLOCKED",
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "matched rc1-vs-final binary benchmarks scripted in scripts/apex_final_verify.sh; pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "C2",
+   "title": "Actual integrated product profiled",
+   "previous_status": "BLOCKED",
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "binary profiles scripted (scripts/apex_final_verify.sh perf: cpu/alloc pprof); pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "C3",
+   "title": "Main measured bottlenecks investigated",
+   "previous_status": "PASS",
+   "status": "PASS",
+   "source": "e573bb3",
+   "evidence": "selector: SHA-256 digest 60% CPU -> maphash; tokenization -> cached inverted index",
+   "verification": "reports/operation-apex/evidence/performance_samples.jsonl"
+  },
+  {
+   "id": "C4",
+   "title": "Small-request performance measured",
+   "previous_status": "IMPLEMENTED_UNVERIFIED",
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "C5",
+   "title": "Large-request performance measured",
+   "previous_status": "IMPLEMENTED_UNVERIFIED",
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "C6",
+   "title": "Streaming performance measured",
+   "previous_status": "BLOCKED",
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "C7",
+   "title": "Concurrency performance measured",
+   "previous_status": "BLOCKED",
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "C8",
+   "title": "Catalog intelligence overhead measured",
+   "previous_status": "PASS",
+   "status": "PASS",
+   "source": "e573bb3",
+   "evidence": "20..5000 tools, baseline vs candidate, 5 runs each",
+   "verification": "reports/operation-apex/evidence/performance_samples.jsonl"
+  },
+  {
+   "id": "C9",
+   "title": "Disabled-intelligence overhead measured",
+   "previous_status": "IMPLEMENTED_UNVERIFIED",
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "C10",
+   "title": "Allocation and memory changes measured",
+   "previous_status": "PASS",
+   "status": "PASS",
+   "source": "e573bb3",
+   "evidence": "selector allocations; session store 7 allocs/turn; binary size",
+   "verification": "reports/operation-apex/evidence/complexity_before_after.json"
+  },
+  {
+   "id": "C11",
+   "title": "Important regressions resolved or justified",
+   "previous_status": "PASS",
+   "status": "PASS",
+   "source": "e573bb3",
+   "evidence": "uncached selector 1.3-1.6x slower than baseline (exact json.dumps emulation); cache hits 26-35x faster",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "D1",
+   "title": "Dead and redundant code investigated",
+   "previous_status": "PASS",
+   "status": "PASS",
+   "source": "e573bb3",
+   "evidence": "dead sticky State removed; SQLite store replaced; 216 MB history out of source",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "D2",
+   "title": "Safe simplifications implemented",
+   "previous_status": "PASS",
+   "status": "PASS",
+   "source": "e573bb3",
+   "evidence": "13 modules removed; selector state removed",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "D3",
+   "title": "Dependencies justified",
+   "previous_status": "PASS",
+   "status": "PASS",
+   "source": "e573bb3",
+   "evidence": "yaml.v3 only (strict config); docs/DEPENDENCIES.md",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "D4",
+   "title": "No unnecessary parallel execution architecture",
+   "previous_status": "PASS",
+   "status": "PASS",
+   "source": "e573bb3",
+   "evidence": "no new transport/lifecycle; features hook prepare/commit",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "D5",
+   "title": "Before-and-after complexity measured",
+   "previous_status": "PASS",
+   "status": "PASS",
+   "source": "e573bb3",
+   "evidence": "complexity_before_after.json",
+   "verification": "reports/operation-apex/evidence/complexity_before_after.json"
+  },
+  {
+   "id": "E1",
+   "title": "Original-schema oracle verification",
+   "previous_status": "BLOCKED",
+   "status": "PASS",
+   "source": "e573bb3",
+   "evidence": "schema classification witnesses (21 cases), property fuzz FuzzUnenforcedSubset 2.57M execs; independent third-party validator still unavailable offline (pip denied) - oracle is targeted witnesses, not a second implementation",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "E2",
+   "title": "Unsupported semantics safely handled",
+   "previous_status": "PASS",
+   "status": "PASS",
+   "source": "e573bb3",
+   "evidence": "unenforced keywords -> 'unverified' (TestResponseFormatUnenforcedKeywordIsUnverified); selector abstains on non-JSON params",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "E3",
+   "title": "Transport fault injection",
+   "previous_status": "IMPLEMENTED_UNVERIFIED",
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "binary fault matrix not executed; existing P137 transport tests green with real deps; pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "E4",
+   "title": "Ambiguous replay regression",
+   "previous_status": "PASS",
+   "status": "PASS",
+   "source": "e573bb3",
+   "evidence": "TestP137LateCloseOnReusedConnNotReplayed, TestP137UnknownDispatchNotRetried (real deps, -race)",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "E5",
+   "title": "Physical-attempt accounting",
+   "previous_status": "IMPLEMENTED_UNVERIFIED",
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "stub-built: enforce violation = 1 call; unenforceable = 0 calls; pool failover exactly N calls; pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "E6",
+   "title": "Streaming terminal behavior",
+   "previous_status": "IMPLEMENTED_UNVERIFIED",
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "enforce stream holds bytes and buffer bound (stub build); pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "E7",
+   "title": "Cancellation and resource release",
+   "previous_status": "IMPLEMENTED_UNVERIFIED",
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "E8",
+   "title": "Tenant isolation",
+   "previous_status": "PASS",
+   "status": "PASS",
+   "source": "e573bb3",
+   "evidence": "catalog cache keyed by tenant (real deps test); session ids HMAC-scoped (verified in source)",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "E9",
+   "title": "Credential redaction",
+   "previous_status": "PASS",
+   "status": "PASS",
+   "source": "e573bb3",
+   "evidence": "internal/security tests re-run green; journal hashes only, 0600",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "E10",
+   "title": "No unresolved confirmed critical/high defect in scope",
+   "previous_status": "PASS",
+   "status": "PASS",
+   "source": "e573bb3",
+   "evidence": "D1-D3 fixed; no open critical/high found",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "F1",
+   "title": "Full build",
+   "previous_status": "BLOCKED",
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "real deps: 18 package patterns build/vet/test/race exit 0; whole module only with stub; pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "scripts/verify.sh"
+  },
+  {
+   "id": "F2",
+   "title": "Full Linux regression",
+   "previous_status": "BLOCKED",
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "same split; 10 YAML tests fail under stub by construction; pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "scripts/verify.sh"
+  },
+  {
+   "id": "F3",
+   "title": "Full supported race testing",
+   "previous_status": "BLOCKED",
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "same split; pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "scripts/verify.sh"
+  },
+  {
+   "id": "F4",
+   "title": "Vet",
+   "previous_status": "BLOCKED",
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "same split; pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "F5",
+   "title": "Module verification",
+   "previous_status": "BLOCKED",
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "F6",
+   "title": "Focused fuzzing",
+   "previous_status": "PASS",
+   "status": "PASS",
+   "source": "e573bb3",
+   "evidence": "focused fuzz on changed code: FuzzUnenforcedSubset 2.57M, FuzzPhase106Compile 2.56M, FuzzPlan 192k, FuzzGeminiToolName 865k execs (60s each, real deps); 0 failures",
+   "verification": "reports/operation-apex/evidence/fuzz_results.json"
+  },
+  {
+   "id": "F7",
+   "title": "Protocol conformance",
+   "previous_status": "PASS",
+   "status": "PASS",
+   "source": "e573bb3",
+   "evidence": "tests/providerconformance green (pure Go, no YAML)",
+   "verification": "go test ./tests/providerconformance"
+  },
+  {
+   "id": "F8",
+   "title": "Sustained load",
+   "previous_status": "IMPLEMENTED_UNVERIFIED",
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "in-process soak from Apex (stub build, older commit); binary + real-deps soak scripted (SOAK=1); pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "reports/operation-apex/evidence/soak_results.jsonl"
+  },
+  {
+   "id": "F9",
+   "title": "Resource-state recovery after load",
+   "previous_status": "IMPLEMENTED_UNVERIFIED",
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "reports/operation-apex/evidence/soak_results.jsonl"
+  },
+  {
+   "id": "G1",
+   "title": "Working release binary",
+   "previous_status": "BLOCKED",
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "make release"
+  },
+  {
+   "id": "G2",
+   "title": "Working production container",
+   "previous_status": "BLOCKED",
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "docker build ."
+  },
+  {
+   "id": "G3",
+   "title": "Actual container runtime verification",
+   "previous_status": "BLOCKED",
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "container smoke scripted (14 checks incl. 422 before dispatch, violation, graceful stop, token-leak scan); pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "G4",
+   "title": "Quickstart verified",
+   "previous_status": "BLOCKED",
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "G5",
+   "title": "Configuration examples validated",
+   "previous_status": "BLOCKED",
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "generated configs checked against struct tags only; pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "G6",
+   "title": "Accurate documentation",
+   "previous_status": "PASS",
+   "status": "PASS",
+   "source": "e573bb3",
+   "evidence": "SQLite docs corrected; repeat-budget doc corrected; reports 01-08",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "G7",
+   "title": "Release checksums",
+   "previous_status": "PASS",
+   "status": "PASS",
+   "source": "e573bb3",
+   "evidence": "SHA256SUMS over delivered artifacts",
+   "verification": "sha256sum -c SHA256SUMS"
+  },
+  {
+   "id": "G8",
+   "title": "Build and dependency manifests",
+   "previous_status": "PASS",
+   "status": "PASS",
+   "source": "e573bb3",
+   "evidence": "release_artifact_manifest.json; build_release.sh writes BUILD_MANIFEST.txt",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "H1",
+   "title": "Actual integrated Go binary used by harness",
+   "previous_status": "IMPLEMENTED_UNVERIFIED",
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "qualsmoke drives the real binary for arms C-F; pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "H2",
+   "title": "All supported local qualification arms execute",
+   "previous_status": "BLOCKED",
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "direct arms A,G pass (17/17 checks incl. new unenforceable case); pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "reports/operation-apex/evidence/qualification_smoke_results.jsonl"
+  },
+  {
+   "id": "H3",
+   "title": "Independent verifier works",
+   "previous_status": "IMPLEMENTED_UNVERIFIED",
+   "status": "PASS",
+   "source": "e573bb3",
+   "evidence": "recording mock verifier, direct arms executed",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "H4",
+   "title": "Activation evidence collected",
+   "previous_status": "BLOCKED",
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "H5",
+   "title": "Actual attempt accounting collected",
+   "previous_status": "IMPLEMENTED_UNVERIFIED",
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "physical calls recorded per request by the mock; Baton arms pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "H6",
+   "title": "Original sealed holdout preserved",
+   "previous_status": "PASS",
+   "status": "PASS",
+   "source": "e573bb3",
+   "evidence": "never opened; moved byte-identical (SHA-256 verified)",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "H7",
+   "title": "Frozen candidate ready for live qualification",
+   "previous_status": "BLOCKED",
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "requires script PASS first",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "II-A",
+   "title": "Architecture and simplicity",
+   "previous_status": null,
+   "status": "PASS",
+   "source": "e573bb3",
+   "evidence": "one lifecycle; no new deps (1 module); prod LOC 27,156->27,344 (+0.7%); 19 packages; 1 config field added; session durability documented+tested (advisory, restart resets, bounded journal)",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "II-B",
+   "title": "Performance (executable)",
+   "previous_status": null,
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "all executable benchmarks scripted (rc1 vs final, direct, 1..1000 concurrency, 1 KiB..32 MiB, streaming, catalog on/off, pprof); pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "II-C",
+   "title": "Intelligence integration",
+   "previous_status": null,
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "selector equivalence PASS (13,000/0); strict enforcement + Gemini authorization + runtime scoping tested in stub build; binary activation pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "II-D",
+   "title": "Specialized tool intelligence",
+   "previous_status": null,
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "differential PASS; large-catalog 500/1000/5000 + n+1 rejection, tenant cache isolation (real deps), mutation-checked; gateway tests stub-built; pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "II-E",
+   "title": "Reliability",
+   "previous_status": null,
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "binary fault matrix, soak, shutdown not executed; config reload = restart by design (no hot reload exists); pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "II-F",
+   "title": "Security and correctness",
+   "previous_status": null,
+   "status": "PASS",
+   "source": "e573bb3",
+   "evidence": "P0 strict-enforcement defect fixed (refuse before dispatch, reject partial); repairs require enforceable schemas; Gemini identity authorized against original catalog; cross-tenant cache isolation; 8/8 new mutations detected; no open critical/high defect known. Caveat: gateway-level tests ran in stub build",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "II-G",
+   "title": "Production packaging",
+   "previous_status": null,
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "release/container/quickstart scripted; pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "II-H",
+   "title": "Final local verification",
+   "previous_status": null,
+   "status": "BLOCKED",
+   "source": "e573bb3",
+   "evidence": "real-deps subset PASS; full suite pending machine run: this sandbox cannot download gopkg.in/yaml.v3 and no user computer is attached",
+   "verification": "scripts/apex_final_verify.sh"
+  },
+  {
+   "id": "II-I",
+   "title": "Independent live qualification",
+   "previous_status": null,
+   "status": "DEFERRED_BY_DESIGN",
+   "source": "e573bb3",
+   "evidence": "no paid inference, no GPU, sealed holdout unopened",
+   "verification": "scripts/apex_final_verify.sh"
+  }
+ ]
+}

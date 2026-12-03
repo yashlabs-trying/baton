@@ -1,0 +1,28 @@
+{
+ "code_commit": "e573bb3",
+ "tree": "b96c75eb799e63062871952847931ea107a747d0",
+ "go": "go1.24.7",
+ "complexity": {
+  "files": 680,
+  "tracked_bytes": 10803946,
+  "production_loc": 27344,
+  "test_loc": 15801,
+  "production_packages": 19,
+  "module_requires": 1,
+  "config_yaml_fields": 184
+ },
+ "verification_summary": [
+  "commit=a9cb810108fdf833ae56df45571244ee440efd36 tree=ec3f794df9bc81d9036707e6e4c71da38195542d",
+  "go version go1.24.7 linux/amd64",
+  "real_build exit=0",
+  "real_vet exit=0",
+  "real_test exit=0",
+  "real_race exit=0",
+  "stub_build_all exit=0",
+  "stub_vet_all exit=0",
+  "stub_test_all exit=1",
+  "stub_race_all exit=1",
+  "stub_test_all: failing=10 yaml_stub=10",
+  "stub_race_all: failing=10 yaml_stub=10"
+ ]
+}

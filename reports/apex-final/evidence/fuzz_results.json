@@ -1,0 +1,36 @@
+{
+ "source": "e573bb3",
+ "go": "go1.24.7",
+ "targets": [
+  {
+   "target": "FuzzUnenforcedSubset",
+   "package": "internal/schema",
+   "fuzztime": "60s",
+   "exit": 0,
+   "execs": 2571446
+  },
+  {
+   "target": "FuzzPhase106Compile",
+   "package": "internal/schema",
+   "fuzztime": "60s",
+   "exit": 0,
+   "execs": 2562301
+  },
+  {
+   "target": "FuzzPlan",
+   "package": "internal/toolselect",
+   "fuzztime": "60s",
+   "exit": 0,
+   "execs": 192204
+  },
+  {
+   "target": "FuzzGeminiToolName",
+   "package": "internal/compat",
+   "fuzztime": "60s",
+   "exit": 0,
+   "execs": 864997
+  }
+ ],
+ "failures": 0,
+ "prior_campaign": "Apex: 20 targets, 33.6M execs (corpus preserved in testdata/fuzz)"
+}

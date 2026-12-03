@@ -1,0 +1,21 @@
+{"source": "e573bb3", "case": "plain", "arm": "A", "physical_calls": 1}
+{"source": "e573bb3", "case": "plain_stream", "arm": "A", "physical_calls": 1}
+{"source": "e573bb3", "case": "catalog_30", "arm": "A", "physical_calls": 1}
+{"source": "e573bb3", "case": "catalog_19", "arm": "A", "physical_calls": 1}
+{"source": "e573bb3", "case": "catalog_restore", "arm": "A", "physical_calls": 1}
+{"source": "e573bb3", "case": "structured", "arm": "A", "physical_calls": 1}
+{"source": "e573bb3", "case": "structured_stream", "arm": "A", "physical_calls": 1}
+{"source": "e573bb3", "case": "structured_unenforceable", "arm": "A", "physical_calls": 1}
+{"source": "e573bb3", "case": "structured_with_tools", "arm": "A", "physical_calls": 1}
+{"source": "e573bb3", "case": "plain", "arm": "G", "physical_calls": 1}
+{"source": "e573bb3", "case": "plain_stream", "arm": "G", "physical_calls": 1}
+{"source": "e573bb3", "case": "catalog_30", "arm": "G", "physical_calls": 1}
+{"source": "e573bb3", "case": "catalog_19", "arm": "G", "physical_calls": 1}
+{"source": "e573bb3", "case": "catalog_restore", "arm": "G", "physical_calls": 1}
+{"source": "e573bb3", "case": "structured", "arm": "G", "physical_calls": 1}
+{"source": "e573bb3", "case": "structured_stream", "arm": "G", "physical_calls": 1}
+{"source": "e573bb3", "case": "structured_unenforceable", "arm": "G", "physical_calls": 1}
+{"source": "e573bb3", "case": "enforce unenforceable schema (8 schemas x 2 modes)", "physical_calls": 0, "build": "stub"}
+{"source": "e573bb3", "case": "enforce violation, regeneration enabled", "physical_calls": 1, "build": "stub"}
+{"source": "e573bb3", "case": "pool failover, 8 requests", "physical_calls": 8, "build": "stub"}
+{"source": "e573bb3", "case": "catalog n+1 tools", "physical_calls": 0, "build": "stub"}

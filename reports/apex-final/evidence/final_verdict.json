@@ -1,0 +1,14 @@
+{
+ "verdict": "NO-GO - local executable verification pending (environment)",
+ "source_commit": "e573bb3",
+ "source_tree": "b96c75eb799e63062871952847931ea107a747d0",
+ "reason": "All source-level P0 work is done and tested; every executable gate (full real-dependency suite, binaries, container, binary smoke, benchmarks, soak) is scripted but could not run here.",
+ "path_to_engineering_complete": "Run scripts/apex_final_verify.sh (SOAK=1) on a network-enabled Linux/WSL2 host with Docker. If overall=PASS with no unexplained regression, the evidence supports ENGINEERING COMPLETE within the declared scope; then tag baton-apex-engineering-final.",
+ "gate_counts": {
+  "FAIL": 1,
+  "PASS": 31,
+  "BLOCKED": 39,
+  "EXCLUDED_WITH_JUSTIFICATION": 1,
+  "DEFERRED_BY_DESIGN": 1
+ }
+}

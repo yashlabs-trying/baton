@@ -202,6 +202,8 @@ perf() {
 # ---------- Container ----------
 container_smoke() {
   docker version >/dev/null 2>&1 || { echo "docker unavailable"; return 1; }
+  [ -f "$OUT/b_catalog.json" ] || mkcatalog "$OUT/b_catalog.json"
+  [ -f "$OUT/b_33554432.json" ] || mkbody 33554432 0 "$OUT/b_33554432.json"
   docker build -t baton:apex-final --build-arg COMMIT="$(git rev-parse HEAD)" . || return 1
   docker image inspect baton:apex-final --format '{{.Id}} {{.Size}}' | tee "$OUT/container_identity.txt"
   local mp=19400 port=19410 R="$OUT/container_smoke_results.jsonl"; : > "$R"

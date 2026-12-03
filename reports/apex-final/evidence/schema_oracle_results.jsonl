@@ -1,0 +1,4 @@
+{"source": "e573bb3", "test": "internal/schema TestUnenforcedClassification", "witnesses": ["supported", "annotations", "vendor keywords", "dependentRequired", "dependentSchemas", "unevaluatedProperties", "nested unevaluated", "if/then", "multipleOf", "prefixItems", "remote ref", "unresolved pointer", "nested $id", "nested $schema", "dynamicRef", "supported local ref", "draft-07 definitions ref", "missing definition", "container mismatch", "ambiguous definition"], "result": "PASS", "build": "real"}
+{"source": "e573bb3", "test": "internal/schema FuzzUnenforcedSubset", "execs": 2571446, "result": "PASS", "build": "real"}
+{"source": "e573bb3", "test": "internal/gateway TestEnforceRefusesUnenforceableSchemaBeforeDispatch", "cases": "8 schemas x stream/non-stream, upstream calls == 0", "result": "PASS", "build": "yaml-stub"}
+{"note": "No independent third-party JSON Schema validator could be installed (pip denied); oracle = targeted witnesses + property fuzz."}

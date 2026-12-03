@@ -1,0 +1,1 @@
+{"source": "e573bb3", "status": "BLOCKED", "reason": "sandbox cannot download gopkg.in/yaml.v3; no user computer attached", "plan": "binary fault matrix scripted for apex_final_verify.sh follow-up; existing P137 transport tests pass with real deps (internal/backend -race)"}

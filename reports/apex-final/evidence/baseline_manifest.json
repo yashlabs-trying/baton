@@ -1,0 +1,16 @@
+{
+ "tag": "baton-apex-rc1",
+ "commit": "935639e157b699c779cab4c385893632ea3bc0fd",
+ "tree": "adfd8ba6b3adf1fba94e55c452083430e879c200",
+ "verified": "bundle checksum OK; source zip == bundle tree",
+ "complexity": {
+  "files": 671,
+  "tracked_bytes": 10746081,
+  "production_loc": 27156,
+  "test_loc": 15186,
+  "production_packages": 19,
+  "module_requires": 1,
+  "config_yaml_fields": 183
+ },
+ "phase14_ancestry": "unrecoverable: original Phase 14 git history not provided; not manufactured"
+}

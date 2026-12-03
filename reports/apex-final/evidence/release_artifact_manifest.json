@@ -1,0 +1,5 @@
+{
+ "status": "BLOCKED",
+ "reason": "no real-dependency binaries can be built here; stub-built binaries are never shipped",
+ "how": "scripts/apex_final_verify.sh release_build step (scripts/build_release.sh writes SHA256SUMS + BUILD_MANIFEST.txt)"
+}

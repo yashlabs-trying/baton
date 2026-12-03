@@ -1,0 +1,25 @@
+{"source": "e573bb3", "test": "TestEnforceRefusesUnenforceableSchemaBeforeDispatch", "result": "PASS", "build": "stub"}
+{"source": "e573bb3", "test": "TestEnforceAcceptsAnnotatedSupportedSchema", "result": "PASS", "build": "stub"}
+{"source": "e573bb3", "test": "TestEnforceNeverAcceptsPartialVerification", "result": "PASS", "build": "stub"}
+{"source": "e573bb3", "test": "TestObserveNeverRejectsAndOffAddsNothing", "result": "PASS", "build": "stub"}
+{"source": "e573bb3", "test": "TestEnforceAcrossPoolFailover", "result": "PASS", "build": "stub"}
+{"source": "e573bb3", "test": "TestEnforceStreamBufferIsBounded", "result": "PASS", "build": "stub"}
+{"source": "e573bb3", "test": "TestRuntimeRuleScopedToPrimaryBackend", "result": "PASS", "build": "stub"}
+{"source": "e573bb3", "test": "TestGeminiNamesAuthorizedAgainstOriginalCatalog", "result": "PASS", "build": "stub"}
+{"source": "e573bb3", "test": "TestLargeCatalogsReachSelectorAndStayAuthoritative", "result": "PASS", "build": "stub"}
+{"source": "e573bb3", "test": "TestRepairRejectedWhenSchemaHasUnenforcedSemantics", "result": "PASS", "build": "real"}
+{"source": "e573bb3", "test": "TestGeminiReservedPrefixCannotAuthorizeAnotherTool", "result": "PASS", "build": "real"}
+{"source": "e573bb3", "test": "TestGeminiParallelCallsAndHistory", "result": "PASS", "build": "real"}
+{"source": "e573bb3", "test": "TestGeminiBoundariesAndUnicode", "result": "PASS", "build": "real"}
+{"source": "e573bb3", "test": "TestCacheMatchesUncachedAndIsTenantScoped", "result": "PASS", "build": "real"}
+{"source": "e573bb3", "test": "TestJournalCapStopsOnceAndCountersContinue", "result": "PASS", "build": "real"}
+{"source": "e573bb3", "test": "TestJournalTightensExistingPermissionsAndSurvivesCopyTruncate", "result": "PASS", "build": "real"}
+{"source": "e573bb3", "test": "TestCountersResetAcrossRestart", "result": "PASS", "build": "real"}
+{"source": "e573bb3", "mutation": "M1 dispatch unenforceable schema", "detected": true}
+{"source": "e573bb3", "mutation": "M2 enforce accepts partial verification", "detected": true}
+{"source": "e573bb3", "mutation": "M3 classification misses dependentRequired", "detected": true}
+{"source": "e573bb3", "mutation": "M4 repair gate removed", "detected": true}
+{"source": "e573bb3", "mutation": "M5 root $id over-strict", "detected": true}
+{"source": "e573bb3", "mutation": "M6 wrong translated identity", "detected": true}
+{"source": "e573bb3", "mutation": "M7 cross-tenant catalog cache", "detected": true}
+{"source": "e573bb3", "mutation": "M8 validate against pruned catalog", "detected": true}
