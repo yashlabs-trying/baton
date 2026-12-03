@@ -188,6 +188,19 @@ type BackendConfig struct {
 	// received. It never retries after any byte has been streamed to the client.
 	MaxRetries   int                       `yaml:"max_retries"`
 	RetryBackoff time.Duration             `yaml:"retry_backoff"`
+	// IdleConnTimeout closes pooled upstream connections idle this long.
+	// Set it below the upstream's keep-alive timeout (vLLM/SGLang/uvicorn
+	// default 5s) minus the round trip to avoid the keep-alive close race;
+	// 0 keeps the 90s default.
+	IdleConnTimeout time.Duration `yaml:"idle_conn_timeout"`
+	// ConnectionReplay governs replay of requests lost to the keep-alive
+	// close race (written on a reused connection that the upstream closed
+	// before any response byte).
+	ConnectionReplay ConnectionReplayConfig `yaml:"connection_replay"`
+	// RetryUnknownDispatch lets max_retries also repeat requests whose
+	// dispatch status is unknown (fully written, no response byte, not a
+	// stale race). Off by default: they may already be running upstream.
+	RetryUnknownDispatch bool `yaml:"retry_unknown_dispatch"`
 	Capabilities BackendCapabilitiesConfig `yaml:"capabilities"`
 	// Replicas lists interchangeable servers for the default model. When
 	// set, base_url must be empty. Every replica must run the same model,
@@ -372,9 +385,23 @@ func (s SessionConfig) SessionHeaders() []string {
 	return out
 }
 
+// ConnectionReplayConfig bounds stale-connection replays. Mode is
+// "stale_only" (default) or "off". Max is at most 3 and defaults to 1;
+// Window (default 1s) is the longest write-to-close delay still treated as
+// the keep-alive race.
+type ConnectionReplayConfig struct {
+	Mode   string        `yaml:"mode"`
+	Max    int           `yaml:"max"`
+	Window time.Duration `yaml:"window"`
+}
+
 type TelemetryConfig struct {
 	LogLevel     string `yaml:"log_level"`
 	Metrics      bool   `yaml:"metrics"`
+	// TransportTrace logs one content-free record per physical upstream
+	// attempt (connection reuse, idle age, write/first-byte timing, dispatch
+	// status). Diagnostic only; off by default.
+	TransportTrace bool `yaml:"transport_trace"`
 	OTLPEndpoint string `yaml:"otlp_endpoint"`
 	ServiceName  string `yaml:"service_name"`
 }
@@ -577,6 +604,20 @@ func (c *Config) Validate() error {
 	}
 	if c.Backend.RetryBackoff < 0 {
 		return fmt.Errorf("backend.retry_backoff must not be negative")
+	}
+	if c.Backend.IdleConnTimeout < 0 || c.Backend.IdleConnTimeout > time.Hour {
+		return fmt.Errorf("backend.idle_conn_timeout must be between 0 and 1h")
+	}
+	switch c.Backend.ConnectionReplay.Mode {
+	case "", "stale_only", "off":
+	default:
+		return fmt.Errorf("backend.connection_replay.mode must be stale_only or off")
+	}
+	if c.Backend.ConnectionReplay.Max < 0 || c.Backend.ConnectionReplay.Max > 3 {
+		return fmt.Errorf("backend.connection_replay.max must be between 0 and 3")
+	}
+	if c.Backend.ConnectionReplay.Window < 0 || c.Backend.ConnectionReplay.Window > 10*time.Second {
+		return fmt.Errorf("backend.connection_replay.window must be between 0 and 10s")
 	}
 	if c.Model.Execution == "native" && c.Backend.HasDefaultBackend() && !c.Backend.Capabilities.NativeToolParsing {
 		return fmt.Errorf("model.execution=native requires backend.capabilities.native_tool_parsing")
@@ -870,6 +911,15 @@ func (c *Config) Tokens() []security.StaticToken {
 }
 
 // BackendCaps maps config to backend capabilities.
+// StaleReplays maps connection_replay to the transport option (negative
+// disables replay).
+func (b BackendConfig) StaleReplays() int {
+	if b.ConnectionReplay.Mode == "off" {
+		return -1
+	}
+	return b.ConnectionReplay.Max
+}
+
 func (c *Config) BackendCaps() backend.Capabilities {
 	b := c.Backend.Capabilities
 	return backend.Capabilities{

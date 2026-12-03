@@ -48,7 +48,14 @@ type Error struct {
 	Message    string        `json:"message"`
 	Retryable  bool          `json:"retryable"`
 	RetryAfter time.Duration `json:"retry_after,omitempty"`
-	Cause      error         `json:"-"`
+	// Dispatch records how far a failed physical attempt got: one of the
+	// Dispatch* constants, or "" for HTTP status errors (the upstream answered).
+	Dispatch string `json:"dispatch,omitempty"`
+	// Stale marks a dispatched_unknown failure that matches the keep-alive
+	// close race: the request was written on a reused connection and the
+	// connection closed, with no response byte, within the stale window.
+	Stale bool  `json:"-"`
+	Cause error `json:"-"`
 }
 
 func (e *Error) Error() string {

@@ -8,7 +8,9 @@ import (
 	"io"
 	"net"
 	"net/http"
+	"net/http/httptrace"
 	"strings"
+	"syscall"
 	"time"
 
 	"github.com/yashlabs-opensource/baton/internal/protocol"
@@ -26,6 +28,53 @@ type TransportOptions struct {
 	MaxIdleConnsPerHost   int
 	IdleConnTimeout       time.Duration
 	ResponseHeaderTimeout time.Duration
+	// StaleReplays bounds replays of a request lost to the keep-alive close
+	// race (see Error.Stale). 0 selects the default of 1; negative disables.
+	// When Retries > 0 a replay consumes the shared retry budget instead, so
+	// physical attempts never exceed 1 + max(Retries, StaleReplays).
+	StaleReplays int
+	// StaleWindow is the longest delay between writing the request and the
+	// connection closing for the failure to count as the keep-alive race. A
+	// later close may mean the upstream was already generating. Default 1s.
+	StaleWindow time.Duration
+	// RetryUnknownDispatch lets the generic retry budget replay a request
+	// whose dispatch status is unknown (written, no response byte, not a
+	// stale race), e.g. a response-header timeout. Off by default: such a
+	// request may still be running, or have been billed, upstream.
+	RetryUnknownDispatch bool
+	// OnAttempt, when set, receives one record per physical attempt. It is the
+	// optional transport trace; nil (the default) keeps the hot path minimal.
+	OnAttempt func(AttemptRecord)
+	// OnReplay is called once per stale-connection replay (metrics hook).
+	OnReplay func()
+}
+
+// Dispatch status of a failed physical attempt, from the client's view.
+const (
+	// DispatchNotSent: no complete request reached the connection (dial
+	// failure, nothing or only part of the request written). Safe to retry.
+	DispatchNotSent = "not_dispatched"
+	// DispatchUnknown: the full request was written and no response byte
+	// arrived. The upstream may or may not have started inference.
+	DispatchUnknown = "dispatched_unknown"
+	// DispatchStarted: at least one response byte arrived. Never retried.
+	DispatchStarted = "response_started"
+)
+
+// AttemptRecord is one physical attempt as seen by the optional trace. It
+// carries no request or response content and no credentials.
+type AttemptRecord struct {
+	Attempt     int     `json:"attempt"`
+	Replay      bool    `json:"replay"`
+	Reused      bool    `json:"reused"`
+	IdleMs      float64 `json:"idle_ms"`
+	ConnWaitMs  float64 `json:"conn_ms"`
+	WroteMs     float64 `json:"wrote_ms"`
+	FirstByteMs float64 `json:"first_byte_ms"`
+	Status      int     `json:"status"`
+	Dispatch    string  `json:"dispatch,omitempty"`
+	Stale       bool    `json:"stale,omitempty"`
+	Error       string  `json:"error,omitempty"`
 }
 
 // Transport owns connection pooling, pre-header retry and response-size limits.
@@ -35,6 +84,11 @@ type Transport struct {
 	retries          int
 	retryBackoff     time.Duration
 	maxResponseBytes int64
+	staleReplays     int
+	staleWindow      time.Duration
+	retryUnknown     bool
+	onAttempt        func(AttemptRecord)
+	onReplay         func()
 }
 
 func NewTransport(opt TransportOptions) *Transport {
@@ -65,6 +119,17 @@ func NewTransport(opt TransportOptions) *Transport {
 	if opt.ResponseHeaderTimeout <= 0 {
 		opt.ResponseHeaderTimeout = opt.Timeout
 	}
+	switch {
+	case opt.StaleReplays == 0:
+		opt.StaleReplays = 1
+	case opt.StaleReplays < 0:
+		opt.StaleReplays = 0
+	case opt.StaleReplays > 3:
+		opt.StaleReplays = 3
+	}
+	if opt.StaleWindow <= 0 {
+		opt.StaleWindow = time.Second
+	}
 	tr := &http.Transport{
 		DialContext:           (&net.Dialer{Timeout: 3 * time.Second, KeepAlive: 30 * time.Second}).DialContext,
 		Proxy:                 http.ProxyFromEnvironment,
@@ -80,6 +145,11 @@ func NewTransport(opt TransportOptions) *Transport {
 		retries:          opt.Retries,
 		retryBackoff:     opt.RetryBackoff,
 		maxResponseBytes: opt.MaxResponseBytes,
+		staleReplays:     opt.StaleReplays,
+		staleWindow:      opt.StaleWindow,
+		retryUnknown:     opt.RetryUnknownDispatch,
+		onAttempt:        opt.OnAttempt,
+		onReplay:         opt.OnReplay,
 	}
 }
 
@@ -91,23 +161,48 @@ func (t *Transport) Backoff() time.Duration  { return t.retryBackoff }
 // Post performs a JSON POST with bounded retries before response headers are
 // observed. body must remain valid until Post returns; callers that pooled it
 // may release it only after this call returns.
+//
+// Two kinds of retry share one budget. A stale-connection replay (the
+// upstream closed a reused keep-alive connection as the request was written,
+// before any response byte) is sent at once on another connection. Generic
+// retries (Retries > 0) apply only to failures that are safe to repeat: the
+// request was never fully dispatched, or the upstream answered with a
+// retryable status. A request whose dispatch status is unknown is not
+// repeated unless RetryUnknownDispatch is set.
 func (t *Transport) Post(ctx context.Context, rawURL string, header http.Header, body []byte) (*http.Response, error) {
-	attempts := t.retries + 1
-	var lastErr error
-	for attempt := 0; attempt < attempts; attempt++ {
-		resp, err := t.postOnce(ctx, rawURL, header, body)
+	// extra counts attempts beyond the first. Stale replays may use up to
+	// max(retries, staleReplays) of them; generic retries up to retries.
+	staleBudget := t.retries
+	if t.staleReplays > staleBudget {
+		staleBudget = t.staleReplays
+	}
+	extra, generic := 0, 0
+	replay := false
+	for attempt := 0; ; attempt++ {
+		resp, err := t.postOnce(ctx, rawURL, header, body, attempt, replay)
 		if err == nil {
 			return resp, nil
-		}
-		lastErr = err
-		if attempt == attempts-1 || !retryablePreHeader(err) {
-			return nil, err
 		}
 		if ctx.Err() != nil {
 			return nil, err
 		}
-		delay := t.retryBackoff << attempt
-		if be, ok := err.(*Error); ok && be.RetryAfter > 0 {
+		var be *Error
+		if errors.As(err, &be) && be.Stale && extra < staleBudget {
+			extra++
+			replay = true
+			if t.onReplay != nil {
+				t.onReplay()
+			}
+			continue
+		}
+		replay = false
+		if extra >= t.retries || !retryablePreHeader(err) {
+			return nil, err
+		}
+		delay := t.retryBackoff << generic
+		extra++
+		generic++
+		if be != nil && be.RetryAfter > 0 {
 			delay = be.RetryAfter
 		}
 		if delay > 2*time.Second {
@@ -121,11 +216,67 @@ func (t *Transport) Post(ctx context.Context, rawURL string, header http.Header,
 		case <-timer.C:
 		}
 	}
-	return nil, lastErr
 }
 
-func (t *Transport) postOnce(ctx context.Context, rawURL string, header http.Header, body []byte) (*http.Response, error) {
-	req, err := http.NewRequestWithContext(ctx, http.MethodPost, rawURL, bytes.NewReader(body))
+// attemptTrace observes one physical attempt through net/http's httptrace
+// hooks. Only three hooks are installed unless tracing is enabled.
+type attemptTrace struct {
+	start     time.Time
+	got       bool
+	reused    bool
+	idle      time.Duration
+	gotAt     time.Time
+	wrote     bool
+	wroteErr  bool
+	wroteAt   time.Time
+	firstByte bool
+	firstAt   time.Time
+}
+
+func (a *attemptTrace) gotConn(i httptrace.GotConnInfo) {
+	a.got, a.reused, a.idle, a.gotAt = true, i.Reused, i.IdleTime, time.Now()
+}
+
+func (a *attemptTrace) wroteRequest(i httptrace.WroteRequestInfo) {
+	a.wrote, a.wroteErr, a.wroteAt = true, i.Err != nil, time.Now()
+}
+
+func (a *attemptTrace) gotFirstByte() { a.firstByte, a.firstAt = true, time.Now() }
+
+// dispatch classifies a failed attempt. A request is dispatched only when it
+// was written completely; a partial write cannot have been processed.
+func (a *attemptTrace) dispatch() string {
+	switch {
+	case a.firstByte:
+		return DispatchStarted
+	case a.wrote && !a.wroteErr:
+		return DispatchUnknown
+	default:
+		return DispatchNotSent
+	}
+}
+
+func msSince(from, to time.Time) float64 {
+	if from.IsZero() || to.IsZero() {
+		return 0
+	}
+	return float64(to.Sub(from).Microseconds()) / 1000
+}
+
+// connClosed reports whether err means the peer closed or reset the
+// connection (as opposed to a timeout or a malformed response).
+func connClosed(err error) bool {
+	if errors.Is(err, io.EOF) || errors.Is(err, io.ErrUnexpectedEOF) ||
+		errors.Is(err, syscall.ECONNRESET) || errors.Is(err, syscall.EPIPE) {
+		return true
+	}
+	return strings.Contains(err.Error(), "server closed idle connection")
+}
+
+func (t *Transport) postOnce(ctx context.Context, rawURL string, header http.Header, body []byte, attempt int, replay bool) (*http.Response, error) {
+	at := &attemptTrace{start: time.Now()}
+	ct := &httptrace.ClientTrace{GotConn: at.gotConn, WroteRequest: at.wroteRequest, GotFirstResponseByte: at.gotFirstByte}
+	req, err := http.NewRequestWithContext(httptrace.WithClientTrace(ctx, ct), http.MethodPost, rawURL, bytes.NewReader(body))
 	if err != nil {
 		return nil, err
 	}
@@ -139,10 +290,16 @@ func (t *Transport) postOnce(ctx context.Context, rawURL string, header http.Hea
 	resp, err := t.client.Do(req)
 	if err != nil {
 		if ctx.Err() != nil {
+			t.record(at, attempt, replay, 0, "", false, "canceled")
 			return nil, &Error{Code: "canceled", Message: ctx.Err().Error(), Cause: ctx.Err()}
 		}
-		return nil, &Error{Code: "backend_unreachable", Message: err.Error(), Cause: err, Retryable: true}
+		d := at.dispatch()
+		stale := d == DispatchUnknown && at.reused && connClosed(err) && time.Since(at.wroteAt) <= t.staleWindow
+		retryable := d == DispatchNotSent || (d == DispatchUnknown && t.retryUnknown)
+		t.record(at, attempt, replay, 0, d, stale, errClass(err))
+		return nil, &Error{Code: "backend_unreachable", Message: err.Error(), Cause: err, Retryable: retryable, Dispatch: d, Stale: stale}
 	}
+	t.record(at, attempt, replay, resp.StatusCode, "", false, "")
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
 		defer resp.Body.Close()
 		raw, _ := io.ReadAll(io.LimitReader(resp.Body, 1<<20))
@@ -167,6 +324,42 @@ func (t *Transport) postOnce(ctx context.Context, rawURL string, header http.Hea
 		}
 	}
 	return resp, nil
+}
+
+// errClass names an error without its text, which may contain the upstream
+// URL; the trace never records request content or addresses.
+func errClass(err error) string {
+	switch {
+	case errors.Is(err, io.EOF):
+		return "eof"
+	case errors.Is(err, io.ErrUnexpectedEOF):
+		return "unexpected_eof"
+	case errors.Is(err, syscall.ECONNRESET):
+		return "reset"
+	case errors.Is(err, syscall.EPIPE):
+		return "broken_pipe"
+	case errors.Is(err, syscall.ECONNREFUSED):
+		return "refused"
+	}
+	var ne net.Error
+	if errors.As(err, &ne) && ne.Timeout() {
+		return "timeout"
+	}
+	return "other"
+}
+
+func (t *Transport) record(at *attemptTrace, attempt int, replay bool, status int, dispatch string, stale bool, errc string) {
+	if t.onAttempt == nil {
+		return
+	}
+	t.onAttempt(AttemptRecord{
+		Attempt: attempt, Replay: replay, Reused: at.reused,
+		IdleMs:      float64(at.idle.Microseconds()) / 1000,
+		ConnWaitMs:  msSince(at.start, at.gotAt),
+		WroteMs:     msSince(at.start, at.wroteAt),
+		FirstByteMs: msSince(at.start, at.firstAt),
+		Status:      status, Dispatch: dispatch, Stale: stale, Error: errc,
+	})
 }
 
 func retryablePreHeader(err error) bool {

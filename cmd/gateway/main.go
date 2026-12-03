@@ -75,11 +75,23 @@ func run() error {
 		}
 	}
 
-	sharedTransport := backend.NewTransport(backend.TransportOptions{
+	metrics := telemetry.NewMetrics()
+	metrics.Describe("baton_transport_replays_total", "Requests replayed after the upstream closed a reused keep-alive connection before any response byte.")
+	topt := backend.TransportOptions{
 		Timeout: cfg.Backend.Timeout, Retries: cfg.Backend.MaxRetries,
 		RetryBackoff: cfg.Backend.RetryBackoff, MaxResponseBytes: cfg.Backend.MaxResponseBytes,
-	})
-	metrics := telemetry.NewMetrics()
+		IdleConnTimeout: cfg.Backend.IdleConnTimeout, StaleReplays: cfg.Backend.StaleReplays(),
+		StaleWindow: cfg.Backend.ConnectionReplay.Window, RetryUnknownDispatch: cfg.Backend.RetryUnknownDispatch,
+		OnReplay: func() { metrics.Inc("baton_transport_replays_total", telemetry.Labels{"reason": "stale_connection"}) },
+	}
+	if cfg.Telemetry.TransportTrace {
+		topt.OnAttempt = func(r backend.AttemptRecord) {
+			log.Info("transport_attempt", "attempt", r.Attempt, "replay", r.Replay, "reused", r.Reused,
+				"idle_ms", r.IdleMs, "conn_ms", r.ConnWaitMs, "wrote_ms", r.WroteMs, "first_byte_ms", r.FirstByteMs,
+				"status", r.Status, "dispatch", r.Dispatch, "stale", r.Stale, "error", r.Error)
+		}
+	}
+	sharedTransport := backend.NewTransport(topt)
 	bk, err := buildDefaultBackend(cfg, profile, sharedTransport, metrics)
 	if err != nil {
 		return err

@@ -32,6 +32,15 @@ backend:
   max_response_bytes: 33554432
   max_retries: 0
   retry_backoff: 200ms
+  # vLLM/SGLang (uvicorn) close idle keep-alive connections after 5s by
+  # default. Keep pooled connections for less than that minus the round
+  # trip, or raise VLLM_HTTP_TIMEOUT_KEEP_ALIVE on the server. 0 = 90s.
+  idle_conn_timeout: 4s
+  # A request the upstream drops on a reused connection before any response
+  # byte (the keep-alive close race) is replayed once on a new connection.
+  # Requests that may already be running upstream are never repeated unless
+  # retry_unknown_dispatch is true.
+  connection_replay: {mode: stale_only, max: 1, window: 1s}
   capabilities:
     native_tool_parsing: true
     structured_output: true

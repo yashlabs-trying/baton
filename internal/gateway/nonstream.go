@@ -70,6 +70,7 @@ func (g *Gateway) handleNonStreaming(w http.ResponseWriter, cc *chatContext, ses
 			if retryAfter != "" {
 				w.Header().Set("Retry-After", retryAfter)
 			}
+			setDispatchHeader(w, err)
 			cc.writeErr(w, status, *mapBackendError(err))
 			g.finishTurn(cc, sessionID, inferred, tx, asm, lastOutcome, path, err)
 			return

@@ -519,6 +519,7 @@ func (g *Gateway) handleStreaming(w http.ResponseWriter, cc *chatContext, sessio
 			if retryAfter != "" {
 				w.Header().Set("Retry-After", retryAfter)
 			}
+			setDispatchHeader(w, err)
 			cc.writeErr(w, status, *se)
 			g.finishTurn(cc, sessionID, inferred, tx, asm, lastOutcome, path, err)
 			return
@@ -849,6 +850,16 @@ func statusForBackendError(err error) (int, string) {
 		}
 	}
 	return http.StatusBadGateway, ""
+}
+
+// setDispatchHeader tells the client how far a failed upstream attempt got
+// (not_dispatched, dispatched_unknown or response_started) so a caller that
+// owns retry policy can decide whether repeating the request is safe.
+func setDispatchHeader(w http.ResponseWriter, err error) {
+	var be *backend.Error
+	if errors.As(err, &be) && be.Dispatch != "" {
+		w.Header().Set("X-Baton-Dispatch", be.Dispatch)
+	}
 }
 
 func mapBackendError(err error) *protocol.StreamError {
