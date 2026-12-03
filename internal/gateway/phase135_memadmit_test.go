@@ -25,7 +25,9 @@ func TestMemAdmissionFIFOWaitAndBounds(t *testing.T) {
 	}
 	order := make(chan int, 2)
 	var wg sync.WaitGroup
-	for i, need := range []int64{60 << 20, 10 << 20} { // the small one queues behind the large one (FIFO)
+	// 60 MiB queues first, then 50 MiB: after the 80 MiB release only the
+	// head fits, so grant order is observable.
+	for i, need := range []int64{60 << 20, 50 << 20} {
 		wg.Add(1)
 		go func(i int, need int64) {
 			defer wg.Done()
@@ -41,16 +43,15 @@ func TestMemAdmissionFIFOWaitAndBounds(t *testing.T) {
 		t.Fatalf("third waiter beyond max_waiters must be refused: %v", err)
 	}
 	m.release(80 << 20)
+	if first := <-order; first != 0 {
+		t.Fatalf("not FIFO: waiter %d admitted first", first)
+	}
+	m.release(60 << 20)
 	wg.Wait()
-	close(order)
-	got := []int{}
-	for i := range order {
-		got = append(got, i)
+	if second := <-order; second != 1 {
+		t.Fatalf("second grant: %d", second)
 	}
-	if len(got) != 2 || got[0] != 0 {
-		t.Fatalf("not FIFO: %v", got)
-	}
-	m.release(70 << 20)
+	m.release(50 << 20)
 	if used, q, _, _, _, _ := m.stats(); used != 0 || q != 0 {
 		t.Fatalf("leak: used=%d queued=%d", used, q)
 	}
