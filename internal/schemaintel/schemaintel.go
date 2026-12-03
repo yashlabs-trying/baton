@@ -31,6 +31,10 @@ import (
 const (
 	ModeOff          = "off"
 	ModeExperimental = "experimental"
+	// ModeRecover sends the original request unchanged and applies the
+	// profile only to one regeneration, when the model's first response
+	// carries the profile's failure signature (Phase 13.7).
+	ModeRecover = "recover"
 	// ModeAuto is reserved for promoted profiles. No profile is promoted, so
 	// configuration rejects it.
 	ModeAuto = "auto"

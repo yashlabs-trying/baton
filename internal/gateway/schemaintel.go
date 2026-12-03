@@ -24,7 +24,7 @@ type rawBodyForwarder interface {
 // returns nil when MASI is off, and an error when the served model profile is
 // not the one the MASI profile was evidenced on.
 func loadSchemaProfile(cfg *controlplane.Config, mp *model.Profile) (*schemaintel.Profile, error) {
-	if cfg.SchemaIntelligence.Mode != schemaintel.ModeExperimental {
+	if m := cfg.SchemaIntelligence.Mode; m != schemaintel.ModeExperimental && m != schemaintel.ModeRecover {
 		return nil, nil
 	}
 	p, ok := schemaintel.Lookup(cfg.SchemaIntelligence.Profile)

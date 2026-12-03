@@ -186,8 +186,8 @@ type BackendConfig struct {
 	MaxResponseBytes int64         `yaml:"max_response_bytes"`
 	// MaxRetries applies only to failures before upstream response headers are
 	// received. It never retries after any byte has been streamed to the client.
-	MaxRetries   int                       `yaml:"max_retries"`
-	RetryBackoff time.Duration             `yaml:"retry_backoff"`
+	MaxRetries   int           `yaml:"max_retries"`
+	RetryBackoff time.Duration `yaml:"retry_backoff"`
 	// IdleConnTimeout closes pooled upstream connections idle this long.
 	// Set it below the upstream's keep-alive timeout (vLLM/SGLang/uvicorn
 	// default 5s) minus the round trip to avoid the keep-alive close race;
@@ -200,8 +200,8 @@ type BackendConfig struct {
 	// RetryUnknownDispatch lets max_retries also repeat requests whose
 	// dispatch status is unknown (fully written, no response byte, not a
 	// stale race). Off by default: they may already be running upstream.
-	RetryUnknownDispatch bool `yaml:"retry_unknown_dispatch"`
-	Capabilities BackendCapabilitiesConfig `yaml:"capabilities"`
+	RetryUnknownDispatch bool                      `yaml:"retry_unknown_dispatch"`
+	Capabilities         BackendCapabilitiesConfig `yaml:"capabilities"`
 	// Replicas lists interchangeable servers for the default model. When
 	// set, base_url must be empty. Every replica must run the same model,
 	// weights, chat template, parser and engine version: the pool only
@@ -396,14 +396,14 @@ type ConnectionReplayConfig struct {
 }
 
 type TelemetryConfig struct {
-	LogLevel     string `yaml:"log_level"`
-	Metrics      bool   `yaml:"metrics"`
+	LogLevel string `yaml:"log_level"`
+	Metrics  bool   `yaml:"metrics"`
 	// TransportTrace logs one content-free record per physical upstream
 	// attempt (connection reuse, idle age, write/first-byte timing, dispatch
 	// status). Diagnostic only; off by default.
-	TransportTrace bool `yaml:"transport_trace"`
-	OTLPEndpoint string `yaml:"otlp_endpoint"`
-	ServiceName  string `yaml:"service_name"`
+	TransportTrace bool   `yaml:"transport_trace"`
+	OTLPEndpoint   string `yaml:"otlp_endpoint"`
+	ServiceName    string `yaml:"service_name"`
 }
 
 func Default() *Config {
@@ -943,9 +943,9 @@ func (c *Config) validateSchemaIntelligence() error {
 		return nil
 	case schemaintel.ModeAuto:
 		return fmt.Errorf("schema_intelligence.mode auto is reserved: no profile has been promoted")
-	case schemaintel.ModeExperimental:
+	case schemaintel.ModeExperimental, schemaintel.ModeRecover:
 	default:
-		return fmt.Errorf("schema_intelligence.mode must be off or experimental")
+		return fmt.Errorf("schema_intelligence.mode must be off, experimental or recover")
 	}
 	p, ok := schemaintel.Lookup(si.Profile)
 	if !ok {

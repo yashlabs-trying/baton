@@ -3,6 +3,7 @@ package gateway
 import (
 	"context"
 	"errors"
+	"github.com/yashlabs-opensource/baton/internal/schemaintel"
 	"net/http"
 	"strconv"
 	"strings"
@@ -235,7 +236,7 @@ func (g *Gateway) prepare(w http.ResponseWriter, r *http.Request, ad *admission,
 	g.observeContext(w, ir)
 	cc := &chatContext{ctx: ad.ctx, span: ad.span, reqID: ad.reqID, identity: ad.identity, ir: ir, backend: selected, start: ad.start, adapter: a, physical: &ad.physical}
 	g.observeExecution(w, cc, sessionID, inferred)
-	if g.masi != nil {
+	if g.masi != nil && g.cfg.SchemaIntelligence.Mode == schemaintel.ModeExperimental {
 		g.applySchemaIntelligence(w, cc, a)
 	}
 	g.metrics.Inc("baton_requests_total", telemetry.Labels{"tenant": ad.identity.Tenant, "model": g.profile.ID, "backend": selected.Name(), "stream": strconv.FormatBool(ir.Stream), "execution": g.executionMode() + ":" + a.name})

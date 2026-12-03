@@ -120,6 +120,9 @@ func (g *Gateway) handleNonStreaming(w http.ResponseWriter, cc *chatContext, ses
 			}
 			g.observeOutcome(outcome)
 		}
+		if outcome.AllValid && path == "native" {
+			resp, outcome = g.masiRecover(w, cc, ir, ts, policy, resp, cands, outcome)
+		}
 		lastOutcome = outcome
 		if outcome.AllValid {
 			w.Header().Set("X-Baton-Attempts", strconv.Itoa(cc.attempts))
