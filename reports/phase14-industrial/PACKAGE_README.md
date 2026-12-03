@@ -7,8 +7,9 @@
 - Production Go LOC: 24,568; 17 packages; 2 direct dependencies; 28 modules
 - Build: `go build ./...` PASS; `go vet ./...` PASS; `go mod verify` PASS
 - Selected Linux tests PASS: controlplane, gateway, reliability, schema, toolselect
-- Full native `go test ./...`: blocked by Windows Application Control on generated test binaries
-- Race/fuzz/soak: NOT RUN / unavailable
+- Full Linux `go test ./...`: PASS in Docker golang:1.24
+- `go test -race ./...`: PASS in Docker with CGO_ENABLED=1
+- Fuzz/soak: NOT RUN
 
 ## Added capability
 Opt-in `tool_catalog` shortlist:
