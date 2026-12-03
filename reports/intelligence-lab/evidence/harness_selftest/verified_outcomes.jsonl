@@ -1,0 +1,7 @@
+{"arm": "mock", "model": "scripted-policy", "task_id": "S_ja00", "interventions": [], "success": false, "reason": "invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)", "partition": "S", "family": "ja"}
+{"arm": "mock", "model": "scripted-policy", "task_id": "S_ja00", "interventions": ["python_literal_json"], "success": true, "reason": "exact match", "partition": "S", "family": "ja"}
+{"arm": "mock", "model": "scripted-policy", "task_id": "S_tc00", "interventions": [], "success": false, "reason": "missing file answer.json", "partition": "S", "family": "tc"}
+{"arm": "mock", "model": "scripted-policy", "task_id": "S_tc00", "interventions": ["completion_contract"], "success": true, "reason": "json subset matched", "partition": "S", "family": "tc"}
+{"arm": "mock", "model": "scripted-policy", "task_id": "S_er00", "interventions": [], "success": false, "reason": "missing file count.json", "partition": "S", "family": "er"}
+{"arm": "mock", "model": "scripted-policy", "task_id": "S_er00", "interventions": ["actionable_errors"], "success": true, "reason": "json subset matched", "partition": "S", "family": "er"}
+{"arm": "mock", "model": "scripted-policy", "task_id": "S_lc00", "interventions": ["lexical_prune"], "success": false, "reason": "missing file answer.json", "partition": "S", "family": "lc"}

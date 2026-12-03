@@ -1,0 +1,377 @@
+{
+ "schema": "baton.intelligence_lab.rankings/1",
+ "note": "Offline prioritization only. No intervention has been run live in this lab; no ranking implies benefit.",
+ "stage_b_screening_set": [
+  "G4b",
+  "M14a",
+  "T7a",
+  "G7a",
+  "T4a",
+  "T2",
+  "M14b",
+  "E1a",
+  "G6b",
+  "G9a",
+  "O11",
+  "T4b",
+  "O01",
+  "T6a",
+  "O02",
+  "C4a",
+  "O08",
+  "E2a"
+ ],
+ "stage_b_if_budget": [
+  "C1a",
+  "P3a",
+  "E7a",
+  "P9a",
+  "T6b",
+  "E1b",
+  "E4a",
+  "E8a",
+  "O13",
+  "O14",
+  "C5a",
+  "E3a",
+  "P5a",
+  "T10a",
+  "C8a",
+  "E8b",
+  "G2b",
+  "E5b",
+  "G1a",
+  "G3b",
+  "T5",
+  "P6a",
+  "G8a",
+  "G10a",
+  "G6a",
+  "T9a",
+  "C6a",
+  "G1b",
+  "C3a"
+ ],
+ "measure_only": [
+  "G2a",
+  "G3a",
+  "G4a",
+  "G5a",
+  "T1",
+  "T3",
+  "T8a",
+  "C1b",
+  "C2a",
+  "C7a",
+  "C10a",
+  "E6a",
+  "E10a",
+  "P1a",
+  "P2a",
+  "P4a",
+  "P7a",
+  "P8a",
+  "O03",
+  "O04",
+  "O05",
+  "O06",
+  "O07",
+  "O09",
+  "O10",
+  "O12",
+  "O15",
+  "O16",
+  "O17"
+ ],
+ "eliminated": {
+  "G7b": "ELIMINATED_EVIDENCE",
+  "C9a": "ELIMINATED_SCOPE",
+  "E5a": "ELIMINATED_EVIDENCE",
+  "E9a": "ELIMINATED_EVIDENCE",
+  "P10a": "ELIMINATED_SCOPE"
+ },
+ "ranked": [
+  {
+   "id": "G4b",
+   "priority": 80.0,
+   "level": 2,
+   "title": "Composio schema compaction (drop title/examples)"
+  },
+  {
+   "id": "M14a",
+   "priority": 80.0,
+   "level": 2,
+   "title": "Python-literal JSON normalization for *.json writes"
+  },
+  {
+   "id": "T7a",
+   "priority": 80.0,
+   "level": 2,
+   "title": "Context-feasibility guard"
+  },
+  {
+   "id": "G7a",
+   "priority": 50.0,
+   "level": 1,
+   "title": "MASI recover mode (generation relaxed, validation strict)"
+  },
+  {
+   "id": "T4a",
+   "priority": 40.0,
+   "level": 2,
+   "title": "Lexical relevance pruning (BM25 over name/description/params)"
+  },
+  {
+   "id": "T2",
+   "priority": 25.0,
+   "level": 2,
+   "title": "Oracle catalog subset (upper bound)"
+  },
+  {
+   "id": "M14b",
+   "priority": 24.0,
+   "level": 2,
+   "title": "Explicit JSON output reminder in write_file description"
+  },
+  {
+   "id": "E1a",
+   "priority": 24.0,
+   "level": 3,
+   "title": "Completion contract: one corrective continuation when the declared artifact is missing"
+  },
+  {
+   "id": "G6b",
+   "priority": 20.0,
+   "level": 3,
+   "title": "Typed artifact field closes the constraint gap"
+  },
+  {
+   "id": "C1a",
+   "priority": 20.0,
+   "level": 2,
+   "title": "Observation masking keep-last-2"
+  },
+  {
+   "id": "P3a",
+   "priority": 20.0,
+   "level": 1,
+   "title": "Native cache controls passthrough"
+  },
+  {
+   "id": "G9a",
+   "priority": 18.0,
+   "level": 3,
+   "title": "Client-declared output contract"
+  },
+  {
+   "id": "E7a",
+   "priority": 18.0,
+   "level": 2,
+   "title": "Termination policy: stop hopeless episodes"
+  },
+  {
+   "id": "O11",
+   "priority": 18.0,
+   "level": 3,
+   "title": "Single-quote substitution is an escaping-avoidance strategy"
+  },
+  {
+   "id": "T4b",
+   "priority": 16.0,
+   "level": 2,
+   "title": "Pruning with safe restore"
+  },
+  {
+   "id": "P9a",
+   "priority": 15.0,
+   "level": 1,
+   "title": "Workload-aware admission"
+  },
+  {
+   "id": "O01",
+   "priority": 15.0,
+   "level": 3,
+   "title": "Nested-serialization burden is the common root of escape and literal failures"
+  },
+  {
+   "id": "T6b",
+   "priority": 12.0,
+   "level": 2,
+   "title": "Gateway-emulated deferred discovery"
+  },
+  {
+   "id": "E1b",
+   "priority": 12.0,
+   "level": 2,
+   "title": "Premature-termination detector without contract"
+  },
+  {
+   "id": "E4a",
+   "priority": 12.0,
+   "level": 2,
+   "title": "Turn-budget progress signal"
+  },
+  {
+   "id": "E8a",
+   "priority": 12.0,
+   "level": 3,
+   "title": "Tool-executor feedback: missing module hint"
+  },
+  {
+   "id": "O13",
+   "priority": 12.0,
+   "level": 3,
+   "title": "Expression-not-printed failure"
+  },
+  {
+   "id": "O14",
+   "priority": 12.0,
+   "level": 3,
+   "title": "Silent-output hint"
+  },
+  {
+   "id": "T6a",
+   "priority": 10.67,
+   "level": 3,
+   "title": "Deferred discovery (search_tools) in client"
+  },
+  {
+   "id": "O02",
+   "priority": 10.0,
+   "level": 3,
+   "title": "Raw-content channel"
+  },
+  {
+   "id": "C4a",
+   "priority": 9.0,
+   "level": 3,
+   "title": "Actionable error representation"
+  },
+  {
+   "id": "O08",
+   "priority": 9.0,
+   "level": 3,
+   "title": "Tool-error stops are informationless dead ends"
+  },
+  {
+   "id": "C5a",
+   "priority": 8.0,
+   "level": 2,
+   "title": "Instruction re-anchoring"
+  },
+  {
+   "id": "E2a",
+   "priority": 8.0,
+   "level": 3,
+   "title": "Deterministic verifier feedback"
+  },
+  {
+   "id": "E3a",
+   "priority": 8.0,
+   "level": 2,
+   "title": "Repeated invalid action detection"
+  },
+  {
+   "id": "P5a",
+   "priority": 8.0,
+   "level": 2,
+   "title": "Adaptive max_tokens"
+  },
+  {
+   "id": "T10a",
+   "priority": 6.0,
+   "level": 2,
+   "title": "Argument grounding check"
+  },
+  {
+   "id": "C8a",
+   "priority": 6.0,
+   "level": 3,
+   "title": "Client-declared context contract"
+  },
+  {
+   "id": "E8b",
+   "priority": 6.0,
+   "level": 3,
+   "title": "Tool-confusion guard"
+  },
+  {
+   "id": "G2b",
+   "priority": 5.33,
+   "level": 2,
+   "title": "Relevance-ordered tools"
+  },
+  {
+   "id": "E5b",
+   "priority": 4.5,
+   "level": 3,
+   "title": "Reflexion-lite bounded retry on verified failure"
+  },
+  {
+   "id": "G1a",
+   "priority": 4.0,
+   "level": 2,
+   "title": "Required properties first in tool schemas"
+  },
+  {
+   "id": "G3b",
+   "priority": 4.0,
+   "level": 2,
+   "title": "Enum/nullable normalization"
+  },
+  {
+   "id": "T5",
+   "priority": 4.0,
+   "level": 2,
+   "title": "Dependency expansion"
+  },
+  {
+   "id": "P6a",
+   "priority": 4.0,
+   "level": 2,
+   "title": "Reasoning expenditure caps"
+  },
+  {
+   "id": "G8a",
+   "priority": 3.0,
+   "level": 2,
+   "title": "Reasoning-budget configuration"
+  },
+  {
+   "id": "G10a",
+   "priority": 3.0,
+   "level": 3,
+   "title": "Interaction: MASI recover x typed artifact"
+  },
+  {
+   "id": "G6a",
+   "priority": 2.67,
+   "level": 2,
+   "title": "Grammar-constrained tool arguments (auto tool choice)"
+  },
+  {
+   "id": "T9a",
+   "priority": 2.67,
+   "level": 3,
+   "title": "Parallel tool-call enablement"
+  },
+  {
+   "id": "C6a",
+   "priority": 2.67,
+   "level": 2,
+   "title": "Long-horizon growth cap"
+  },
+  {
+   "id": "G1b",
+   "priority": 2.0,
+   "level": 2,
+   "title": "Scalar properties before nested"
+  },
+  {
+   "id": "C3a",
+   "priority": 2.0,
+   "level": 3,
+   "title": "Structured tool-result filtering"
+  }
+ ]
+}

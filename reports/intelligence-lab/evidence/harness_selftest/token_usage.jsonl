@@ -1,0 +1,7 @@
+{"prompt_tokens": 1218, "completion_tokens": 127, "cached_tokens": 0, "physical_attempts": 3, "arm": "mock", "model": "scripted-policy", "task_id": "S_ja00", "interventions": []}
+{"prompt_tokens": 1227, "completion_tokens": 127, "cached_tokens": 0, "physical_attempts": 3, "arm": "mock", "model": "scripted-policy", "task_id": "S_ja00", "interventions": ["python_literal_json"]}
+{"prompt_tokens": 818, "completion_tokens": 63, "cached_tokens": 0, "physical_attempts": 2, "arm": "mock", "model": "scripted-policy", "task_id": "S_tc00", "interventions": []}
+{"prompt_tokens": 1883, "completion_tokens": 137, "cached_tokens": 0, "physical_attempts": 4, "arm": "mock", "model": "scripted-policy", "task_id": "S_tc00", "interventions": ["completion_contract"]}
+{"prompt_tokens": 697, "completion_tokens": 64, "cached_tokens": 0, "physical_attempts": 2, "arm": "mock", "model": "scripted-policy", "task_id": "S_er00", "interventions": []}
+{"prompt_tokens": 1736, "completion_tokens": 166, "cached_tokens": 0, "physical_attempts": 4, "arm": "mock", "model": "scripted-policy", "task_id": "S_er00", "interventions": ["actionable_errors"]}
+{"prompt_tokens": 1223, "completion_tokens": 46, "cached_tokens": 0, "physical_attempts": 2, "arm": "mock", "model": "scripted-policy", "task_id": "S_lc00", "interventions": ["lexical_prune"]}

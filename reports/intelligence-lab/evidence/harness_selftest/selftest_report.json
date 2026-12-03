@@ -1,0 +1,89 @@
+{
+ "evidence_class": "harness_selftest",
+ "note": "Scripted mock policy; demonstrates harness mechanics only. NOT model intelligence evidence.",
+ "cases": [
+  {
+   "case": "literal_json",
+   "task": "S_ja00",
+   "interventions": [],
+   "success": false,
+   "expected": false,
+   "physical_attempts": 3,
+   "evidence_class": "harness_selftest"
+  },
+  {
+   "case": "literal_json",
+   "task": "S_ja00",
+   "interventions": [
+    "python_literal_json"
+   ],
+   "success": true,
+   "expected": true,
+   "physical_attempts": 3,
+   "evidence_class": "harness_selftest"
+  },
+  {
+   "case": "premature_stop",
+   "task": "S_tc00",
+   "interventions": [],
+   "success": false,
+   "expected": false,
+   "physical_attempts": 2,
+   "evidence_class": "harness_selftest"
+  },
+  {
+   "case": "premature_stop",
+   "task": "S_tc00",
+   "interventions": [
+    "completion_contract"
+   ],
+   "success": true,
+   "expected": true,
+   "physical_attempts": 4,
+   "evidence_class": "harness_selftest"
+  },
+  {
+   "case": "wrong_file",
+   "task": "S_er00",
+   "interventions": [],
+   "success": false,
+   "expected": false,
+   "physical_attempts": 2,
+   "evidence_class": "harness_selftest"
+  },
+  {
+   "case": "wrong_file",
+   "task": "S_er00",
+   "interventions": [
+    "actionable_errors"
+   ],
+   "success": true,
+   "expected": true,
+   "physical_attempts": 4,
+   "evidence_class": "harness_selftest"
+  },
+  {
+   "case": "literal_json",
+   "task": "S_lc00",
+   "interventions": [
+    {
+     "name": "lexical_prune",
+     "k": 3
+    }
+   ],
+   "success": false,
+   "expected": null,
+   "physical_attempts": 2,
+   "evidence_class": "harness_selftest"
+  }
+ ],
+ "checks": {
+  "episodes_as_expected": true,
+  "pruning_recorded": true,
+  "unauthorized_endpoint_refused": true,
+  "budget_ceiling_enforced": true,
+  "newcombe_empirical_coverage_n40": 0.9567,
+  "newcombe_coverage_ok": true,
+  "mcnemar_b9_c2": 0.0654
+ }
+}

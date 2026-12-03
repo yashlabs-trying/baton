@@ -1,0 +1,55 @@
+{
+ "deduplicated_trajectories": 1567,
+ "excluded_aggregate_files": [
+  "phase10.7/evidence/escape_control_results.jsonl",
+  "phase10.7/evidence/fresh_task_results.jsonl",
+  "phase10.7/evidence/general_task_results.jsonl",
+  "phase10.7/evidence/historical_task_results.jsonl",
+  "phase12-ultimate5h/evidence/gpu_task_results.jsonl"
+ ],
+ "classes": {
+  "success": 611,
+  "double_escaped_code": 422,
+  "wrong_value": 252,
+  "wrong_code": 139,
+  "non_json_artifact": 70,
+  "stopped_before_artifact": 51,
+  "transport_or_gateway_error": 13,
+  "stopped_after_tool_error": 6,
+  "harness_verifier": 3
+ },
+ "by_family": {
+  "qualification3": {
+   "double_escaped_code": 210,
+   "success": 394,
+   "wrong_code": 108,
+   "wrong_value": 179,
+   "non_json_artifact": 47,
+   "stopped_before_artifact": 20,
+   "transport_or_gateway_error": 2
+  },
+  "fresh_13.6": {
+   "success": 62,
+   "stopped_before_artifact": 31,
+   "wrong_value": 10,
+   "stopped_after_tool_error": 6,
+   "harness_verifier": 3,
+   "non_json_artifact": 18,
+   "wrong_code": 1,
+   "transport_or_gateway_error": 4
+  },
+  "gpu_diagnostic": {
+   "success": 135,
+   "wrong_code": 30,
+   "double_escaped_code": 212,
+   "wrong_value": 60,
+   "non_json_artifact": 4,
+   "transport_or_gateway_error": 7
+  },
+  "hosted": {
+   "success": 20,
+   "wrong_value": 3,
+   "non_json_artifact": 1
+  }
+ }
+}

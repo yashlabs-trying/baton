@@ -1,0 +1,151 @@
+{
+ "schema": "baton.intelligence_lab.pareto/1",
+ "status": "PENDING_LIVE",
+ "note": "Only the cost axis is measured. The quality axis (verified success) needs Stage B-D; no frontier point is claimed.",
+ "cost_points": [
+  {
+   "mechanism": "full catalog (n tools)",
+   "catalog_size": 5,
+   "episode_prompt_tokens": 2582,
+   "verified_success": null
+  },
+  {
+   "mechanism": "full catalog (n tools)",
+   "catalog_size": 10,
+   "episode_prompt_tokens": 8138,
+   "verified_success": null
+  },
+  {
+   "mechanism": "full catalog (n tools)",
+   "catalog_size": 25,
+   "episode_prompt_tokens": 24267,
+   "verified_success": null
+  },
+  {
+   "mechanism": "full catalog (n tools)",
+   "catalog_size": 50,
+   "episode_prompt_tokens": 48123,
+   "verified_success": null
+  },
+  {
+   "mechanism": "full catalog (n tools)",
+   "catalog_size": 100,
+   "episode_prompt_tokens": 110897,
+   "verified_success": null
+  },
+  {
+   "mechanism": "full catalog (n tools)",
+   "catalog_size": 150,
+   "episode_prompt_tokens": 164935,
+   "verified_success": null
+  },
+  {
+   "mechanism": "full catalog (n tools)",
+   "catalog_size": 200,
+   "episode_prompt_tokens": 227389,
+   "verified_success": null
+  },
+  {
+   "mechanism": "full catalog (n tools)",
+   "catalog_size": 250,
+   "episode_prompt_tokens": 302695,
+   "verified_success": null
+  },
+  {
+   "mechanism": "oracle subset",
+   "catalog_size": 5,
+   "episode_prompt_tokens": 1544,
+   "verified_success": null
+  },
+  {
+   "mechanism": "oracle subset",
+   "catalog_size": 10,
+   "episode_prompt_tokens": 1544,
+   "verified_success": null
+  },
+  {
+   "mechanism": "oracle subset",
+   "catalog_size": 25,
+   "episode_prompt_tokens": 1544,
+   "verified_success": null
+  },
+  {
+   "mechanism": "oracle subset",
+   "catalog_size": 50,
+   "episode_prompt_tokens": 1544,
+   "verified_success": null
+  },
+  {
+   "mechanism": "oracle subset",
+   "catalog_size": 100,
+   "episode_prompt_tokens": 1544,
+   "verified_success": null
+  },
+  {
+   "mechanism": "oracle subset",
+   "catalog_size": 150,
+   "episode_prompt_tokens": 1544,
+   "verified_success": null
+  },
+  {
+   "mechanism": "oracle subset",
+   "catalog_size": 200,
+   "episode_prompt_tokens": 1544,
+   "verified_success": null
+  },
+  {
+   "mechanism": "oracle subset",
+   "catalog_size": 250,
+   "episode_prompt_tokens": 1544,
+   "verified_success": null
+  },
+  {
+   "mechanism": "deferred discovery",
+   "catalog_size": 5,
+   "episode_prompt_tokens": 6292,
+   "verified_success": null
+  },
+  {
+   "mechanism": "deferred discovery",
+   "catalog_size": 10,
+   "episode_prompt_tokens": 6292,
+   "verified_success": null
+  },
+  {
+   "mechanism": "deferred discovery",
+   "catalog_size": 25,
+   "episode_prompt_tokens": 6292,
+   "verified_success": null
+  },
+  {
+   "mechanism": "deferred discovery",
+   "catalog_size": 50,
+   "episode_prompt_tokens": 6292,
+   "verified_success": null
+  },
+  {
+   "mechanism": "deferred discovery",
+   "catalog_size": 100,
+   "episode_prompt_tokens": 6292,
+   "verified_success": null
+  },
+  {
+   "mechanism": "deferred discovery",
+   "catalog_size": 150,
+   "episode_prompt_tokens": 6292,
+   "verified_success": null
+  },
+  {
+   "mechanism": "deferred discovery",
+   "catalog_size": 200,
+   "episode_prompt_tokens": 6292,
+   "verified_success": null
+  },
+  {
+   "mechanism": "deferred discovery",
+   "catalog_size": 250,
+   "episode_prompt_tokens": 6292,
+   "verified_success": null
+  }
+ ]
+}

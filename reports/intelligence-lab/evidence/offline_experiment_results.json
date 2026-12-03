@@ -1,0 +1,1421 @@
+{
+ "schema": "baton.intelligence_lab.offline/1",
+ "tokenizer": "qwen2.5 (qwen.tiktoken sha256 b2b1b8df\u2026, 22 specials)",
+ "experiments": [
+  {
+   "id": "OX01",
+   "family": "P",
+   "title": "Exact Qwen2.5 prompt-token accounting",
+   "captured_calls": {
+    "calls": 347,
+    "exact": 347,
+    "max_abs_delta": 0,
+    "multi_turn_calls": 184,
+    "multi_turn_exact": 184
+   },
+   "trajectory_reconstruction": {
+    "comparable": 66,
+    "exact": 20,
+    "negative_residuals": 0,
+    "median_residual": 118.0,
+    "max_residual": 2218,
+    "interpretation": "All residuals are >= 0: the 13.6 runner did not log assistant prose sent with tool calls."
+   },
+   "status": "VERIFIED_OFFLINE_MEASUREMENT"
+  },
+  {
+   "id": "OX02",
+   "family": "T",
+   "title": "Prompt tokens vs tool-catalog size (real Composio schemas)",
+   "base_prompt_without_tools": 74,
+   "base_prompt_4_core_tools": 401,
+   "per_size": [
+    {
+     "catalog_size": 5,
+     "prompt_tokens_mean": 670.6,
+     "min": 474,
+     "max": 932,
+     "tool_tokens_mean": 596.6
+    },
+    {
+     "catalog_size": 10,
+     "prompt_tokens_mean": 2113.8,
+     "min": 1953,
+     "max": 2328,
+     "tool_tokens_mean": 2039.8
+    },
+    {
+     "catalog_size": 25,
+     "prompt_tokens_mean": 6303,
+     "min": 4962,
+     "max": 8162,
+     "tool_tokens_mean": 6229
+    },
+    {
+     "catalog_size": 50,
+     "prompt_tokens_mean": 12499.6,
+     "min": 11584,
+     "max": 13742,
+     "tool_tokens_mean": 12425.6
+    },
+    {
+     "catalog_size": 100,
+     "prompt_tokens_mean": 28804.4,
+     "min": 25753,
+     "max": 33389,
+     "tool_tokens_mean": 28730.4
+    },
+    {
+     "catalog_size": 150,
+     "prompt_tokens_mean": 42840.2,
+     "min": 38330,
+     "max": 47683,
+     "tool_tokens_mean": 42766.2
+    },
+    {
+     "catalog_size": 200,
+     "prompt_tokens_mean": 59062,
+     "min": 55183,
+     "max": 61706,
+     "tool_tokens_mean": 58988
+    },
+    {
+     "catalog_size": 250,
+     "prompt_tokens_mean": 78622,
+     "min": 74075,
+     "max": 84043,
+     "tool_tokens_mean": 78548
+    }
+   ],
+   "mean_tokens_per_added_tool": 287.9,
+   "mean_model_calls_per_episode_direct_13_6": 3.85,
+   "status": "VERIFIED_OFFLINE_MEASUREMENT",
+   "caveat": "Composio schemas carry no top-level descriptions in the corpus snapshot; real catalogs with descriptions are larger."
+  },
+  {
+   "id": "OX03",
+   "family": "T",
+   "title": "Oracle subset and deferred discovery: token upper bounds",
+   "rows": [
+    {
+     "catalog_size": 5,
+     "per_request_full": 670.6,
+     "per_request_oracle_core": 401,
+     "episode_prompt_tokens_full": 2582,
+     "episode_oracle": 1544,
+     "episode_deferred_estimate": 6292,
+     "oracle_saving_pct": 40.2,
+     "deferred_saving_pct": -143.7,
+     "deferred_extra_model_calls": 1
+    },
+    {
+     "catalog_size": 10,
+     "per_request_full": 2113.8,
+     "per_request_oracle_core": 401,
+     "episode_prompt_tokens_full": 8138,
+     "episode_oracle": 1544,
+     "episode_deferred_estimate": 6292,
+     "oracle_saving_pct": 81.0,
+     "deferred_saving_pct": 22.7,
+     "deferred_extra_model_calls": 1
+    },
+    {
+     "catalog_size": 25,
+     "per_request_full": 6303,
+     "per_request_oracle_core": 401,
+     "episode_prompt_tokens_full": 24267,
+     "episode_oracle": 1544,
+     "episode_deferred_estimate": 6292,
+     "oracle_saving_pct": 93.6,
+     "deferred_saving_pct": 74.1,
+     "deferred_extra_model_calls": 1
+    },
+    {
+     "catalog_size": 50,
+     "per_request_full": 12499.6,
+     "per_request_oracle_core": 401,
+     "episode_prompt_tokens_full": 48123,
+     "episode_oracle": 1544,
+     "episode_deferred_estimate": 6292,
+     "oracle_saving_pct": 96.8,
+     "deferred_saving_pct": 86.9,
+     "deferred_extra_model_calls": 1
+    },
+    {
+     "catalog_size": 100,
+     "per_request_full": 28804.4,
+     "per_request_oracle_core": 401,
+     "episode_prompt_tokens_full": 110897,
+     "episode_oracle": 1544,
+     "episode_deferred_estimate": 6292,
+     "oracle_saving_pct": 98.6,
+     "deferred_saving_pct": 94.3,
+     "deferred_extra_model_calls": 1
+    },
+    {
+     "catalog_size": 150,
+     "per_request_full": 42840.2,
+     "per_request_oracle_core": 401,
+     "episode_prompt_tokens_full": 164935,
+     "episode_oracle": 1544,
+     "episode_deferred_estimate": 6292,
+     "oracle_saving_pct": 99.1,
+     "deferred_saving_pct": 96.2,
+     "deferred_extra_model_calls": 1
+    },
+    {
+     "catalog_size": 200,
+     "per_request_full": 59062,
+     "per_request_oracle_core": 401,
+     "episode_prompt_tokens_full": 227389,
+     "episode_oracle": 1544,
+     "episode_deferred_estimate": 6292,
+     "oracle_saving_pct": 99.3,
+     "deferred_saving_pct": 97.2,
+     "deferred_extra_model_calls": 1
+    },
+    {
+     "catalog_size": 250,
+     "per_request_full": 78622,
+     "per_request_oracle_core": 401,
+     "episode_prompt_tokens_full": 302695,
+     "episode_oracle": 1544,
+     "episode_deferred_estimate": 6292,
+     "oracle_saving_pct": 99.5,
+     "deferred_saving_pct": 97.9,
+     "deferred_extra_model_calls": 1
+    }
+   ],
+   "deferred_breakeven_catalog_size": 10,
+   "status": "VERIFIED_OFFLINE_MEASUREMENT (tokens only); selection quality PENDING_LIVE",
+   "caveat": "Oracle is an upper bound (perfect selection). Deferred discovery adds one physical model call and is agent-visible (Level 3) unless emulated."
+  },
+  {
+   "id": "OX04",
+   "family": "G",
+   "title": "Exact per-request token cost of representation variants",
+   "prompt_tokens": {
+    "baseline_4_tools": 403,
+    "strip_additionalProperties_false (MASI)": 383,
+    "no_descriptions": 354,
+    "property_order_reversed": 403,
+    "plus_write_json_typed_tool": 481,
+    "compact_system_prompt": 383
+   },
+   "delta_vs_baseline": {
+    "baseline_4_tools": 0,
+    "strip_additionalProperties_false (MASI)": -20,
+    "no_descriptions": -49,
+    "property_order_reversed": 0,
+    "plus_write_json_typed_tool": 78,
+    "compact_system_prompt": -20
+   },
+   "status": "VERIFIED_OFFLINE_MEASUREMENT (cost only); quality PENDING_LIVE"
+  },
+  {
+   "id": "OX05",
+   "family": "P",
+   "title": "Prefix-cache reuse: stable vs per-request shuffled tool order",
+   "aggregate": {
+    "stable": {
+     "trajectories": 27,
+     "prompt_tokens": 65418,
+     "reusable": 44272,
+     "reusable_pct": 67.7
+    },
+    "shuffled_per_request": {
+     "trajectories": 27,
+     "prompt_tokens": 65418,
+     "reusable": 4928,
+     "reusable_pct": 7.5
+    }
+   },
+   "status": "VERIFIED_OFFLINE_MEASUREMENT (upper bound of a client defect; frequency of tool-order instability in real clients UNKNOWN)"
+  },
+  {
+   "id": "OX06",
+   "family": "C",
+   "title": "Observation masking on recorded 13.6 trajectories (Direct)",
+   "episode_prompt_tokens": {
+    "full": 65418,
+    "keep_last_2": 64496,
+    "keep_last_1": 62855
+   },
+   "saving_pct": {
+    "full": 0.0,
+    "keep_last_2": 1.4,
+    "keep_last_1": 3.9
+   },
+   "status": "VERIFIED_OFFLINE_MEASUREMENT (lower bound: logged outputs truncated at 1000 chars); quality PENDING_LIVE",
+   "contract_note": "Masking rewrites client-supplied history: Level 2 (authorized) only."
+  },
+  {
+   "id": "OX07",
+   "family": "G",
+   "title": "Typed JSON artifact counterfactual on non-JSON failures (13.6 fresh)",
+   "rows": [
+    {
+     "arm": "direct",
+     "task_id": "r01",
+     "representation": "unparseable",
+     "value_would_pass_verifier": false
+    },
+    {
+     "arm": "direct",
+     "task_id": "l01",
+     "representation": "python_literal",
+     "value_would_pass_verifier": true
+    },
+    {
+     "arm": "direct",
+     "task_id": "l02",
+     "representation": "python_literal",
+     "value_would_pass_verifier": true
+    },
+    {
+     "arm": "direct",
+     "task_id": "l03",
+     "representation": "python_literal",
+     "value_would_pass_verifier": true
+    },
+    {
+     "arm": "litellm",
+     "task_id": "r01",
+     "representation": "unparseable",
+     "value_would_pass_verifier": false
+    },
+    {
+     "arm": "litellm",
+     "task_id": "l01",
+     "representation": "python_literal",
+     "value_would_pass_verifier": true
+    },
+    {
+     "arm": "litellm",
+     "task_id": "l02",
+     "representation": "python_literal",
+     "value_would_pass_verifier": true
+    },
+    {
+     "arm": "litellm",
+     "task_id": "l03",
+     "representation": "python_literal",
+     "value_would_pass_verifier": true
+    },
+    {
+     "arm": "baton_off",
+     "task_id": "r01",
+     "representation": "unparseable",
+     "value_would_pass_verifier": false
+    },
+    {
+     "arm": "baton_off",
+     "task_id": "l01",
+     "representation": "python_literal",
+     "value_would_pass_verifier": true
+    },
+    {
+     "arm": "baton_off",
+     "task_id": "l02",
+     "representation": "python_literal",
+     "value_would_pass_verifier": true
+    },
+    {
+     "arm": "baton_off",
+     "task_id": "l03",
+     "representation": "python_literal",
+     "value_would_pass_verifier": true
+    },
+    {
+     "arm": "baton_masi",
+     "task_id": "d04",
+     "representation": "python_literal",
+     "value_would_pass_verifier": false
+    },
+    {
+     "arm": "baton_masi",
+     "task_id": "d05",
+     "representation": "python_literal",
+     "value_would_pass_verifier": false
+    },
+    {
+     "arm": "baton_masi",
+     "task_id": "r01",
+     "representation": "unparseable",
+     "value_would_pass_verifier": false
+    },
+    {
+     "arm": "baton_masi",
+     "task_id": "l01",
+     "representation": "python_literal",
+     "value_would_pass_verifier": true
+    },
+    {
+     "arm": "baton_masi",
+     "task_id": "l02",
+     "representation": "python_literal",
+     "value_would_pass_verifier": true
+    },
+    {
+     "arm": "baton_masi",
+     "task_id": "l03",
+     "representation": "python_literal",
+     "value_would_pass_verifier": true
+    }
+   ],
+   "non_json_trajectories": 18,
+   "semantically_correct_but_unserialized": 12,
+   "status": "COUNTERFACTUAL_UPPER_BOUND (assumes the model emits the same value through a typed tool); PENDING_LIVE"
+  },
+  {
+   "id": "OX08",
+   "family": "E",
+   "title": "Completion-contract opportunity and break-even economics",
+   "failures_without_transport_error": 69,
+   "missing_artifact_at_stop": 20,
+   "eligible_within_turn_budget": 16,
+   "economics_by_arm": {
+    "direct": {
+     "successes": 10,
+     "tokens": 89670,
+     "tokens_per_verified_success": 8967,
+     "eligible_triggers": 4,
+     "estimated_continuation_tokens": 4722,
+     "breakeven_rescue_fraction": 0.132,
+     "max_success_gain_if_all_rescued": 4
+    },
+    "litellm": {
+     "successes": 10,
+     "tokens": 89671,
+     "tokens_per_verified_success": 8967,
+     "eligible_triggers": 4,
+     "estimated_continuation_tokens": 4722,
+     "breakeven_rescue_fraction": 0.132,
+     "max_success_gain_if_all_rescued": 4
+    },
+    "baton_off": {
+     "successes": 8,
+     "tokens": 75065,
+     "tokens_per_verified_success": 9383,
+     "eligible_triggers": 4,
+     "estimated_continuation_tokens": 4722,
+     "breakeven_rescue_fraction": 0.126,
+     "max_success_gain_if_all_rescued": 4
+    },
+    "baton_masi": {
+     "successes": 7,
+     "tokens": 82328,
+     "tokens_per_verified_success": 11761,
+     "eligible_triggers": 4,
+     "estimated_continuation_tokens": 6329,
+     "breakeven_rescue_fraction": 0.135,
+     "max_success_gain_if_all_rescued": 4
+    }
+   },
+   "rows": [
+    {
+     "arm": "direct",
+     "task_id": "c04",
+     "missing_artifact": false,
+     "turns": 2,
+     "max_turns": 7,
+     "turns_left": 5,
+     "last_tool": "read_file",
+     "prompt_tokens": 850,
+     "reason": "assertion failed: Traceback (most recent call last):\n  File \"<string>\", line 4, "
+    },
+    {
+     "arm": "direct",
+     "task_id": "c05",
+     "missing_artifact": false,
+     "turns": 3,
+     "max_turns": 7,
+     "turns_left": 4,
+     "last_tool": "run_python",
+     "prompt_tokens": 1485,
+     "reason": "assertion failed: Traceback (most recent call last):\n  File \"<string>\", line 4, "
+    },
+    {
+     "arm": "direct",
+     "task_id": "c08",
+     "missing_artifact": false,
+     "turns": 3,
+     "max_turns": 7,
+     "turns_left": 4,
+     "last_tool": "run_python",
+     "prompt_tokens": 1667,
+     "reason": "assertion failed: Traceback (most recent call last):\n  File \"<string>\", line 4, "
+    },
+    {
+     "arm": "direct",
+     "task_id": "c12",
+     "missing_artifact": false,
+     "turns": 4,
+     "max_turns": 7,
+     "turns_left": 3,
+     "last_tool": "run_python",
+     "prompt_tokens": 2297,
+     "reason": "assertion failed: Traceback (most recent call last):\n  File \"<string>\", line 4, "
+    },
+    {
+     "arm": "direct",
+     "task_id": "d01",
+     "missing_artifact": false,
+     "turns": 4,
+     "max_turns": 6,
+     "turns_left": 2,
+     "last_tool": "write_file",
+     "prompt_tokens": 2198,
+     "reason": "key total got 39.5 want 40.0"
+    },
+    {
+     "arm": "direct",
+     "task_id": "d02",
+     "missing_artifact": true,
+     "turns": 2,
+     "max_turns": 6,
+     "turns_left": 4,
+     "last_tool": "read_file",
+     "prompt_tokens": 924,
+     "reason": "missing file duplicates.json"
+    },
+    {
+     "arm": "direct",
+     "task_id": "d03",
+     "missing_artifact": true,
+     "turns": 2,
+     "max_turns": 6,
+     "turns_left": 4,
+     "last_tool": "read_file",
+     "prompt_tokens": 946,
+     "reason": "missing file summary.json"
+    },
+    {
+     "arm": "direct",
+     "task_id": "d04",
+     "missing_artifact": true,
+     "turns": 3,
+     "max_turns": 6,
+     "turns_left": 3,
+     "last_tool": "run_python",
+     "prompt_tokens": 1580,
+     "reason": "missing file sorted.json"
+    },
+    {
+     "arm": "direct",
+     "task_id": "d05",
+     "missing_artifact": true,
+     "turns": 6,
+     "max_turns": 6,
+     "turns_left": 0,
+     "last_tool": "run_python",
+     "prompt_tokens": 4312,
+     "reason": "missing file joined.json"
+    },
+    {
+     "arm": "direct",
+     "task_id": "d06",
+     "missing_artifact": false,
+     "turns": 5,
+     "max_turns": 6,
+     "turns_left": 1,
+     "last_tool": "read_file",
+     "prompt_tokens": 3637,
+     "reason": "exact mismatch"
+    },
+    {
+     "arm": "direct",
+     "task_id": "t02",
+     "missing_artifact": false,
+     "turns": 3,
+     "max_turns": 4,
+     "turns_left": 1,
+     "last_tool": "write_file",
+     "prompt_tokens": 3821,
+     "reason": "verifier exception: 'list' object has no attribute 'get'"
+    },
+    {
+     "arm": "direct",
+     "task_id": "t03",
+     "missing_artifact": true,
+     "turns": 2,
+     "max_turns": 4,
+     "turns_left": 2,
+     "last_tool": "lookup_record",
+     "prompt_tokens": 2495,
+     "reason": "missing file answer.json"
+    },
+    {
+     "arm": "direct",
+     "task_id": "r01",
+     "missing_artifact": false,
+     "turns": 3,
+     "max_turns": 3,
+     "turns_left": 0,
+     "last_tool": "write_file",
+     "prompt_tokens": 1365,
+     "reason": "invalid JSON: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+     "arm": "direct",
+     "task_id": "r03",
+     "missing_artifact": false,
+     "turns": 2,
+     "max_turns": 3,
+     "turns_left": 1,
+     "last_tool": "write_file",
+     "prompt_tokens": 931,
+     "reason": "key answer got 'Unix V6' want '1.2'"
+    },
+    {
+     "arm": "direct",
+     "task_id": "l01",
+     "missing_artifact": false,
+     "turns": 3,
+     "max_turns": 4,
+     "turns_left": 1,
+     "last_tool": "write_file",
+     "prompt_tokens": 4581,
+     "reason": "invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2"
+    },
+    {
+     "arm": "direct",
+     "task_id": "l02",
+     "missing_artifact": false,
+     "turns": 3,
+     "max_turns": 4,
+     "turns_left": 1,
+     "last_tool": "write_file",
+     "prompt_tokens": 4581,
+     "reason": "invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2"
+    },
+    {
+     "arm": "direct",
+     "task_id": "l03",
+     "missing_artifact": false,
+     "turns": 3,
+     "max_turns": 4,
+     "turns_left": 1,
+     "last_tool": "write_file",
+     "prompt_tokens": 4581,
+     "reason": "invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2"
+    },
+    {
+     "arm": "litellm",
+     "task_id": "c04",
+     "missing_artifact": false,
+     "turns": 2,
+     "max_turns": 7,
+     "turns_left": 5,
+     "last_tool": "read_file",
+     "prompt_tokens": 850,
+     "reason": "assertion failed: Traceback (most recent call last):\n  File \"<string>\", line 4, "
+    },
+    {
+     "arm": "litellm",
+     "task_id": "c05",
+     "missing_artifact": false,
+     "turns": 3,
+     "max_turns": 7,
+     "turns_left": 4,
+     "last_tool": "run_python",
+     "prompt_tokens": 1485,
+     "reason": "assertion failed: Traceback (most recent call last):\n  File \"<string>\", line 4, "
+    },
+    {
+     "arm": "litellm",
+     "task_id": "c08",
+     "missing_artifact": false,
+     "turns": 3,
+     "max_turns": 7,
+     "turns_left": 4,
+     "last_tool": "run_python",
+     "prompt_tokens": 1667,
+     "reason": "assertion failed: Traceback (most recent call last):\n  File \"<string>\", line 4, "
+    },
+    {
+     "arm": "litellm",
+     "task_id": "c12",
+     "missing_artifact": false,
+     "turns": 4,
+     "max_turns": 7,
+     "turns_left": 3,
+     "last_tool": "run_python",
+     "prompt_tokens": 2297,
+     "reason": "assertion failed: Traceback (most recent call last):\n  File \"<string>\", line 4, "
+    },
+    {
+     "arm": "litellm",
+     "task_id": "d01",
+     "missing_artifact": false,
+     "turns": 4,
+     "max_turns": 6,
+     "turns_left": 2,
+     "last_tool": "write_file",
+     "prompt_tokens": 2198,
+     "reason": "key total got 39.5 want 40.0"
+    },
+    {
+     "arm": "litellm",
+     "task_id": "d02",
+     "missing_artifact": true,
+     "turns": 2,
+     "max_turns": 6,
+     "turns_left": 4,
+     "last_tool": "read_file",
+     "prompt_tokens": 924,
+     "reason": "missing file duplicates.json"
+    },
+    {
+     "arm": "litellm",
+     "task_id": "d03",
+     "missing_artifact": true,
+     "turns": 2,
+     "max_turns": 6,
+     "turns_left": 4,
+     "last_tool": "read_file",
+     "prompt_tokens": 946,
+     "reason": "missing file summary.json"
+    },
+    {
+     "arm": "litellm",
+     "task_id": "d04",
+     "missing_artifact": true,
+     "turns": 3,
+     "max_turns": 6,
+     "turns_left": 3,
+     "last_tool": "run_python",
+     "prompt_tokens": 1580,
+     "reason": "missing file sorted.json"
+    },
+    {
+     "arm": "litellm",
+     "task_id": "d05",
+     "missing_artifact": true,
+     "turns": 6,
+     "max_turns": 6,
+     "turns_left": 0,
+     "last_tool": "run_python",
+     "prompt_tokens": 4312,
+     "reason": "missing file joined.json"
+    },
+    {
+     "arm": "litellm",
+     "task_id": "d06",
+     "missing_artifact": false,
+     "turns": 5,
+     "max_turns": 6,
+     "turns_left": 1,
+     "last_tool": "read_file",
+     "prompt_tokens": 3637,
+     "reason": "exact mismatch"
+    },
+    {
+     "arm": "litellm",
+     "task_id": "t02",
+     "missing_artifact": false,
+     "turns": 3,
+     "max_turns": 4,
+     "turns_left": 1,
+     "last_tool": "write_file",
+     "prompt_tokens": 3821,
+     "reason": "verifier exception: 'list' object has no attribute 'get'"
+    },
+    {
+     "arm": "litellm",
+     "task_id": "t03",
+     "missing_artifact": true,
+     "turns": 2,
+     "max_turns": 4,
+     "turns_left": 2,
+     "last_tool": "lookup_record",
+     "prompt_tokens": 2495,
+     "reason": "missing file answer.json"
+    },
+    {
+     "arm": "litellm",
+     "task_id": "r01",
+     "missing_artifact": false,
+     "turns": 3,
+     "max_turns": 3,
+     "turns_left": 0,
+     "last_tool": "write_file",
+     "prompt_tokens": 1365,
+     "reason": "invalid JSON: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+     "arm": "litellm",
+     "task_id": "r03",
+     "missing_artifact": false,
+     "turns": 2,
+     "max_turns": 3,
+     "turns_left": 1,
+     "last_tool": "write_file",
+     "prompt_tokens": 931,
+     "reason": "key answer got 'Unix V6' want '1.2'"
+    },
+    {
+     "arm": "litellm",
+     "task_id": "l01",
+     "missing_artifact": false,
+     "turns": 3,
+     "max_turns": 4,
+     "turns_left": 1,
+     "last_tool": "write_file",
+     "prompt_tokens": 4581,
+     "reason": "invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2"
+    },
+    {
+     "arm": "litellm",
+     "task_id": "l02",
+     "missing_artifact": false,
+     "turns": 3,
+     "max_turns": 4,
+     "turns_left": 1,
+     "last_tool": "write_file",
+     "prompt_tokens": 4581,
+     "reason": "invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2"
+    },
+    {
+     "arm": "litellm",
+     "task_id": "l03",
+     "missing_artifact": false,
+     "turns": 3,
+     "max_turns": 4,
+     "turns_left": 1,
+     "last_tool": "write_file",
+     "prompt_tokens": 4581,
+     "reason": "invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2"
+    },
+    {
+     "arm": "baton_off",
+     "task_id": "c04",
+     "missing_artifact": false,
+     "turns": 2,
+     "max_turns": 7,
+     "turns_left": 5,
+     "last_tool": "read_file",
+     "prompt_tokens": 850,
+     "reason": "assertion failed: Traceback (most recent call last):\n  File \"<string>\", line 4, "
+    },
+    {
+     "arm": "baton_off",
+     "task_id": "c05",
+     "missing_artifact": false,
+     "turns": 3,
+     "max_turns": 7,
+     "turns_left": 4,
+     "last_tool": "run_python",
+     "prompt_tokens": 1485,
+     "reason": "assertion failed: Traceback (most recent call last):\n  File \"<string>\", line 4, "
+    },
+    {
+     "arm": "baton_off",
+     "task_id": "c08",
+     "missing_artifact": false,
+     "turns": 3,
+     "max_turns": 7,
+     "turns_left": 4,
+     "last_tool": "run_python",
+     "prompt_tokens": 1667,
+     "reason": "assertion failed: Traceback (most recent call last):\n  File \"<string>\", line 4, "
+    },
+    {
+     "arm": "baton_off",
+     "task_id": "c12",
+     "missing_artifact": false,
+     "turns": 4,
+     "max_turns": 7,
+     "turns_left": 3,
+     "last_tool": "run_python",
+     "prompt_tokens": 2297,
+     "reason": "assertion failed: Traceback (most recent call last):\n  File \"<string>\", line 4, "
+    },
+    {
+     "arm": "baton_off",
+     "task_id": "d01",
+     "missing_artifact": false,
+     "turns": 4,
+     "max_turns": 6,
+     "turns_left": 2,
+     "last_tool": "write_file",
+     "prompt_tokens": 2198,
+     "reason": "key total got 39.5 want 40.0"
+    },
+    {
+     "arm": "baton_off",
+     "task_id": "d02",
+     "missing_artifact": true,
+     "turns": 2,
+     "max_turns": 6,
+     "turns_left": 4,
+     "last_tool": "read_file",
+     "prompt_tokens": 924,
+     "reason": "missing file duplicates.json"
+    },
+    {
+     "arm": "baton_off",
+     "task_id": "d03",
+     "missing_artifact": true,
+     "turns": 2,
+     "max_turns": 6,
+     "turns_left": 4,
+     "last_tool": "read_file",
+     "prompt_tokens": 946,
+     "reason": "missing file summary.json"
+    },
+    {
+     "arm": "baton_off",
+     "task_id": "d04",
+     "missing_artifact": true,
+     "turns": 3,
+     "max_turns": 6,
+     "turns_left": 3,
+     "last_tool": "run_python",
+     "prompt_tokens": 1580,
+     "reason": "missing file sorted.json"
+    },
+    {
+     "arm": "baton_off",
+     "task_id": "d05",
+     "missing_artifact": true,
+     "turns": 6,
+     "max_turns": 6,
+     "turns_left": 0,
+     "last_tool": "run_python",
+     "prompt_tokens": 4312,
+     "reason": "missing file joined.json"
+    },
+    {
+     "arm": "baton_off",
+     "task_id": "t02",
+     "missing_artifact": false,
+     "turns": 3,
+     "max_turns": 4,
+     "turns_left": 1,
+     "last_tool": "write_file",
+     "prompt_tokens": 3821,
+     "reason": "verifier exception: 'list' object has no attribute 'get'"
+    },
+    {
+     "arm": "baton_off",
+     "task_id": "t03",
+     "missing_artifact": true,
+     "turns": 2,
+     "max_turns": 4,
+     "turns_left": 2,
+     "last_tool": "lookup_record",
+     "prompt_tokens": 2495,
+     "reason": "missing file answer.json"
+    },
+    {
+     "arm": "baton_off",
+     "task_id": "r01",
+     "missing_artifact": false,
+     "turns": 3,
+     "max_turns": 3,
+     "turns_left": 0,
+     "last_tool": "write_file",
+     "prompt_tokens": 1365,
+     "reason": "invalid JSON: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+     "arm": "baton_off",
+     "task_id": "r03",
+     "missing_artifact": false,
+     "turns": 2,
+     "max_turns": 3,
+     "turns_left": 1,
+     "last_tool": "write_file",
+     "prompt_tokens": 931,
+     "reason": "key answer got 'Unix V6' want '1.2'"
+    },
+    {
+     "arm": "baton_off",
+     "task_id": "l01",
+     "missing_artifact": false,
+     "turns": 3,
+     "max_turns": 4,
+     "turns_left": 1,
+     "last_tool": "write_file",
+     "prompt_tokens": 4581,
+     "reason": "invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2"
+    },
+    {
+     "arm": "baton_off",
+     "task_id": "l02",
+     "missing_artifact": false,
+     "turns": 3,
+     "max_turns": 4,
+     "turns_left": 1,
+     "last_tool": "write_file",
+     "prompt_tokens": 4581,
+     "reason": "invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2"
+    },
+    {
+     "arm": "baton_off",
+     "task_id": "l03",
+     "missing_artifact": false,
+     "turns": 3,
+     "max_turns": 4,
+     "turns_left": 1,
+     "last_tool": "write_file",
+     "prompt_tokens": 4581,
+     "reason": "invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2"
+    },
+    {
+     "arm": "baton_masi",
+     "task_id": "c02",
+     "missing_artifact": false,
+     "turns": 3,
+     "max_turns": 7,
+     "turns_left": 4,
+     "last_tool": "run_python",
+     "prompt_tokens": 1552,
+     "reason": "assertion failed: Traceback (most recent call last):\n  File \"<string>\", line 4, "
+    },
+    {
+     "arm": "baton_masi",
+     "task_id": "c04",
+     "missing_artifact": false,
+     "turns": 2,
+     "max_turns": 7,
+     "turns_left": 5,
+     "last_tool": "read_file",
+     "prompt_tokens": 810,
+     "reason": "assertion failed: Traceback (most recent call last):\n  File \"<string>\", line 4, "
+    },
+    {
+     "arm": "baton_masi",
+     "task_id": "c05",
+     "missing_artifact": false,
+     "turns": 3,
+     "max_turns": 7,
+     "turns_left": 4,
+     "last_tool": "run_python",
+     "prompt_tokens": 1425,
+     "reason": "assertion failed: Traceback (most recent call last):\n  File \"<string>\", line 4, "
+    },
+    {
+     "arm": "baton_masi",
+     "task_id": "c09",
+     "missing_artifact": false,
+     "turns": 4,
+     "max_turns": 7,
+     "turns_left": 3,
+     "last_tool": "run_python",
+     "prompt_tokens": 2417,
+     "reason": "assertion failed: Traceback (most recent call last):\n  File \"<string>\", line 4, "
+    },
+    {
+     "arm": "baton_masi",
+     "task_id": "c10",
+     "missing_artifact": false,
+     "turns": 3,
+     "max_turns": 7,
+     "turns_left": 4,
+     "last_tool": "run_python",
+     "prompt_tokens": 1562,
+     "reason": "assertion failed: Traceback (most recent call last):\n  File \"<string>\", line 4, "
+    },
+    {
+     "arm": "baton_masi",
+     "task_id": "c12",
+     "missing_artifact": false,
+     "turns": 4,
+     "max_turns": 7,
+     "turns_left": 3,
+     "last_tool": "write_file",
+     "prompt_tokens": 2295,
+     "reason": "assertion failed: Traceback (most recent call last):\n  File \"<string>\", line 4, "
+    },
+    {
+     "arm": "baton_masi",
+     "task_id": "d01",
+     "missing_artifact": true,
+     "turns": 3,
+     "max_turns": 6,
+     "turns_left": 3,
+     "last_tool": "run_python",
+     "prompt_tokens": 1473,
+     "reason": "missing file report.json"
+    },
+    {
+     "arm": "baton_masi",
+     "task_id": "d02",
+     "missing_artifact": true,
+     "turns": 6,
+     "max_turns": 6,
+     "turns_left": 0,
+     "last_tool": "run_python",
+     "prompt_tokens": 5740,
+     "reason": "missing file duplicates.json"
+    },
+    {
+     "arm": "baton_masi",
+     "task_id": "d03",
+     "missing_artifact": false,
+     "turns": 6,
+     "max_turns": 6,
+     "turns_left": 0,
+     "last_tool": "read_file",
+     "prompt_tokens": 5613,
+     "reason": "key A got None want 15"
+    },
+    {
+     "arm": "baton_masi",
+     "task_id": "d04",
+     "missing_artifact": false,
+     "turns": 4,
+     "max_turns": 6,
+     "turns_left": 2,
+     "last_tool": "write_file",
+     "prompt_tokens": 2290,
+     "reason": "invalid JSON: Expecting property name enclosed in double quotes: line 1 column 3"
+    },
+    {
+     "arm": "baton_masi",
+     "task_id": "d05",
+     "missing_artifact": false,
+     "turns": 4,
+     "max_turns": 6,
+     "turns_left": 2,
+     "last_tool": "write_file",
+     "prompt_tokens": 2847,
+     "reason": "invalid JSON: Expecting property name enclosed in double quotes: line 1 column 3"
+    },
+    {
+     "arm": "baton_masi",
+     "task_id": "d06",
+     "missing_artifact": false,
+     "turns": 3,
+     "max_turns": 6,
+     "turns_left": 3,
+     "last_tool": "write_file",
+     "prompt_tokens": 1744,
+     "reason": "exact mismatch"
+    },
+    {
+     "arm": "baton_masi",
+     "task_id": "t01",
+     "missing_artifact": true,
+     "turns": 2,
+     "max_turns": 4,
+     "turns_left": 2,
+     "last_tool": "lookup_record",
+     "prompt_tokens": 2303,
+     "reason": "missing file answer.json"
+    },
+    {
+     "arm": "baton_masi",
+     "task_id": "t02",
+     "missing_artifact": true,
+     "turns": 2,
+     "max_turns": 4,
+     "turns_left": 2,
+     "last_tool": "lookup_record",
+     "prompt_tokens": 2303,
+     "reason": "missing file answer.json"
+    },
+    {
+     "arm": "baton_masi",
+     "task_id": "t03",
+     "missing_artifact": true,
+     "turns": 2,
+     "max_turns": 4,
+     "turns_left": 2,
+     "last_tool": "lookup_record",
+     "prompt_tokens": 2303,
+     "reason": "missing file answer.json"
+    },
+    {
+     "arm": "baton_masi",
+     "task_id": "r01",
+     "missing_artifact": false,
+     "turns": 3,
+     "max_turns": 3,
+     "turns_left": 0,
+     "last_tool": "write_file",
+     "prompt_tokens": 1305,
+     "reason": "invalid JSON: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+     "arm": "baton_masi",
+     "task_id": "l01",
+     "missing_artifact": false,
+     "turns": 3,
+     "max_turns": 4,
+     "turns_left": 1,
+     "last_tool": "write_file",
+     "prompt_tokens": 4521,
+     "reason": "invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2"
+    },
+    {
+     "arm": "baton_masi",
+     "task_id": "l02",
+     "missing_artifact": false,
+     "turns": 3,
+     "max_turns": 4,
+     "turns_left": 1,
+     "last_tool": "write_file",
+     "prompt_tokens": 4521,
+     "reason": "invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2"
+    },
+    {
+     "arm": "baton_masi",
+     "task_id": "l03",
+     "missing_artifact": false,
+     "turns": 3,
+     "max_turns": 4,
+     "turns_left": 1,
+     "last_tool": "write_file",
+     "prompt_tokens": 4521,
+     "reason": "invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2"
+    }
+   ],
+   "status": "UPPER_BOUND + BREAK-EVEN (offline); rescue rate PENDING_LIVE"
+  },
+  {
+   "id": "OX09",
+   "family": "E",
+   "title": "Wrong-value failures: was the value computed by code or by the model?",
+   "wrong_value_failures": 7,
+   "without_any_run_python": 3,
+   "rows": [
+    {
+     "arm": "direct",
+     "task_id": "d01",
+     "used_run_python": true,
+     "reason": "key total got 39.5 want 40.0"
+    },
+    {
+     "arm": "direct",
+     "task_id": "r03",
+     "used_run_python": false,
+     "reason": "key answer got 'Unix V6' want '1.2'"
+    },
+    {
+     "arm": "litellm",
+     "task_id": "d01",
+     "used_run_python": true,
+     "reason": "key total got 39.5 want 40.0"
+    },
+    {
+     "arm": "litellm",
+     "task_id": "r03",
+     "used_run_python": false,
+     "reason": "key answer got 'Unix V6' want '1.2'"
+    },
+    {
+     "arm": "baton_off",
+     "task_id": "d01",
+     "used_run_python": true,
+     "reason": "key total got 39.5 want 40.0"
+    },
+    {
+     "arm": "baton_off",
+     "task_id": "r03",
+     "used_run_python": false,
+     "reason": "key answer got 'Unix V6' want '1.2'"
+    },
+    {
+     "arm": "baton_masi",
+     "task_id": "d03",
+     "used_run_python": true,
+     "reason": "key A got None want 15"
+    }
+   ],
+   "status": "DESCRIPTIVE (historical)"
+  },
+  {
+   "id": "OX10",
+   "family": "E",
+   "title": "Failures whose final observation was a tool error",
+   "count": 15,
+   "rows": [
+    {
+     "arm": "direct",
+     "task_id": "c05",
+     "last_tool": "run_python",
+     "output_head": "Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\n    check_mean_function()\n"
+    },
+    {
+     "arm": "direct",
+     "task_id": "d02",
+     "last_tool": "read_file",
+     "output_head": "ERROR: file not found"
+    },
+    {
+     "arm": "direct",
+     "task_id": "d03",
+     "last_tool": "read_file",
+     "output_head": "ERROR: file not found"
+    },
+    {
+     "arm": "direct",
+     "task_id": "d05",
+     "last_tool": "run_python",
+     "output_head": "Traceback (most recent call last):\n  File \"<string>\", line 30, in <module>\n    write_file('joined.js"
+    },
+    {
+     "arm": "litellm",
+     "task_id": "c05",
+     "last_tool": "run_python",
+     "output_head": "Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\n    check_mean_function()\n"
+    },
+    {
+     "arm": "litellm",
+     "task_id": "d02",
+     "last_tool": "read_file",
+     "output_head": "ERROR: file not found"
+    },
+    {
+     "arm": "litellm",
+     "task_id": "d03",
+     "last_tool": "read_file",
+     "output_head": "ERROR: file not found"
+    },
+    {
+     "arm": "litellm",
+     "task_id": "d05",
+     "last_tool": "run_python",
+     "output_head": "Traceback (most recent call last):\n  File \"<string>\", line 30, in <module>\n    write_file('joined.js"
+    },
+    {
+     "arm": "baton_off",
+     "task_id": "c05",
+     "last_tool": "run_python",
+     "output_head": "Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\n    check_mean_function()\n"
+    },
+    {
+     "arm": "baton_off",
+     "task_id": "c09",
+     "last_tool": "run_python",
+     "output_head": "Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\n    test_median()\n    ~~~~"
+    },
+    {
+     "arm": "baton_off",
+     "task_id": "d02",
+     "last_tool": "read_file",
+     "output_head": "ERROR: file not found"
+    },
+    {
+     "arm": "baton_off",
+     "task_id": "d03",
+     "last_tool": "read_file",
+     "output_head": "ERROR: file not found"
+    },
+    {
+     "arm": "baton_off",
+     "task_id": "d05",
+     "last_tool": "run_python",
+     "output_head": "Traceback (most recent call last):\n  File \"<string>\", line 30, in <module>\n    write_file('joined.js"
+    },
+    {
+     "arm": "baton_masi",
+     "task_id": "c05",
+     "last_tool": "run_python",
+     "output_head": "Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\n    check_mean_function()\n"
+    },
+    {
+     "arm": "baton_masi",
+     "task_id": "d01",
+     "last_tool": "run_python",
+     "output_head": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import pandas as pd\nMo"
+    }
+   ],
+   "status": "DESCRIPTIVE (historical)"
+  },
+  {
+   "id": "OX11",
+   "family": "T",
+   "title": "Non-semantic schema annotations (title/examples) in real Composio schemas",
+   "tools": 1000,
+   "tokens_per_tool_mean": 320.2,
+   "compacted_mean": 268.8,
+   "saving_pct_all_tools": 16.0,
+   "rows": [
+    {
+     "catalog_size": 25,
+     "prompt_tokens": 5784,
+     "compacted": 4995,
+     "saving_pct": 13.6,
+     "fits_32k_with_1200_output": {
+      "original": true,
+      "compacted": true
+     }
+    },
+    {
+     "catalog_size": 50,
+     "prompt_tokens": 12349,
+     "compacted": 10484,
+     "saving_pct": 15.1,
+     "fits_32k_with_1200_output": {
+      "original": true,
+      "compacted": true
+     }
+    },
+    {
+     "catalog_size": 100,
+     "prompt_tokens": 27300,
+     "compacted": 22551,
+     "saving_pct": 17.4,
+     "fits_32k_with_1200_output": {
+      "original": true,
+      "compacted": true
+     }
+    },
+    {
+     "catalog_size": 150,
+     "prompt_tokens": 49095,
+     "compacted": 41547,
+     "saving_pct": 15.4,
+     "fits_32k_with_1200_output": {
+      "original": false,
+      "compacted": false
+     }
+    }
+   ],
+   "max_tools_in_32k_context": {
+    "original": 84,
+    "compacted": 104
+   },
+   "status": "VERIFIED_OFFLINE_MEASUREMENT (tokens); selection quality PENDING_LIVE",
+   "contract_note": "title/examples are JSON-Schema annotations without validation semantics; removal requires authorization (Level 2)."
+  },
+  {
+   "id": "OX12",
+   "family": "C",
+   "title": "Masking versus prefix caching; repeated and JSON observations",
+   "direct_episode_totals": {
+    "full": {
+     "prompt_tokens": 65418,
+     "block_reusable": 44272,
+     "uncached": 21146,
+     "uncached_vs_full_pct": 0.0
+    },
+    "mask_keep_last_2": {
+     "prompt_tokens": 64496,
+     "block_reusable": 39456,
+     "uncached": 25040,
+     "uncached_vs_full_pct": 18.4
+    },
+    "mask_keep_last_1": {
+     "prompt_tokens": 62855,
+     "block_reusable": 40832,
+     "uncached": 22023,
+     "uncached_vs_full_pct": 4.1
+    }
+   },
+   "repeated_identical_observations": {
+    "count": 12,
+    "tokens": 509
+   },
+   "json_observations": {
+    "count": 19,
+    "tokens_saved_by_minify": 59
+   },
+   "status": "VERIFIED_OFFLINE_MEASUREMENT (lower bound, outputs truncated in logs); quality PENDING_LIVE"
+  }
+ ]
+}

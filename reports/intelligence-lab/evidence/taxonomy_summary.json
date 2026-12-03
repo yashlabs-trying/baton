@@ -1,0 +1,244 @@
+{
+ "trajectories": 1791,
+ "files": 51,
+ "classes": {
+  "success": 695,
+  "double_escaped_code": 513,
+  "wrong_value": 282,
+  "wrong_code": 155,
+  "non_json_artifact": 72,
+  "stopped_before_artifact": 51,
+  "transport_or_gateway_error": 14,
+  "stopped_after_tool_error": 6,
+  "harness_verifier": 3
+ },
+ "by_file": {
+  "phase10.7/evidence/escape_control_results.jsonl": {
+   "double_escaped_code": 24,
+   "wrong_code": 8
+  },
+  "phase10.7/evidence/fresh_task_results.jsonl": {
+   "double_escaped_code": 10,
+   "success": 17,
+   "wrong_code": 4,
+   "transport_or_gateway_error": 1
+  },
+  "phase10.7/evidence/general_task_results.jsonl": {
+   "wrong_value": 30,
+   "non_json_artifact": 2
+  },
+  "phase10.7/evidence/gpu/results/escape_D.jsonl": {
+   "double_escaped_code": 12,
+   "wrong_code": 4
+  },
+  "phase10.7/evidence/gpu/results/escape_E.jsonl": {
+   "double_escaped_code": 12,
+   "wrong_code": 4
+  },
+  "phase10.7/evidence/gpu/results/fresh_D.jsonl": {
+   "double_escaped_code": 7,
+   "success": 8,
+   "wrong_code": 1
+  },
+  "phase10.7/evidence/gpu/results/fresh_E.jsonl": {
+   "double_escaped_code": 3,
+   "success": 9,
+   "wrong_code": 3,
+   "transport_or_gateway_error": 1
+  },
+  "phase10.7/evidence/gpu/results/general_D.jsonl": {
+   "wrong_value": 16
+  },
+  "phase10.7/evidence/gpu/results/general_E.jsonl": {
+   "wrong_value": 14,
+   "non_json_artifact": 2
+  },
+  "phase10.7/evidence/gpu/results/hist_A.jsonl": {
+   "double_escaped_code": 14,
+   "success": 2
+  },
+  "phase10.7/evidence/gpu/results/hist_D.jsonl": {
+   "double_escaped_code": 15,
+   "success": 1
+  },
+  "phase10.7/evidence/gpu/results/hist_E.jsonl": {
+   "success": 15,
+   "wrong_code": 1
+  },
+  "phase10.7/evidence/gpu/results/hist_F.jsonl": {
+   "success": 15,
+   "wrong_code": 1
+  },
+  "phase10.7/evidence/historical_task_results.jsonl": {
+   "double_escaped_code": 29,
+   "success": 33,
+   "wrong_code": 2
+  },
+  "phase12-ultimate5h/evidence/escape_D.jsonl": {
+   "double_escaped_code": 12,
+   "wrong_code": 4
+  },
+  "phase12-ultimate5h/evidence/escape_E.jsonl": {
+   "double_escaped_code": 12,
+   "wrong_code": 4
+  },
+  "phase12-ultimate5h/evidence/fresh_D.jsonl": {
+   "double_escaped_code": 8,
+   "success": 7,
+   "wrong_code": 1
+  },
+  "phase12-ultimate5h/evidence/fresh_E.jsonl": {
+   "double_escaped_code": 3,
+   "success": 8,
+   "wrong_code": 3,
+   "transport_or_gateway_error": 2
+  },
+  "phase12-ultimate5h/evidence/general_D.jsonl": {
+   "wrong_value": 16
+  },
+  "phase12-ultimate5h/evidence/general_E.jsonl": {
+   "wrong_value": 14,
+   "non_json_artifact": 2
+  },
+  "phase12-ultimate5h/evidence/gpu_A.jsonl": {
+   "double_escaped_code": 14,
+   "success": 2
+  },
+  "phase12-ultimate5h/evidence/gpu_D.jsonl": {
+   "double_escaped_code": 14,
+   "success": 2
+  },
+  "phase12-ultimate5h/evidence/gpu_E.jsonl": {
+   "success": 15,
+   "wrong_code": 1
+  },
+  "phase12-ultimate5h/evidence/gpu_F.jsonl": {
+   "success": 15,
+   "wrong_code": 1
+  },
+  "phase12-ultimate5h/evidence/gpu_task_results.jsonl": {
+   "double_escaped_code": 28,
+   "success": 34,
+   "wrong_code": 2
+  },
+  "phase12-ultimate5h/evidence/hosted_agent_baton.jsonl": {
+   "success": 4
+  },
+  "phase12-ultimate5h/evidence/hosted_agent_direct.jsonl": {
+   "success": 4
+  },
+  "phase12-ultimate5h/evidence/hosted_agent_mistral_baton.jsonl": {
+   "success": 4
+  },
+  "phase12-ultimate5h/evidence/hosted_agent_mistral_direct.jsonl": {
+   "success": 4
+  },
+  "phase12-ultimate5h/evidence/hosted_agent_qwen_baton.jsonl": {
+   "success": 4
+  },
+  "phase12-ultimate5h/evidence/hosted_agent_qwen_direct.jsonl": {
+   "success": 4
+  },
+  "phase13.6-real-validation/evidence/agent_baton_masi.jsonl": {
+   "success": 7,
+   "stopped_before_artifact": 10,
+   "wrong_code": 1,
+   "wrong_value": 2,
+   "non_json_artifact": 6,
+   "transport_or_gateway_error": 1
+  },
+  "phase13.6-real-validation/evidence/agent_baton_off.jsonl": {
+   "success": 8,
+   "stopped_before_artifact": 7,
+   "transport_or_gateway_error": 3,
+   "wrong_value": 2,
+   "stopped_after_tool_error": 2,
+   "harness_verifier": 1,
+   "non_json_artifact": 4
+  },
+  "phase13.6-real-validation/evidence/agent_direct.jsonl": {
+   "success": 10,
+   "stopped_before_artifact": 7,
+   "wrong_value": 3,
+   "stopped_after_tool_error": 2,
+   "harness_verifier": 1,
+   "non_json_artifact": 4
+  },
+  "phase13.6-real-validation/evidence/agent_direct_smoke.jsonl": {
+   "success": 3
+  },
+  "phase13.6-real-validation/evidence/agent_litellm.jsonl": {
+   "success": 10,
+   "stopped_before_artifact": 7,
+   "wrong_value": 3,
+   "stopped_after_tool_error": 2,
+   "harness_verifier": 1,
+   "non_json_artifact": 4
+  },
+  "phase13.6-real-validation/evidence/hist_baton_masi.jsonl": {
+   "success": 15,
+   "wrong_code": 1
+  },
+  "phase13.6-real-validation/evidence/hist_baton_off.jsonl": {
+   "double_escaped_code": 13,
+   "transport_or_gateway_error": 2,
+   "success": 1
+  },
+  "phase13.6-real-validation/evidence/hist_direct.jsonl": {
+   "double_escaped_code": 13,
+   "transport_or_gateway_error": 2,
+   "success": 1
+  },
+  "phase13.6-real-validation/evidence/hist_litellm.jsonl": {
+   "double_escaped_code": 15,
+   "success": 1
+  },
+  "phase13.6-real-validation/evidence/hosted_baton_google_gemini-3_1-flash-lite.jsonl": {
+   "success": 3,
+   "wrong_value": 1
+  },
+  "phase13.6-real-validation/evidence/hosted_baton_mistralai_ministral-3b-2512.jsonl": {
+   "success": 4
+  },
+  "phase13.6-real-validation/evidence/hosted_direct_google_gemini-3_1-flash-lite.jsonl": {
+   "success": 3,
+   "wrong_value": 1
+  },
+  "phase13.6-real-validation/evidence/hosted_direct_mistralai_ministral-3b-2512.jsonl": {
+   "success": 4
+  },
+  "phase13.6-real-validation/evidence/hosted_litellm_google_gemini-3_1-flash-lite.jsonl": {
+   "success": 3,
+   "wrong_value": 1
+  },
+  "phase13.6-real-validation/evidence/hosted_litellm_mistralai_ministral-3b-2512.jsonl": {
+   "success": 3,
+   "non_json_artifact": 1
+  },
+  "phase9/evidence/gpu_causal/c30_native.jsonl": {
+   "double_escaped_code": 15,
+   "success": 1
+  },
+  "phase9/evidence/gpu_causal/direct_native.jsonl": {
+   "double_escaped_code": 15,
+   "success": 1
+  },
+  "phase9/evidence/gpu_causal/litellm_native.jsonl": {
+   "success": 15,
+   "wrong_code": 1
+  },
+  "phase9/evidence/gpu_causal/p8_native.jsonl": {
+   "double_escaped_code": 15,
+   "success": 1
+  },
+  "qualification3/evidence/task_results.jsonl": {
+   "double_escaped_code": 210,
+   "success": 394,
+   "wrong_code": 108,
+   "wrong_value": 179,
+   "non_json_artifact": 47,
+   "stopped_before_artifact": 20,
+   "transport_or_gateway_error": 2
+  }
+ }
+}

@@ -1,0 +1,856 @@
+{
+ "schema": "baton.intelligence_lab.sources/1",
+ "compiled": "2026-12-03",
+ "count": 51,
+ "papers_or_docs": 33,
+ "source_implementations": 17,
+ "by_verification": {
+  "web_verified": 14,
+  "recalled": 18,
+  "git_resolved": 17,
+  "phase13_7_carried": 2
+ },
+ "sources": [
+  {
+   "id": "tam2024",
+   "title": "Let Me Speak Freely? A Study on the Impact of Format Restrictions on Performance of Large Language Models",
+   "url": "https://arxiv.org/abs/2408.02442",
+   "version_or_commit": "arXiv 2408.02442",
+   "verification": "web_verified",
+   "domain": "generation",
+   "mechanism": "Compare free-form vs JSON/XML/YAML-restricted outputs and constrained decoding",
+   "reported_results": "Stricter format restrictions degrade reasoning accuracy; classification can benefit",
+   "applicability_to_baton": "Supports keeping reasoning outside the constrained argument; motivates 'plan-then-structure' arms",
+   "requires_additional_inference": false,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "G03",
+    "G04",
+    "G05"
+   ]
+  },
+  {
+   "id": "jsonschemabench2025",
+   "title": "Generating Structured Outputs from Language Models: Benchmark and Studies (JSONSchemaBench)",
+   "url": "https://arxiv.org/abs/2501.10868",
+   "version_or_commit": "arXiv 2501.10868",
+   "verification": "web_verified",
+   "domain": "structured generation",
+   "mechanism": "10K real JSON Schemas; coverage/compliance/quality across Guidance, Outlines, llama.cpp, XGrammar, OpenAI, Gemini",
+   "reported_results": "Engines differ widely in schema-feature coverage; constrained decoding can improve downstream quality",
+   "applicability_to_baton": "Schema-feature coverage matters more than raw speed for gateway-side constraints",
+   "requires_additional_inference": false,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "G01",
+    "G02",
+    "G09"
+   ]
+  },
+  {
+   "id": "domino2024",
+   "title": "Guiding LLMs The Right Way: Fast, Non-Invasive Constrained Generation (DOMINO)",
+   "url": "https://arxiv.org/abs/2403.06988",
+   "version_or_commit": "arXiv 2403.06988 (ICML 2024)",
+   "verification": "web_verified",
+   "domain": "structured generation",
+   "mechanism": "Subword-aligned constraint enforcement",
+   "reported_results": "Token misalignment caused by naive constraints harms accuracy",
+   "applicability_to_baton": "Warns against gateway-forced grammars that split tokens unnaturally (e.g. forcing escapes)",
+   "requires_additional_inference": false,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "G06",
+    "G09"
+   ]
+  },
+  {
+   "id": "sclar2024",
+   "title": "Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design",
+   "url": "https://arxiv.org/abs/2310.11324",
+   "version_or_commit": "arXiv 2310.11324 (ICLR 2024)",
+   "verification": "web_verified",
+   "domain": "representation",
+   "mechanism": "FormatSpread: measure accuracy spread over semantically equivalent prompt formats",
+   "reported_results": "Up to 76 accuracy points spread from formatting alone on LLaMA-2-13B",
+   "applicability_to_baton": "Gateway-controlled representation (schema order, separators) is a plausible lever; also a confound to control",
+   "requires_additional_inference": false,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "G07",
+    "G08",
+    "T08"
+   ]
+  },
+  {
+   "id": "outlines2023",
+   "title": "Efficient Guided Generation for Large Language Models",
+   "url": "https://arxiv.org/abs/2307.09702",
+   "version_or_commit": "arXiv 2307.09702",
+   "verification": "recalled",
+   "domain": "structured generation",
+   "mechanism": "FSM-indexed regex/JSON-schema guided decoding",
+   "reported_results": "Constant-time per-token masking",
+   "applicability_to_baton": "Backend for typed-artifact grammars if a runtime exposes it",
+   "requires_additional_inference": false,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "G01",
+    "G02"
+   ]
+  },
+  {
+   "id": "outlines_repo",
+   "title": "dottxt-ai/outlines",
+   "url": "https://github.com/dottxt-ai/outlines",
+   "version_or_commit": "38a453c85ec108ab2e4e90c0323b94bebc386f06",
+   "verification": "git_resolved",
+   "domain": "structured generation",
+   "mechanism": "Reference implementation of guided generation",
+   "reported_results": "n/a (implementation)",
+   "applicability_to_baton": "Reference for json-schema→regex coverage",
+   "requires_additional_inference": false,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "G01"
+   ]
+  },
+  {
+   "id": "xgrammar2024",
+   "title": "XGrammar: Flexible and Efficient Structured Generation Engine for Large Language Models",
+   "url": "https://arxiv.org/abs/2411.15100",
+   "version_or_commit": "arXiv 2411.15100",
+   "verification": "recalled",
+   "domain": "structured generation",
+   "mechanism": "Context-independent token precomputation + persistent stack for CFGs",
+   "reported_results": "Low-overhead CFG decoding; default in vLLM/SGLang",
+   "applicability_to_baton": "The engine actually behind vLLM guided tool calls; constraints are cheap at the runtime",
+   "requires_additional_inference": false,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "G01",
+    "P05"
+   ]
+  },
+  {
+   "id": "xgrammar_repo",
+   "title": "mlc-ai/xgrammar",
+   "url": "https://github.com/mlc-ai/xgrammar",
+   "version_or_commit": "e8c7448bd3bec1286fce0a7085535f0e2d6c3e97",
+   "verification": "git_resolved",
+   "domain": "structured generation",
+   "mechanism": "Implementation",
+   "reported_results": "n/a",
+   "applicability_to_baton": "Grammar engine used by vLLM",
+   "requires_additional_inference": false,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "G01"
+   ]
+  },
+  {
+   "id": "llguidance_repo",
+   "title": "guidance-ai/llguidance",
+   "url": "https://github.com/guidance-ai/llguidance",
+   "version_or_commit": "4b1bdd7eaab212dacdbcebcd71ad84d194dfc629",
+   "verification": "git_resolved",
+   "domain": "structured generation",
+   "mechanism": "Earley/derivative-based constraint engine with lexer",
+   "reported_results": "n/a",
+   "applicability_to_baton": "Alternative backend; supports lazy grammars and tool-call triggers",
+   "requires_additional_inference": false,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "G01",
+    "G10"
+   ]
+  },
+  {
+   "id": "hermes_fc_repo",
+   "title": "NousResearch/Hermes-Function-Calling",
+   "url": "https://github.com/NousResearch/Hermes-Function-Calling",
+   "version_or_commit": "ea3c4723e4cefdac760d483ccac6c8a428c95ab8",
+   "verification": "git_resolved",
+   "domain": "tool representation",
+   "mechanism": "<tool_call> JSON-in-tags format used by Qwen2.5",
+   "reported_results": "n/a",
+   "applicability_to_baton": "Defines the exact surface Qwen2.5 emits; double-escape lives inside this JSON string",
+   "requires_additional_inference": false,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "G06",
+    "G10"
+   ]
+  },
+  {
+   "id": "qwen25_repo",
+   "title": "QwenLM/Qwen2.5",
+   "url": "https://github.com/QwenLM/Qwen2.5",
+   "version_or_commit": "7a2f61ffc7a20d47efcd2bf97f6f2bf52729042e",
+   "verification": "git_resolved",
+   "domain": "tool representation",
+   "mechanism": "Qwen2.5 function-calling guidance (Hermes template)",
+   "reported_results": "n/a",
+   "applicability_to_baton": "Tokenizer/template ground truth for exact token accounting",
+   "requires_additional_inference": false,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "P01",
+    "T01"
+   ]
+  },
+  {
+   "id": "dspy2023",
+   "title": "DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines",
+   "url": "https://arxiv.org/abs/2310.03714",
+   "version_or_commit": "arXiv 2310.03714",
+   "verification": "recalled",
+   "domain": "prompt optimization",
+   "mechanism": "Compile LM pipelines by optimizing demonstrations/instructions against a metric",
+   "reported_results": "Large gains over hand prompts on GSM8K/HotPotQA",
+   "applicability_to_baton": "Offline prompt/tool-description optimization is agent-side or authorized (Level 2); never transparent",
+   "requires_additional_inference": true,
+   "preserves_execution_contract": false,
+   "informs_hypotheses": [
+    "G08",
+    "T09"
+   ]
+  },
+  {
+   "id": "dspy_repo",
+   "title": "stanfordnlp/dspy",
+   "url": "https://github.com/stanfordnlp/dspy",
+   "version_or_commit": "58a83e3a2d74e7083b42ea2fcd304b5a4014dc01",
+   "verification": "git_resolved",
+   "domain": "prompt optimization",
+   "mechanism": "Implementation",
+   "reported_results": "n/a",
+   "applicability_to_baton": "Optimizer reference",
+   "requires_additional_inference": true,
+   "preserves_execution_contract": false,
+   "informs_hypotheses": [
+    "G08"
+   ]
+  },
+  {
+   "id": "gepa2025",
+   "title": "GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning",
+   "url": "https://arxiv.org/abs/2507.19457",
+   "version_or_commit": "arXiv 2507.19457 (ICLR 2026)",
+   "verification": "web_verified",
+   "domain": "prompt optimization",
+   "mechanism": "Reflective, Pareto-based evolution of prompts from traces",
+   "reported_results": "Outperforms GRPO by ~6% avg with up to 35x fewer rollouts",
+   "applicability_to_baton": "Candidate for offline tool-description evolution against our verifiers (Level 2, needs live rollouts)",
+   "requires_additional_inference": true,
+   "preserves_execution_contract": false,
+   "informs_hypotheses": [
+    "T09",
+    "G08"
+   ]
+  },
+  {
+   "id": "gepa_repo",
+   "title": "gepa-ai/gepa",
+   "url": "https://github.com/gepa-ai/gepa",
+   "version_or_commit": "ce5b0d6e3d6af6c6dbec6de2c54536bbb961d309",
+   "verification": "git_resolved",
+   "domain": "prompt optimization",
+   "mechanism": "Implementation",
+   "reported_results": "n/a",
+   "applicability_to_baton": "Optimizer reference",
+   "requires_additional_inference": true,
+   "preserves_execution_contract": false,
+   "informs_hypotheses": [
+    "T09"
+   ]
+  },
+  {
+   "id": "lessismore2024",
+   "title": "Less is More: Optimizing Function Calling for LLM Execution on Edge Devices",
+   "url": "https://arxiv.org/abs/2411.15399",
+   "version_or_commit": "arXiv 2411.15399 (DATE 2025)",
+   "verification": "web_verified",
+   "domain": "tool",
+   "mechanism": "Dynamically reduce the tool set presented to the model",
+   "reported_results": "Higher function-calling success; up to 70% execution-time reduction",
+   "applicability_to_baton": "Direct support for catalog subsetting (T02-T05); must preserve the client's tool contract",
+   "requires_additional_inference": false,
+   "preserves_execution_contract": "conditional",
+   "informs_hypotheses": [
+    "T02",
+    "T03",
+    "T04"
+   ]
+  },
+  {
+   "id": "anthropic_tool_search",
+   "title": "Anthropic: Advanced tool use / Tool search tool (defer_loading)",
+   "url": "https://www.anthropic.com/engineering/advanced-tool-use",
+   "version_or_commit": "docs as of 2025-11",
+   "verification": "web_verified",
+   "domain": "tool",
+   "mechanism": "Deferred tool loading discovered via a search tool",
+   "reported_results": "~85% tool-definition token reduction; Opus 4 MCP eval 49%→74%; selection degrades past 30-50 tools",
+   "applicability_to_baton": "Deferred discovery (T06) changes the protocol: Level 3 (agent-assisted) unless the gateway emulates it",
+   "requires_additional_inference": true,
+   "preserves_execution_contract": false,
+   "informs_hypotheses": [
+    "T06",
+    "T07"
+   ]
+  },
+  {
+   "id": "gorilla2023",
+   "title": "Gorilla: Large Language Model Connected with Massive APIs",
+   "url": "https://arxiv.org/abs/2305.15334",
+   "version_or_commit": "arXiv 2305.15334",
+   "verification": "recalled",
+   "domain": "tool",
+   "mechanism": "Retrieval-aware fine-tuning for API calls",
+   "reported_results": "Fewer hallucinated APIs with retriever",
+   "applicability_to_baton": "Retrieval quality bounds subset methods; oracle arm measures that bound",
+   "requires_additional_inference": false,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "T05"
+   ]
+  },
+  {
+   "id": "bfcl2025",
+   "title": "The Berkeley Function Calling Leaderboard (BFCL): From Tool Use to Agentic Evaluation of LLMs",
+   "url": "https://proceedings.mlr.press/v267/patil25a.html",
+   "version_or_commit": "ICML 2025, PMLR 267:48371-48392",
+   "verification": "web_verified",
+   "domain": "tool",
+   "mechanism": "AST/executable evaluation of function calls incl. multi-turn, irrelevance",
+   "reported_results": "Leaderboard; multi-turn remains hard",
+   "applicability_to_baton": "Evaluation design (irrelevance, multi-turn) informs our tool tasks",
+   "requires_additional_inference": false,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "T01",
+    "T10"
+   ]
+  },
+  {
+   "id": "gorilla_repo",
+   "title": "ShishirPatil/gorilla (BFCL)",
+   "url": "https://github.com/ShishirPatil/gorilla",
+   "version_or_commit": "6ea57973c7a6097fd7c5915698c54c17c5b1b6c8",
+   "verification": "git_resolved",
+   "domain": "tool",
+   "mechanism": "BFCL implementation",
+   "reported_results": "n/a",
+   "applicability_to_baton": "Evaluation reference",
+   "requires_additional_inference": false,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "T10"
+   ]
+  },
+  {
+   "id": "toolllm2023",
+   "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+   "url": "https://arxiv.org/abs/2307.16789",
+   "version_or_commit": "arXiv 2307.16789",
+   "verification": "recalled",
+   "domain": "tool",
+   "mechanism": "API retriever + DFSDT search",
+   "reported_results": "Retriever + tree search improves pass rate on ToolBench",
+   "applicability_to_baton": "Large-catalog retrieval precedent; DFS costs extra calls",
+   "requires_additional_inference": true,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "T05"
+   ]
+  },
+  {
+   "id": "toolformer2023",
+   "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+   "url": "https://arxiv.org/abs/2302.04761",
+   "version_or_commit": "arXiv 2302.04761",
+   "verification": "recalled",
+   "domain": "tool",
+   "mechanism": "Self-supervised tool-call insertion",
+   "reported_results": "Calculator/QA tools improve zero-shot tasks",
+   "applicability_to_baton": "Supports arithmetic offload hypothesis (E07); training not in scope",
+   "requires_additional_inference": false,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "E07"
+   ]
+  },
+  {
+   "id": "taubench2024",
+   "title": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+   "url": "https://arxiv.org/abs/2406.12045",
+   "version_or_commit": "arXiv 2406.12045",
+   "verification": "recalled",
+   "domain": "tool/execution",
+   "mechanism": "Database-state verification and pass^k reliability",
+   "reported_results": "Agents are inconsistent across repeated trials (pass^k drops)",
+   "applicability_to_baton": "Adopt pass^k-style repeated trials and state-based verification",
+   "requires_additional_inference": false,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "E01"
+   ]
+  },
+  {
+   "id": "taubench_repo",
+   "title": "sierra-research/tau-bench",
+   "url": "https://github.com/sierra-research/tau-bench",
+   "version_or_commit": "59a200c6d575d595120f1cb70fea53cef0632f6b",
+   "verification": "git_resolved",
+   "domain": "tool/execution",
+   "mechanism": "Implementation",
+   "reported_results": "n/a",
+   "applicability_to_baton": "Verification design reference",
+   "requires_additional_inference": false,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "E01"
+   ]
+  },
+  {
+   "id": "llmcompiler2023",
+   "title": "An LLM Compiler for Parallel Function Calling",
+   "url": "https://arxiv.org/abs/2312.04511",
+   "version_or_commit": "arXiv 2312.04511",
+   "verification": "recalled",
+   "domain": "execution",
+   "mechanism": "Planner emits DAG of calls executed in parallel",
+   "reported_results": "Latency and cost reductions vs ReAct on parallelizable tasks",
+   "applicability_to_baton": "Agent-side (Level 3); gateway cannot reorder agent tool execution",
+   "requires_additional_inference": true,
+   "preserves_execution_contract": false,
+   "informs_hypotheses": [
+    "E09"
+   ]
+  },
+  {
+   "id": "llmcompiler_repo",
+   "title": "SqueezeAILab/LLMCompiler",
+   "url": "https://github.com/SqueezeAILab/LLMCompiler",
+   "version_or_commit": "a00c9d35507507da70e8c637eee64efc8c1857ae",
+   "verification": "git_resolved",
+   "domain": "execution",
+   "mechanism": "Implementation",
+   "reported_results": "n/a",
+   "applicability_to_baton": "Reference",
+   "requires_additional_inference": true,
+   "preserves_execution_contract": false,
+   "informs_hypotheses": [
+    "E09"
+   ]
+  },
+  {
+   "id": "lostmiddle2023",
+   "title": "Lost in the Middle: How Language Models Use Long Contexts",
+   "url": "https://arxiv.org/abs/2307.03172",
+   "version_or_commit": "arXiv 2307.03172v3 (TACL 2024)",
+   "verification": "web_verified",
+   "domain": "context",
+   "mechanism": "Vary position of relevant info in long contexts",
+   "reported_results": "U-shaped accuracy; middle positions degrade",
+   "applicability_to_baton": "Position of task instruction/tool docs vs observations may matter (C04)",
+   "requires_additional_inference": false,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "C04"
+   ]
+  },
+  {
+   "id": "complexitytrap2025",
+   "title": "The Complexity Trap: Simple Observation Masking Is as Efficient as LLM Summarization for Agent Context Management",
+   "url": "https://arxiv.org/abs/2508.21433",
+   "version_or_commit": "arXiv 2508.21433",
+   "verification": "phase13_7_carried",
+   "domain": "context",
+   "mechanism": "Mask old observations vs LLM summarization",
+   "reported_results": "Masking halves cost at equal solve rate on SWE-bench Verified",
+   "applicability_to_baton": "Transparent candidate (C01) but rewrites history the client sent: Level 2 (authorized)",
+   "requires_additional_inference": false,
+   "preserves_execution_contract": "conditional",
+   "informs_hypotheses": [
+    "C01",
+    "C02"
+   ]
+  },
+  {
+   "id": "llmlingua2023",
+   "title": "LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models",
+   "url": "https://arxiv.org/abs/2310.05736",
+   "version_or_commit": "arXiv 2310.05736v2 (EMNLP 2023)",
+   "verification": "web_verified",
+   "domain": "context",
+   "mechanism": "Small-LM perplexity-based token dropping with budget controller",
+   "reported_results": "Up to 20x compression with small loss",
+   "applicability_to_baton": "Needs an extra model (forbidden as mandatory); lossy rewrite of user content → Level 2 at most",
+   "requires_additional_inference": true,
+   "preserves_execution_contract": false,
+   "informs_hypotheses": [
+    "C08"
+   ]
+  },
+  {
+   "id": "llmlingua_repo",
+   "title": "microsoft/LLMLingua",
+   "url": "https://github.com/microsoft/LLMLingua",
+   "version_or_commit": "2c6af3f84b9a8f85d6b0903ec13dbed26b7dccf8",
+   "verification": "git_resolved",
+   "domain": "context",
+   "mechanism": "Implementation",
+   "reported_results": "n/a",
+   "applicability_to_baton": "Reference",
+   "requires_additional_inference": true,
+   "preserves_execution_contract": false,
+   "informs_hypotheses": [
+    "C08"
+   ]
+  },
+  {
+   "id": "memgpt2023",
+   "title": "MemGPT: Towards LLMs as Operating Systems",
+   "url": "https://arxiv.org/abs/2310.08560",
+   "version_or_commit": "arXiv 2310.08560",
+   "verification": "recalled",
+   "domain": "context",
+   "mechanism": "Paged virtual context with explicit memory tools",
+   "reported_results": "Extends effective context for long chats/docs",
+   "applicability_to_baton": "Agent-side memory (Level 3); reference only",
+   "requires_additional_inference": true,
+   "preserves_execution_contract": false,
+   "informs_hypotheses": [
+    "C09"
+   ]
+  },
+  {
+   "id": "letta_repo",
+   "title": "letta-ai/letta (MemGPT)",
+   "url": "https://github.com/letta-ai/letta",
+   "version_or_commit": "8816d3a8516893bfdc0fa14bfb1235226012e295",
+   "verification": "git_resolved",
+   "domain": "context",
+   "mechanism": "Implementation",
+   "reported_results": "n/a",
+   "applicability_to_baton": "Reference",
+   "requires_additional_inference": true,
+   "preserves_execution_contract": false,
+   "informs_hypotheses": [
+    "C09"
+   ]
+  },
+  {
+   "id": "react2022",
+   "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+   "url": "https://arxiv.org/abs/2210.03629",
+   "version_or_commit": "arXiv 2210.03629",
+   "verification": "recalled",
+   "domain": "execution",
+   "mechanism": "Interleave reasoning traces and actions",
+   "reported_results": "Better than act-only/CoT-only on HotpotQA/ALFWorld",
+   "applicability_to_baton": "Baseline agent loop used by our runner",
+   "requires_additional_inference": false,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "E03"
+   ]
+  },
+  {
+   "id": "reflexion2023",
+   "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+   "url": "https://arxiv.org/abs/2303.11366",
+   "version_or_commit": "arXiv 2303.11366",
+   "verification": "recalled",
+   "domain": "execution",
+   "mechanism": "Verbal self-reflection from external feedback across trials",
+   "reported_results": "Large pass@1 gains on HumanEval with test feedback",
+   "applicability_to_baton": "Retry-with-feedback costs whole extra episodes: economics must be measured",
+   "requires_additional_inference": true,
+   "preserves_execution_contract": false,
+   "informs_hypotheses": [
+    "E04",
+    "E05"
+   ]
+  },
+  {
+   "id": "selfrefine2023",
+   "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+   "url": "https://arxiv.org/abs/2303.17651",
+   "version_or_commit": "arXiv 2303.17651",
+   "verification": "recalled",
+   "domain": "execution",
+   "mechanism": "Generate→self-feedback→refine loop",
+   "reported_results": "Gains on several generation tasks",
+   "applicability_to_baton": "Intrinsic feedback; weak for reasoning per Huang et al.",
+   "requires_additional_inference": true,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "E05"
+   ]
+  },
+  {
+   "id": "selfdebug2023",
+   "title": "Teaching Large Language Models to Self-Debug",
+   "url": "https://arxiv.org/abs/2304.05128",
+   "version_or_commit": "arXiv 2304.05128v2 (ICLR 2024)",
+   "verification": "web_verified",
+   "domain": "execution",
+   "mechanism": "Debug own program from execution/unit-test feedback",
+   "reported_results": "Up to ~12% gains where unit tests exist; matches 10x-sample baselines",
+   "applicability_to_baton": "Supports verifier-feedback continuation (E02/E04) when an external signal exists",
+   "requires_additional_inference": true,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "E02",
+    "E04"
+   ]
+  },
+  {
+   "id": "cannotselfcorrect2023",
+   "title": "Large Language Models Cannot Self-Correct Reasoning Yet",
+   "url": "https://arxiv.org/abs/2310.01798",
+   "version_or_commit": "arXiv 2310.01798v2 (ICLR 2024)",
+   "verification": "web_verified",
+   "domain": "execution",
+   "mechanism": "Intrinsic self-correction without external feedback",
+   "reported_results": "No gain and sometimes degradation without external feedback",
+   "applicability_to_baton": "Rules out 'ask the model to double-check' without a verifier signal (negative prior for E05)",
+   "requires_additional_inference": true,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "E05"
+   ]
+  },
+  {
+   "id": "snell2024",
+   "title": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters",
+   "url": "https://arxiv.org/abs/2408.03314",
+   "version_or_commit": "arXiv 2408.03314",
+   "verification": "recalled",
+   "domain": "computation",
+   "mechanism": "Compute-optimal allocation of best-of-N / revisions by difficulty",
+   "reported_results": "Difficulty-adaptive allocation beats uniform best-of-N",
+   "applicability_to_baton": "Motivates difficulty-gated recovery budgets (E06/P08)",
+   "requires_additional_inference": true,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "E06",
+    "P08"
+   ]
+  },
+  {
+   "id": "sweagent2024",
+   "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+   "url": "https://arxiv.org/abs/2405.15793",
+   "version_or_commit": "arXiv 2405.15793 (NeurIPS 2024)",
+   "verification": "web_verified",
+   "domain": "tool/execution",
+   "mechanism": "Agent-computer interface design incl. linter-guarded edits and concise feedback",
+   "reported_results": "ACI design materially changes solve rate",
+   "applicability_to_baton": "Direct precedent for actionable tool errors (E03) and guarded artifact writes (G02)",
+   "requires_additional_inference": false,
+   "preserves_execution_contract": "conditional",
+   "informs_hypotheses": [
+    "E03",
+    "G02"
+   ]
+  },
+  {
+   "id": "sweagent_repo",
+   "title": "SWE-agent/SWE-agent",
+   "url": "https://github.com/SWE-agent/SWE-agent",
+   "version_or_commit": "3ea751c087f32b16e039a2233dd6eefecef325d5",
+   "verification": "git_resolved",
+   "domain": "tool/execution",
+   "mechanism": "Implementation",
+   "reported_results": "n/a",
+   "applicability_to_baton": "Reference",
+   "requires_additional_inference": false,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "E03"
+   ]
+  },
+  {
+   "id": "mast2025",
+   "title": "Why Do Multi-Agent LLM Systems Fail? (MAST)",
+   "url": "https://arxiv.org/abs/2503.13657",
+   "version_or_commit": "arXiv 2503.13657 (NeurIPS 2025)",
+   "verification": "web_verified",
+   "domain": "failure taxonomy",
+   "mechanism": "14 failure modes incl. premature termination and missing verification",
+   "reported_results": "Specification and verification failures dominate",
+   "applicability_to_baton": "Our taxonomy's 'stopped_before_artifact' class maps to MAST termination/verification modes",
+   "requires_additional_inference": false,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "E01",
+    "E02"
+   ]
+  },
+  {
+   "id": "autogen_repo",
+   "title": "microsoft/autogen",
+   "url": "https://github.com/microsoft/autogen",
+   "version_or_commit": "8390985108cb1e3881f5f7297765758d8ad2540c",
+   "verification": "git_resolved",
+   "domain": "execution",
+   "mechanism": "Multi-agent framework with termination conditions",
+   "reported_results": "n/a",
+   "applicability_to_baton": "Termination-condition design reference",
+   "requires_additional_inference": false,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "E01"
+   ]
+  },
+  {
+   "id": "pagedattention2023",
+   "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+   "url": "https://arxiv.org/abs/2309.06180",
+   "version_or_commit": "arXiv 2309.06180 (SOSP 2023)",
+   "verification": "recalled",
+   "domain": "computation",
+   "mechanism": "Paged KV cache; block sharing",
+   "reported_results": "2-4x throughput vs prior systems",
+   "applicability_to_baton": "Prefix block sharing is what canonical ordering would exploit (P02)",
+   "requires_additional_inference": false,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "P02"
+   ]
+  },
+  {
+   "id": "vllm_repo",
+   "title": "vllm-project/vllm",
+   "url": "https://github.com/vllm-project/vllm",
+   "version_or_commit": "07224f2fcd46d5fcb8e732fd5a19561191cdc6d4",
+   "verification": "git_resolved",
+   "domain": "computation",
+   "mechanism": "Serving runtime incl. automatic prefix caching, hermes tool parser",
+   "reported_results": "n/a",
+   "applicability_to_baton": "Runtime under test; prefix caching is hash-of-block-tokens (exact prefix only)",
+   "requires_additional_inference": false,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "P02",
+    "P03"
+   ]
+  },
+  {
+   "id": "sglang2023",
+   "title": "SGLang: Efficient Execution of Structured Language Model Programs",
+   "url": "https://arxiv.org/abs/2312.07104",
+   "version_or_commit": "arXiv 2312.07104",
+   "verification": "recalled",
+   "domain": "computation",
+   "mechanism": "RadixAttention prefix reuse + compressed FSM decoding",
+   "reported_results": "Up to several-x throughput on structured workloads",
+   "applicability_to_baton": "Radix reuse rewards stable prefixes across agent turns",
+   "requires_additional_inference": false,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "P02"
+   ]
+  },
+  {
+   "id": "sglang_repo",
+   "title": "sgl-project/sglang",
+   "url": "https://github.com/sgl-project/sglang",
+   "version_or_commit": "939df85062d5d235fb7cfbaa410ecea462f394a9",
+   "verification": "git_resolved",
+   "domain": "computation",
+   "mechanism": "Implementation",
+   "reported_results": "n/a",
+   "applicability_to_baton": "Alternative runtime",
+   "requires_additional_inference": false,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "P02"
+   ]
+  },
+  {
+   "id": "mooncake2024",
+   "title": "Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving",
+   "url": "https://arxiv.org/abs/2407.00079",
+   "version_or_commit": "arXiv 2407.00079",
+   "verification": "recalled",
+   "domain": "computation",
+   "mechanism": "KV-cache-centric scheduling, disaggregated prefill",
+   "reported_results": "Higher effective capacity under SLOs",
+   "applicability_to_baton": "Cache-aware routing only matters with multiple replicas (out of current scope)",
+   "requires_additional_inference": false,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "P06"
+   ]
+  },
+  {
+   "id": "cacheblend2024",
+   "title": "CacheBlend: Fast Large Language Model Serving for RAG with Cached Knowledge Fusion",
+   "url": "https://arxiv.org/abs/2405.16444",
+   "version_or_commit": "arXiv 2405.16444",
+   "verification": "recalled",
+   "domain": "computation",
+   "mechanism": "Reuse non-prefix KV with selective recompute",
+   "reported_results": "TTFT reduction for RAG",
+   "applicability_to_baton": "Requires runtime changes; not gateway-controllable",
+   "requires_additional_inference": false,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "P07"
+   ]
+  },
+  {
+   "id": "promptcache2023",
+   "title": "Prompt Cache: Modular Attention Reuse for Low-Latency Inference",
+   "url": "https://arxiv.org/abs/2311.04934",
+   "version_or_commit": "arXiv 2311.04934",
+   "verification": "recalled",
+   "domain": "computation",
+   "mechanism": "Reusable attention states for prompt modules",
+   "reported_results": "TTFT reductions",
+   "applicability_to_baton": "Runtime feature; reference only",
+   "requires_additional_inference": false,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "P07"
+   ]
+  },
+  {
+   "id": "vllm_batch_invariance",
+   "title": "vLLM batch invariance / SGLang deterministic inference",
+   "url": "https://docs.vllm.ai/",
+   "version_or_commit": "docs (VLLM_BATCH_INVARIANT=1); SGLang --enable-deterministic-inference",
+   "verification": "phase13_7_carried",
+   "domain": "methodology",
+   "mechanism": "Batch-invariant kernels make temperature-0 reproducible",
+   "reported_results": "Non-determinism under dynamic batching otherwise",
+   "applicability_to_baton": "Required for paired comparisons; else use repeated trials",
+   "requires_additional_inference": false,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "methodology"
+   ]
+  },
+  {
+   "id": "litellm_repo",
+   "title": "BerriAI/litellm",
+   "url": "https://github.com/BerriAI/litellm",
+   "version_or_commit": "9d888a307b7feb72fb6d8a1356c54c4cec1796de",
+   "verification": "git_resolved",
+   "domain": "comparison arm",
+   "mechanism": "Gateway; strips additionalProperties for some providers; retries connection errors",
+   "reported_results": "n/a",
+   "applicability_to_baton": "Arm B reference; LiteLLM's schema stripping explains its Phase 9 parity with MASI",
+   "requires_additional_inference": false,
+   "preserves_execution_contract": true,
+   "informs_hypotheses": [
+    "G01"
+   ]
+  }
+ ]
+}

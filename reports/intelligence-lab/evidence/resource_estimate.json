@@ -1,0 +1,133 @@
+{
+ "schema": "baton.intelligence_lab.resource_estimate/1",
+ "assumptions": {
+  "calls_per_episode": 3.85,
+  "prompt_growth_per_call": 96.5,
+  "completion_tokens_per_call": 88.0,
+  "direct_wall_seconds_per_episode_13_6": 10.33,
+  "first_call_prompt_tokens_by_family": {
+   "ja": 395,
+   "lr": 391,
+   "dp": 388,
+   "tc": 457,
+   "er": 388,
+   "cf": 394,
+   "lc": 13194
+  },
+  "initial_file_tokens_by_family": {
+   "ja": 25,
+   "lr": 6515,
+   "dp": 47,
+   "tc": 0,
+   "er": 30,
+   "cf": 19,
+   "lc": 0
+  },
+  "price_source": "AICredits catalog snapshot (Phase 12), INR; re-query before spending",
+  "hosted_tokens": "+20% prompt, +50% completion vs Qwen measurements"
+ },
+ "gpu": {
+  "required": "1x NVIDIA GPU with >=16 GB (RTX 2000 Ada 16 GB used in Phases 12-13.6) or 24 GB (L4/A10/RTX 4090) for headroom; Bubblewrap-capable host or separate sandbox host",
+  "runtime": "vLLM 0.10.2, Qwen/Qwen2.5-7B-Instruct-AWQ, hermes parser, prefix caching on, batch-invariant mode if available",
+  "estimated_hours": 19.9,
+  "sequential_execution": true
+ },
+ "local_stages": {
+  "B_screening_qwen_local": {
+   "episodes": 784,
+   "calls": 3157,
+   "prompt_tokens": 11514323,
+   "completion_tokens": 276097,
+   "gpu_seconds": 24147
+  },
+  "C_replication_qwen_local": {
+   "episodes": 564,
+   "calls": 2271,
+   "prompt_tokens": 8283263,
+   "completion_tokens": 198621,
+   "gpu_seconds": 17371
+  },
+  "D_sealed_holdout_qwen_local": {
+   "episodes": 630,
+   "calls": 2537,
+   "prompt_tokens": 9252581,
+   "completion_tokens": 221863,
+   "gpu_seconds": 19404
+  },
+  "E_combined_qwen_local": {
+   "episodes": 168,
+   "calls": 676,
+   "prompt_tokens": 2467355,
+   "completion_tokens": 59164,
+   "gpu_seconds": 5174
+  }
+ },
+ "local_total": {
+  "episodes": 2146,
+  "calls": 8641,
+  "prompt_tokens": 31517521,
+  "completion_tokens": 755744,
+  "gpu_seconds": 66097
+ },
+ "hosted_models": {
+  "google/gemini-3.1-flash-lite": {
+   "why": "Gemini family; used in Phase 13.6 hosted runs",
+   "in_catalog_snapshot": true,
+   "episodes": 350,
+   "calls": 1409,
+   "prompt_tokens": 6168387,
+   "completion_tokens": 184886,
+   "inr_estimate_uncached": 176.89,
+   "optional": false
+  },
+  "qwen/qwen3-30b-a3b-instruct-2507": {
+   "why": "additional capable Qwen variant",
+   "in_catalog_snapshot": true,
+   "episodes": 350,
+   "calls": 1409,
+   "prompt_tokens": 6168387,
+   "completion_tokens": 184886,
+   "inr_estimate_uncached": 65.36,
+   "optional": false
+  },
+  "mistralai/ministral-8b-2512": {
+   "why": "Mistral family",
+   "in_catalog_snapshot": true,
+   "episodes": 350,
+   "calls": 1409,
+   "prompt_tokens": 6168387,
+   "completion_tokens": 184886,
+   "inr_estimate_uncached": 92.65,
+   "optional": true
+  },
+  "deepseek/deepseek-v3.2": {
+   "why": "DeepSeek family",
+   "in_catalog_snapshot": true,
+   "episodes": 350,
+   "calls": 1409,
+   "prompt_tokens": 6168387,
+   "completion_tokens": 184886,
+   "inr_estimate_uncached": 168.51,
+   "optional": true
+  }
+ },
+ "aicredits_inr_core": 242.25,
+ "aicredits_inr_with_optional": 503.41,
+ "aicredits_inr_request_with_margin": 363.38,
+ "composio": {
+  "required_connections": 0,
+  "reason": "tool-catalog experiments use the recorded 1,000 Composio schemas; no execution needed",
+  "optional": "1 read-only GitHub connection for a real-tool replication of T4a on live schemas; no writes"
+ },
+ "planned_experiments": {
+  "stage_b_conditions": 16,
+  "stage_c_survivors": 8,
+  "stage_d_finalists": 4
+ },
+ "expected_matched_tasks": {
+  "stage_b_paired_task_repeats": 784,
+  "stage_d_holdout_tasks": 42,
+  "stage_d_paired_units_per_finalist": 126
+ },
+ "power_note": "With 126 paired units per finalist (42 tasks x 3), a discordant split of 20:6 gives exact McNemar p~0.009; a +5 pp effect is NOT reliably detectable at this size."
+}

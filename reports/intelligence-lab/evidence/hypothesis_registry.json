@@ -1,0 +1,1881 @@
+{
+ "schema": "baton.intelligence_lab.hypotheses/1",
+ "count": 81,
+ "original_count": 38,
+ "scoring": "(preregistered, offline): priority = value * evidence * feasibility / cost, each 1-5.\n  value       - size of the historical failure/expenditure class the mechanism targets\n  evidence    - 1 speculative, 2 literature only, 3 historical traces, 4 offline counterfactual, 5 exact offline measurement\n  feasibility - 5 transparent, 4 authorized request transform, 3 needs client-declared contract, 2 agent changes, 1 runtime changes\n  cost        - live inference needed to screen it (1 cheap .. 5 expensive)",
+ "hypotheses": [
+  {
+   "id": "G1a",
+   "family": "G",
+   "title": "Required properties first in tool schemas",
+   "mechanism": "Reorder properties so required fields are generated first",
+   "origin": "Sclar 2024 (format sensitivity)",
+   "level": 2,
+   "target": "missing required fields (rare in corpus)",
+   "scores": {
+    "value": 1,
+    "evidence": 2,
+    "feasibility": 4,
+    "cost": 2
+   },
+   "priority": 4.0,
+   "offline_verdict": "ADVANCE_LOW",
+   "offline_evidence": [
+    "OX04: 0 token cost"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "semantics preserved; representation changed",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "G1b",
+   "family": "G",
+   "title": "Scalar properties before nested",
+   "mechanism": "Reorder so scalars precede objects/arrays",
+   "origin": "Sclar 2024",
+   "level": 2,
+   "target": "argument errors",
+   "scores": {
+    "value": 1,
+    "evidence": 1,
+    "feasibility": 4,
+    "cost": 2
+   },
+   "priority": 2.0,
+   "offline_verdict": "ADVANCE_LOW",
+   "offline_evidence": [],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "G2a",
+   "family": "G",
+   "title": "Stable deterministic tool order",
+   "mechanism": "Canonical tool order per catalog (no per-request shuffles)",
+   "origin": "PagedAttention/SGLang prefix reuse",
+   "level": 2,
+   "target": "prefix-cache misses from client order instability",
+   "scores": {
+    "value": 3,
+    "evidence": 5,
+    "feasibility": 4,
+    "cost": 1
+   },
+   "priority": 60.0,
+   "offline_verdict": "MEASURE_ONLY",
+   "offline_evidence": [
+    "OX05: reuse 67.7% stable vs 7.5% shuffled (upper bound)"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "G2b",
+   "family": "G",
+   "title": "Relevance-ordered tools",
+   "mechanism": "Most relevant tools first",
+   "origin": "Lost in the Middle",
+   "level": 2,
+   "target": "selection errors in large catalogs",
+   "scores": {
+    "value": 2,
+    "evidence": 2,
+    "feasibility": 4,
+    "cost": 3
+   },
+   "priority": 5.33,
+   "offline_verdict": "ADVANCE_LOW",
+   "offline_evidence": [],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "G3a",
+   "family": "G",
+   "title": "Strip root additionalProperties:false in model view (validate on return)",
+   "mechanism": "Model sees relaxed schema; gateway validates original",
+   "origin": "Phase 9 LiteLLM parity; MASI schema half",
+   "level": 1,
+   "target": "token cost; schema-induced refusals",
+   "scores": {
+    "value": 2,
+    "evidence": 5,
+    "feasibility": 5,
+    "cost": 1
+   },
+   "priority": 50.0,
+   "offline_verdict": "MEASURE_ONLY",
+   "offline_evidence": [
+    "OX04: -20 tokens/request with 4 tools"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "original validated on return",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "G3b",
+   "family": "G",
+   "title": "Enum/nullable normalization",
+   "mechanism": "Rewrite anyOf-null to nullable forms the template renders compactly",
+   "origin": "JSONSchemaBench",
+   "level": 2,
+   "target": "schema-feature coverage gaps",
+   "scores": {
+    "value": 1,
+    "evidence": 2,
+    "feasibility": 4,
+    "cost": 2
+   },
+   "priority": 4.0,
+   "offline_verdict": "ADVANCE_LOW",
+   "offline_evidence": [],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "G4a",
+   "family": "G",
+   "title": "Concise tool descriptions",
+   "mechanism": "Shorten redundant description text (authorized)",
+   "origin": "Less-is-More; Anthropic tool docs",
+   "level": 2,
+   "target": "token cost",
+   "scores": {
+    "value": 2,
+    "evidence": 4,
+    "feasibility": 4,
+    "cost": 2
+   },
+   "priority": 16.0,
+   "offline_verdict": "MEASURE_ONLY",
+   "offline_evidence": [
+    "OX04: removing all descriptions -49 tokens"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "authorized description edits only",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "G4b",
+   "family": "G",
+   "title": "Composio schema compaction (drop title/examples)",
+   "mechanism": "Remove non-semantic JSON-Schema annotations before rendering",
+   "origin": "ORIGINAL (this lab)",
+   "level": 2,
+   "target": "catalog token cost; context overflow",
+   "scores": {
+    "value": 4,
+    "evidence": 5,
+    "feasibility": 4,
+    "cost": 1
+   },
+   "priority": 80.0,
+   "offline_verdict": "ADVANCE",
+   "offline_evidence": [
+    "OX11: exact saving on real Composio schemas"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "non-semantic annotations only",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "G5a",
+   "family": "G",
+   "title": "Arguments rendered as objects, not strings",
+   "mechanism": "Ensure history tool-call arguments are parsed objects for the template",
+   "origin": "Qwen2.5 template source",
+   "level": 1,
+   "target": "history double-encoding",
+   "scores": {
+    "value": 2,
+    "evidence": 5,
+    "feasibility": 5,
+    "cost": 1
+   },
+   "priority": 50.0,
+   "offline_verdict": "MEASURE_ONLY",
+   "offline_evidence": [
+    "calibration: vLLM already parses arguments (347/347 exact with object rendering)"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "NO MEASURABLE BENEFIT"
+  },
+  {
+   "id": "G6a",
+   "family": "G",
+   "title": "Grammar-constrained tool arguments (auto tool choice)",
+   "mechanism": "xgrammar-constrained JSON when the model opens <tool_call>",
+   "origin": "XGrammar; DOMINO; Tam 2024",
+   "level": 2,
+   "target": "malformed tool-call JSON",
+   "scores": {
+    "value": 2,
+    "evidence": 2,
+    "feasibility": 2,
+    "cost": 3
+   },
+   "priority": 2.67,
+   "offline_verdict": "ADVANCE_LOW",
+   "offline_evidence": [],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "DOMINO token misalignment; cannot fix string-content errors",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "G6b",
+   "family": "G",
+   "title": "Typed artifact field closes the constraint gap",
+   "mechanism": "JSON artifacts emitted as an object-typed argument so tool-call grammar covers them",
+   "origin": "ORIGINAL (this lab)",
+   "level": 3,
+   "target": "Python-literal JSON artifacts (59 historical)",
+   "scores": {
+    "value": 5,
+    "evidence": 4,
+    "feasibility": 2,
+    "cost": 2
+   },
+   "priority": 20.0,
+   "offline_verdict": "ADVANCE",
+   "offline_evidence": [
+    "OX07: 12/18 fresh non-JSON artifacts are semantically correct Python literals"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "client must implement write_json",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "G7a",
+   "family": "G",
+   "title": "MASI recover mode (generation relaxed, validation strict)",
+   "mechanism": "Repair double-escaped free-text arguments only on signature",
+   "origin": "Phase 13.7",
+   "level": 1,
+   "target": "double-escaped code (422 historical)",
+   "scores": {
+    "value": 5,
+    "evidence": 4,
+    "feasibility": 5,
+    "cost": 2
+   },
+   "priority": 50.0,
+   "offline_verdict": "ADVANCE",
+   "offline_evidence": [
+    "offline estimate >= always-on in all partitions (13.7)"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "G7b",
+   "family": "G",
+   "title": "MASI always-on",
+   "mechanism": "Unconditional relaxation",
+   "origin": "Phase 12/13",
+   "level": 1,
+   "target": "double-escaped code",
+   "scores": {
+    "value": 3,
+    "evidence": 4,
+    "feasibility": 5,
+    "cost": 2
+   },
+   "priority": 30.0,
+   "offline_verdict": "ELIMINATED_EVIDENCE",
+   "offline_evidence": [
+    "13.6 fresh: 7/27 vs Direct 10/27 (McNemar p=0.375)"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "NO MEASURABLE BENEFIT"
+  },
+  {
+   "id": "G8a",
+   "family": "G",
+   "title": "Reasoning-budget configuration",
+   "mechanism": "Vary thinking budget on models that support it",
+   "origin": "Snell 2024",
+   "level": 2,
+   "target": "reasoning-limited failures",
+   "scores": {
+    "value": 2,
+    "evidence": 2,
+    "feasibility": 3,
+    "cost": 4
+   },
+   "priority": 3.0,
+   "offline_verdict": "ADVANCE_LOW",
+   "offline_evidence": [],
+   "requires_additional_inference": true,
+   "execution_contract": "never silently changed in production",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "G9a",
+   "family": "G",
+   "title": "Client-declared output contract",
+   "mechanism": "Client declares artifact schema; gateway validates final artifact",
+   "origin": "MAST (specification failures)",
+   "level": 3,
+   "target": "invalid final artifacts",
+   "scores": {
+    "value": 4,
+    "evidence": 3,
+    "feasibility": 3,
+    "cost": 2
+   },
+   "priority": 18.0,
+   "offline_verdict": "ADVANCE",
+   "offline_evidence": [],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "G10a",
+   "family": "G",
+   "title": "Interaction: MASI recover x typed artifact",
+   "mechanism": "Check the two do not interfere",
+   "origin": "spec G10",
+   "level": 3,
+   "target": "interaction regressions",
+   "scores": {
+    "value": 2,
+    "evidence": 1,
+    "feasibility": 3,
+    "cost": 2
+   },
+   "priority": 3.0,
+   "offline_verdict": "ADVANCE_LOW",
+   "offline_evidence": [],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "M14a",
+   "family": "G",
+   "title": "Python-literal JSON normalization for *.json writes",
+   "mechanism": "If write_file targets *.json, content fails JSON but parses as a lossless Python literal (dict/list/str/num/bool/None), rewrite to JSON",
+   "origin": "ORIGINAL (this lab)",
+   "level": 2,
+   "target": "Python-literal JSON artifacts (59 historical)",
+   "scores": {
+    "value": 5,
+    "evidence": 4,
+    "feasibility": 4,
+    "cost": 1
+   },
+   "priority": 80.0,
+   "offline_verdict": "ADVANCE",
+   "offline_evidence": [
+    "OX07: 12/18 would pass verifier"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "rewrites model-generated arguments: authorization required",
+   "risk": "tuples/sets/bytes are lossy and must abstain",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "M14b",
+   "family": "G",
+   "title": "Explicit JSON output reminder in write_file description",
+   "mechanism": "Tool description says content must be valid JSON for .json paths",
+   "origin": "ORIGINAL (this lab)",
+   "level": 2,
+   "target": "Python-literal artifacts",
+   "scores": {
+    "value": 4,
+    "evidence": 3,
+    "feasibility": 4,
+    "cost": 2
+   },
+   "priority": 24.0,
+   "offline_verdict": "ADVANCE",
+   "offline_evidence": [],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "T1",
+   "family": "T",
+   "title": "Full catalog baseline",
+   "mechanism": "Reference arm",
+   "origin": "spec",
+   "level": 1,
+   "target": "-",
+   "scores": {
+    "value": 0,
+    "evidence": 5,
+    "feasibility": 5,
+    "cost": 1
+   },
+   "priority": 0.0,
+   "offline_verdict": "MEASURE_ONLY",
+   "offline_evidence": [
+    "OX02: 287.9 tokens/Composio tool; >~110 tools exceed 32K context"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "T2",
+   "family": "T",
+   "title": "Oracle catalog subset (upper bound)",
+   "mechanism": "Only the tools the task needs",
+   "origin": "Less-is-More",
+   "level": 2,
+   "target": "catalog cost + selection errors",
+   "scores": {
+    "value": 5,
+    "evidence": 5,
+    "feasibility": 2,
+    "cost": 2
+   },
+   "priority": 25.0,
+   "offline_verdict": "ADVANCE",
+   "offline_evidence": [
+    "OX03: 40-99.5% fewer prompt tokens per episode at 5-250 tools"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "upper bound only; not deployable",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "T3",
+   "family": "T",
+   "title": "Client-authorized subset (allowlist header)",
+   "mechanism": "Client names the subset per request",
+   "origin": "spec T3",
+   "level": 2,
+   "target": "catalog cost",
+   "scores": {
+    "value": 4,
+    "evidence": 4,
+    "feasibility": 3,
+    "cost": 1
+   },
+   "priority": 48.0,
+   "offline_verdict": "MEASURE_ONLY",
+   "offline_evidence": [
+    "OX03"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "T4a",
+   "family": "T",
+   "title": "Lexical relevance pruning (BM25 over name/description/params)",
+   "mechanism": "Keep top-k tools by lexical match with the latest user turn, plus tools already used",
+   "origin": "Less-is-More; Gorilla",
+   "level": 2,
+   "target": "catalog cost; selection errors",
+   "scores": {
+    "value": 5,
+    "evidence": 4,
+    "feasibility": 4,
+    "cost": 2
+   },
+   "priority": 40.0,
+   "offline_verdict": "ADVANCE",
+   "offline_evidence": [
+    "OX02/OX03"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "pruning a needed tool → must restore on unknown-tool call",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "T4b",
+   "family": "T",
+   "title": "Pruning with safe restore",
+   "mechanism": "If the model calls a pruned tool name, re-issue with full catalog (one extra call, bounded)",
+   "origin": "ORIGINAL (this lab)",
+   "level": 2,
+   "target": "pruning false negatives",
+   "scores": {
+    "value": 4,
+    "evidence": 2,
+    "feasibility": 4,
+    "cost": 2
+   },
+   "priority": 16.0,
+   "offline_verdict": "ADVANCE",
+   "offline_evidence": [],
+   "requires_additional_inference": true,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "T5",
+   "family": "T",
+   "title": "Dependency expansion",
+   "mechanism": "Add tools that consume outputs of selected tools",
+   "origin": "spec T5",
+   "level": 2,
+   "target": "multi-step pruning misses",
+   "scores": {
+    "value": 2,
+    "evidence": 1,
+    "feasibility": 4,
+    "cost": 2
+   },
+   "priority": 4.0,
+   "offline_verdict": "ADVANCE_LOW",
+   "offline_evidence": [],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "T6a",
+   "family": "T",
+   "title": "Deferred discovery (search_tools) in client",
+   "mechanism": "Agent loads tools on demand",
+   "origin": "Anthropic tool search",
+   "level": 3,
+   "target": "catalog cost",
+   "scores": {
+    "value": 4,
+    "evidence": 4,
+    "feasibility": 2,
+    "cost": 3
+   },
+   "priority": 10.67,
+   "offline_verdict": "ADVANCE",
+   "offline_evidence": [
+    "OX03: break-even at ~10 tools, 94% saving at 100"
+   ],
+   "requires_additional_inference": true,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "T6b",
+   "family": "T",
+   "title": "Gateway-emulated deferred discovery",
+   "mechanism": "Gateway answers search_tools internally and re-asks the model",
+   "origin": "ORIGINAL (this lab)",
+   "level": 2,
+   "target": "catalog cost without client change",
+   "scores": {
+    "value": 4,
+    "evidence": 3,
+    "feasibility": 3,
+    "cost": 3
+   },
+   "priority": 12.0,
+   "offline_verdict": "ADVANCE_LOW",
+   "offline_evidence": [],
+   "requires_additional_inference": true,
+   "execution_contract": "adds hidden physical calls; must be accounted",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "T7a",
+   "family": "T",
+   "title": "Context-feasibility guard",
+   "mechanism": "If catalog + history exceed the window, prune to fit instead of failing",
+   "origin": "ORIGINAL (this lab)",
+   "level": 2,
+   "target": "context-overflow failures at >~110 Composio tools",
+   "scores": {
+    "value": 4,
+    "evidence": 5,
+    "feasibility": 4,
+    "cost": 1
+   },
+   "priority": 80.0,
+   "offline_verdict": "ADVANCE",
+   "offline_evidence": [
+    "OX02"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "T8a",
+   "family": "T",
+   "title": "Sticky subset across turns",
+   "mechanism": "Keep the selected subset stable across turns to preserve the prefix",
+   "origin": "ORIGINAL (this lab)",
+   "level": 2,
+   "target": "prefix-cache loss from pruning",
+   "scores": {
+    "value": 3,
+    "evidence": 4,
+    "feasibility": 4,
+    "cost": 1
+   },
+   "priority": 48.0,
+   "offline_verdict": "MEASURE_ONLY",
+   "offline_evidence": [
+    "OX05"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "T9a",
+   "family": "T",
+   "title": "Parallel tool-call enablement",
+   "mechanism": "parallel_tool_calls hints",
+   "origin": "LLMCompiler",
+   "level": 3,
+   "target": "latency",
+   "scores": {
+    "value": 2,
+    "evidence": 2,
+    "feasibility": 2,
+    "cost": 3
+   },
+   "priority": 2.67,
+   "offline_verdict": "ADVANCE_LOW",
+   "offline_evidence": [],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "T10a",
+   "family": "T",
+   "title": "Argument grounding check",
+   "mechanism": "Flag arguments not grounded in context (e.g. invented keys)",
+   "origin": "BFCL",
+   "level": 2,
+   "target": "hallucinated arguments (t01 first-args wrong)",
+   "scores": {
+    "value": 2,
+    "evidence": 2,
+    "feasibility": 3,
+    "cost": 2
+   },
+   "priority": 6.0,
+   "offline_verdict": "ADVANCE_LOW",
+   "offline_evidence": [],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "C1a",
+   "family": "C",
+   "title": "Observation masking keep-last-2",
+   "mechanism": "Replace old tool outputs by a placeholder",
+   "origin": "Complexity Trap 2025",
+   "level": 2,
+   "target": "context growth",
+   "scores": {
+    "value": 2,
+    "evidence": 5,
+    "feasibility": 4,
+    "cost": 2
+   },
+   "priority": 20.0,
+   "offline_verdict": "ADVANCE_LOW",
+   "offline_evidence": [
+    "OX06: only 1.4% on 13.6 tasks (short outputs)",
+    "OX12: masking destroys prefix reuse"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "rewrites history: authorized only",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "C1b",
+   "family": "C",
+   "title": "Cache-aligned masking (mask in batches at block boundaries)",
+   "mechanism": "Mask only every k turns so the prefix stays reusable between masking events",
+   "origin": "ORIGINAL (this lab)",
+   "level": 2,
+   "target": "masking vs cache conflict",
+   "scores": {
+    "value": 3,
+    "evidence": 4,
+    "feasibility": 4,
+    "cost": 1
+   },
+   "priority": 48.0,
+   "offline_verdict": "MEASURE_ONLY",
+   "offline_evidence": [
+    "OX12"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "C2a",
+   "family": "C",
+   "title": "Repeated observation dedup",
+   "mechanism": "Replace a re-read identical observation with a back-reference",
+   "origin": "ORIGINAL (this lab)",
+   "level": 2,
+   "target": "repeated reads (d05 re-reads)",
+   "scores": {
+    "value": 2,
+    "evidence": 4,
+    "feasibility": 4,
+    "cost": 1
+   },
+   "priority": 32.0,
+   "offline_verdict": "MEASURE_ONLY",
+   "offline_evidence": [
+    "OX12"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "C3a",
+   "family": "C",
+   "title": "Structured tool-result filtering",
+   "mechanism": "Return only fields the agent asked for",
+   "origin": "spec C3",
+   "level": 3,
+   "target": "large outputs",
+   "scores": {
+    "value": 2,
+    "evidence": 1,
+    "feasibility": 2,
+    "cost": 2
+   },
+   "priority": 2.0,
+   "offline_verdict": "ADVANCE_LOW",
+   "offline_evidence": [],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "C4a",
+   "family": "C",
+   "title": "Actionable error representation",
+   "mechanism": "Errors carry the next valid action (e.g. list of files)",
+   "origin": "SWE-agent ACI",
+   "level": 3,
+   "target": "stops after tool error (15 fresh)",
+   "scores": {
+    "value": 3,
+    "evidence": 3,
+    "feasibility": 2,
+    "cost": 2
+   },
+   "priority": 9.0,
+   "offline_verdict": "ADVANCE",
+   "offline_evidence": [
+    "OX10: 6 read_file not-found and 9 tracebacks were the final observation"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "C5a",
+   "family": "C",
+   "title": "Instruction re-anchoring",
+   "mechanism": "Repeat task instruction after long observations",
+   "origin": "Lost in the Middle",
+   "level": 2,
+   "target": "long-context drift",
+   "scores": {
+    "value": 2,
+    "evidence": 2,
+    "feasibility": 4,
+    "cost": 2
+   },
+   "priority": 8.0,
+   "offline_verdict": "ADVANCE_LOW",
+   "offline_evidence": [],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "C6a",
+   "family": "C",
+   "title": "Long-horizon growth cap",
+   "mechanism": "Budgeted context with oldest-first masking",
+   "origin": "MemGPT",
+   "level": 2,
+   "target": "long episodes",
+   "scores": {
+    "value": 1,
+    "evidence": 2,
+    "feasibility": 4,
+    "cost": 3
+   },
+   "priority": 2.67,
+   "offline_verdict": "ADVANCE_LOW",
+   "offline_evidence": [],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "C7a",
+   "family": "C",
+   "title": "Lossless JSON compaction of tool outputs",
+   "mechanism": "Minify JSON observations (no semantic change)",
+   "origin": "ORIGINAL (this lab)",
+   "level": 2,
+   "target": "token cost of JSON observations",
+   "scores": {
+    "value": 2,
+    "evidence": 4,
+    "feasibility": 4,
+    "cost": 1
+   },
+   "priority": 32.0,
+   "offline_verdict": "MEASURE_ONLY",
+   "offline_evidence": [
+    "OX12"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "C8a",
+   "family": "C",
+   "title": "Client-declared context contract",
+   "mechanism": "Client marks which messages may be masked",
+   "origin": "spec C8",
+   "level": 3,
+   "target": "safe masking",
+   "scores": {
+    "value": 2,
+    "evidence": 1,
+    "feasibility": 3,
+    "cost": 1
+   },
+   "priority": 6.0,
+   "offline_verdict": "ADVANCE_LOW",
+   "offline_evidence": [],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "C9a",
+   "family": "C",
+   "title": "LLMLingua-style compression",
+   "mechanism": "Small-LM token dropping",
+   "origin": "LLMLingua 2023",
+   "level": 2,
+   "target": "context cost",
+   "scores": {
+    "value": 2,
+    "evidence": 2,
+    "feasibility": 1,
+    "cost": 4
+   },
+   "priority": 1.0,
+   "offline_verdict": "ELIMINATED_SCOPE",
+   "offline_evidence": [],
+   "requires_additional_inference": true,
+   "execution_contract": "lossy rewrite; mandatory extra LLM is forbidden",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "C10a",
+   "family": "C",
+   "title": "Context interaction (masking x pruning x cache)",
+   "mechanism": "Measure combined effect",
+   "origin": "spec C10",
+   "level": 2,
+   "target": "interaction",
+   "scores": {
+    "value": 2,
+    "evidence": 3,
+    "feasibility": 3,
+    "cost": 1
+   },
+   "priority": 18.0,
+   "offline_verdict": "MEASURE_ONLY",
+   "offline_evidence": [
+    "OX12"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "E1a",
+   "family": "E",
+   "title": "Completion contract: one corrective continuation when the declared artifact is missing",
+   "mechanism": "Client declares required artifact(s); on a final answer without them the gateway issues one bounded continuation",
+   "origin": "ORIGINAL (this lab)",
+   "level": 3,
+   "target": "missing artifact at stop (20 fresh, 16 within budget)",
+   "scores": {
+    "value": 4,
+    "evidence": 4,
+    "feasibility": 3,
+    "cost": 2
+   },
+   "priority": 24.0,
+   "offline_verdict": "ADVANCE",
+   "offline_evidence": [
+    "OX08: break-even rescue fraction ~13%"
+   ],
+   "requires_additional_inference": true,
+   "execution_contract": "needs a declared contract",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "E1b",
+   "family": "E",
+   "title": "Premature-termination detector without contract",
+   "mechanism": "Heuristic: last message is prose and no write happened",
+   "origin": "ORIGINAL (this lab)",
+   "level": 2,
+   "target": "same",
+   "scores": {
+    "value": 3,
+    "evidence": 2,
+    "feasibility": 4,
+    "cost": 2
+   },
+   "priority": 12.0,
+   "offline_verdict": "ADVANCE_LOW",
+   "offline_evidence": [],
+   "requires_additional_inference": true,
+   "execution_contract": "preserved",
+   "risk": "false positives on prose tasks",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "E2a",
+   "family": "E",
+   "title": "Deterministic verifier feedback",
+   "mechanism": "Feed external verifier result once",
+   "origin": "Self-Debug 2023",
+   "level": 3,
+   "target": "wrong_code/wrong_value",
+   "scores": {
+    "value": 4,
+    "evidence": 3,
+    "feasibility": 2,
+    "cost": 3
+   },
+   "priority": 8.0,
+   "offline_verdict": "ADVANCE",
+   "offline_evidence": [],
+   "requires_additional_inference": true,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "E3a",
+   "family": "E",
+   "title": "Repeated invalid action detection",
+   "mechanism": "Same failing call twice → inject hint",
+   "origin": "MAST",
+   "level": 2,
+   "target": "loops",
+   "scores": {
+    "value": 2,
+    "evidence": 2,
+    "feasibility": 4,
+    "cost": 2
+   },
+   "priority": 8.0,
+   "offline_verdict": "ADVANCE_LOW",
+   "offline_evidence": [],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "E4a",
+   "family": "E",
+   "title": "Turn-budget progress signal",
+   "mechanism": "Tell the model remaining turns",
+   "origin": "ORIGINAL (this lab)",
+   "level": 2,
+   "target": "budget exhaustion with artifact missing (d05: 0 turns left)",
+   "scores": {
+    "value": 2,
+    "evidence": 3,
+    "feasibility": 4,
+    "cost": 2
+   },
+   "priority": 12.0,
+   "offline_verdict": "ADVANCE_LOW",
+   "offline_evidence": [],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "E5a",
+   "family": "E",
+   "title": "Intrinsic self-check prompt",
+   "mechanism": "Ask the model to double-check without external signal",
+   "origin": "Huang et al. 2023",
+   "level": 2,
+   "target": "reasoning errors",
+   "scores": {
+    "value": 1,
+    "evidence": 4,
+    "feasibility": 4,
+    "cost": 2
+   },
+   "priority": 8.0,
+   "offline_verdict": "ELIMINATED_EVIDENCE",
+   "offline_evidence": [
+    "literature: no gain or degradation"
+   ],
+   "requires_additional_inference": true,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "E5b",
+   "family": "E",
+   "title": "Reflexion-lite bounded retry on verified failure",
+   "mechanism": "One retry with failure summary",
+   "origin": "Reflexion",
+   "level": 3,
+   "target": "all failures",
+   "scores": {
+    "value": 3,
+    "evidence": 3,
+    "feasibility": 2,
+    "cost": 4
+   },
+   "priority": 4.5,
+   "offline_verdict": "ADVANCE_LOW",
+   "offline_evidence": [],
+   "requires_additional_inference": true,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "E6a",
+   "family": "E",
+   "title": "Corrective inference suppression",
+   "mechanism": "Skip regeneration when the parse failure is not repairable",
+   "origin": "Phase 13.7 waste ledger",
+   "level": 1,
+   "target": "wasted regenerations",
+   "scores": {
+    "value": 2,
+    "evidence": 3,
+    "feasibility": 5,
+    "cost": 1
+   },
+   "priority": 30.0,
+   "offline_verdict": "MEASURE_ONLY",
+   "offline_evidence": [],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "E7a",
+   "family": "E",
+   "title": "Termination policy: stop hopeless episodes",
+   "mechanism": "Abstain after N consecutive identical errors",
+   "origin": "ORIGINAL (this lab)",
+   "level": 2,
+   "target": "token waste on failed episodes",
+   "scores": {
+    "value": 3,
+    "evidence": 3,
+    "feasibility": 4,
+    "cost": 2
+   },
+   "priority": 18.0,
+   "offline_verdict": "ADVANCE_LOW",
+   "offline_evidence": [],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "E8a",
+   "family": "E",
+   "title": "Tool-executor feedback: missing module hint",
+   "mechanism": "On ModuleNotFoundError for pandas, say 'stdlib only'",
+   "origin": "ORIGINAL (this lab)",
+   "level": 3,
+   "target": "pandas import failures (d05, hosted d01)",
+   "scores": {
+    "value": 2,
+    "evidence": 3,
+    "feasibility": 2,
+    "cost": 1
+   },
+   "priority": 12.0,
+   "offline_verdict": "ADVANCE_LOW",
+   "offline_evidence": [],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "E8b",
+   "family": "E",
+   "title": "Tool-confusion guard",
+   "mechanism": "Detect agent tools called inside run_python (write_file(...) in code)",
+   "origin": "ORIGINAL (this lab)",
+   "level": 3,
+   "target": "d05-style confusion",
+   "scores": {
+    "value": 1,
+    "evidence": 3,
+    "feasibility": 2,
+    "cost": 1
+   },
+   "priority": 6.0,
+   "offline_verdict": "ADVANCE_LOW",
+   "offline_evidence": [],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "E9a",
+   "family": "E",
+   "title": "Compute-offload nudge",
+   "mechanism": "Instruct to compute numeric/data answers with run_python",
+   "origin": "Toolformer",
+   "level": 2,
+   "target": "wrong_value",
+   "scores": {
+    "value": 1,
+    "evidence": 2,
+    "feasibility": 4,
+    "cost": 2
+   },
+   "priority": 4.0,
+   "offline_verdict": "ELIMINATED_EVIDENCE",
+   "offline_evidence": [
+    "OX09: wrong values mostly arose after run_python; only r03 (retrieval) skipped code"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "E10a",
+   "family": "E",
+   "title": "Recovery economics gate",
+   "mechanism": "Allow a corrective call only when predicted rescue probability exceeds break-even",
+   "origin": "ORIGINAL (this lab)",
+   "level": 2,
+   "target": "recovery cost",
+   "scores": {
+    "value": 3,
+    "evidence": 3,
+    "feasibility": 4,
+    "cost": 2
+   },
+   "priority": 18.0,
+   "offline_verdict": "MEASURE_ONLY",
+   "offline_evidence": [
+    "OX08 break-even"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "P1a",
+   "family": "P",
+   "title": "Physical attempt elimination (stale replay off)",
+   "mechanism": "No duplicate inference on ambiguous EOF",
+   "origin": "Phase 13.7 + lab fix 9846f62",
+   "level": 1,
+   "target": "duplicate inference",
+   "scores": {
+    "value": 4,
+    "evidence": 5,
+    "feasibility": 5,
+    "cost": 1
+   },
+   "priority": 100.0,
+   "offline_verdict": "MEASURE_ONLY",
+   "offline_evidence": [
+    "reproducer: default 1 execution; opt-in replay 2"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "P2a",
+   "family": "P",
+   "title": "Cache-preserving representation",
+   "mechanism": "Never rewrite earlier bytes; append-only transforms",
+   "origin": "ORIGINAL (this lab)",
+   "level": 1,
+   "target": "prefix-cache loss from gateway transforms",
+   "scores": {
+    "value": 3,
+    "evidence": 5,
+    "feasibility": 5,
+    "cost": 1
+   },
+   "priority": 75.0,
+   "offline_verdict": "MEASURE_ONLY",
+   "offline_evidence": [
+    "OX05",
+    "OX12"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "P3a",
+   "family": "P",
+   "title": "Native cache controls passthrough",
+   "mechanism": "Forward cache_control/prompt-cache keys to providers that support them",
+   "origin": "provider docs",
+   "level": 1,
+   "target": "hosted cost",
+   "scores": {
+    "value": 2,
+    "evidence": 2,
+    "feasibility": 5,
+    "cost": 1
+   },
+   "priority": 20.0,
+   "offline_verdict": "ADVANCE_LOW",
+   "offline_evidence": [],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "P4a",
+   "family": "P",
+   "title": "Cached vs uncached accounting",
+   "mechanism": "Report cached_tokens separately in tokens/success",
+   "origin": "spec P4",
+   "level": 1,
+   "target": "accounting accuracy",
+   "scores": {
+    "value": 2,
+    "evidence": 4,
+    "feasibility": 5,
+    "cost": 1
+   },
+   "priority": 40.0,
+   "offline_verdict": "MEASURE_ONLY",
+   "offline_evidence": [],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "P5a",
+   "family": "P",
+   "title": "Adaptive max_tokens",
+   "mechanism": "Size output budget to the expected call type",
+   "origin": "ORIGINAL (this lab)",
+   "level": 2,
+   "target": "KV reservation, truncation",
+   "scores": {
+    "value": 2,
+    "evidence": 2,
+    "feasibility": 4,
+    "cost": 2
+   },
+   "priority": 8.0,
+   "offline_verdict": "ADVANCE_LOW",
+   "offline_evidence": [],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "P6a",
+   "family": "P",
+   "title": "Reasoning expenditure caps",
+   "mechanism": "Cap thinking tokens on hosted reasoning models",
+   "origin": "Snell 2024",
+   "level": 2,
+   "target": "hosted cost",
+   "scores": {
+    "value": 2,
+    "evidence": 2,
+    "feasibility": 3,
+    "cost": 3
+   },
+   "priority": 4.0,
+   "offline_verdict": "ADVANCE_LOW",
+   "offline_evidence": [],
+   "requires_additional_inference": false,
+   "execution_contract": "never silent",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "P7a",
+   "family": "P",
+   "title": "Repeated computation detection",
+   "mechanism": "Detect identical requests within an episode",
+   "origin": "ORIGINAL (this lab)",
+   "level": 1,
+   "target": "duplicate calls",
+   "scores": {
+    "value": 1,
+    "evidence": 3,
+    "feasibility": 5,
+    "cost": 1
+   },
+   "priority": 15.0,
+   "offline_verdict": "MEASURE_ONLY",
+   "offline_evidence": [],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "P8a",
+   "family": "P",
+   "title": "Backend-aware cancellation",
+   "mechanism": "Abort upstream generation when client disconnects",
+   "origin": "Phase 13.7",
+   "level": 1,
+   "target": "wasted decode",
+   "scores": {
+    "value": 2,
+    "evidence": 4,
+    "feasibility": 5,
+    "cost": 1
+   },
+   "priority": 40.0,
+   "offline_verdict": "MEASURE_ONLY",
+   "offline_evidence": [],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "P9a",
+   "family": "P",
+   "title": "Workload-aware admission",
+   "mechanism": "Queue by expected prompt size",
+   "origin": "Phase 13.7 admission",
+   "level": 1,
+   "target": "tail latency",
+   "scores": {
+    "value": 2,
+    "evidence": 3,
+    "feasibility": 5,
+    "cost": 2
+   },
+   "priority": 15.0,
+   "offline_verdict": "ADVANCE_LOW",
+   "offline_evidence": [],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "P10a",
+   "family": "P",
+   "title": "KV-event-aware routing",
+   "mechanism": "Route to replica holding the prefix",
+   "origin": "Mooncake; vLLM KV events",
+   "level": 1,
+   "target": "multi-replica cache hits",
+   "scores": {
+    "value": 2,
+    "evidence": 2,
+    "feasibility": 1,
+    "cost": 4
+   },
+   "priority": 1.0,
+   "offline_verdict": "ELIMINATED_SCOPE",
+   "offline_evidence": [],
+   "requires_additional_inference": false,
+   "execution_contract": "single-GPU scope",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "O01",
+   "family": "G",
+   "title": "Nested-serialization burden is the common root of escape and literal failures",
+   "mechanism": "Content that must be serialized inside a JSON string argument (code, JSON) is where Qwen2.5-7B fails: doubled escapes (code) or single-quote substitution (JSON)",
+   "origin": "ORIGINAL (this lab)",
+   "level": 3,
+   "target": "422 double-escape + 59 Python-literal = 481 of 956 historical failures",
+   "scores": {
+    "value": 5,
+    "evidence": 3,
+    "feasibility": 3,
+    "cost": 3
+   },
+   "priority": 15.0,
+   "offline_verdict": "ADVANCE",
+   "offline_evidence": [
+    "taxonomy",
+    "OX07"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "descriptive; causal test = O02/G6b live",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "O02",
+   "family": "G",
+   "title": "Raw-content channel",
+   "mechanism": "Let the model emit file content as a raw block after the tool call (heredoc-style) so no JSON escaping is needed",
+   "origin": "ORIGINAL (this lab)",
+   "level": 3,
+   "target": "double-escape + literal artifacts",
+   "scores": {
+    "value": 5,
+    "evidence": 3,
+    "feasibility": 2,
+    "cost": 3
+   },
+   "priority": 10.0,
+   "offline_verdict": "ADVANCE",
+   "offline_evidence": [],
+   "requires_additional_inference": false,
+   "execution_contract": "custom protocol: agent-assisted",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "O03",
+   "family": "T",
+   "title": "Catalog token cost is dominated by non-semantic schema annotations",
+   "mechanism": "title/examples fields inflate Composio schemas",
+   "origin": "ORIGINAL (this lab)",
+   "level": 2,
+   "target": "catalog cost",
+   "scores": {
+    "value": 4,
+    "evidence": 5,
+    "feasibility": 4,
+    "cost": 1
+   },
+   "priority": 80.0,
+   "offline_verdict": "MEASURE_ONLY",
+   "offline_evidence": [
+    "OX11"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "O04",
+   "family": "P",
+   "title": "Observation masking and prefix caching conflict",
+   "mechanism": "Masking rewrites earlier messages each turn, invalidating the reusable prefix; net saving can be negative",
+   "origin": "ORIGINAL (this lab)",
+   "level": 2,
+   "target": "context management cost",
+   "scores": {
+    "value": 4,
+    "evidence": 5,
+    "feasibility": 4,
+    "cost": 1
+   },
+   "priority": 80.0,
+   "offline_verdict": "MEASURE_ONLY",
+   "offline_evidence": [
+    "OX12"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "O05",
+   "family": "E",
+   "title": "Missing-artifact stops cluster in tool-calling and data tasks",
+   "mechanism": "Stops occur after a lookup or read, before the write",
+   "origin": "ORIGINAL (this lab)",
+   "level": 3,
+   "target": "E1 target selection",
+   "scores": {
+    "value": 3,
+    "evidence": 3,
+    "feasibility": 3,
+    "cost": 1
+   },
+   "priority": 27.0,
+   "offline_verdict": "MEASURE_ONLY",
+   "offline_evidence": [
+    "OX08 rows: t03, d02, d03, d04"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "O06",
+   "family": "T",
+   "title": "Context feasibility frontier",
+   "mechanism": "Each model/context window has a maximum catalog size; beyond it subsetting is mandatory, not an optimization",
+   "origin": "ORIGINAL (this lab)",
+   "level": 2,
+   "target": "overflow",
+   "scores": {
+    "value": 4,
+    "evidence": 5,
+    "feasibility": 4,
+    "cost": 1
+   },
+   "priority": 80.0,
+   "offline_verdict": "MEASURE_ONLY",
+   "offline_evidence": [
+    "OX02"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "O07",
+   "family": "G",
+   "title": "Gateway parity is the norm for model-intrinsic failures",
+   "mechanism": "Direct, LiteLLM and transparent Baton produce identical failures on 23/23 non-EOF tasks; only representation changes move outcomes",
+   "origin": "ORIGINAL (this lab)",
+   "level": 1,
+   "target": "attribution",
+   "scores": {
+    "value": 3,
+    "evidence": 4,
+    "feasibility": 5,
+    "cost": 1
+   },
+   "priority": 60.0,
+   "offline_verdict": "MEASURE_ONLY",
+   "offline_evidence": [
+    "13.7 transparent identity"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "O08",
+   "family": "E",
+   "title": "Tool-error stops are informationless dead ends",
+   "mechanism": "When the last observation is 'file not found' the model stops instead of listing files",
+   "origin": "ORIGINAL (this lab)",
+   "level": 3,
+   "target": "15 fresh failures",
+   "scores": {
+    "value": 3,
+    "evidence": 3,
+    "feasibility": 2,
+    "cost": 2
+   },
+   "priority": 9.0,
+   "offline_verdict": "ADVANCE",
+   "offline_evidence": [
+    "OX10"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "O09",
+   "family": "P",
+   "title": "Exact token accounting enables cost-only claims without live inference",
+   "mechanism": "Template+tokenizer replicate vLLM usage exactly",
+   "origin": "ORIGINAL (this lab)",
+   "level": 1,
+   "target": "measurement",
+   "scores": {
+    "value": 3,
+    "evidence": 5,
+    "feasibility": 5,
+    "cost": 1
+   },
+   "priority": 75.0,
+   "offline_verdict": "MEASURE_ONLY",
+   "offline_evidence": [
+    "OX01: 347/347 exact"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "VERIFIED COMPUTATIONAL SAVINGS"
+  },
+  {
+   "id": "O10",
+   "family": "E",
+   "title": "Recovery is economic only above a break-even rescue rate",
+   "mechanism": "Continuations pay off when rescue fraction exceeds ~13% on our tasks",
+   "origin": "ORIGINAL (this lab)",
+   "level": 2,
+   "target": "recovery policy",
+   "scores": {
+    "value": 3,
+    "evidence": 4,
+    "feasibility": 4,
+    "cost": 1
+   },
+   "priority": 48.0,
+   "offline_verdict": "MEASURE_ONLY",
+   "offline_evidence": [
+    "OX08"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "O11",
+   "family": "G",
+   "title": "Single-quote substitution is an escaping-avoidance strategy",
+   "mechanism": "The model writes {'k': 'v'} inside a JSON string to avoid \\\" escapes (no run_python repr involved in l01-l03)",
+   "origin": "ORIGINAL (this lab)",
+   "level": 3,
+   "target": "Python-literal artifacts",
+   "scores": {
+    "value": 4,
+    "evidence": 3,
+    "feasibility": 3,
+    "cost": 2
+   },
+   "priority": 18.0,
+   "offline_verdict": "ADVANCE",
+   "offline_evidence": [
+    "trace inspection: l01-l03 wrote literals without any run_python"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "O12",
+   "family": "T",
+   "title": "Pruning must be prefix-stable to save compute",
+   "mechanism": "A per-turn re-ranked subset loses the prefix cache each turn",
+   "origin": "ORIGINAL (this lab)",
+   "level": 2,
+   "target": "T4 cost",
+   "scores": {
+    "value": 3,
+    "evidence": 4,
+    "feasibility": 4,
+    "cost": 1
+   },
+   "priority": 48.0,
+   "offline_verdict": "MEASURE_ONLY",
+   "offline_evidence": [
+    "OX05"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "O13",
+   "family": "E",
+   "title": "Expression-not-printed failure",
+   "mechanism": "run_python with a bare final expression prints nothing; the model then stops (d04 direct)",
+   "origin": "ORIGINAL (this lab)",
+   "level": 3,
+   "target": "silent observations",
+   "scores": {
+    "value": 2,
+    "evidence": 3,
+    "feasibility": 2,
+    "cost": 1
+   },
+   "priority": 12.0,
+   "offline_verdict": "ADVANCE_LOW",
+   "offline_evidence": [
+    "trace: d04 direct"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "tool-executor change (REPL-style echo) is client-side",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "O14",
+   "family": "E",
+   "title": "Silent-output hint",
+   "mechanism": "When run_python prints nothing, return 'no output; use print()'",
+   "origin": "ORIGINAL (this lab)",
+   "level": 3,
+   "target": "O13",
+   "scores": {
+    "value": 2,
+    "evidence": 3,
+    "feasibility": 2,
+    "cost": 1
+   },
+   "priority": 12.0,
+   "offline_verdict": "ADVANCE_LOW",
+   "offline_evidence": [],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "O15",
+   "family": "G",
+   "title": "Representation-only interventions are free on tokens when they reorder",
+   "mechanism": "Reordering schema properties costs 0 tokens; additions cost exactly what OX04 shows",
+   "origin": "ORIGINAL (this lab)",
+   "level": 2,
+   "target": "cost model",
+   "scores": {
+    "value": 2,
+    "evidence": 5,
+    "feasibility": 4,
+    "cost": 1
+   },
+   "priority": 40.0,
+   "offline_verdict": "MEASURE_ONLY",
+   "offline_evidence": [
+    "OX04"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "O16",
+   "family": "C",
+   "title": "Truncated-observation logging hides the cost of long outputs",
+   "mechanism": "Logs store 1000 chars while the model saw 6000; analyses on logs underestimate context cost",
+   "origin": "ORIGINAL (this lab)",
+   "level": 1,
+   "target": "measurement validity",
+   "scores": {
+    "value": 2,
+    "evidence": 5,
+    "feasibility": 5,
+    "cost": 1
+   },
+   "priority": 50.0,
+   "offline_verdict": "MEASURE_ONLY",
+   "offline_evidence": [
+    "OX01 residual analysis"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  },
+  {
+   "id": "O17",
+   "family": "T",
+   "title": "Schema-example tokens are paid on every turn",
+   "mechanism": "Composio 'examples' fields repeat per turn per tool",
+   "origin": "ORIGINAL (this lab)",
+   "level": 2,
+   "target": "catalog cost",
+   "scores": {
+    "value": 3,
+    "evidence": 5,
+    "feasibility": 4,
+    "cost": 1
+   },
+   "priority": 60.0,
+   "offline_verdict": "MEASURE_ONLY",
+   "offline_evidence": [
+    "OX11"
+   ],
+   "requires_additional_inference": false,
+   "execution_contract": "preserved",
+   "risk": "",
+   "classification": "UNTESTED_LIVE"
+  }
+ ]
+}

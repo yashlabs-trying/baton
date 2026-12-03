@@ -1,0 +1,130 @@
+{
+ "schema": "baton.intelligence_lab.discoveries/1",
+ "classification_note": "None of these is an intelligence improvement. They are exact offline measurements or historical-evidence findings.",
+ "discoveries": [
+  {
+   "id": "D1",
+   "hypothesis": "O01/O11",
+   "type": "historical (descriptive)",
+   "claim": "Content serialized inside a JSON string argument is the dominant failure surface for Qwen2.5-7B: double-escaped code and Python-literal JSON artifacts account for about half of historical failures",
+   "evidence": {
+    "double_escaped_code": 422,
+    "python_literal_json_artifacts": "47 (q2_sequential) + 12 (13.6 l01-l03, 4 arms)",
+    "historical_failures_dedup": 956
+   },
+   "causal_status": "untested; G6b/O02/M14a are the decisive live tests"
+  },
+  {
+   "id": "D2",
+   "hypothesis": "M14a",
+   "type": "counterfactual (offline)",
+   "claim": "12 of 18 fresh non-JSON artifacts were the correct value written as a Python literal",
+   "evidence": {
+    "non_json": 18,
+    "would_pass": 12
+   }
+  },
+  {
+   "id": "D3",
+   "hypothesis": "O09",
+   "type": "exact measurement",
+   "claim": "Qwen2.5 template + tokenizer (with 22 added tokens) reproduce vLLM prompt usage exactly",
+   "evidence": {
+    "calls": 347,
+    "exact": 347,
+    "max_abs_delta": 0,
+    "multi_turn_calls": 184,
+    "multi_turn_exact": 184
+   }
+  },
+  {
+   "id": "D4",
+   "hypothesis": "O04",
+   "type": "exact measurement",
+   "claim": "Observation masking and prefix caching conflict: masking cut prompt tokens 1.4% but raised uncached tokens 18.4% (keep 2)",
+   "evidence": {
+    "full": {
+     "prompt_tokens": 65418,
+     "block_reusable": 44272,
+     "uncached": 21146,
+     "uncached_vs_full_pct": 0.0
+    },
+    "mask_keep_last_2": {
+     "prompt_tokens": 64496,
+     "block_reusable": 39456,
+     "uncached": 25040,
+     "uncached_vs_full_pct": 18.4
+    },
+    "mask_keep_last_1": {
+     "prompt_tokens": 62855,
+     "block_reusable": 40832,
+     "uncached": 22023,
+     "uncached_vs_full_pct": 4.1
+    }
+   }
+  },
+  {
+   "id": "D5",
+   "hypothesis": "O06/T7a",
+   "type": "exact measurement",
+   "claim": "With real Composio schemas, at most ~84 tools fit Qwen2.5-7B's 32K window (104 after removing title/examples); subsetting is a feasibility requirement beyond that",
+   "evidence": {
+    "original": 84,
+    "compacted": 104
+   }
+  },
+  {
+   "id": "D6",
+   "hypothesis": "G4b/O17",
+   "type": "exact measurement",
+   "claim": "title/examples annotations are 16% of Composio schema tokens",
+   "evidence": 16.0
+  },
+  {
+   "id": "D7",
+   "hypothesis": "G2a/O12",
+   "type": "exact measurement (upper bound)",
+   "claim": "Per-request tool-order instability would cut block-reusable prefix from 67.7% to 7.5% of prompt tokens",
+   "evidence": {
+    "stable": {
+     "trajectories": 27,
+     "prompt_tokens": 65418,
+     "reusable": 44272,
+     "reusable_pct": 67.7
+    },
+    "shuffled_per_request": {
+     "trajectories": 27,
+     "prompt_tokens": 65418,
+     "reusable": 4928,
+     "reusable_pct": 7.5
+    }
+   }
+  },
+  {
+   "id": "D8",
+   "hypothesis": "E1a/O10",
+   "type": "offline economics",
+   "claim": "A one-shot completion continuation pays for itself in tokens per verified success if it rescues >= ~13% of triggered episodes",
+   "evidence": {
+    "direct": 0.132,
+    "litellm": 0.132,
+    "baton_off": 0.126,
+    "baton_masi": 0.135
+   }
+  },
+  {
+   "id": "D9",
+   "hypothesis": "harness",
+   "type": "defect",
+   "claim": "The shared sandbox runs python -I, which ignores PYTHONDONTWRITEBYTECODE; stale __pycache__ can make a correct same-size fix fail verification",
+   "evidence": "S_cf01 reference failed until bytecode was purged; lab executor purges before run_python and verification"
+  },
+  {
+   "id": "D10",
+   "hypothesis": "P1a",
+   "type": "reliability fix (reproduced)",
+   "claim": "Default stale-connection replay could execute one inference twice; fixed by making replay opt-in (commit 9846f62)",
+   "evidence": "TestLabReplayCanDuplicateExecution: default 1 execution, opt-in replay 2"
+  }
+ ]
+}

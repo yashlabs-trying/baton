@@ -1,0 +1,466 @@
+{
+ "schema": "baton.intelligence_lab.experiments/1",
+ "experiments": [
+  {
+   "id": "OX01",
+   "stage": "A",
+   "family": "P",
+   "title": "Exact Qwen2.5 prompt-token accounting",
+   "status": "EXECUTED_OFFLINE",
+   "result_status": "VERIFIED_OFFLINE_MEASUREMENT",
+   "live_inference": false
+  },
+  {
+   "id": "OX02",
+   "stage": "A",
+   "family": "T",
+   "title": "Prompt tokens vs tool-catalog size (real Composio schemas)",
+   "status": "EXECUTED_OFFLINE",
+   "result_status": "VERIFIED_OFFLINE_MEASUREMENT",
+   "live_inference": false
+  },
+  {
+   "id": "OX03",
+   "stage": "A",
+   "family": "T",
+   "title": "Oracle subset and deferred discovery: token upper bounds",
+   "status": "EXECUTED_OFFLINE",
+   "result_status": "VERIFIED_OFFLINE_MEASUREMENT (tokens only); selection quality PENDING_LIVE",
+   "live_inference": false
+  },
+  {
+   "id": "OX04",
+   "stage": "A",
+   "family": "G",
+   "title": "Exact per-request token cost of representation variants",
+   "status": "EXECUTED_OFFLINE",
+   "result_status": "VERIFIED_OFFLINE_MEASUREMENT (cost only); quality PENDING_LIVE",
+   "live_inference": false
+  },
+  {
+   "id": "OX05",
+   "stage": "A",
+   "family": "P",
+   "title": "Prefix-cache reuse: stable vs per-request shuffled tool order",
+   "status": "EXECUTED_OFFLINE",
+   "result_status": "VERIFIED_OFFLINE_MEASUREMENT (upper bound of a client defect; frequency of tool-order instability in real clients UNKNOWN)",
+   "live_inference": false
+  },
+  {
+   "id": "OX06",
+   "stage": "A",
+   "family": "C",
+   "title": "Observation masking on recorded 13.6 trajectories (Direct)",
+   "status": "EXECUTED_OFFLINE",
+   "result_status": "VERIFIED_OFFLINE_MEASUREMENT (lower bound: logged outputs truncated at 1000 chars); quality PENDING_LIVE",
+   "live_inference": false
+  },
+  {
+   "id": "OX07",
+   "stage": "A",
+   "family": "G",
+   "title": "Typed JSON artifact counterfactual on non-JSON failures (13.6 fresh)",
+   "status": "EXECUTED_OFFLINE",
+   "result_status": "COUNTERFACTUAL_UPPER_BOUND (assumes the model emits the same value through a typed tool); PENDING_LIVE",
+   "live_inference": false
+  },
+  {
+   "id": "OX08",
+   "stage": "A",
+   "family": "E",
+   "title": "Completion-contract opportunity and break-even economics",
+   "status": "EXECUTED_OFFLINE",
+   "result_status": "UPPER_BOUND + BREAK-EVEN (offline); rescue rate PENDING_LIVE",
+   "live_inference": false
+  },
+  {
+   "id": "OX09",
+   "stage": "A",
+   "family": "E",
+   "title": "Wrong-value failures: was the value computed by code or by the model?",
+   "status": "EXECUTED_OFFLINE",
+   "result_status": "DESCRIPTIVE (historical)",
+   "live_inference": false
+  },
+  {
+   "id": "OX10",
+   "stage": "A",
+   "family": "E",
+   "title": "Failures whose final observation was a tool error",
+   "status": "EXECUTED_OFFLINE",
+   "result_status": "DESCRIPTIVE (historical)",
+   "live_inference": false
+  },
+  {
+   "id": "OX11",
+   "stage": "A",
+   "family": "T",
+   "title": "Non-semantic schema annotations (title/examples) in real Composio schemas",
+   "status": "EXECUTED_OFFLINE",
+   "result_status": "VERIFIED_OFFLINE_MEASUREMENT (tokens); selection quality PENDING_LIVE",
+   "live_inference": false
+  },
+  {
+   "id": "OX12",
+   "stage": "A",
+   "family": "C",
+   "title": "Masking versus prefix caching; repeated and JSON observations",
+   "status": "EXECUTED_OFFLINE",
+   "result_status": "VERIFIED_OFFLINE_MEASUREMENT (lower bound, outputs truncated in logs); quality PENDING_LIVE",
+   "live_inference": false
+  },
+  {
+   "id": "B-A_direct",
+   "stage": "B",
+   "conditions": "A_direct",
+   "interventions": [],
+   "families": [
+    "ja",
+    "lr",
+    "dp",
+    "tc",
+    "er",
+    "cf",
+    "lc"
+   ],
+   "repeats": 3,
+   "partition": "screening",
+   "model": "qwen2.5-7b-instruct-awq",
+   "status": "PLANNED_NOT_AUTHORIZED",
+   "live_inference": true
+  },
+  {
+   "id": "B-B_litellm",
+   "stage": "B",
+   "conditions": "B_litellm",
+   "interventions": [],
+   "families": [
+    "ja",
+    "lr",
+    "dp",
+    "tc",
+    "er",
+    "cf",
+    "lc"
+   ],
+   "repeats": 1,
+   "partition": "screening",
+   "model": "qwen2.5-7b-instruct-awq",
+   "status": "PLANNED_NOT_AUTHORIZED",
+   "live_inference": true
+  },
+  {
+   "id": "B-C_baton_transparent",
+   "stage": "B",
+   "conditions": "C_baton_transparent",
+   "interventions": [],
+   "families": [
+    "ja",
+    "lr",
+    "dp",
+    "tc",
+    "er",
+    "cf",
+    "lc"
+   ],
+   "repeats": 1,
+   "partition": "screening",
+   "model": "qwen2.5-7b-instruct-awq",
+   "status": "PLANNED_NOT_AUTHORIZED",
+   "live_inference": true
+  },
+  {
+   "id": "B-E_baton_masi_recover",
+   "stage": "B",
+   "conditions": "E_baton_masi_recover",
+   "interventions": [],
+   "families": [
+    "ja",
+    "lr",
+    "dp",
+    "tc",
+    "er",
+    "cf",
+    "lc"
+   ],
+   "repeats": 3,
+   "partition": "screening",
+   "model": "qwen2.5-7b-instruct-awq",
+   "status": "PLANNED_NOT_AUTHORIZED",
+   "live_inference": true
+  },
+  {
+   "id": "B-D+python_literal_json",
+   "stage": "B",
+   "conditions": "D+python_literal_json",
+   "interventions": [
+    "python_literal_json"
+   ],
+   "families": [
+    "ja",
+    "lr",
+    "dp",
+    "tc",
+    "er",
+    "lc"
+   ],
+   "repeats": 3,
+   "partition": "screening",
+   "model": "qwen2.5-7b-instruct-awq",
+   "status": "PLANNED_NOT_AUTHORIZED",
+   "live_inference": true
+  },
+  {
+   "id": "B-D+json_reminder",
+   "stage": "B",
+   "conditions": "D+json_reminder",
+   "interventions": [
+    "json_reminder"
+   ],
+   "families": [
+    "ja",
+    "lr",
+    "dp",
+    "tc",
+    "er",
+    "lc"
+   ],
+   "repeats": 3,
+   "partition": "screening",
+   "model": "qwen2.5-7b-instruct-awq",
+   "status": "PLANNED_NOT_AUTHORIZED",
+   "live_inference": true
+  },
+  {
+   "id": "B-D+typed_json_tool",
+   "stage": "B",
+   "conditions": "D+typed_json_tool",
+   "interventions": [
+    "typed_json_tool"
+   ],
+   "families": [
+    "ja",
+    "lr",
+    "dp",
+    "tc",
+    "er",
+    "lc"
+   ],
+   "repeats": 3,
+   "partition": "screening",
+   "model": "qwen2.5-7b-instruct-awq",
+   "status": "PLANNED_NOT_AUTHORIZED",
+   "live_inference": true
+  },
+  {
+   "id": "B-D+completion_contract",
+   "stage": "B",
+   "conditions": "D+completion_contract",
+   "interventions": [
+    "completion_contract"
+   ],
+   "families": [
+    "ja",
+    "lr",
+    "dp",
+    "tc",
+    "er",
+    "lc",
+    "cf"
+   ],
+   "repeats": 3,
+   "partition": "screening",
+   "model": "qwen2.5-7b-instruct-awq",
+   "status": "PLANNED_NOT_AUTHORIZED",
+   "live_inference": true
+  },
+  {
+   "id": "B-D+actionable_errors",
+   "stage": "B",
+   "conditions": "D+actionable_errors",
+   "interventions": [
+    "actionable_errors"
+   ],
+   "families": [
+    "er",
+    "dp",
+    "ja",
+    "cf"
+   ],
+   "repeats": 3,
+   "partition": "screening",
+   "model": "qwen2.5-7b-instruct-awq",
+   "status": "PLANNED_NOT_AUTHORIZED",
+   "live_inference": true
+  },
+  {
+   "id": "B-D+strip_root_ap_false",
+   "stage": "B",
+   "conditions": "D+strip_root_ap_false",
+   "interventions": [
+    "strip_root_ap_false"
+   ],
+   "families": [
+    "ja",
+    "lr",
+    "dp",
+    "tc",
+    "er",
+    "cf",
+    "lc"
+   ],
+   "repeats": 3,
+   "partition": "screening",
+   "model": "qwen2.5-7b-instruct-awq",
+   "status": "PLANNED_NOT_AUTHORIZED",
+   "live_inference": true
+  },
+  {
+   "id": "B-D+required_first",
+   "stage": "B",
+   "conditions": "D+required_first",
+   "interventions": [
+    "required_first"
+   ],
+   "families": [
+    "ja",
+    "lr",
+    "dp",
+    "tc",
+    "er",
+    "cf",
+    "lc"
+   ],
+   "repeats": 2,
+   "partition": "screening",
+   "model": "qwen2.5-7b-instruct-awq",
+   "status": "PLANNED_NOT_AUTHORIZED",
+   "live_inference": true
+  },
+  {
+   "id": "B-D+compact_schemas",
+   "stage": "B",
+   "conditions": "D+compact_schemas",
+   "interventions": [
+    "compact_schemas"
+   ],
+   "families": [
+    "lc"
+   ],
+   "repeats": 3,
+   "partition": "screening",
+   "model": "qwen2.5-7b-instruct-awq",
+   "status": "PLANNED_NOT_AUTHORIZED",
+   "live_inference": true
+  },
+  {
+   "id": "B-D+lexical_prune_k8",
+   "stage": "B",
+   "conditions": "D+lexical_prune_k8",
+   "interventions": [
+    {
+     "name": "lexical_prune",
+     "k": 8
+    }
+   ],
+   "families": [
+    "lc"
+   ],
+   "repeats": 3,
+   "partition": "screening",
+   "model": "qwen2.5-7b-instruct-awq",
+   "status": "PLANNED_NOT_AUTHORIZED",
+   "live_inference": true
+  },
+  {
+   "id": "B-D+lexical_prune_k8_restore",
+   "stage": "B",
+   "conditions": "D+lexical_prune_k8_restore",
+   "interventions": [
+    {
+     "name": "lexical_prune",
+     "k": 8,
+     "restore": true
+    }
+   ],
+   "families": [
+    "lc"
+   ],
+   "repeats": 3,
+   "partition": "screening",
+   "model": "qwen2.5-7b-instruct-awq",
+   "status": "PLANNED_NOT_AUTHORIZED",
+   "live_inference": true
+  },
+  {
+   "id": "B-D+oracle_subset",
+   "stage": "B",
+   "conditions": "D+oracle_subset",
+   "interventions": [
+    "oracle_subset"
+   ],
+   "families": [
+    "lc"
+   ],
+   "repeats": 3,
+   "partition": "screening",
+   "model": "qwen2.5-7b-instruct-awq",
+   "status": "PLANNED_NOT_AUTHORIZED",
+   "live_inference": true
+  },
+  {
+   "id": "B-D+observation_mask_2",
+   "stage": "B",
+   "conditions": "D+observation_mask_2",
+   "interventions": [
+    {
+     "name": "observation_mask",
+     "keep": 2
+    }
+   ],
+   "families": [
+    "lr",
+    "cf"
+   ],
+   "repeats": 3,
+   "partition": "screening",
+   "model": "qwen2.5-7b-instruct-awq",
+   "status": "PLANNED_NOT_AUTHORIZED",
+   "live_inference": true
+  },
+  {
+   "id": "C-campaign",
+   "stage": "C",
+   "description": "replicate up to 8 Stage B survivors on the replication partition",
+   "status": "PLANNED_NOT_AUTHORIZED",
+   "live_inference": true
+  },
+  {
+   "id": "D-campaign",
+   "stage": "D",
+   "description": "3-5 finalists once on the sealed holdout",
+   "status": "PLANNED_NOT_AUTHORIZED",
+   "live_inference": true
+  },
+  {
+   "id": "E-campaign",
+   "stage": "E",
+   "description": "combined finalists on the replication partition",
+   "status": "PLANNED_NOT_AUTHORIZED",
+   "live_inference": true
+  },
+  {
+   "id": "X-campaign",
+   "stage": "X",
+   "description": "cross-model: finalists on gemini-3.1-flash-lite and qwen3-30b-a3b-instruct-2507 (R + H, 1 repeat)",
+   "status": "PLANNED_NOT_AUTHORIZED",
+   "live_inference": true
+  },
+  {
+   "id": "SELFTEST",
+   "stage": "harness",
+   "status": "EXECUTED (scripted mock; not intelligence evidence)",
+   "live_inference": false
+  }
+ ]
+}

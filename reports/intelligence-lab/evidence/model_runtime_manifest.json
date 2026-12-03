@@ -1,0 +1,35 @@
+{
+ "schema": "baton.intelligence_lab.runtime/1",
+ "historical_runtime": {
+  "model": "Qwen/Qwen2.5-7B-Instruct-AWQ (served as qwen2.5-7b-instruct-awq)",
+  "server": "vLLM 0.10.2",
+  "tool_parser": "hermes",
+  "gpu": "NVIDIA RTX 2000 Ada 16 GB (Phases 12-13.6)",
+  "context_limit": 32768
+ },
+ "offline_tokenizer": {
+  "file": "tools/intelligence_lab/data/qwen.tiktoken",
+  "sha256": "b2b1b8dfb5cc5f024bafc373121c6aba3f66f9a5a0269e243470a1de16a33186",
+  "source": "dashscope 1.24.0 wheel (PyPI)",
+  "special_tokens": 22,
+  "calibration": {
+   "calls": 347,
+   "exact": 347,
+   "max_abs_delta": 0,
+   "multi_turn_calls": 184,
+   "multi_turn_exact": 184
+  }
+ },
+ "chat_template": {
+  "file": "profiles/models/qwen2.5-7b-instruct-awq/chat_template.jinja",
+  "sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f"
+ },
+ "hosted_candidates": {
+  "google/gemini-3.1-flash-lite": "Gemini family; used in Phase 13.6 hosted runs",
+  "qwen/qwen3-30b-a3b-instruct-2507": "additional capable Qwen variant",
+  "mistralai/ministral-8b-2512": "Mistral family",
+  "deepseek/deepseek-v3.2": "DeepSeek family"
+ },
+ "hosted_catalog_source": "reports/phase12-ultimate5h/evidence/model_catalog_snapshot.json (model ids taken verbatim; not re-queried)",
+ "live_runtime_used_in_this_lab": null
+}
