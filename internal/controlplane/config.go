@@ -312,10 +312,18 @@ type RegenerationConfig struct {
 	Enabled     bool `yaml:"enabled"`
 	MaxAttempts int  `yaml:"max_attempts"`
 	// SuppressIneffective stops a regeneration when the model repeated an
-	// identical invalid output, or when the regenerated request would be
-	// identical to one already sent under deterministic sampling (default
-	// true; applies only when regeneration is enabled).
+	// identical invalid output, or (only on an attested deterministic
+	// runtime, see DeterministicRuntime) when the regenerated request would
+	// be identical to one already sent (default true; applies only when
+	// regeneration is enabled).
 	SuppressIneffective bool `yaml:"suppress_ineffective"`
+	// DeterministicRuntime is the operator's attestation that the backend
+	// produces the same output for the same request regardless of batching
+	// (vLLM VLLM_BATCH_INVARIANT=1, SGLang --enable-deterministic-inference).
+	// Temperature 0, top_k 1 or a seed alone do not make a batched server
+	// deterministic, so without it an identical regeneration is allowed and
+	// only an observed identical failure suppresses the next one.
+	DeterministicRuntime bool `yaml:"deterministic_runtime"`
 }
 
 type RepairConfig struct {

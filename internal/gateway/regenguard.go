@@ -16,20 +16,26 @@ import (
 //     invalid calls (names and argument bytes, in order) as an earlier
 //     attempt of the same request; the model is reproducing one output.
 //   - deterministic_repeat: the regenerated request would be identical to a
-//     request already sent and sampling is deterministic (temperature 0,
-//     top_k 1, or a fixed seed), so the backend would be asked the same
-//     question under the same decoding rule.
+//     request already sent, sampling is greedy or seeded, AND the operator
+//     attested a batch-invariant runtime (regeneration.deterministic_runtime).
+//     Phase 13.7 correction: temperature 0 / top_k 1 / seed alone do not make
+//     a dynamically batched server reproducible (vLLM and SGLang document
+//     batch-size-dependent numerics and ship opt-in batch-invariant modes),
+//     so on an unattested runtime one identical regeneration is allowed and
+//     repeated_identical_failure stops the next.
 //
 // State is per request: at most a few 32-byte fingerprints. Nothing is
 // computed until a regeneration is about to happen.
 type regenGuard struct {
 	enabled  bool
+	// deterministic: the runtime is attested batch-invariant.
+	deterministic bool
 	failures map[[32]byte]bool
 	requests map[[32]byte]bool
 }
 
-func newRegenGuard(enabled bool) *regenGuard {
-	return &regenGuard{enabled: enabled}
+func newRegenGuard(enabled, deterministicRuntime bool) *regenGuard {
+	return &regenGuard{enabled: enabled, deterministic: deterministicRuntime}
 }
 
 func failureFingerprint(o reliability.Outcome) [32]byte {
@@ -77,7 +83,7 @@ func (r *regenGuard) check(sent *protocol.Request, outcome reliability.Outcome, 
 		return "repeated_identical_failure"
 	}
 	r.failures[ff] = true
-	if deterministicSampling(next.Sampling) && r.requests[requestFingerprint(next)] {
+	if r.deterministic && deterministicSampling(next.Sampling) && r.requests[requestFingerprint(next)] {
 		return "deterministic_repeat"
 	}
 	return ""

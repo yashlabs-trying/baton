@@ -41,7 +41,7 @@ func (g *Gateway) handleNonStreaming(w http.ResponseWriter, cc *chatContext, ses
 	var lastOutcome reliability.Outcome
 	var lastErr error
 	var finalAssembly *assembly
-	guard := newRegenGuard(g.cfg.Reliability.Regeneration.SuppressIneffective)
+	guard := newRegenGuard(g.cfg.Reliability.Regeneration.SuppressIneffective, g.cfg.Reliability.Regeneration.DeterministicRuntime)
 
 	for attempt := 0; attempt < maxAttempts; attempt++ {
 		cc.attempts = attempt + 1

@@ -457,7 +457,7 @@ func (g *Gateway) handleStreaming(w http.ResponseWriter, cc *chatContext, sessio
 	tx.Begin()
 	tx.MarkBuffering()
 
-	guard := newRegenGuard(g.cfg.Reliability.Regeneration.SuppressIneffective)
+	guard := newRegenGuard(g.cfg.Reliability.Regeneration.SuppressIneffective, g.cfg.Reliability.Regeneration.DeterministicRuntime)
 	maxAttempts := 1
 	if g.cfg.Reliability.Regeneration.Enabled {
 		maxAttempts += g.cfg.Reliability.Regeneration.MaxAttempts
