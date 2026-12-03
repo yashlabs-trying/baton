@@ -1,0 +1,316 @@
+{
+ "condition": "litellm_hosted",
+ "tasks": 4,
+ "success": 3,
+ "success_rate": 0.75,
+ "turns": 19,
+ "tool_calls": 17,
+ "prompt_tokens": 9385,
+ "completion_tokens": 879,
+ "cached_tokens": 0,
+ "gateway_errors": 0,
+ "tool_errors": 0,
+ "wall_s": 22.557,
+ "results": [
+  {
+   "task_id": "c01",
+   "domain": "software-engineering",
+   "difficulty": "medium",
+   "success": true,
+   "reason": "tests passed",
+   "observed": {
+    "returncode": 0
+   },
+   "turns": 7,
+   "tool_calls": 7,
+   "errors": [],
+   "first_tool": {
+    "name": "list_files",
+    "arguments": {}
+   },
+   "first_tool_expected": null,
+   "first_tool_correct": null,
+   "first_arguments_correct": null,
+   "usage": {
+    "prompt_tokens": 3087,
+    "completion_tokens": 301,
+    "total_tokens": 3388,
+    "cached_tokens": 0
+   },
+   "events": [
+    {
+     "turn": 0,
+     "tool": "list_files",
+     "arguments": {},
+     "output": "solution.py",
+     "latency_ms": 1426.0,
+     "source": "unknown"
+    },
+    {
+     "turn": 1,
+     "tool": "read_file",
+     "arguments": {
+      "path": "solution.py"
+     },
+     "output": "def add(a, b):\n    return a - b\n",
+     "latency_ms": 1170.32,
+     "source": "unknown"
+    },
+    {
+     "turn": 2,
+     "tool": "run_python",
+     "arguments": {
+      "code": "from solution import add\nprint(f\"add(2, 3) = {add(2, 3)}\")\nassert add(2, 3) == 5\n"
+     },
+     "output": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    from solution import add\nModuleNotFoundError: No module named 'solution'\n\nEXIT=1",
+     "latency_ms": 1221.99,
+     "source": "unknown"
+    },
+    {
+     "turn": 3,
+     "tool": "run_python",
+     "arguments": {
+      "code": "# Let's check if the file exists and what it contains\nwith open('solution.py', 'r') as f:\n    print(f.read())\n"
+     },
+     "output": "def add(a, b):\n    return a - b\n\n\nEXIT=0",
+     "latency_ms": 1557.14,
+     "source": "unknown"
+    },
+    {
+     "turn": 4,
+     "tool": "run_python",
+     "arguments": {
+      "code": "import sys\nsys.path.append('.')\nfrom solution import add\nprint(f\"add(2, 3) = {add(2, 3)}\")\nassert add(2, 3) == 5\n"
+     },
+     "output": "add(2, 3) = -1\nTraceback (most recent call last):\n  File \"<string>\", line 5, in <module>\n    assert add(2, 3) == 5\n           ^^^^^^^^^^^^^^\nAssertionError\n\nEXIT=1",
+     "latency_ms": 1271.57,
+     "source": "unknown"
+    },
+    {
+     "turn": 5,
+     "tool": "write_file",
+     "arguments": {
+      "content": "def add(a, b):\n    return a + b\n",
+      "path": "solution.py"
+     },
+     "output": "OK",
+     "latency_ms": 829.09,
+     "source": "unknown"
+    },
+    {
+     "turn": 6,
+     "tool": "run_python",
+     "arguments": {
+      "code": "import sys\nsys.path.append('.')\nfrom solution import add\nprint(f\"add(2, 3) = {add(2, 3)}\")\nassert add(2, 3) == 5\nprint(\"Test passed!\")\n"
+     },
+     "output": "add(2, 3) = 5\nTest passed!\n\nEXIT=0",
+     "latency_ms": 645.84,
+     "source": "unknown"
+    }
+   ],
+   "wall_ms": 8245.77,
+   "workspace": "/tmp/p136-suite-lanyz6w7/p136-nk7a2x5t",
+   "condition": "litellm_hosted"
+  },
+  {
+   "task_id": "d01",
+   "domain": "data-processing",
+   "difficulty": "medium",
+   "success": true,
+   "reason": "json subset matched",
+   "observed": {
+    "total": 40.0,
+    "distinct_names": 3
+   },
+   "turns": 6,
+   "tool_calls": 5,
+   "errors": [],
+   "first_tool": {
+    "name": "list_files",
+    "arguments": {}
+   },
+   "first_tool_expected": null,
+   "first_tool_correct": null,
+   "first_arguments_correct": null,
+   "usage": {
+    "prompt_tokens": 2745,
+    "completion_tokens": 341,
+    "total_tokens": 3086,
+    "cached_tokens": 0
+   },
+   "events": [
+    {
+     "turn": 0,
+     "tool": "list_files",
+     "arguments": {},
+     "output": "sales.csv",
+     "latency_ms": 1536.72,
+     "source": "unknown"
+    },
+    {
+     "turn": 1,
+     "tool": "read_file",
+     "arguments": {
+      "path": "sales.csv"
+     },
+     "output": "id,name,amount\n1,Alpha,10.5\n2,Beta,20\n3,Alpha,4.5\n4,Gamma,5\n",
+     "latency_ms": 1185.09,
+     "source": "unknown"
+    },
+    {
+     "turn": 2,
+     "tool": "run_python",
+     "arguments": {
+      "code": "import pandas as pd\nimport json\n\ndf = pd.read_csv('sales.csv')\ntotal_amount = float(df['amount'].sum())\ndistinct_names = int(df['name'].nunique())\n\nresult = {\n    \"total\": total_amount,\n    \"distinct_names\": distinct_names\n}\n\nwith open('report.json', 'w') as f:\n    json.dump(result, f)\n\nprint(result)\n"
+     },
+     "output": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import pandas as pd\nModuleNotFoundError: No module named 'pandas'\n\nEXIT=1",
+     "latency_ms": 1132.02,
+     "source": "unknown"
+    },
+    {
+     "turn": 3,
+     "tool": "run_python",
+     "arguments": {
+      "code": "import csv\nimport json\n\ntotal_amount = 0.0\nnames = set()\n\nwith open('sales.csv', 'r') as f:\n    reader = csv.DictReader(f)\n    for row in reader:\n        total_amount += float(row['amount'])\n        names.add(row['name'])\n\nresult = {\n    \"total\": total_amount,\n    \"distinct_names\": len(names)\n}\n\nwith open('report.json', 'w') as f:\n    json.dump(result, f)\n\nprint(result)\n"
+     },
+     "output": "{'total': 40.0, 'distinct_names': 3}\n\nEXIT=0",
+     "latency_ms": 1272.04,
+     "source": "unknown"
+    },
+    {
+     "turn": 4,
+     "tool": "read_file",
+     "arguments": {
+      "path": "report.json"
+     },
+     "output": "{\"total\": 40.0, \"distinct_names\": 3}",
+     "latency_ms": 872.48,
+     "source": "unknown"
+    }
+   ],
+   "wall_ms": 6622.46,
+   "workspace": "/tmp/p136-suite-lanyz6w7/p136-m620vqzl",
+   "condition": "litellm_hosted"
+  },
+  {
+   "task_id": "t01",
+   "domain": "complex-tool-calling",
+   "difficulty": "medium",
+   "success": true,
+   "reason": "json subset matched",
+   "observed": {
+    "result": "V00"
+   },
+   "turns": 3,
+   "tool_calls": 2,
+   "errors": [],
+   "first_tool": {
+    "name": "lookup_record",
+    "arguments": {
+     "key": "K00",
+     "value": 0
+    }
+   },
+   "first_tool_expected": "lookup_record",
+   "first_tool_correct": true,
+   "first_arguments_correct": false,
+   "usage": {
+    "prompt_tokens": 2642,
+    "completion_tokens": 105,
+    "total_tokens": 2747,
+    "cached_tokens": 0
+   },
+   "events": [
+    {
+     "turn": 0,
+     "tool": "lookup_record",
+     "arguments": {
+      "key": "K00",
+      "value": 0
+     },
+     "output": "{\"value\": \"V00\"}",
+     "latency_ms": 2232.09,
+     "source": "unknown"
+    },
+    {
+     "turn": 1,
+     "tool": "write_file",
+     "arguments": {
+      "content": "{\"result\": \"V00\"}",
+      "path": "answer.json"
+     },
+     "output": "OK",
+     "latency_ms": 818.31,
+     "source": "unknown"
+    }
+   ],
+   "wall_ms": 3832.78,
+   "workspace": "/tmp/p136-suite-lanyz6w7/p136-e7mu_hpb",
+   "condition": "litellm_hosted"
+  },
+  {
+   "task_id": "r01",
+   "domain": "research-retrieval",
+   "difficulty": "easy",
+   "success": false,
+   "reason": "key answer got 'Completely Fair Scheduler' want 'Aurora'",
+   "observed": {
+    "answer": "Completely Fair Scheduler"
+   },
+   "turns": 3,
+   "tool_calls": 3,
+   "errors": [],
+   "first_tool": {
+    "name": "run_python",
+    "arguments": {
+     "code": "# The question asks for the \"primary scheduler\". \n# In the context of Linux, the primary scheduler is the Completely Fair Scheduler (CFS).\n# I will verify if there's any specific context I should be aware of, but generally, this is the answer.\nprint(\"Completely Fair Scheduler\")\n"
+    }
+   },
+   "first_tool_expected": null,
+   "first_tool_correct": null,
+   "first_arguments_correct": null,
+   "usage": {
+    "prompt_tokens": 911,
+    "completion_tokens": 132,
+    "total_tokens": 1043,
+    "cached_tokens": 0
+   },
+   "events": [
+    {
+     "turn": 0,
+     "tool": "run_python",
+     "arguments": {
+      "code": "# The question asks for the \"primary scheduler\". \n# In the context of Linux, the primary scheduler is the Completely Fair Scheduler (CFS).\n# I will verify if there's any specific context I should be aware of, but generally, this is the answer.\nprint(\"Completely Fair Scheduler\")\n"
+     },
+     "output": "Completely Fair Scheduler\n\nEXIT=0",
+     "latency_ms": 1276.03,
+     "source": "unknown"
+    },
+    {
+     "turn": 1,
+     "tool": "write_file",
+     "arguments": {
+      "content": "{\"answer\": \"Completely Fair Scheduler\"}\n",
+      "path": "answer.json"
+     },
+     "output": "OK",
+     "latency_ms": 1224.62,
+     "source": "unknown"
+    },
+    {
+     "turn": 2,
+     "tool": "read_file",
+     "arguments": {
+      "path": "answer.json"
+     },
+     "output": "{\"answer\": \"Completely Fair Scheduler\"}\n",
+     "latency_ms": 1336.19,
+     "source": "unknown"
+    }
+   ],
+   "wall_ms": 3855.75,
+   "workspace": "/tmp/p136-suite-lanyz6w7/p136-1z0fs883",
+   "condition": "litellm_hosted"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+  "aicredits_delta_inr": 1.317184,
+  "aicredits_usage_after": 8.401381,
+  "aicredits_usage_before": 7.084197,
+  "authorized_cap_inr": 70.0,
+  "composio_connected_accounts": 0,
+  "composio_paid_tools": 0,
+  "credits_remaining_inr": 191.5986050256495,
+  "gpu_cost_inr": null,
+  "gpu_memory_after_stop_mib": 1,
+  "gpu_observed_minutes": 55.3,
+  "gpu_provider": "RunPod",
+  "gpu_termination_confirmed": false,
+  "note": "AICredits delta is actual account usage. GPU rental cost is not exposed by provider; the pod was still present at report time.",
+  "remaining_cap_inr": 68.682816
+}

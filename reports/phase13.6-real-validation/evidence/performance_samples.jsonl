@@ -1,0 +1,9 @@
+{"arm": "direct", "size": "1KiB", "seq_p50_ms": 43.98, "seq_p95_ms": 44.25, "concurrency": 64, "requests": 400, "rps": 682.1, "conc_p50_ms": 37.64, "conc_p95_ms": 72.8}
+{"arm": "direct", "size": "100KiB", "seq_p50_ms": 43.99, "seq_p95_ms": 44.22, "concurrency": 64, "requests": 400, "rps": 595.8, "conc_p50_ms": 49.42, "conc_p95_ms": 89.02}
+{"arm": "direct", "size": "1MiB", "seq_p50_ms": 46.01, "seq_p95_ms": 48.11, "concurrency": 64, "requests": 400, "rps": 226.5, "conc_p50_ms": 105.52, "conc_p95_ms": 223.43}
+{"arm": "baton", "size": "1KiB", "seq_p50_ms": 44.0, "seq_p95_ms": 44.91, "concurrency": 64, "requests": 400, "rps": 607.5, "conc_p50_ms": 75.64, "conc_p95_ms": 133.93}
+{"arm": "baton", "size": "100KiB", "seq_p50_ms": 44.05, "seq_p95_ms": 47.92, "concurrency": 64, "requests": 400, "rps": 483.4, "conc_p50_ms": 87.56, "conc_p95_ms": 163.15}
+{"arm": "baton", "size": "1MiB", "seq_p50_ms": 51.89, "seq_p95_ms": 52.71, "concurrency": 64, "requests": 400, "rps": 181.5, "conc_p50_ms": 183.87, "conc_p95_ms": 392.32}
+{"arm": "litellm", "size": "1KiB", "seq_p50_ms": 56.92, "seq_p95_ms": 62.18, "concurrency": 64, "requests": 400, "rps": 62.1, "conc_p50_ms": 1011.82, "conc_p95_ms": 1046.8}
+{"arm": "litellm", "size": "100KiB", "seq_p50_ms": 16.64, "seq_p95_ms": 21.07, "concurrency": 64, "requests": 400, "rps": 59.1, "conc_p50_ms": 1073.43, "conc_p95_ms": 1147.37}
+{"arm": "litellm", "size": "1MiB", "seq_p50_ms": 23.89, "seq_p95_ms": 25.97, "concurrency": 64, "requests": 400, "rps": 43.9, "conc_p50_ms": 1438.55, "conc_p95_ms": 1496.68}

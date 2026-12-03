@@ -1,0 +1,6 @@
+{"arm": "direct", "cached_tokens": 0, "completion_tokens": 2, "latency_ms": 5596.61, "prefix_sha256": "82bf87308beb02ce206874947a55e276696637c15357381479c3c7bb6ba3009b", "prompt_tokens": 2730, "request": 1, "text": "OK"}
+{"arm": "direct", "cached_tokens": 0, "completion_tokens": 2, "latency_ms": 643.03, "prefix_sha256": "82bf87308beb02ce206874947a55e276696637c15357381479c3c7bb6ba3009b", "prompt_tokens": 2730, "request": 2, "text": "OK"}
+{"arm": "litellm", "cached_tokens": 0, "completion_tokens": 2, "latency_ms": 1975.34, "prefix_sha256": "16b1032833ccf9ed246b655ed07a7dbda992a2489058dda109409535a2d64353", "prompt_tokens": 2730, "request": 1, "text": "OK"}
+{"arm": "litellm", "cached_tokens": 0, "completion_tokens": 2, "latency_ms": 735.99, "prefix_sha256": "16b1032833ccf9ed246b655ed07a7dbda992a2489058dda109409535a2d64353", "prompt_tokens": 2730, "request": 2, "text": "OK"}
+{"arm": "baton", "cached_tokens": 0, "completion_tokens": 2, "latency_ms": 1822.63, "prefix_sha256": "24a9f6ed9787e1ca56ce3c757d3e988b90ba2aec45e6f73eb64d7d6b9e34d423", "prompt_tokens": 2729, "request": 1, "text": "OK"}
+{"arm": "baton", "cached_tokens": 0, "completion_tokens": 2, "latency_ms": 274.13, "prefix_sha256": "24a9f6ed9787e1ca56ce3c757d3e988b90ba2aec45e6f73eb64d7d6b9e34d423", "prompt_tokens": 2729, "request": 2, "text": "OK"}

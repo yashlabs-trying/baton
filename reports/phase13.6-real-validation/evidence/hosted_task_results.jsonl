@@ -1,0 +1,1726 @@
+[
+  {
+    "condition": "hosted_baton_google_gemini-3_1-flash-lite",
+    "difficulty": "medium",
+    "domain": "software-engineering",
+    "errors": [],
+    "events": [
+      {
+        "arguments": {},
+        "latency_ms": 1042.71,
+        "output": "solution.py",
+        "source": "unknown",
+        "tool": "list_files",
+        "turn": 0
+      },
+      {
+        "arguments": {
+          "path": "solution.py"
+        },
+        "latency_ms": 1524.56,
+        "output": "def add(a, b):\n    return a - b\n",
+        "source": "unknown",
+        "tool": "read_file",
+        "turn": 1
+      },
+      {
+        "arguments": {
+          "code": "from solution import add\nprint(f\"add(2, 3) = {add(2, 3)}\")\nassert add(2, 3) == 5\n"
+        },
+        "latency_ms": 534.36,
+        "output": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    from solution import add\nModuleNotFoundError: No module named 'solution'\n\nEXIT=1",
+        "source": "unknown",
+        "tool": "run_python",
+        "turn": 2
+      },
+      {
+        "arguments": {
+          "code": "# Let's check if the file exists and what it contains\nwith open('solution.py', 'r') as f:\n    print(f.read())\n"
+        },
+        "latency_ms": 978.69,
+        "output": "def add(a, b):\n    return a - b\n\n\nEXIT=0",
+        "source": "unknown",
+        "tool": "run_python",
+        "turn": 3
+      },
+      {
+        "arguments": {
+          "code": "import sys\nsys.path.append('.')\nfrom solution import add\nprint(f\"add(2, 3) = {add(2, 3)}\")\nassert add(2, 3) == 5\n"
+        },
+        "latency_ms": 613.88,
+        "output": "add(2, 3) = -1\nTraceback (most recent call last):\n  File \"<string>\", line 5, in <module>\n    assert add(2, 3) == 5\n           ^^^^^^^^^^^^^^\nAssertionError\n\nEXIT=1",
+        "source": "unknown",
+        "tool": "run_python",
+        "turn": 4
+      },
+      {
+        "arguments": {
+          "content": "def add(a, b):\n    return a + b\n",
+          "path": "solution.py"
+        },
+        "latency_ms": 815.65,
+        "output": "OK",
+        "source": "unknown",
+        "tool": "write_file",
+        "turn": 5
+      },
+      {
+        "arguments": {
+          "code": "import sys\nsys.path.append('.')\nfrom solution import add\nprint(f\"add(2, 3) = {add(2, 3)}\")\nassert add(2, 3) == 5\nprint(\"Test passed!\")\n"
+        },
+        "latency_ms": 1446.0,
+        "output": "add(2, 3) = 5\nTest passed!\n\nEXIT=0",
+        "source": "unknown",
+        "tool": "run_python",
+        "turn": 6
+      }
+    ],
+    "first_arguments_correct": null,
+    "first_tool": {
+      "arguments": {},
+      "name": "list_files"
+    },
+    "first_tool_correct": null,
+    "first_tool_expected": null,
+    "observed": {
+      "returncode": 0
+    },
+    "reason": "tests passed",
+    "success": true,
+    "task_id": "c01",
+    "tool_calls": 7,
+    "turns": 7,
+    "usage": {
+      "cached_tokens": 0,
+      "completion_tokens": 301,
+      "prompt_tokens": 3087,
+      "total_tokens": 3388
+    },
+    "wall_ms": 7082.82,
+    "workspace": "/tmp/p136-suite-2o7ftd7n/p136-zjvslnc9"
+  },
+  {
+    "condition": "hosted_baton_google_gemini-3_1-flash-lite",
+    "difficulty": "medium",
+    "domain": "data-processing",
+    "errors": [],
+    "events": [
+      {
+        "arguments": {},
+        "latency_ms": 1988.04,
+        "output": "sales.csv",
+        "source": "unknown",
+        "tool": "list_files",
+        "turn": 0
+      },
+      {
+        "arguments": {
+          "path": "sales.csv"
+        },
+        "latency_ms": 1006.9,
+        "output": "id,name,amount\n1,Alpha,10.5\n2,Beta,20\n3,Alpha,4.5\n4,Gamma,5\n",
+        "source": "unknown",
+        "tool": "read_file",
+        "turn": 1
+      },
+      {
+        "arguments": {
+          "code": "import pandas as pd\nimport json\n\ndf = pd.read_csv('sales.csv')\ntotal_amount = float(df['amount'].sum())\ndistinct_names = int(df['name'].nunique())\n\nresult = {\n    \"total\": total_amount,\n    \"distinct_names\": distinct_names\n}\n\nwith open('report.json', 'w') as f:\n    json.dump(result, f)\n\nprint(result)\n"
+        },
+        "latency_ms": 1600.45,
+        "output": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import pandas as pd\nModuleNotFoundError: No module named 'pandas'\n\nEXIT=1",
+        "source": "unknown",
+        "tool": "run_python",
+        "turn": 2
+      },
+      {
+        "arguments": {
+          "code": "import csv\nimport json\n\ntotal_amount = 0.0\nnames = set()\n\nwith open('sales.csv', 'r') as f:\n    reader = csv.DictReader(f)\n    for row in reader:\n        total_amount += float(row['amount'])\n        names.add(row['name'])\n\nresult = {\n    \"total\": total_amount,\n    \"distinct_names\": len(names)\n}\n\nwith open('report.json', 'w') as f:\n    json.dump(result, f)\n\nprint(result)\n"
+        },
+        "latency_ms": 1989.14,
+        "output": "{'total': 40.0, 'distinct_names': 3}\n\nEXIT=0",
+        "source": "unknown",
+        "tool": "run_python",
+        "turn": 3
+      },
+      {
+        "arguments": {
+          "path": "report.json"
+        },
+        "latency_ms": 1178.81,
+        "output": "{\"total\": 40.0, \"distinct_names\": 3}",
+        "source": "unknown",
+        "tool": "read_file",
+        "turn": 4
+      }
+    ],
+    "first_arguments_correct": null,
+    "first_tool": {
+      "arguments": {},
+      "name": "list_files"
+    },
+    "first_tool_correct": null,
+    "first_tool_expected": null,
+    "observed": {
+      "distinct_names": 3,
+      "total": 40.0
+    },
+    "reason": "json subset matched",
+    "success": true,
+    "task_id": "d01",
+    "tool_calls": 5,
+    "turns": 6,
+    "usage": {
+      "cached_tokens": 0,
+      "completion_tokens": 341,
+      "prompt_tokens": 2745,
+      "total_tokens": 3086
+    },
+    "wall_ms": 8730.8,
+    "workspace": "/tmp/p136-suite-2o7ftd7n/p136-2bic8m6k"
+  },
+  {
+    "condition": "hosted_baton_google_gemini-3_1-flash-lite",
+    "difficulty": "medium",
+    "domain": "complex-tool-calling",
+    "errors": [],
+    "events": [
+      {
+        "arguments": {
+          "key": "K00",
+          "value": 0
+        },
+        "latency_ms": 1408.13,
+        "output": "{\"value\": \"V00\"}",
+        "source": "unknown",
+        "tool": "lookup_record",
+        "turn": 0
+      },
+      {
+        "arguments": {
+          "content": "{\"result\": \"V00\"}",
+          "path": "answer.json"
+        },
+        "latency_ms": 1209.32,
+        "output": "OK",
+        "source": "unknown",
+        "tool": "write_file",
+        "turn": 1
+      }
+    ],
+    "first_arguments_correct": false,
+    "first_tool": {
+      "arguments": {
+        "key": "K00",
+        "value": 0
+      },
+      "name": "lookup_record"
+    },
+    "first_tool_correct": true,
+    "first_tool_expected": "lookup_record",
+    "observed": {
+      "result": "V00"
+    },
+    "reason": "json subset matched",
+    "success": true,
+    "task_id": "t01",
+    "tool_calls": 2,
+    "turns": 3,
+    "usage": {
+      "cached_tokens": 0,
+      "completion_tokens": 105,
+      "prompt_tokens": 2642,
+      "total_tokens": 2747
+    },
+    "wall_ms": 3203.02,
+    "workspace": "/tmp/p136-suite-2o7ftd7n/p136-l53k77n0"
+  },
+  {
+    "condition": "hosted_baton_google_gemini-3_1-flash-lite",
+    "difficulty": "easy",
+    "domain": "research-retrieval",
+    "errors": [],
+    "events": [
+      {
+        "arguments": {
+          "code": "# The question asks for the \"primary scheduler\". \n# In the context of Linux, the primary scheduler is the Completely Fair Scheduler (CFS).\n# I will verify if there's any specific context I should be aware of, but generally, this is the answer.\nprint(\"Completely Fair Scheduler\")\n"
+        },
+        "latency_ms": 1403.74,
+        "output": "Completely Fair Scheduler\n\nEXIT=0",
+        "source": "unknown",
+        "tool": "run_python",
+        "turn": 0
+      },
+      {
+        "arguments": {
+          "content": "{\"answer\": \"Completely Fair Scheduler\"}\n",
+          "path": "answer.json"
+        },
+        "latency_ms": 711.9,
+        "output": "OK",
+        "source": "unknown",
+        "tool": "write_file",
+        "turn": 1
+      },
+      {
+        "arguments": {
+          "path": "answer.json"
+        },
+        "latency_ms": 433.69,
+        "output": "{\"answer\": \"Completely Fair Scheduler\"}\n",
+        "source": "unknown",
+        "tool": "read_file",
+        "turn": 2
+      }
+    ],
+    "first_arguments_correct": null,
+    "first_tool": {
+      "arguments": {
+        "code": "# The question asks for the \"primary scheduler\". \n# In the context of Linux, the primary scheduler is the Completely Fair Scheduler (CFS).\n# I will verify if there's any specific context I should be aware of, but generally, this is the answer.\nprint(\"Completely Fair Scheduler\")\n"
+      },
+      "name": "run_python"
+    },
+    "first_tool_correct": null,
+    "first_tool_expected": null,
+    "observed": {
+      "answer": "Completely Fair Scheduler"
+    },
+    "reason": "key answer got 'Completely Fair Scheduler' want 'Aurora'",
+    "success": false,
+    "task_id": "r01",
+    "tool_calls": 3,
+    "turns": 3,
+    "usage": {
+      "cached_tokens": 0,
+      "completion_tokens": 132,
+      "prompt_tokens": 911,
+      "total_tokens": 1043
+    },
+    "wall_ms": 2564.97,
+    "workspace": "/tmp/p136-suite-2o7ftd7n/p136-5889dg8p"
+  },
+  {
+    "condition": "hosted_baton_mistralai_ministral-3b-2512",
+    "difficulty": "medium",
+    "domain": "software-engineering",
+    "errors": [],
+    "events": [
+      {
+        "arguments": {},
+        "latency_ms": 735.13,
+        "output": "solution.py",
+        "source": "unknown",
+        "tool": "list_files",
+        "turn": 0
+      },
+      {
+        "arguments": {
+          "path": "solution.py"
+        },
+        "latency_ms": 651.3,
+        "output": "def add(a, b):\n    return a - b\n",
+        "source": "unknown",
+        "tool": "read_file",
+        "turn": 1
+      },
+      {
+        "arguments": {
+          "content": "def add(a, b):\n    return a + b",
+          "path": "solution.py"
+        },
+        "latency_ms": 800.07,
+        "output": "OK",
+        "source": "unknown",
+        "tool": "write_file",
+        "turn": 2
+      },
+      {
+        "arguments": {
+          "code": "def test_add():\n    assert add(2, 3) == 5\n    assert add(-1, 1) == 0\n    assert add(0, 0) == 0\n    print(\"All tests passed!\")\n\ntest_add()"
+        },
+        "latency_ms": 869.26,
+        "output": "Traceback (most recent call last):\n  File \"<string>\", line 7, in <module>\n    test_add()\n    ~~~~~~~~^^\n  File \"<string>\", line 2, in test_add\n    assert add(2, 3) == 5\n           ^^^\nNameError: name 'add' is not defined\n\nEXIT=1",
+        "source": "unknown",
+        "tool": "run_python",
+        "turn": 3
+      },
+      {
+        "arguments": {
+          "code": "# Reloading the solution.py file\nimport sys\nsys.path.append('.')  # Add current directory to path\nfrom solution import add\ndef test_add():\n    assert add(2, 3) == 5\n    assert add(-1, 1) == 0\n    assert add(0, 0) == 0\n    print(\"All tests passed!\")\n\ntest_add()"
+        },
+        "latency_ms": 863.02,
+        "output": "All tests passed!\n\nEXIT=0",
+        "source": "unknown",
+        "tool": "run_python",
+        "turn": 4
+      }
+    ],
+    "first_arguments_correct": null,
+    "first_tool": {
+      "arguments": {},
+      "name": "list_files"
+    },
+    "first_tool_correct": null,
+    "first_tool_expected": null,
+    "observed": {
+      "returncode": 0
+    },
+    "reason": "tests passed",
+    "success": true,
+    "task_id": "c01",
+    "tool_calls": 5,
+    "turns": 6,
+    "usage": {
+      "cached_tokens": 2304,
+      "completion_tokens": 371,
+      "prompt_tokens": 2802,
+      "total_tokens": 3173
+    },
+    "wall_ms": 5403.52,
+    "workspace": "/tmp/p136-suite-9wteinba/p136-vv107282"
+  },
+  {
+    "condition": "hosted_baton_mistralai_ministral-3b-2512",
+    "difficulty": "medium",
+    "domain": "data-processing",
+    "errors": [],
+    "events": [
+      {
+        "arguments": {
+          "path": "sales.csv"
+        },
+        "latency_ms": 1045.68,
+        "output": "id,name,amount\n1,Alpha,10.5\n2,Beta,20\n3,Alpha,4.5\n4,Gamma,5\n",
+        "source": "unknown",
+        "tool": "read_file",
+        "turn": 0
+      },
+      {
+        "arguments": {
+          "content": "{\n    \"total\": 6,\n    \"distinct_names\": 3\n}",
+          "path": "report.json"
+        },
+        "latency_ms": 552.65,
+        "output": "OK",
+        "source": "unknown",
+        "tool": "write_file",
+        "turn": 1
+      },
+      {
+        "arguments": {
+          "content": "{\n    \"total\": 40.0,\n    \"distinct_names\": 3\n}",
+          "path": "report.json"
+        },
+        "latency_ms": 1744.75,
+        "output": "OK",
+        "source": "unknown",
+        "tool": "write_file",
+        "turn": 2
+      }
+    ],
+    "first_arguments_correct": null,
+    "first_tool": {
+      "arguments": {
+        "path": "sales.csv"
+      },
+      "name": "read_file"
+    },
+    "first_tool_correct": null,
+    "first_tool_expected": null,
+    "observed": {
+      "distinct_names": 3,
+      "total": 40.0
+    },
+    "reason": "json subset matched",
+    "success": true,
+    "task_id": "d01",
+    "tool_calls": 3,
+    "turns": 4,
+    "usage": {
+      "cached_tokens": 1536,
+      "completion_tokens": 401,
+      "prompt_tokens": 1764,
+      "total_tokens": 2165
+    },
+    "wall_ms": 4068.04,
+    "workspace": "/tmp/p136-suite-9wteinba/p136-fbvyq4tt"
+  },
+  {
+    "condition": "hosted_baton_mistralai_ministral-3b-2512",
+    "difficulty": "medium",
+    "domain": "complex-tool-calling",
+    "errors": [],
+    "events": [
+      {
+        "arguments": {
+          "key": "K00"
+        },
+        "latency_ms": 554.62,
+        "output": "{\"value\": \"V00\"}",
+        "source": "unknown",
+        "tool": "lookup_record",
+        "turn": 0
+      },
+      {
+        "arguments": {
+          "content": "{\"result\": \"V00\"}",
+          "path": "answer.json"
+        },
+        "latency_ms": 968.89,
+        "output": "OK",
+        "source": "unknown",
+        "tool": "write_file",
+        "turn": 1
+      }
+    ],
+    "first_arguments_correct": true,
+    "first_tool": {
+      "arguments": {
+        "key": "K00"
+      },
+      "name": "lookup_record"
+    },
+    "first_tool_correct": true,
+    "first_tool_expected": "lookup_record",
+    "observed": {
+      "result": "V00"
+    },
+    "reason": "json subset matched",
+    "success": true,
+    "task_id": "t01",
+    "tool_calls": 2,
+    "turns": 3,
+    "usage": {
+      "cached_tokens": 3328,
+      "completion_tokens": 87,
+      "prompt_tokens": 3513,
+      "total_tokens": 3600
+    },
+    "wall_ms": 2474.71,
+    "workspace": "/tmp/p136-suite-9wteinba/p136-fvyejixs"
+  },
+  {
+    "condition": "hosted_baton_mistralai_ministral-3b-2512",
+    "difficulty": "easy",
+    "domain": "research-retrieval",
+    "errors": [],
+    "events": [
+      {
+        "arguments": {},
+        "latency_ms": 479.95,
+        "output": "snapshot.txt",
+        "source": "unknown",
+        "tool": "list_files",
+        "turn": 0
+      },
+      {
+        "arguments": {
+          "path": "snapshot.txt"
+        },
+        "latency_ms": 419.98,
+        "output": "Aurora is the primary scheduler. Borealis is the cache layer.",
+        "source": "unknown",
+        "tool": "read_file",
+        "turn": 1
+      },
+      {
+        "arguments": {
+          "content": "{\"answer\": \"Aurora\"}",
+          "path": "answer.json"
+        },
+        "latency_ms": 947.63,
+        "output": "OK",
+        "source": "unknown",
+        "tool": "write_file",
+        "turn": 2
+      }
+    ],
+    "first_arguments_correct": null,
+    "first_tool": {
+      "arguments": {},
+      "name": "list_files"
+    },
+    "first_tool_correct": null,
+    "first_tool_expected": null,
+    "observed": {
+      "answer": "Aurora"
+    },
+    "reason": "json subset matched",
+    "success": true,
+    "task_id": "r01",
+    "tool_calls": 3,
+    "turns": 3,
+    "usage": {
+      "cached_tokens": 768,
+      "completion_tokens": 43,
+      "prompt_tokens": 949,
+      "total_tokens": 992
+    },
+    "wall_ms": 1847.98,
+    "workspace": "/tmp/p136-suite-9wteinba/p136-ikn3w69f"
+  },
+  {
+    "condition": "hosted_direct_google_gemini-3_1-flash-lite",
+    "difficulty": "medium",
+    "domain": "software-engineering",
+    "errors": [],
+    "events": [
+      {
+        "arguments": {},
+        "latency_ms": 1578.36,
+        "output": "solution.py",
+        "source": "unknown",
+        "tool": "list_files",
+        "turn": 0
+      },
+      {
+        "arguments": {
+          "path": "solution.py"
+        },
+        "latency_ms": 1769.9,
+        "output": "def add(a, b):\n    return a - b\n",
+        "source": "unknown",
+        "tool": "read_file",
+        "turn": 1
+      },
+      {
+        "arguments": {
+          "code": "from solution import add\nprint(f\"add(2, 3) = {add(2, 3)}\")\nassert add(2, 3) == 5\n"
+        },
+        "latency_ms": 856.94,
+        "output": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    from solution import add\nModuleNotFoundError: No module named 'solution'\n\nEXIT=1",
+        "source": "unknown",
+        "tool": "run_python",
+        "turn": 2
+      },
+      {
+        "arguments": {
+          "code": "# Let's check if the file exists and what it contains\nwith open('solution.py', 'r') as f:\n    print(f.read())\n"
+        },
+        "latency_ms": 1097.8,
+        "output": "def add(a, b):\n    return a - b\n\n\nEXIT=0",
+        "source": "unknown",
+        "tool": "run_python",
+        "turn": 3
+      },
+      {
+        "arguments": {
+          "code": "import sys\nsys.path.append('.')\nfrom solution import add\nprint(f\"add(2, 3) = {add(2, 3)}\")\nassert add(2, 3) == 5\n"
+        },
+        "latency_ms": 1006.22,
+        "output": "add(2, 3) = -1\nTraceback (most recent call last):\n  File \"<string>\", line 5, in <module>\n    assert add(2, 3) == 5\n           ^^^^^^^^^^^^^^\nAssertionError\n\nEXIT=1",
+        "source": "unknown",
+        "tool": "run_python",
+        "turn": 4
+      },
+      {
+        "arguments": {
+          "content": "def add(a, b):\n    return a + b\n",
+          "path": "solution.py"
+        },
+        "latency_ms": 1147.11,
+        "output": "OK",
+        "source": "unknown",
+        "tool": "write_file",
+        "turn": 5
+      },
+      {
+        "arguments": {
+          "code": "import sys\nsys.path.append('.')\nfrom solution import add\nprint(f\"add(2, 3) = {add(2, 3)}\")\nassert add(2, 3) == 5\nprint(\"Test passed!\")\n"
+        },
+        "latency_ms": 1215.09,
+        "output": "add(2, 3) = 5\nTest passed!\n\nEXIT=0",
+        "source": "unknown",
+        "tool": "run_python",
+        "turn": 6
+      }
+    ],
+    "first_arguments_correct": null,
+    "first_tool": {
+      "arguments": {},
+      "name": "list_files"
+    },
+    "first_tool_correct": null,
+    "first_tool_expected": null,
+    "observed": {
+      "returncode": 0
+    },
+    "reason": "tests passed",
+    "success": true,
+    "task_id": "c01",
+    "tool_calls": 7,
+    "turns": 7,
+    "usage": {
+      "cached_tokens": 0,
+      "completion_tokens": 301,
+      "prompt_tokens": 3087,
+      "total_tokens": 3388
+    },
+    "wall_ms": 8809.93,
+    "workspace": "/tmp/p136-suite-wq3wzrbk/p136-v7g3vr_y"
+  },
+  {
+    "condition": "hosted_direct_google_gemini-3_1-flash-lite",
+    "difficulty": "medium",
+    "domain": "data-processing",
+    "errors": [],
+    "events": [
+      {
+        "arguments": {},
+        "latency_ms": 546.39,
+        "output": "sales.csv",
+        "source": "unknown",
+        "tool": "list_files",
+        "turn": 0
+      },
+      {
+        "arguments": {
+          "path": "sales.csv"
+        },
+        "latency_ms": 863.35,
+        "output": "id,name,amount\n1,Alpha,10.5\n2,Beta,20\n3,Alpha,4.5\n4,Gamma,5\n",
+        "source": "unknown",
+        "tool": "read_file",
+        "turn": 1
+      },
+      {
+        "arguments": {
+          "code": "import pandas as pd\nimport json\n\ndf = pd.read_csv('sales.csv')\ntotal_amount = float(df['amount'].sum())\ndistinct_names = int(df['name'].nunique())\n\nresult = {\n    \"total\": total_amount,\n    \"distinct_names\": distinct_names\n}\n\nwith open('report.json', 'w') as f:\n    json.dump(result, f)\n\nprint(result)\n"
+        },
+        "latency_ms": 1273.63,
+        "output": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import pandas as pd\nModuleNotFoundError: No module named 'pandas'\n\nEXIT=1",
+        "source": "unknown",
+        "tool": "run_python",
+        "turn": 2
+      },
+      {
+        "arguments": {
+          "code": "import csv\nimport json\n\ntotal_amount = 0.0\nnames = set()\n\nwith open('sales.csv', 'r') as f:\n    reader = csv.DictReader(f)\n    for row in reader:\n        total_amount += float(row['amount'])\n        names.add(row['name'])\n\nresult = {\n    \"total\": total_amount,\n    \"distinct_names\": len(names)\n}\n\nwith open('report.json', 'w') as f:\n    json.dump(result, f)\n\nprint(result)\n"
+        },
+        "latency_ms": 1410.5,
+        "output": "{'total': 40.0, 'distinct_names': 3}\n\nEXIT=0",
+        "source": "unknown",
+        "tool": "run_python",
+        "turn": 3
+      },
+      {
+        "arguments": {
+          "path": "report.json"
+        },
+        "latency_ms": 819.31,
+        "output": "{\"total\": 40.0, \"distinct_names\": 3}",
+        "source": "unknown",
+        "tool": "read_file",
+        "turn": 4
+      }
+    ],
+    "first_arguments_correct": null,
+    "first_tool": {
+      "arguments": {},
+      "name": "list_files"
+    },
+    "first_tool_correct": null,
+    "first_tool_expected": null,
+    "observed": {
+      "distinct_names": 3,
+      "total": 40.0
+    },
+    "reason": "json subset matched",
+    "success": true,
+    "task_id": "d01",
+    "tool_calls": 5,
+    "turns": 6,
+    "usage": {
+      "cached_tokens": 0,
+      "completion_tokens": 341,
+      "prompt_tokens": 2745,
+      "total_tokens": 3086
+    },
+    "wall_ms": 6200.4,
+    "workspace": "/tmp/p136-suite-wq3wzrbk/p136-25dx34ja"
+  },
+  {
+    "condition": "hosted_direct_google_gemini-3_1-flash-lite",
+    "difficulty": "medium",
+    "domain": "complex-tool-calling",
+    "errors": [],
+    "events": [
+      {
+        "arguments": {
+          "key": "K00",
+          "value": 0
+        },
+        "latency_ms": 1244.79,
+        "output": "{\"value\": \"V00\"}",
+        "source": "unknown",
+        "tool": "lookup_record",
+        "turn": 0
+      },
+      {
+        "arguments": {
+          "content": "{\"result\": \"V00\"}",
+          "path": "answer.json"
+        },
+        "latency_ms": 993.88,
+        "output": "OK",
+        "source": "unknown",
+        "tool": "write_file",
+        "turn": 1
+      }
+    ],
+    "first_arguments_correct": false,
+    "first_tool": {
+      "arguments": {
+        "key": "K00",
+        "value": 0
+      },
+      "name": "lookup_record"
+    },
+    "first_tool_correct": true,
+    "first_tool_expected": "lookup_record",
+    "observed": {
+      "result": "V00"
+    },
+    "reason": "json subset matched",
+    "success": true,
+    "task_id": "t01",
+    "tool_calls": 2,
+    "turns": 3,
+    "usage": {
+      "cached_tokens": 0,
+      "completion_tokens": 105,
+      "prompt_tokens": 2642,
+      "total_tokens": 2747
+    },
+    "wall_ms": 3681.94,
+    "workspace": "/tmp/p136-suite-wq3wzrbk/p136-iwd5x5m9"
+  },
+  {
+    "condition": "hosted_direct_google_gemini-3_1-flash-lite",
+    "difficulty": "easy",
+    "domain": "research-retrieval",
+    "errors": [],
+    "events": [
+      {
+        "arguments": {
+          "code": "# The question asks for the \"primary scheduler\". \n# In the context of Linux, the primary scheduler is the Completely Fair Scheduler (CFS).\n# I will verify if there's any specific context I should be aware of, but generally, this is the answer.\nprint(\"Completely Fair Scheduler\")\n"
+        },
+        "latency_ms": 1435.11,
+        "output": "Completely Fair Scheduler\n\nEXIT=0",
+        "source": "unknown",
+        "tool": "run_python",
+        "turn": 0
+      },
+      {
+        "arguments": {
+          "content": "{\"answer\": \"Completely Fair Scheduler\"}\n",
+          "path": "answer.json"
+        },
+        "latency_ms": 1425.25,
+        "output": "OK",
+        "source": "unknown",
+        "tool": "write_file",
+        "turn": 1
+      },
+      {
+        "arguments": {
+          "path": "answer.json"
+        },
+        "latency_ms": 1522.87,
+        "output": "{\"answer\": \"Completely Fair Scheduler\"}\n",
+        "source": "unknown",
+        "tool": "read_file",
+        "turn": 2
+      }
+    ],
+    "first_arguments_correct": null,
+    "first_tool": {
+      "arguments": {
+        "code": "# The question asks for the \"primary scheduler\". \n# In the context of Linux, the primary scheduler is the Completely Fair Scheduler (CFS).\n# I will verify if there's any specific context I should be aware of, but generally, this is the answer.\nprint(\"Completely Fair Scheduler\")\n"
+      },
+      "name": "run_python"
+    },
+    "first_tool_correct": null,
+    "first_tool_expected": null,
+    "observed": {
+      "answer": "Completely Fair Scheduler"
+    },
+    "reason": "key answer got 'Completely Fair Scheduler' want 'Aurora'",
+    "success": false,
+    "task_id": "r01",
+    "tool_calls": 3,
+    "turns": 3,
+    "usage": {
+      "cached_tokens": 0,
+      "completion_tokens": 132,
+      "prompt_tokens": 911,
+      "total_tokens": 1043
+    },
+    "wall_ms": 4400.79,
+    "workspace": "/tmp/p136-suite-wq3wzrbk/p136-c60kq6ym"
+  },
+  {
+    "condition": "hosted_direct_mistralai_ministral-3b-2512",
+    "difficulty": "medium",
+    "domain": "software-engineering",
+    "errors": [],
+    "events": [
+      {
+        "arguments": {},
+        "latency_ms": 2195.39,
+        "output": "solution.py",
+        "source": "unknown",
+        "tool": "list_files",
+        "turn": 0
+      },
+      {
+        "arguments": {
+          "path": "solution.py"
+        },
+        "latency_ms": 484.93,
+        "output": "def add(a, b):\n    return a - b\n",
+        "source": "unknown",
+        "tool": "read_file",
+        "turn": 1
+      },
+      {
+        "arguments": {
+          "content": "def add(a, b):\n    return a + b",
+          "path": "solution.py"
+        },
+        "latency_ms": 985.92,
+        "output": "OK",
+        "source": "unknown",
+        "tool": "write_file",
+        "turn": 2
+      },
+      {
+        "arguments": {
+          "code": "def test_add():\n    assert add(2, 3) == 5\n    assert add(-1, 1) == 0\n    assert add(0, 0) == 0\n    print(\"All tests passed!\")\n\ntest_add()"
+        },
+        "latency_ms": 1084.36,
+        "output": "Traceback (most recent call last):\n  File \"<string>\", line 7, in <module>\n    test_add()\n    ~~~~~~~~^^\n  File \"<string>\", line 2, in test_add\n    assert add(2, 3) == 5\n           ^^^\nNameError: name 'add' is not defined\n\nEXIT=1",
+        "source": "unknown",
+        "tool": "run_python",
+        "turn": 3
+      },
+      {
+        "arguments": {
+          "code": "def test_add():\n    from solution import add\n    assert add(2, 3) == 5\n    assert add(-1, 1) == 0\n    assert add(0, 0) == 0\n    print(\"All tests passed!\")\n\ntest_add()"
+        },
+        "latency_ms": 773.7,
+        "output": "Traceback (most recent call last):\n  File \"<string>\", line 8, in <module>\n    test_add()\n    ~~~~~~~~^^\n  File \"<string>\", line 2, in test_add\n    from solution import add\nModuleNotFoundError: No module named 'solution'\n\nEXIT=1",
+        "source": "unknown",
+        "tool": "run_python",
+        "turn": 4
+      },
+      {
+        "arguments": {
+          "code": "# Import the function from the solution.py file\nimport sys\nsys.path.insert(0, '.')  # Add the current directory to Python path\n\nfrom solution import add\n\ndef test_add():\n    assert add(2, 3) == 5\n    assert add(-1, 1) == 0\n    assert add(0, 0) == 0\n    print(\"All tests passed!\")\n\ntest_add()"
+        },
+        "latency_ms": 815.27,
+        "output": "All tests passed!\n\nEXIT=0",
+        "source": "unknown",
+        "tool": "run_python",
+        "turn": 5
+      }
+    ],
+    "first_arguments_correct": null,
+    "first_tool": {
+      "arguments": {},
+      "name": "list_files"
+    },
+    "first_tool_correct": null,
+    "first_tool_expected": null,
+    "observed": {
+      "returncode": 0
+    },
+    "reason": "tests passed",
+    "success": true,
+    "task_id": "c01",
+    "tool_calls": 6,
+    "turns": 7,
+    "usage": {
+      "cached_tokens": 2816,
+      "completion_tokens": 487,
+      "prompt_tokens": 3731,
+      "total_tokens": 4218
+    },
+    "wall_ms": 7103.78,
+    "workspace": "/tmp/p136-suite-8_j5xrab/p136-9owx_a04"
+  },
+  {
+    "condition": "hosted_direct_mistralai_ministral-3b-2512",
+    "difficulty": "medium",
+    "domain": "data-processing",
+    "errors": [],
+    "events": [
+      {
+        "arguments": {
+          "path": "sales.csv"
+        },
+        "latency_ms": 494.42,
+        "output": "id,name,amount\n1,Alpha,10.5\n2,Beta,20\n3,Alpha,4.5\n4,Gamma,5\n",
+        "source": "unknown",
+        "tool": "read_file",
+        "turn": 0
+      },
+      {
+        "arguments": {
+          "code": "# Extract data from the CSV content provided\ncontent = \"\"\"id,name,amount\n1,Alpha,10.5\n2,Beta,20\n3,Alpha,4.5\n4,Gamma,5\"\"\"\n\n# Parse the content into a list of dictionaries for easier manipulation\nimport csv\nfrom io import StringIO\n\n# Create a StringIO object to simulate a file\ncsv_file = StringIO(content)\n\n# Read the CSV data\nreader = csv.DictReader(csv_file)\nrecords = list(reader)\n\n# Calculate total amount\ntotal_amount = sum(float(record['amount']) for record in records)\n\n# Calculate number of distinct names\ndistinct_names = len(set(record['name'] for record in records))\n\n# Prepare the report\nreport = {\n    \"total\": int(total_amount),\n    \"distinct_names\": distinct_names\n}\n\nreport"
+        },
+        "latency_ms": 999.58,
+        "output": "\nEXIT=0",
+        "source": "unknown",
+        "tool": "run_python",
+        "turn": 1
+      },
+      {
+        "arguments": {
+          "content": "{\"total\": 40, \"distinct_names\": 3}",
+          "path": "report.json"
+        },
+        "latency_ms": 516.68,
+        "output": "OK",
+        "source": "unknown",
+        "tool": "write_file",
+        "turn": 2
+      }
+    ],
+    "first_arguments_correct": null,
+    "first_tool": {
+      "arguments": {
+        "path": "sales.csv"
+      },
+      "name": "read_file"
+    },
+    "first_tool_correct": null,
+    "first_tool_expected": null,
+    "observed": {
+      "distinct_names": 3,
+      "total": 40
+    },
+    "reason": "json subset matched",
+    "success": true,
+    "task_id": "d01",
+    "tool_calls": 3,
+    "turns": 4,
+    "usage": {
+      "cached_tokens": 1408,
+      "completion_tokens": 289,
+      "prompt_tokens": 1878,
+      "total_tokens": 2167
+    },
+    "wall_ms": 3054.83,
+    "workspace": "/tmp/p136-suite-8_j5xrab/p136-5g9w0xx7"
+  },
+  {
+    "condition": "hosted_direct_mistralai_ministral-3b-2512",
+    "difficulty": "medium",
+    "domain": "complex-tool-calling",
+    "errors": [],
+    "events": [
+      {
+        "arguments": {
+          "key": "K00"
+        },
+        "latency_ms": 608.61,
+        "output": "{\"value\": \"V00\"}",
+        "source": "unknown",
+        "tool": "lookup_record",
+        "turn": 0
+      },
+      {
+        "arguments": {
+          "content": "{\"result\": \"V00\"}",
+          "path": "answer.json"
+        },
+        "latency_ms": 1001.69,
+        "output": "OK",
+        "source": "unknown",
+        "tool": "write_file",
+        "turn": 1
+      }
+    ],
+    "first_arguments_correct": true,
+    "first_tool": {
+      "arguments": {
+        "key": "K00"
+      },
+      "name": "lookup_record"
+    },
+    "first_tool_correct": true,
+    "first_tool_expected": "lookup_record",
+    "observed": {
+      "result": "V00"
+    },
+    "reason": "json subset matched",
+    "success": true,
+    "task_id": "t01",
+    "tool_calls": 2,
+    "turns": 3,
+    "usage": {
+      "cached_tokens": 2304,
+      "completion_tokens": 63,
+      "prompt_tokens": 3513,
+      "total_tokens": 3576
+    },
+    "wall_ms": 2164.15,
+    "workspace": "/tmp/p136-suite-8_j5xrab/p136-2_uwy8wc"
+  },
+  {
+    "condition": "hosted_direct_mistralai_ministral-3b-2512",
+    "difficulty": "easy",
+    "domain": "research-retrieval",
+    "errors": [],
+    "events": [
+      {
+        "arguments": {},
+        "latency_ms": 489.1,
+        "output": "snapshot.txt",
+        "source": "unknown",
+        "tool": "list_files",
+        "turn": 0
+      },
+      {
+        "arguments": {
+          "path": "snapshot.txt"
+        },
+        "latency_ms": 449.54,
+        "output": "Aurora is the primary scheduler. Borealis is the cache layer.",
+        "source": "unknown",
+        "tool": "read_file",
+        "turn": 1
+      },
+      {
+        "arguments": {
+          "content": "{\"answer\": \"Aurora\"}",
+          "path": "answer.json"
+        },
+        "latency_ms": 464.49,
+        "output": "OK",
+        "source": "unknown",
+        "tool": "write_file",
+        "turn": 2
+      }
+    ],
+    "first_arguments_correct": null,
+    "first_tool": {
+      "arguments": {},
+      "name": "list_files"
+    },
+    "first_tool_correct": null,
+    "first_tool_expected": null,
+    "observed": {
+      "answer": "Aurora"
+    },
+    "reason": "json subset matched",
+    "success": true,
+    "task_id": "r01",
+    "tool_calls": 3,
+    "turns": 3,
+    "usage": {
+      "cached_tokens": 768,
+      "completion_tokens": 43,
+      "prompt_tokens": 949,
+      "total_tokens": 992
+    },
+    "wall_ms": 1403.93,
+    "workspace": "/tmp/p136-suite-8_j5xrab/p136-b40pwvgs"
+  },
+  {
+    "condition": "hosted_litellm_google_gemini-3_1-flash-lite",
+    "difficulty": "medium",
+    "domain": "software-engineering",
+    "errors": [],
+    "events": [
+      {
+        "arguments": {},
+        "latency_ms": 1426.0,
+        "output": "solution.py",
+        "source": "unknown",
+        "tool": "list_files",
+        "turn": 0
+      },
+      {
+        "arguments": {
+          "path": "solution.py"
+        },
+        "latency_ms": 1170.32,
+        "output": "def add(a, b):\n    return a - b\n",
+        "source": "unknown",
+        "tool": "read_file",
+        "turn": 1
+      },
+      {
+        "arguments": {
+          "code": "from solution import add\nprint(f\"add(2, 3) = {add(2, 3)}\")\nassert add(2, 3) == 5\n"
+        },
+        "latency_ms": 1221.99,
+        "output": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    from solution import add\nModuleNotFoundError: No module named 'solution'\n\nEXIT=1",
+        "source": "unknown",
+        "tool": "run_python",
+        "turn": 2
+      },
+      {
+        "arguments": {
+          "code": "# Let's check if the file exists and what it contains\nwith open('solution.py', 'r') as f:\n    print(f.read())\n"
+        },
+        "latency_ms": 1557.14,
+        "output": "def add(a, b):\n    return a - b\n\n\nEXIT=0",
+        "source": "unknown",
+        "tool": "run_python",
+        "turn": 3
+      },
+      {
+        "arguments": {
+          "code": "import sys\nsys.path.append('.')\nfrom solution import add\nprint(f\"add(2, 3) = {add(2, 3)}\")\nassert add(2, 3) == 5\n"
+        },
+        "latency_ms": 1271.57,
+        "output": "add(2, 3) = -1\nTraceback (most recent call last):\n  File \"<string>\", line 5, in <module>\n    assert add(2, 3) == 5\n           ^^^^^^^^^^^^^^\nAssertionError\n\nEXIT=1",
+        "source": "unknown",
+        "tool": "run_python",
+        "turn": 4
+      },
+      {
+        "arguments": {
+          "content": "def add(a, b):\n    return a + b\n",
+          "path": "solution.py"
+        },
+        "latency_ms": 829.09,
+        "output": "OK",
+        "source": "unknown",
+        "tool": "write_file",
+        "turn": 5
+      },
+      {
+        "arguments": {
+          "code": "import sys\nsys.path.append('.')\nfrom solution import add\nprint(f\"add(2, 3) = {add(2, 3)}\")\nassert add(2, 3) == 5\nprint(\"Test passed!\")\n"
+        },
+        "latency_ms": 645.84,
+        "output": "add(2, 3) = 5\nTest passed!\n\nEXIT=0",
+        "source": "unknown",
+        "tool": "run_python",
+        "turn": 6
+      }
+    ],
+    "first_arguments_correct": null,
+    "first_tool": {
+      "arguments": {},
+      "name": "list_files"
+    },
+    "first_tool_correct": null,
+    "first_tool_expected": null,
+    "observed": {
+      "returncode": 0
+    },
+    "reason": "tests passed",
+    "success": true,
+    "task_id": "c01",
+    "tool_calls": 7,
+    "turns": 7,
+    "usage": {
+      "cached_tokens": 0,
+      "completion_tokens": 301,
+      "prompt_tokens": 3087,
+      "total_tokens": 3388
+    },
+    "wall_ms": 8245.77,
+    "workspace": "/tmp/p136-suite-lanyz6w7/p136-nk7a2x5t"
+  },
+  {
+    "condition": "hosted_litellm_google_gemini-3_1-flash-lite",
+    "difficulty": "medium",
+    "domain": "data-processing",
+    "errors": [],
+    "events": [
+      {
+        "arguments": {},
+        "latency_ms": 1536.72,
+        "output": "sales.csv",
+        "source": "unknown",
+        "tool": "list_files",
+        "turn": 0
+      },
+      {
+        "arguments": {
+          "path": "sales.csv"
+        },
+        "latency_ms": 1185.09,
+        "output": "id,name,amount\n1,Alpha,10.5\n2,Beta,20\n3,Alpha,4.5\n4,Gamma,5\n",
+        "source": "unknown",
+        "tool": "read_file",
+        "turn": 1
+      },
+      {
+        "arguments": {
+          "code": "import pandas as pd\nimport json\n\ndf = pd.read_csv('sales.csv')\ntotal_amount = float(df['amount'].sum())\ndistinct_names = int(df['name'].nunique())\n\nresult = {\n    \"total\": total_amount,\n    \"distinct_names\": distinct_names\n}\n\nwith open('report.json', 'w') as f:\n    json.dump(result, f)\n\nprint(result)\n"
+        },
+        "latency_ms": 1132.02,
+        "output": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import pandas as pd\nModuleNotFoundError: No module named 'pandas'\n\nEXIT=1",
+        "source": "unknown",
+        "tool": "run_python",
+        "turn": 2
+      },
+      {
+        "arguments": {
+          "code": "import csv\nimport json\n\ntotal_amount = 0.0\nnames = set()\n\nwith open('sales.csv', 'r') as f:\n    reader = csv.DictReader(f)\n    for row in reader:\n        total_amount += float(row['amount'])\n        names.add(row['name'])\n\nresult = {\n    \"total\": total_amount,\n    \"distinct_names\": len(names)\n}\n\nwith open('report.json', 'w') as f:\n    json.dump(result, f)\n\nprint(result)\n"
+        },
+        "latency_ms": 1272.04,
+        "output": "{'total': 40.0, 'distinct_names': 3}\n\nEXIT=0",
+        "source": "unknown",
+        "tool": "run_python",
+        "turn": 3
+      },
+      {
+        "arguments": {
+          "path": "report.json"
+        },
+        "latency_ms": 872.48,
+        "output": "{\"total\": 40.0, \"distinct_names\": 3}",
+        "source": "unknown",
+        "tool": "read_file",
+        "turn": 4
+      }
+    ],
+    "first_arguments_correct": null,
+    "first_tool": {
+      "arguments": {},
+      "name": "list_files"
+    },
+    "first_tool_correct": null,
+    "first_tool_expected": null,
+    "observed": {
+      "distinct_names": 3,
+      "total": 40.0
+    },
+    "reason": "json subset matched",
+    "success": true,
+    "task_id": "d01",
+    "tool_calls": 5,
+    "turns": 6,
+    "usage": {
+      "cached_tokens": 0,
+      "completion_tokens": 341,
+      "prompt_tokens": 2745,
+      "total_tokens": 3086
+    },
+    "wall_ms": 6622.46,
+    "workspace": "/tmp/p136-suite-lanyz6w7/p136-m620vqzl"
+  },
+  {
+    "condition": "hosted_litellm_google_gemini-3_1-flash-lite",
+    "difficulty": "medium",
+    "domain": "complex-tool-calling",
+    "errors": [],
+    "events": [
+      {
+        "arguments": {
+          "key": "K00",
+          "value": 0
+        },
+        "latency_ms": 2232.09,
+        "output": "{\"value\": \"V00\"}",
+        "source": "unknown",
+        "tool": "lookup_record",
+        "turn": 0
+      },
+      {
+        "arguments": {
+          "content": "{\"result\": \"V00\"}",
+          "path": "answer.json"
+        },
+        "latency_ms": 818.31,
+        "output": "OK",
+        "source": "unknown",
+        "tool": "write_file",
+        "turn": 1
+      }
+    ],
+    "first_arguments_correct": false,
+    "first_tool": {
+      "arguments": {
+        "key": "K00",
+        "value": 0
+      },
+      "name": "lookup_record"
+    },
+    "first_tool_correct": true,
+    "first_tool_expected": "lookup_record",
+    "observed": {
+      "result": "V00"
+    },
+    "reason": "json subset matched",
+    "success": true,
+    "task_id": "t01",
+    "tool_calls": 2,
+    "turns": 3,
+    "usage": {
+      "cached_tokens": 0,
+      "completion_tokens": 105,
+      "prompt_tokens": 2642,
+      "total_tokens": 2747
+    },
+    "wall_ms": 3832.78,
+    "workspace": "/tmp/p136-suite-lanyz6w7/p136-e7mu_hpb"
+  },
+  {
+    "condition": "hosted_litellm_google_gemini-3_1-flash-lite",
+    "difficulty": "easy",
+    "domain": "research-retrieval",
+    "errors": [],
+    "events": [
+      {
+        "arguments": {
+          "code": "# The question asks for the \"primary scheduler\". \n# In the context of Linux, the primary scheduler is the Completely Fair Scheduler (CFS).\n# I will verify if there's any specific context I should be aware of, but generally, this is the answer.\nprint(\"Completely Fair Scheduler\")\n"
+        },
+        "latency_ms": 1276.03,
+        "output": "Completely Fair Scheduler\n\nEXIT=0",
+        "source": "unknown",
+        "tool": "run_python",
+        "turn": 0
+      },
+      {
+        "arguments": {
+          "content": "{\"answer\": \"Completely Fair Scheduler\"}\n",
+          "path": "answer.json"
+        },
+        "latency_ms": 1224.62,
+        "output": "OK",
+        "source": "unknown",
+        "tool": "write_file",
+        "turn": 1
+      },
+      {
+        "arguments": {
+          "path": "answer.json"
+        },
+        "latency_ms": 1336.19,
+        "output": "{\"answer\": \"Completely Fair Scheduler\"}\n",
+        "source": "unknown",
+        "tool": "read_file",
+        "turn": 2
+      }
+    ],
+    "first_arguments_correct": null,
+    "first_tool": {
+      "arguments": {
+        "code": "# The question asks for the \"primary scheduler\". \n# In the context of Linux, the primary scheduler is the Completely Fair Scheduler (CFS).\n# I will verify if there's any specific context I should be aware of, but generally, this is the answer.\nprint(\"Completely Fair Scheduler\")\n"
+      },
+      "name": "run_python"
+    },
+    "first_tool_correct": null,
+    "first_tool_expected": null,
+    "observed": {
+      "answer": "Completely Fair Scheduler"
+    },
+    "reason": "key answer got 'Completely Fair Scheduler' want 'Aurora'",
+    "success": false,
+    "task_id": "r01",
+    "tool_calls": 3,
+    "turns": 3,
+    "usage": {
+      "cached_tokens": 0,
+      "completion_tokens": 132,
+      "prompt_tokens": 911,
+      "total_tokens": 1043
+    },
+    "wall_ms": 3855.75,
+    "workspace": "/tmp/p136-suite-lanyz6w7/p136-1z0fs883"
+  },
+  {
+    "condition": "hosted_litellm_mistralai_ministral-3b-2512",
+    "difficulty": "medium",
+    "domain": "software-engineering",
+    "errors": [],
+    "events": [
+      {
+        "arguments": {},
+        "latency_ms": 596.45,
+        "output": "solution.py",
+        "source": "unknown",
+        "tool": "list_files",
+        "turn": 0
+      },
+      {
+        "arguments": {
+          "path": "solution.py"
+        },
+        "latency_ms": 867.93,
+        "output": "def add(a, b):\n    return a - b\n",
+        "source": "unknown",
+        "tool": "read_file",
+        "turn": 1
+      },
+      {
+        "arguments": {
+          "content": "def add(a, b):\n    return a + b",
+          "path": "solution.py"
+        },
+        "latency_ms": 643.7,
+        "output": "OK",
+        "source": "unknown",
+        "tool": "write_file",
+        "turn": 2
+      },
+      {
+        "arguments": {
+          "code": "def test_add():\n    assert add(2, 3) == 5\n    assert add(-1, 1) == 0\n    assert add(0, 0) == 0\n    print(\"All tests passed!\")\n\nif __name__ == \"__main__\":\n    test_add()"
+        },
+        "latency_ms": 872.04,
+        "output": "Traceback (most recent call last):\n  File \"<string>\", line 8, in <module>\n    test_add()\n    ~~~~~~~~^^\n  File \"<string>\", line 2, in test_add\n    assert add(2, 3) == 5\n           ^^^\nNameError: name 'add' is not defined\n\nEXIT=1",
+        "source": "unknown",
+        "tool": "run_python",
+        "turn": 3
+      },
+      {
+        "arguments": {
+          "code": "from solution import add\n\ndef test_add():\n    assert add(2, 3) == 5\n    assert add(-1, 1) == 0\n    assert add(0, 0) == 0\n    print(\"All tests passed!\")\n\nif __name__ == \"__main__\":\n    test_add()"
+        },
+        "latency_ms": 1201.83,
+        "output": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    from solution import add\nModuleNotFoundError: No module named 'solution'\n\nEXIT=1",
+        "source": "unknown",
+        "tool": "run_python",
+        "turn": 4
+      },
+      {
+        "arguments": {
+          "code": "# Check if the file exists and can be imported\nimport sys\nsys.path.append('.')  # Add current directory to Python path\n\ntry:\n    from solution import add\n    print(\"File imported successfully!\")\n    print(f\"add(2, 3) = {add(2, 3)}\")\nexcept ImportError as e:\n    print(f\"Error importing: {e}\")"
+        },
+        "latency_ms": 1206.67,
+        "output": "File imported successfully!\nadd(2, 3) = 5\n\nEXIT=0",
+        "source": "unknown",
+        "tool": "run_python",
+        "turn": 5
+      }
+    ],
+    "first_arguments_correct": null,
+    "first_tool": {
+      "arguments": {},
+      "name": "list_files"
+    },
+    "first_tool_correct": null,
+    "first_tool_expected": null,
+    "observed": {
+      "returncode": 0
+    },
+    "reason": "tests passed",
+    "success": true,
+    "task_id": "c01",
+    "tool_calls": 6,
+    "turns": 7,
+    "usage": {
+      "cached_tokens": 3200,
+      "completion_tokens": 515,
+      "prompt_tokens": 3793,
+      "total_tokens": 4308
+    },
+    "wall_ms": 6306.93,
+    "workspace": "/tmp/p136-suite-88ykj6ns/p136-l8id0je2"
+  },
+  {
+    "condition": "hosted_litellm_mistralai_ministral-3b-2512",
+    "difficulty": "medium",
+    "domain": "data-processing",
+    "errors": [],
+    "events": [
+      {
+        "arguments": {
+          "path": "sales.csv"
+        },
+        "latency_ms": 467.38,
+        "output": "id,name,amount\n1,Alpha,10.5\n2,Beta,20\n3,Alpha,4.5\n4,Gamma,5\n",
+        "source": "unknown",
+        "tool": "read_file",
+        "turn": 0
+      },
+      {
+        "arguments": {
+          "content": "{\n    \"total\": 6,\n    \"distinct_names\": 3\n}",
+          "path": "report.json"
+        },
+        "latency_ms": 1968.17,
+        "output": "OK",
+        "source": "unknown",
+        "tool": "write_file",
+        "turn": 1
+      },
+      {
+        "arguments": {
+          "code": "# Reading the sales data from the CSV content\nimport pandas as pd\n\n# Data from sales.csv\ndata = {\n    \"id\": [1, 2, 3, 4],\n    \"name\": [\"Alpha\", \"Beta\", \"Alpha\", \"Gamma\"],\n    \"amount\": [10.5, 20, 4.5, 5]\n}\n\n# Create DataFrame\ndf = pd.DataFrame(data)\n\n# Compute total amount\ntotal_amount = df['amount'].sum()\n\n# Compute number of distinct names\nnum_distinct_names = df['name'].nunique()\n\n# Write report.json\nreport = {\n    \"total\": int(total_amount),\n    \"distinct_names\": int(num_distinct_names)\n}\n\nimport json\nwith open('report.json', 'w') as f:\n    json.dump(report, f)"
+        },
+        "latency_ms": 1702.25,
+        "output": "Traceback (most recent call last):\n  File \"<string>\", line 2, in <module>\n    import pandas as pd\nModuleNotFoundError: No module named 'pandas'\n\nEXIT=1",
+        "source": "unknown",
+        "tool": "run_python",
+        "turn": 2
+      },
+      {
+        "arguments": {
+          "code": "# Manually compute the total amount and distinct names from the given data\n\n# Data from sales.csv\ndata = {\n    \"id\": [1, 2, 3, 4],\n    \"name\": [\"Alpha\", \"Beta\", \"Alpha\", \"Gamma\"],\n    \"amount\": [10.5, 20, 4.5, 5]\n}\n\n# Extract the relevant values\namounts = data[\"amount\"]\nnames = data[\"name\"]\n\n# Compute total amount\ntotal_amount = sum(amounts)\n\n# Compute number of distinct names\nname_set = set(names)\ndistinct_names = len(name_set)\n\n# Write report.json\nreport = {\n    \"total\": int(total_amount),\n    \"distinct_names\": distinct_names\n}\n\nimport json\nwith open('report.json', 'w') as f:\n    json.dump(report, f)"
+        },
+        "latency_ms": 1291.84,
+        "output": "\nEXIT=0",
+        "source": "unknown",
+        "tool": "run_python",
+        "turn": 3
+      },
+      {
+        "arguments": {},
+        "latency_ms": 768.86,
+        "output": "report.json\nsales.csv",
+        "source": "unknown",
+        "tool": "list_files",
+        "turn": 4
+      },
+      {
+        "arguments": {
+          "path": "report.json"
+        },
+        "latency_ms": 493.98,
+        "output": "{\"total\": 40, \"distinct_names\": 3}",
+        "source": "unknown",
+        "tool": "read_file",
+        "turn": 5
+      }
+    ],
+    "first_arguments_correct": null,
+    "first_tool": {
+      "arguments": {
+        "path": "sales.csv"
+      },
+      "name": "read_file"
+    },
+    "first_tool_correct": null,
+    "first_tool_expected": null,
+    "observed": {
+      "distinct_names": 3,
+      "total": 40
+    },
+    "reason": "json subset matched",
+    "success": true,
+    "task_id": "d01",
+    "tool_calls": 6,
+    "turns": 6,
+    "usage": {
+      "cached_tokens": 3200,
+      "completion_tokens": 617,
+      "prompt_tokens": 3892,
+      "total_tokens": 4509
+    },
+    "wall_ms": 6750.65,
+    "workspace": "/tmp/p136-suite-88ykj6ns/p136-l2vgkidz"
+  },
+  {
+    "condition": "hosted_litellm_mistralai_ministral-3b-2512",
+    "difficulty": "medium",
+    "domain": "complex-tool-calling",
+    "errors": [],
+    "events": [
+      {
+        "arguments": {
+          "key": "K00"
+        },
+        "latency_ms": 1201.16,
+        "output": "{\"value\": \"V00\"}",
+        "source": "unknown",
+        "tool": "lookup_record",
+        "turn": 0
+      },
+      {
+        "arguments": {
+          "content": "{\"result\": \"V00\"}",
+          "path": "answer.json"
+        },
+        "latency_ms": 663.34,
+        "output": "OK",
+        "source": "unknown",
+        "tool": "write_file",
+        "turn": 1
+      }
+    ],
+    "first_arguments_correct": true,
+    "first_tool": {
+      "arguments": {
+        "key": "K00"
+      },
+      "name": "lookup_record"
+    },
+    "first_tool_correct": true,
+    "first_tool_expected": "lookup_record",
+    "observed": {
+      "result": "V00"
+    },
+    "reason": "json subset matched",
+    "success": true,
+    "task_id": "t01",
+    "tool_calls": 2,
+    "turns": 3,
+    "usage": {
+      "cached_tokens": 3328,
+      "completion_tokens": 63,
+      "prompt_tokens": 3513,
+      "total_tokens": 3576
+    },
+    "wall_ms": 2378.25,
+    "workspace": "/tmp/p136-suite-88ykj6ns/p136-vjmm4z0l"
+  },
+  {
+    "condition": "hosted_litellm_mistralai_ministral-3b-2512",
+    "difficulty": "easy",
+    "domain": "research-retrieval",
+    "errors": [],
+    "events": [
+      {
+        "arguments": {},
+        "latency_ms": 1167.02,
+        "output": "snapshot.txt",
+        "source": "unknown",
+        "tool": "list_files",
+        "turn": 0
+      },
+      {
+        "arguments": {
+          "path": "snapshot.txt"
+        },
+        "latency_ms": 2091.29,
+        "output": "Aurora is the primary scheduler. Borealis is the cache layer.",
+        "source": "unknown",
+        "tool": "read_file",
+        "turn": 1
+      },
+      {
+        "arguments": {
+          "content": "{\"answer\": \"Aurora\"",
+          "path": "answer.json"
+        },
+        "latency_ms": 689.79,
+        "output": "OK",
+        "source": "unknown",
+        "tool": "write_file",
+        "turn": 2
+      }
+    ],
+    "first_arguments_correct": null,
+    "first_tool": {
+      "arguments": {},
+      "name": "list_files"
+    },
+    "first_tool_correct": null,
+    "first_tool_expected": null,
+    "observed": {},
+    "reason": "invalid JSON: Expecting ',' delimiter: line 1 column 20 (char 19)",
+    "success": false,
+    "task_id": "r01",
+    "tool_calls": 3,
+    "turns": 3,
+    "usage": {
+      "cached_tokens": 768,
+      "completion_tokens": 43,
+      "prompt_tokens": 949,
+      "total_tokens": 992
+    },
+    "wall_ms": 3948.53,
+    "workspace": "/tmp/p136-suite-88ykj6ns/p136-178ld0ot"
+  }
+]

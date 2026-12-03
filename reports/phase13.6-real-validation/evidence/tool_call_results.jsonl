@@ -1,0 +1,26 @@
+[
+  {
+    "condition": "direct",
+    "first_arguments_correct": 3,
+    "first_tool_correct": 3,
+    "tasks": 27
+  },
+  {
+    "condition": "litellm",
+    "first_arguments_correct": 3,
+    "first_tool_correct": 3,
+    "tasks": 27
+  },
+  {
+    "condition": "baton_masi",
+    "first_arguments_correct": 3,
+    "first_tool_correct": 3,
+    "tasks": 27
+  },
+  {
+    "condition": "baton_off",
+    "first_arguments_correct": 3,
+    "first_tool_correct": 3,
+    "tasks": 27
+  }
+]

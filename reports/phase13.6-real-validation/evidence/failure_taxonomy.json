@@ -1,0 +1,32 @@
+{
+  "composio_auth": {
+    "class": "AUTHORIZATION_BLOCKED",
+    "status": "BLOCKED"
+  },
+  "gateway_backend_eof": {
+    "affected": "Baton runs",
+    "class": "GATEWAY_FAILURE",
+    "confidence": "CONFIRMED",
+    "count": 4
+  },
+  "model_no_final_artifact": {
+    "class": "MODEL_FAILURE",
+    "confidence": "STRONG EVIDENCE",
+    "count": 10
+  },
+  "model_non_json": {
+    "class": "MODEL_FAILURE",
+    "confidence": "STRONG EVIDENCE",
+    "count": 10
+  },
+  "property_names": {
+    "after_fix": "4/4 fixtures agree",
+    "before_fix": "4/4 negative fixtures accepted (bug reproduced)",
+    "full_oracle": "NOT_RERUN"
+  },
+  "tool_continuation_after_result": {
+    "class": "MODEL_OR_GATEWAY_FAILURE",
+    "confidence": "UNRESOLVED",
+    "count": 7
+  }
+}

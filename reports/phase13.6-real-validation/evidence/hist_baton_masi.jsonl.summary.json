@@ -1,0 +1,1068 @@
+{
+ "condition": "baton_masi",
+ "tasks": 16,
+ "success": 15,
+ "success_rate": 0.9375,
+ "turns": 32,
+ "tool_calls": 16,
+ "prompt_tokens": 10564,
+ "completion_tokens": 1342,
+ "gateway_errors": 1,
+ "tool_errors": 0,
+ "wall_s": 68.70218000000001,
+ "results": [
+  {
+   "sandbox_status": "ok",
+   "task_id": "q2_create_001",
+   "domain": "coding",
+   "difficulty": "easy",
+   "success": true,
+   "reason": "functions matched",
+   "observed": {
+    "q2_create_001": 155
+   },
+   "turns": 2,
+   "tool_calls": 1,
+   "errors": [],
+   "usage": {
+    "prompt_tokens": 684,
+    "completion_tokens": 81,
+    "total_tokens": 765
+   },
+   "usage_sources": [
+    "unknown",
+    "unknown"
+   ],
+   "prompt_hashes": [
+    "dc8791b084ef95705eebb779745c54f2a1c2c196f44825788fe4bdfa2a676ebd",
+    "e8b9019a319155480948df2e9254b0262807f4a51d200517c65564ff6d63534b"
+   ],
+   "transcript": [
+    {
+     "role": "system",
+     "content": "You are a coding agent. Use the provided tools to modify the workspace. Verify your work, then reply briefly.",
+     "tool_calls": null
+    },
+    {
+     "role": "user",
+     "content": "Create q2_create_001.py containing function q2_create_001() that returns 155.",
+     "tool_calls": null
+    },
+    {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "chatcmpl-tool-52c62e2b5b1b423c89b7b0c730eff319",
+       "type": "function",
+       "function": {
+        "name": "write_file",
+        "arguments": "{\"path\": \"q2_create_001.py\", \"content\": \"def q2_create_001():\\n    return 155\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "content": "OK",
+     "tool_calls": null
+    },
+    {
+     "role": "assistant",
+     "content": "The file q2_create_001.py has been created with the function q2_create_001() that returns 155.",
+     "tool_calls": []
+    }
+   ],
+   "wall_ms": 4100.18,
+   "workspace": "/tmp/qual1-suite-blb1jesk/qual1-0uymvtfa",
+   "condition": "baton_masi"
+  },
+  {
+   "sandbox_status": "ok",
+   "task_id": "q2_create_005",
+   "domain": "coding",
+   "difficulty": "easy",
+   "success": true,
+   "reason": "functions matched",
+   "observed": {
+    "q2_create_005": 249
+   },
+   "turns": 2,
+   "tool_calls": 1,
+   "errors": [],
+   "usage": {
+    "prompt_tokens": 684,
+    "completion_tokens": 81,
+    "total_tokens": 765
+   },
+   "usage_sources": [
+    "unknown",
+    "unknown"
+   ],
+   "prompt_hashes": [
+    "139282411d6e00af98348be3868439518d5929ede4c195b2c0e3d89746957380",
+    "f6d708b36e3287523b07ecb01bb6813eceb1714480039852c1f1063139074d2b"
+   ],
+   "transcript": [
+    {
+     "role": "system",
+     "content": "You are a coding agent. Use the provided tools to modify the workspace. Verify your work, then reply briefly.",
+     "tool_calls": null
+    },
+    {
+     "role": "user",
+     "content": "Create q2_create_005.py containing function q2_create_005() that returns 249.",
+     "tool_calls": null
+    },
+    {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "chatcmpl-tool-8cde04eb0ca9447e854469ae23359ba3",
+       "type": "function",
+       "function": {
+        "name": "write_file",
+        "arguments": "{\"path\": \"q2_create_005.py\", \"content\": \"def q2_create_005():\\n    return 249\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "content": "OK",
+     "tool_calls": null
+    },
+    {
+     "role": "assistant",
+     "content": "The file q2_create_005.py has been created with the function q2_create_005() that returns 249.",
+     "tool_calls": []
+    }
+   ],
+   "wall_ms": 2864.19,
+   "workspace": "/tmp/qual1-suite-blb1jesk/qual1-kv_q2aop",
+   "condition": "baton_masi"
+  },
+  {
+   "sandbox_status": "ok",
+   "task_id": "q2_create_006",
+   "domain": "coding",
+   "difficulty": "easy",
+   "success": true,
+   "reason": "functions matched",
+   "observed": {
+    "q2_create_006": 207
+   },
+   "turns": 2,
+   "tool_calls": 1,
+   "errors": [],
+   "usage": {
+    "prompt_tokens": 684,
+    "completion_tokens": 81,
+    "total_tokens": 765
+   },
+   "usage_sources": [
+    "unknown",
+    "unknown"
+   ],
+   "prompt_hashes": [
+    "a8a8b650f44e182d657ed6b8ae8da0316b5313475351b8a596a1d94f1e92c362",
+    "70443fe62d5db0cd8111c6ae7d5afca87461648ccf12eb8c6af0ff7ecac52513"
+   ],
+   "transcript": [
+    {
+     "role": "system",
+     "content": "You are a coding agent. Use the provided tools to modify the workspace. Verify your work, then reply briefly.",
+     "tool_calls": null
+    },
+    {
+     "role": "user",
+     "content": "Create q2_create_006.py containing function q2_create_006() that returns 207.",
+     "tool_calls": null
+    },
+    {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "chatcmpl-tool-844150e9e6f144f1a7a67498510a543a",
+       "type": "function",
+       "function": {
+        "name": "write_file",
+        "arguments": "{\"path\": \"q2_create_006.py\", \"content\": \"def q2_create_006():\\n    return 207\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "content": "OK",
+     "tool_calls": null
+    },
+    {
+     "role": "assistant",
+     "content": "The file q2_create_006.py has been created with the function q2_create_006() that returns 207.",
+     "tool_calls": []
+    }
+   ],
+   "wall_ms": 6228.09,
+   "workspace": "/tmp/qual1-suite-blb1jesk/qual1-x5wnwpb7",
+   "condition": "baton_masi"
+  },
+  {
+   "sandbox_status": "ok",
+   "task_id": "q2_create_007",
+   "domain": "coding",
+   "difficulty": "easy",
+   "success": true,
+   "reason": "functions matched",
+   "observed": {
+    "q2_create_007": 179
+   },
+   "turns": 2,
+   "tool_calls": 1,
+   "errors": [],
+   "usage": {
+    "prompt_tokens": 684,
+    "completion_tokens": 81,
+    "total_tokens": 765
+   },
+   "usage_sources": [
+    "unknown",
+    "unknown"
+   ],
+   "prompt_hashes": [
+    "eaaecb74684d9d6e347f52360e2fd875eb0919f1546009eebf43516ec4951e25",
+    "0a9e24d6109f8560e1dc02808af791b69ca55414c90845435beebc1390b5f751"
+   ],
+   "transcript": [
+    {
+     "role": "system",
+     "content": "You are a coding agent. Use the provided tools to modify the workspace. Verify your work, then reply briefly.",
+     "tool_calls": null
+    },
+    {
+     "role": "user",
+     "content": "Create q2_create_007.py containing function q2_create_007() that returns 179.",
+     "tool_calls": null
+    },
+    {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "chatcmpl-tool-35935bec36d2494283c256d612a14435",
+       "type": "function",
+       "function": {
+        "name": "write_file",
+        "arguments": "{\"path\": \"q2_create_007.py\", \"content\": \"def q2_create_007():\\n    return 179\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "content": "OK",
+     "tool_calls": null
+    },
+    {
+     "role": "assistant",
+     "content": "The file q2_create_007.py has been created with the function q2_create_007() that returns 179.",
+     "tool_calls": []
+    }
+   ],
+   "wall_ms": 2998.57,
+   "workspace": "/tmp/qual1-suite-blb1jesk/qual1-bpoy5c_b",
+   "condition": "baton_masi"
+  },
+  {
+   "sandbox_status": "ok",
+   "task_id": "q2_create_010",
+   "domain": "coding",
+   "difficulty": "easy",
+   "success": true,
+   "reason": "functions matched",
+   "observed": {
+    "q2_create_010": 961
+   },
+   "turns": 2,
+   "tool_calls": 1,
+   "errors": [],
+   "usage": {
+    "prompt_tokens": 684,
+    "completion_tokens": 87,
+    "total_tokens": 771
+   },
+   "usage_sources": [
+    "unknown",
+    "unknown"
+   ],
+   "prompt_hashes": [
+    "7f5caab16aa502f4e1001378fa897e0c8b14ac2e2c8ccbd97f761b144296c23c",
+    "6a0487c83e1abbb80924ed81c49f26b1fe5e761be98ccfda847d2b762d49a77d"
+   ],
+   "transcript": [
+    {
+     "role": "system",
+     "content": "You are a coding agent. Use the provided tools to modify the workspace. Verify your work, then reply briefly.",
+     "tool_calls": null
+    },
+    {
+     "role": "user",
+     "content": "Create q2_create_010.py containing function q2_create_010() that returns 961.",
+     "tool_calls": null
+    },
+    {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "chatcmpl-tool-4eff77d9c947490e82a0ffcb30c45123",
+       "type": "function",
+       "function": {
+        "name": "write_file",
+        "arguments": "{\"path\": \"q2_create_010.py\", \"content\": \"def q2_create_010():\\n    return 961\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "content": "OK",
+     "tool_calls": null
+    },
+    {
+     "role": "assistant",
+     "content": "The Python file `q2_create_010.py` has been created successfully, containing the function `q2_create_010()` which returns 961.",
+     "tool_calls": []
+    }
+   ],
+   "wall_ms": 5519.66,
+   "workspace": "/tmp/qual1-suite-blb1jesk/qual1-56wem_ny",
+   "condition": "baton_masi"
+  },
+  {
+   "sandbox_status": "ok",
+   "task_id": "q2_create_013",
+   "domain": "coding",
+   "difficulty": "easy",
+   "success": true,
+   "reason": "functions matched",
+   "observed": {
+    "q2_create_013": 153
+   },
+   "turns": 2,
+   "tool_calls": 1,
+   "errors": [],
+   "usage": {
+    "prompt_tokens": 684,
+    "completion_tokens": 87,
+    "total_tokens": 771
+   },
+   "usage_sources": [
+    "unknown",
+    "unknown"
+   ],
+   "prompt_hashes": [
+    "1447220785f024edc5a0feefdf910f98c76706a98021581fccdce5040c4455fc",
+    "150db94ead09f79e1d4abe8b2d10b5564aeb169d27cc07bd5721f455a8566701"
+   ],
+   "transcript": [
+    {
+     "role": "system",
+     "content": "You are a coding agent. Use the provided tools to modify the workspace. Verify your work, then reply briefly.",
+     "tool_calls": null
+    },
+    {
+     "role": "user",
+     "content": "Create q2_create_013.py containing function q2_create_013() that returns 153.",
+     "tool_calls": null
+    },
+    {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "chatcmpl-tool-b8bb6545bf864cdf9c8ced60ed063da1",
+       "type": "function",
+       "function": {
+        "name": "write_file",
+        "arguments": "{\"path\": \"q2_create_013.py\", \"content\": \"def q2_create_013():\\n    return 153\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "content": "OK",
+     "tool_calls": null
+    },
+    {
+     "role": "assistant",
+     "content": "The Python file `q2_create_013.py` has been created successfully, containing the function `q2_create_013()` which returns 153.",
+     "tool_calls": []
+    }
+   ],
+   "wall_ms": 2518.44,
+   "workspace": "/tmp/qual1-suite-blb1jesk/qual1-13dy9pkd",
+   "condition": "baton_masi"
+  },
+  {
+   "sandbox_status": "ok",
+   "task_id": "q2_create_014",
+   "domain": "coding",
+   "difficulty": "easy",
+   "success": true,
+   "reason": "functions matched",
+   "observed": {
+    "q2_create_014": 340
+   },
+   "turns": 2,
+   "tool_calls": 1,
+   "errors": [
+    {
+     "type": "gateway_error",
+     "error": "InternalServerError",
+     "message": "Error code: 502 - {'error': {'message': 'Post \"[upstream]\": EOF', 'type': 'gateway_error', 'code': 'backend_unreachable'}}"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 308,
+    "completion_tokens": 49,
+    "total_tokens": 357
+   },
+   "usage_sources": [
+    "unknown"
+   ],
+   "prompt_hashes": [
+    "ea4e7c5a118c38d3d57d7cf6c34330c0d4ebc0e30d2508021a5e11d4f816bda6"
+   ],
+   "transcript": [
+    {
+     "role": "system",
+     "content": "You are a coding agent. Use the provided tools to modify the workspace. Verify your work, then reply briefly.",
+     "tool_calls": null
+    },
+    {
+     "role": "user",
+     "content": "Create q2_create_014.py containing function q2_create_014() that returns 340.",
+     "tool_calls": null
+    },
+    {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "chatcmpl-tool-f8a9dfd5a14e44f4b3d98e961216e58c",
+       "type": "function",
+       "function": {
+        "name": "write_file",
+        "arguments": "{\"path\": \"q2_create_014.py\", \"content\": \"def q2_create_014():\\n    return 340\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "content": "OK",
+     "tool_calls": null
+    }
+   ],
+   "wall_ms": 6414.43,
+   "workspace": "/tmp/qual1-suite-blb1jesk/qual1-tsb32qex",
+   "condition": "baton_masi"
+  },
+  {
+   "sandbox_status": "ok",
+   "task_id": "q2_create_015",
+   "domain": "coding",
+   "difficulty": "easy",
+   "success": true,
+   "reason": "functions matched",
+   "observed": {
+    "q2_create_015": 988
+   },
+   "turns": 2,
+   "tool_calls": 1,
+   "errors": [],
+   "usage": {
+    "prompt_tokens": 684,
+    "completion_tokens": 87,
+    "total_tokens": 771
+   },
+   "usage_sources": [
+    "unknown",
+    "unknown"
+   ],
+   "prompt_hashes": [
+    "056ef8149e5abae9d3d52d58c875d0169d0be04acae209eed62b64eaedb9a71a",
+    "ea32211dd480c5d391f75d8537990e1608220eefa51f203605b37cc42c4ef6f0"
+   ],
+   "transcript": [
+    {
+     "role": "system",
+     "content": "You are a coding agent. Use the provided tools to modify the workspace. Verify your work, then reply briefly.",
+     "tool_calls": null
+    },
+    {
+     "role": "user",
+     "content": "Create q2_create_015.py containing function q2_create_015() that returns 988.",
+     "tool_calls": null
+    },
+    {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "chatcmpl-tool-d479c11b8fb74672aea2a77357b618c1",
+       "type": "function",
+       "function": {
+        "name": "write_file",
+        "arguments": "{\"path\": \"q2_create_015.py\", \"content\": \"def q2_create_015():\\n    return 988\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "content": "OK",
+     "tool_calls": null
+    },
+    {
+     "role": "assistant",
+     "content": "The Python file `q2_create_015.py` has been created successfully, containing the function `q2_create_015()` which returns 988.",
+     "tool_calls": []
+    }
+   ],
+   "wall_ms": 6190.62,
+   "workspace": "/tmp/qual1-suite-blb1jesk/qual1-5enyi5sg",
+   "condition": "baton_masi"
+  },
+  {
+   "sandbox_status": "ok",
+   "task_id": "q2_create_019",
+   "domain": "coding",
+   "difficulty": "easy",
+   "success": true,
+   "reason": "functions matched",
+   "observed": {
+    "q2_create_019": 475
+   },
+   "turns": 2,
+   "tool_calls": 1,
+   "errors": [],
+   "usage": {
+    "prompt_tokens": 684,
+    "completion_tokens": 87,
+    "total_tokens": 771
+   },
+   "usage_sources": [
+    "unknown",
+    "unknown"
+   ],
+   "prompt_hashes": [
+    "07ec566297e4be48198b20e10f9b30756a919b00a573ccbb8e02257a8c9a4b63",
+    "4a6ee8dbc263c886a92510a31bde1ed50a3368cb10c8e030f7b5dc2fd5844a19"
+   ],
+   "transcript": [
+    {
+     "role": "system",
+     "content": "You are a coding agent. Use the provided tools to modify the workspace. Verify your work, then reply briefly.",
+     "tool_calls": null
+    },
+    {
+     "role": "user",
+     "content": "Create q2_create_019.py containing function q2_create_019() that returns 475.",
+     "tool_calls": null
+    },
+    {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "chatcmpl-tool-c01ec15d94ec44e5bcae928cea7caf79",
+       "type": "function",
+       "function": {
+        "name": "write_file",
+        "arguments": "{\"path\": \"q2_create_019.py\", \"content\": \"def q2_create_019():\\n    return 475\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "content": "OK",
+     "tool_calls": null
+    },
+    {
+     "role": "assistant",
+     "content": "The Python file `q2_create_019.py` has been created successfully, containing the function `q2_create_019()` which returns 475.",
+     "tool_calls": []
+    }
+   ],
+   "wall_ms": 6261.12,
+   "workspace": "/tmp/qual1-suite-blb1jesk/qual1-yvjkbc2e",
+   "condition": "baton_masi"
+  },
+  {
+   "sandbox_status": "ok",
+   "task_id": "q2_create_020",
+   "domain": "coding",
+   "difficulty": "easy",
+   "success": true,
+   "reason": "functions matched",
+   "observed": {
+    "q2_create_020": 871
+   },
+   "turns": 2,
+   "tool_calls": 1,
+   "errors": [],
+   "usage": {
+    "prompt_tokens": 684,
+    "completion_tokens": 87,
+    "total_tokens": 771
+   },
+   "usage_sources": [
+    "unknown",
+    "unknown"
+   ],
+   "prompt_hashes": [
+    "2ca2713037ae99f144c14104c9b9437f299cd58f1a4f2397486cecd898813a79",
+    "d78d1a5c4494ab04fc66e9cc5d098b756c2d208b361167f4d348cb137d2f62ce"
+   ],
+   "transcript": [
+    {
+     "role": "system",
+     "content": "You are a coding agent. Use the provided tools to modify the workspace. Verify your work, then reply briefly.",
+     "tool_calls": null
+    },
+    {
+     "role": "user",
+     "content": "Create q2_create_020.py containing function q2_create_020() that returns 871.",
+     "tool_calls": null
+    },
+    {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "chatcmpl-tool-f80eeb562a254d27abccf6c4ceb52faa",
+       "type": "function",
+       "function": {
+        "name": "write_file",
+        "arguments": "{\"path\": \"q2_create_020.py\", \"content\": \"def q2_create_020():\\n    return 871\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "content": "OK",
+     "tool_calls": null
+    },
+    {
+     "role": "assistant",
+     "content": "The Python file `q2_create_020.py` has been created successfully, containing the function `q2_create_020()` which returns 871.",
+     "tool_calls": []
+    }
+   ],
+   "wall_ms": 7526.88,
+   "workspace": "/tmp/qual1-suite-blb1jesk/qual1-5rhccbun",
+   "condition": "baton_masi"
+  },
+  {
+   "sandbox_status": "ok",
+   "task_id": "q2_create_021",
+   "domain": "coding",
+   "difficulty": "easy",
+   "success": true,
+   "reason": "functions matched",
+   "observed": {
+    "q2_create_021": 189
+   },
+   "turns": 2,
+   "tool_calls": 1,
+   "errors": [],
+   "usage": {
+    "prompt_tokens": 684,
+    "completion_tokens": 87,
+    "total_tokens": 771
+   },
+   "usage_sources": [
+    "unknown",
+    "unknown"
+   ],
+   "prompt_hashes": [
+    "4b93310bc6fde09ae5fe4296cdd8d63a6c8e062cf99b529a2eccb973e9d5804a",
+    "b40f0db151db17a9626e16cd0cde9f59ea5f6e4d95bfff60e7e841f0a734d452"
+   ],
+   "transcript": [
+    {
+     "role": "system",
+     "content": "You are a coding agent. Use the provided tools to modify the workspace. Verify your work, then reply briefly.",
+     "tool_calls": null
+    },
+    {
+     "role": "user",
+     "content": "Create q2_create_021.py containing function q2_create_021() that returns 189.",
+     "tool_calls": null
+    },
+    {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "chatcmpl-tool-16a932f2c51f4dc690a62b145cbdc173",
+       "type": "function",
+       "function": {
+        "name": "write_file",
+        "arguments": "{\"path\": \"q2_create_021.py\", \"content\": \"def q2_create_021():\\n    return 189\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "content": "OK",
+     "tool_calls": null
+    },
+    {
+     "role": "assistant",
+     "content": "The Python file `q2_create_021.py` has been created successfully, containing the function `q2_create_021()` that returns 189.",
+     "tool_calls": []
+    }
+   ],
+   "wall_ms": 3025.17,
+   "workspace": "/tmp/qual1-suite-blb1jesk/qual1-xdcicksw",
+   "condition": "baton_masi"
+  },
+  {
+   "sandbox_status": "ok",
+   "task_id": "q2_create_022",
+   "domain": "coding",
+   "difficulty": "easy",
+   "success": true,
+   "reason": "functions matched",
+   "observed": {
+    "q2_create_022": 649
+   },
+   "turns": 2,
+   "tool_calls": 1,
+   "errors": [],
+   "usage": {
+    "prompt_tokens": 684,
+    "completion_tokens": 87,
+    "total_tokens": 771
+   },
+   "usage_sources": [
+    "unknown",
+    "unknown"
+   ],
+   "prompt_hashes": [
+    "3bf80841915cc2640e57f4c6c1528431d6c34b626b5457b59a462642f7707ee3",
+    "9e6a5ac26cd4b2b43ba96454df0d4227cf1e92ac13e4676249fce2d5f52f91f5"
+   ],
+   "transcript": [
+    {
+     "role": "system",
+     "content": "You are a coding agent. Use the provided tools to modify the workspace. Verify your work, then reply briefly.",
+     "tool_calls": null
+    },
+    {
+     "role": "user",
+     "content": "Create q2_create_022.py containing function q2_create_022() that returns 649.",
+     "tool_calls": null
+    },
+    {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "chatcmpl-tool-db85a840874d4d4aaa7644bfbca16cf2",
+       "type": "function",
+       "function": {
+        "name": "write_file",
+        "arguments": "{\"path\": \"q2_create_022.py\", \"content\": \"def q2_create_022():\\n    return 649\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "content": "OK",
+     "tool_calls": null
+    },
+    {
+     "role": "assistant",
+     "content": "The Python file `q2_create_022.py` has been created successfully, containing the function `q2_create_022()` which returns 649.",
+     "tool_calls": []
+    }
+   ],
+   "wall_ms": 2731.09,
+   "workspace": "/tmp/qual1-suite-blb1jesk/qual1-q_jltf30",
+   "condition": "baton_masi"
+  },
+  {
+   "sandbox_status": "ok",
+   "task_id": "q2_create_023",
+   "domain": "coding",
+   "difficulty": "easy",
+   "success": true,
+   "reason": "functions matched",
+   "observed": {
+    "q2_create_023": 687
+   },
+   "turns": 2,
+   "tool_calls": 1,
+   "errors": [],
+   "usage": {
+    "prompt_tokens": 684,
+    "completion_tokens": 87,
+    "total_tokens": 771
+   },
+   "usage_sources": [
+    "unknown",
+    "unknown"
+   ],
+   "prompt_hashes": [
+    "5ac2996adc6828ad0eb7a679e1759faf5f75a5c56c0504cdda2348c76b494581",
+    "2fcad096f270c408ff21008bb5537684bca3176221de55d98cac4daabeb51d7e"
+   ],
+   "transcript": [
+    {
+     "role": "system",
+     "content": "You are a coding agent. Use the provided tools to modify the workspace. Verify your work, then reply briefly.",
+     "tool_calls": null
+    },
+    {
+     "role": "user",
+     "content": "Create q2_create_023.py containing function q2_create_023() that returns 687.",
+     "tool_calls": null
+    },
+    {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "chatcmpl-tool-d62baede0c1b4e8c8693b1e5bc576eaf",
+       "type": "function",
+       "function": {
+        "name": "write_file",
+        "arguments": "{\"path\": \"q2_create_023.py\", \"content\": \"def q2_create_023():\\n    return 687\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "content": "OK",
+     "tool_calls": null
+    },
+    {
+     "role": "assistant",
+     "content": "The Python file `q2_create_023.py` has been created successfully, containing the function `q2_create_023()` which returns 687.",
+     "tool_calls": []
+    }
+   ],
+   "wall_ms": 2378.27,
+   "workspace": "/tmp/qual1-suite-blb1jesk/qual1-d2joz78u",
+   "condition": "baton_masi"
+  },
+  {
+   "sandbox_status": "ok",
+   "task_id": "q2_create_024",
+   "domain": "coding",
+   "difficulty": "easy",
+   "success": true,
+   "reason": "functions matched",
+   "observed": {
+    "q2_create_024": 109
+   },
+   "turns": 2,
+   "tool_calls": 1,
+   "errors": [],
+   "usage": {
+    "prompt_tokens": 684,
+    "completion_tokens": 114,
+    "total_tokens": 798
+   },
+   "usage_sources": [
+    "unknown",
+    "unknown"
+   ],
+   "prompt_hashes": [
+    "80e89eec9eb771c272f57713060883ba1cca87c72dc616712baf45bed2058229",
+    "bf73115efe9d0721150b05bdc6bf03bba3be1ad449e0f5f2895cbc70693f34e9"
+   ],
+   "transcript": [
+    {
+     "role": "system",
+     "content": "You are a coding agent. Use the provided tools to modify the workspace. Verify your work, then reply briefly.",
+     "tool_calls": null
+    },
+    {
+     "role": "user",
+     "content": "Create q2_create_024.py containing function q2_create_024() that returns 109.",
+     "tool_calls": null
+    },
+    {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "chatcmpl-tool-ca386bd734204562b28dea24a1179767",
+       "type": "function",
+       "function": {
+        "name": "write_file",
+        "arguments": "{\"path\": \"q2_create_024.py\", \"content\": \"def q2_create_024():\\n    return 109\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "content": "OK",
+     "tool_calls": null
+    },
+    {
+     "role": "assistant",
+     "content": "The file q2_create_024.py has been created with the following content:\n\n```python\ndef q2_create_024():\n    return 109\n```\n\nVerification:\n```python\nprint(q2_create_024())  # Expected output: 109\n```",
+     "tool_calls": []
+    }
+   ],
+   "wall_ms": 3437.91,
+   "workspace": "/tmp/qual1-suite-blb1jesk/qual1-w4g78xpf",
+   "condition": "baton_masi"
+  },
+  {
+   "sandbox_status": "ok",
+   "task_id": "q2_create_025",
+   "domain": "coding",
+   "difficulty": "easy",
+   "success": true,
+   "reason": "functions matched",
+   "observed": {
+    "q2_create_025": 321
+   },
+   "turns": 2,
+   "tool_calls": 1,
+   "errors": [],
+   "usage": {
+    "prompt_tokens": 684,
+    "completion_tokens": 70,
+    "total_tokens": 754
+   },
+   "usage_sources": [
+    "unknown",
+    "unknown"
+   ],
+   "prompt_hashes": [
+    "9d02452acf17f948a42b6b211843d05d2622186f7d0e19d419373535b7139e86",
+    "d4d6b96885c363bae9d6ce4e644b79e3b9a1b59140f3a215e316936a3aeb07b5"
+   ],
+   "transcript": [
+    {
+     "role": "system",
+     "content": "You are a coding agent. Use the provided tools to modify the workspace. Verify your work, then reply briefly.",
+     "tool_calls": null
+    },
+    {
+     "role": "user",
+     "content": "Create q2_create_025.py containing function q2_create_025() that returns 321.",
+     "tool_calls": null
+    },
+    {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "chatcmpl-tool-dfb46b3b78ba424cae54c574126e023e",
+       "type": "function",
+       "function": {
+        "name": "write_file",
+        "arguments": "{\"path\": \"q2_create_025.py\", \"content\": \"def q2_create_025():\\n    return 321\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "content": "OK",
+     "tool_calls": null
+    },
+    {
+     "role": "assistant",
+     "content": "The file q2_create_025.py has been created with the function definition as requested.",
+     "tool_calls": []
+    }
+   ],
+   "wall_ms": 3981.98,
+   "workspace": "/tmp/qual1-suite-blb1jesk/qual1-ww7tdhsb",
+   "condition": "baton_masi"
+  },
+  {
+   "sandbox_status": "ok",
+   "task_id": "q2_add_026",
+   "domain": "coding",
+   "difficulty": "medium",
+   "success": false,
+   "reason": "import/execution failed: Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\n    print(json.dumps({k:getattr(mod,k)() for k in ['base_0', 'q2_add_026']}))\n                        ~~~~~~~^^^^^^^\nAttributeError: module 'taskmod' has no attribute 'q2_add_026'\n",
+   "observed": {},
+   "turns": 2,
+   "tool_calls": 1,
+   "errors": [],
+   "usage": {
+    "prompt_tokens": 680,
+    "completion_tokens": 89,
+    "total_tokens": 769
+   },
+   "usage_sources": [
+    "unknown",
+    "unknown"
+   ],
+   "prompt_hashes": [
+    "5f3d3fd0dc5b4cfe174ba90ec735ad7ea70fd21f1e0cd390525f04b63fee1e0f",
+    "70563f3cc60b89b3b8230a9d24d0b9d03dcadfda462abe6fb0a74546bdae6573"
+   ],
+   "transcript": [
+    {
+     "role": "system",
+     "content": "You are a coding agent. Use the provided tools to modify the workspace. Verify your work, then reply briefly.",
+     "tool_calls": null
+    },
+    {
+     "role": "user",
+     "content": "Read q2_add_026.py and add function q2_add_026() returning 810. Preserve the existing function.",
+     "tool_calls": null
+    },
+    {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "chatcmpl-tool-f1a93046d3454ca392b66abbf099a9a5",
+       "type": "function",
+       "function": {
+        "name": "read_file",
+        "arguments": "{\"path\": \"q2_add_026.py\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "content": "def base_0():\n    return 1\n",
+     "tool_calls": null
+    },
+    {
+     "role": "assistant",
+     "content": "<tool_call>\n{\"name\": \"write_file\", \"arguments\": {\"path\": \"q2_add_026.py\", \"content\": 'def base_0():\\n    return 1\\n\\ndef q2_add_026():\\n    return 810'}}\n</tool_call>",
+     "tool_calls": []
+    }
+   ],
+   "wall_ms": 2525.58,
+   "workspace": "/tmp/qual1-suite-blb1jesk/qual1-h05f34rp",
+   "condition": "baton_masi"
+  }
+ ]
+}

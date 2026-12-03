@@ -1,0 +1,20 @@
+﻿server:
+  addr: "127.0.0.1:18007"
+  max_body_bytes: 67108864
+  read_header_timeout: 10s
+  read_timeout: 60s
+  request_timeout: 60s
+  profiles_dir: "/mnt/c/Users/yashs/baton-qual8-real-agent-validation/profiles/models"
+auth: {required: true, tokens: [{token: "local", id: q, tenant: q}]}
+model: {id: "qwen2.5-7b-instruct-awq", execution: native}
+backend:
+  name: mock
+  type: openai
+  base_url: "http://127.0.0.1:19000"
+  model: "mock"
+  timeout: 60s
+reliability: {mode: strict, max_buffer_bytes: 67108864, max_tool_calls: 32, max_json_depth: 64, max_tools: 128, regeneration: {enabled: false, max_attempts: 0}, tool_argument_repair: {enabled: false}, repair: {escape_control_chars: true, remove_trailing_comma: true, close_containers: true, max_closers: 8}, schema_cache_entries: 256, schema_cache_bytes: 8388608}
+security: {max_concurrent: 1024, max_concurrent_per_tenant: 1024, rate_limit_rps: 0, rate_limit_burst: 0, allowed_backend_hosts: ["127.0.0.1", "localhost"], max_tool_schema_bytes: 524288}
+sessions: {enabled: false}
+telemetry: {log_level: "error", metrics: false}
+schema_intelligence: {mode: off}

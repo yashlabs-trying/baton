@@ -1,0 +1,144 @@
+{
+  "top20": [
+    {
+      "class": "P0",
+      "evidence": "4/27 Baton-off, 2/27 Baton-MASI, 1/16 historical",
+      "next": "retry idempotent pre-generation connection failure or refresh stale keepalive",
+      "problem": "Intermittent Baton 502 backend_unreachable/EOF",
+      "rank": 1
+    },
+    {
+      "class": "P1",
+      "evidence": "Baton 7/27 vs direct 10/27",
+      "next": "sealed 48-task calibrated holdout; stop tuning on development",
+      "problem": "No fresh-task intelligence gain",
+      "rank": 2
+    },
+    {
+      "class": "P1",
+      "evidence": "Baton t01/t02/t03 missing final file",
+      "next": "instrument turn boundary; compare raw OpenAI continuation",
+      "problem": "Tool continuation after successful lookup",
+      "rank": 3
+    },
+    {
+      "class": "P1",
+      "evidence": "25 known schemas; fixtures pass",
+      "next": "rerun 188k oracle with source corpus",
+      "problem": "PropertyNames full-oracle coverage missing",
+      "rank": 4
+    },
+    {
+      "class": "P1",
+      "evidence": "Phase 13.5 local; not rerun",
+      "next": "small/medium/large live matrix",
+      "problem": "Memory admission head-of-line for medium requests",
+      "rank": 5
+    },
+    {
+      "class": "P1",
+      "evidence": "1.111.1 available; brief named 1.112.0",
+      "next": "pin and verify 1.112.0 artifact",
+      "problem": "LiteLLM version mismatch",
+      "rank": 6
+    },
+    {
+      "class": "P1",
+      "evidence": "Gemini and Mistral only",
+      "next": "add GPT/Qwen/DeepSeek affordable agents",
+      "problem": "Only two hosted model families",
+      "rank": 7
+    },
+    {
+      "class": "P1",
+      "evidence": "MASI isolated only by Baton-off",
+      "next": "direct equivalent transformation control",
+      "problem": "No direct transformed arm",
+      "rank": 8
+    },
+    {
+      "class": "P2",
+      "evidence": "no key/account",
+      "next": "authorize read-only disposable GitHub/Sheets",
+      "problem": "Composio real workflows blocked",
+      "rank": 9
+    },
+    {
+      "class": "P2",
+      "evidence": "single backend; config off",
+      "next": "two-replica metrics/restart test",
+      "problem": "Backend telemetry not live",
+      "rank": 10
+    },
+    {
+      "class": "P2",
+      "evidence": "62 rps at 64",
+      "next": "multi-worker pinned LiteLLM",
+      "problem": "One-worker LiteLLM proxy comparator",
+      "rank": 11
+    },
+    {
+      "class": "P2",
+      "evidence": "64 tested",
+      "next": "bounded mixed load",
+      "problem": "No 500/1000 mixed concurrency",
+      "rank": 12
+    },
+    {
+      "class": "P2",
+      "evidence": "unit test only",
+      "next": "controlled failure matrix",
+      "problem": "No live regeneration suppression G5",
+      "rank": 13
+    },
+    {
+      "class": "P2",
+      "evidence": "cgo/App Control blocked",
+      "next": "Linux CI race run",
+      "problem": "No full race test in this environment",
+      "rank": 14
+    },
+    {
+      "class": "P2",
+      "evidence": "weights local, revision unknown",
+      "next": "pin HF commit",
+      "problem": "Model revision not pinned",
+      "rank": 15
+    },
+    {
+      "class": "P2",
+      "evidence": "27/100 matched",
+      "next": "sealed holdout",
+      "problem": "Task set development only",
+      "rank": 16
+    },
+    {
+      "class": "P3",
+      "evidence": "5378 ms vs 2341 direct",
+      "next": "separate gateway queue from prefill",
+      "problem": "Baton cold cache latency high",
+      "rank": 17
+    },
+    {
+      "class": "P3",
+      "evidence": "1KiB 57 ms vs 100KiB 17 ms",
+      "next": "repeat with HTTP keepalive controlled",
+      "problem": "LiteLLM sequential latency anomaly",
+      "rank": 18
+    },
+    {
+      "class": "P3",
+      "evidence": "not tested",
+      "next": "shared executor MCP smoke",
+      "problem": "No MCP execution",
+      "rank": 19
+    },
+    {
+      "class": "P3",
+      "evidence": "not tested",
+      "next": "mixed workload with RSS/jemalloc",
+      "problem": "No GPU memory admission measurement",
+      "rank": 20
+    }
+  ]
+}
