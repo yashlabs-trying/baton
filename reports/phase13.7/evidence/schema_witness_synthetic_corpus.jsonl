@@ -1,0 +1,21 @@
+{"slug": "SYN_PN_ALLOF", "input_parameters": {"type": "object", "propertyNames": {"allOf": [{"pattern": "^x"}, {"maxLength": 3}]}}}
+{"slug": "SYN_PN_ANYOF", "input_parameters": {"type": "object", "propertyNames": {"anyOf": [{"pattern": "^x"}, {"maxLength": 1}]}}}
+{"slug": "SYN_PN_CONST", "input_parameters": {"type": "object", "propertyNames": {"const": "only"}}}
+{"slug": "SYN_PN_ENUM", "input_parameters": {"type": "object", "propertyNames": {"enum": ["a", "b"]}}}
+{"slug": "SYN_PN_FALSE", "input_parameters": {"type": "object", "propertyNames": false}}
+{"slug": "SYN_PN_FORMAT", "input_parameters": {"type": "object", "propertyNames": {"format": "email"}}}
+{"slug": "SYN_PN_ITEMS", "input_parameters": {"type": "object", "properties": {"l": {"type": "array", "items": {"type": "object", "propertyNames": {"maxLength": 2}}}}}}
+{"slug": "SYN_PN_MAXLEN", "input_parameters": {"type": "object", "propertyNames": {"maxLength": 3}}}
+{"slug": "SYN_PN_MINLEN", "input_parameters": {"type": "object", "propertyNames": {"minLength": 2}}}
+{"slug": "SYN_PN_MIN_MAX_PROPS", "input_parameters": {"type": "object", "minProperties": 1, "maxProperties": 2, "propertyNames": {"minLength": 1}}}
+{"slug": "SYN_PN_NESTED", "input_parameters": {"type": "object", "properties": {"m": {"type": "object", "propertyNames": {"pattern": "^m_"}}}}}
+{"slug": "SYN_PN_NOT", "input_parameters": {"type": "object", "propertyNames": {"not": {"const": "forbidden"}}}}
+{"slug": "SYN_PN_PATTERN", "input_parameters": {"type": "object", "propertyNames": {"pattern": "^[a-z_]+$"}}}
+{"slug": "SYN_PN_PATTERN_DIGIT", "input_parameters": {"type": "object", "propertyNames": {"pattern": "^k\\d{2}$"}}}
+{"slug": "SYN_PN_REF", "input_parameters": {"type": "object", "$defs": {"k": {"pattern": "^[A-Z]+$"}}, "propertyNames": {"$ref": "#/$defs/k"}}}
+{"slug": "SYN_PN_TRUE", "input_parameters": {"type": "object", "propertyNames": true}}
+{"slug": "SYN_PN_TYPE_STRING", "input_parameters": {"type": "object", "propertyNames": {"type": "string"}}}
+{"slug": "SYN_PN_UNICODE_LEN", "input_parameters": {"type": "object", "propertyNames": {"maxLength": 1}}}
+{"slug": "SYN_PN_WITH_AP_FALSE", "input_parameters": {"type": "object", "properties": {"ok": {}}, "additionalProperties": false, "propertyNames": {"maxLength": 2}}}
+{"slug": "SYN_PN_WITH_PATTERNPROPS", "input_parameters": {"type": "object", "patternProperties": {"^n_": {"type": "integer"}}, "propertyNames": {"pattern": "^(n_|s_)"}}}
+{"slug": "SYN_PN_WITH_PROPERTIES", "input_parameters": {"type": "object", "properties": {"Fixed": {"type": "string"}}, "propertyNames": {"pattern": "^[a-z]"}}}

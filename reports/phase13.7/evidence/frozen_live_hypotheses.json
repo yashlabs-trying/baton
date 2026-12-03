@@ -1,0 +1,58 @@
+{
+ "arms": {
+  "A": "Direct vLLM",
+  "B": "LiteLLM 1.112.0",
+  "C": "Phase 13.6 Baton (d2d42d4, MASI experimental)",
+  "D": "Phase 13.7 Baton transparent",
+  "E": "Phase 13.7 Baton MASI recover",
+  "F": "Direct with MASI representation applied by the client"
+ },
+ "candidate_code_commit": "7fe994bf03757000a49c5ae2da12a4b81a8c7e8f",
+ "decision_rules": {
+  "keep_experimental": "L3 passes but L4 fails",
+  "promote_recover_to_default": "L1-L4 pass and no family where E < D by more than 1 task",
+  "reject_recover": "L3 fails"
+ },
+ "estimated_gpu_minutes": {
+  "minimal_1_rep": "45-75",
+  "preregistered_2_reps": "90-150 on one RTX A4000-class GPU"
+ },
+ "frozen_before_live_data": true,
+ "holdout_manifest_sha256": "c9add7c4a1c8263aa7ad240d78ad143d5fde074a1b6fc1ba57175a6ac41f2346",
+ "holdout_tasks": 48,
+ "primary": [
+  {
+   "claim": "D has 0 client-visible transport errors and >=95% trajectories identical to A",
+   "id": "L1",
+   "test": "count; identity on tool calls, results and usage"
+  },
+  {
+   "claim": "D success non-inferior to A",
+   "id": "L2",
+   "test": "Newcombe paired 95% CI lower bound > -0.05 (96 pairs)"
+  },
+  {
+   "claim": "E success non-inferior to A overall",
+   "id": "L3",
+   "test": "as L2"
+  },
+  {
+   "claim": "E > D on code_create_multiline",
+   "id": "L4",
+   "test": "one-sided exact McNemar p<0.05"
+  },
+  {
+   "claim": "E vs F: automatic recovery matches or beats always-transformed Direct overall",
+   "id": "L5",
+   "test": "two-sided exact McNemar, report CI"
+  }
+ ],
+ "repetitions": 2,
+ "secondary": [
+  "tokens and calls per verified success (bootstrap CI)",
+  "recovery trigger count and outcomes",
+  "warm TTFT median D vs A within 5%",
+  "LiteLLM upstream dispatches vs client requests",
+  "escape-literal family success all arms"
+ ]
+}

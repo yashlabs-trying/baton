@@ -1,0 +1,37 @@
+{"client_errors": 0, "client_measured_requests": 214816, "experiment": "healthy 100k qualification", "gateway_requests_total": 215803, "note": "difference client vs gateway = loadharness warm-up requests (not in measured n); upstream == gateway: no hidden physical retries", "transport_replays": 0, "upstream_requests_delta": 215803}
+{"arm": "direct", "baton_physical_attempts_header": {"None": 150}, "client_ok": 137, "client_requests": 150, "config": "keepalive 1.0s, one-way delay 40ms, gaps U(0.6,1.3)s", "experiment": "real stack b1_direct.jsonl", "upstream_executions": 137}
+{"arm": "baton_base", "baton_physical_attempts_header": {"1": 137, "None": 13}, "client_ok": 137, "client_requests": 150, "config": "same", "experiment": "real stack b1_baton.jsonl", "upstream_executions": 137}
+{"arm": "litellm", "baton_physical_attempts_header": {"None": 150}, "client_ok": 150, "client_requests": 150, "config": "same, LiteLLM 1.112.0", "experiment": "real stack b1_litellm.jsonl", "upstream_executions": 150}
+{"arm": "baton_fix", "baton_physical_attempts_header": {"1": 135, "2": 15}, "client_ok": 150, "client_requests": 150, "config": "same", "experiment": "real stack b1_baton_fix.jsonl", "upstream_executions": 150}
+{"arm": "baton_fix_idle800", "baton_physical_attempts_header": {"1": 150}, "client_ok": 150, "client_requests": 150, "config": "same + idle_conn_timeout 800ms", "experiment": "real stack b1_baton_fixidle.jsonl", "upstream_executions": 150}
+{"arm": "direct", "baton_physical_attempts_header": {"None": 2000}, "client_ok": 1659, "client_requests": 2000, "config": "keepalive 0.25s, delay 20ms, gaps U(0.12,0.32)s, seed 1371, separate stack per arm", "experiment": "real stack rep_direct.jsonl", "upstream_executions": 1659}
+{"arm": "baton_base", "baton_physical_attempts_header": {"1": 1665, "None": 335}, "client_ok": 1665, "client_requests": 2000, "config": "same", "experiment": "real stack rep_base.jsonl", "upstream_executions": 1665}
+{"arm": "baton_fix", "baton_physical_attempts_header": {"1": 1568, "2": 432}, "client_ok": 2000, "client_requests": 2000, "config": "same", "experiment": "real stack rep_fix.jsonl", "upstream_executions": 2000}
+{"build": "baseline d2d42d4", "client_ok": 0, "duplicate_executions": 0, "experiment": "fixture A_stale_keepalive_race_retries0", "physical_attempts": 2000, "reps": 1000, "upstream_received": 1000}
+{"build": "baseline d2d42d4", "client_ok": 300, "duplicate_executions": 0, "experiment": "fixture A_stale_keepalive_race_retries2", "physical_attempts": 900, "reps": 300, "upstream_received": 600}
+{"build": "baseline d2d42d4", "client_ok": 300, "duplicate_executions": 0, "experiment": "fixture A_idle_close_detected", "physical_attempts": 600, "reps": 300, "upstream_received": 600}
+{"build": "baseline d2d42d4", "client_ok": 0, "duplicate_executions": 0, "experiment": "fixture B_fresh_accept_then_close", "physical_attempts": 300, "reps": 300, "upstream_received": 0}
+{"build": "baseline d2d42d4", "client_ok": 0, "duplicate_executions": 0, "experiment": "fixture C_partial_body_then_reset", "physical_attempts": 600, "reps": 300, "upstream_received": 0}
+{"build": "baseline d2d42d4", "client_ok": 0, "duplicate_executions": 600, "experiment": "fixture D_fresh_full_request_then_close", "physical_attempts": 900, "reps": 300, "upstream_received": 900}
+{"build": "baseline d2d42d4", "client_ok": 30, "duplicate_executions": 30, "experiment": "fixture D_reused_close_after_1500ms", "physical_attempts": 90, "reps": 30, "upstream_received": 90}
+{"build": "baseline d2d42d4", "client_ok": 0, "duplicate_executions": 0, "experiment": "fixture E_headers_then_close", "physical_attempts": 600, "reps": 300, "upstream_received": 600}
+{"build": "baseline d2d42d4", "client_ok": 0, "duplicate_executions": 0, "experiment": "fixture F_sse_cut_midstream", "physical_attempts": 300, "reps": 300, "upstream_received": 300}
+{"build": "baseline d2d42d4", "client_ok": 0, "duplicate_executions": 0, "experiment": "fixture H_deadline_cancellation", "physical_attempts": 100, "reps": 100, "upstream_received": 100}
+{"build": "baseline d2d42d4", "client_ok": 100, "duplicate_executions": 0, "experiment": "fixture I_backend_restart", "physical_attempts": 300, "reps": 100, "upstream_received": 100}
+{"build": "baseline d2d42d4", "client_ok": 0, "duplicate_executions": 0, "experiment": "fixture J_protocol_mismatch", "physical_attempts": 300, "reps": 100, "upstream_received": 300}
+{"build": "baseline d2d42d4", "client_ok": 3840, "duplicate_executions": 0, "experiment": "fixture K_pool_64_concurrent", "physical_attempts": 3840, "reps": 20, "upstream_received": 3840}
+{"build": "baseline d2d42d4", "client_ok": 1000, "duplicate_executions": 0, "experiment": "fixture M_shared_health_and_metrics", "physical_attempts": 1000, "reps": 50, "upstream_received": 1000}
+{"build": "fixed fdf8784", "client_ok": 1000, "duplicate_executions": 0, "experiment": "fixture A_stale_keepalive_race_retries0", "physical_attempts": 3000, "reps": 1000, "upstream_received": 2000}
+{"build": "fixed fdf8784", "client_ok": 300, "duplicate_executions": 0, "experiment": "fixture A_stale_keepalive_race_retries2", "physical_attempts": 900, "reps": 300, "upstream_received": 600}
+{"build": "fixed fdf8784", "client_ok": 300, "duplicate_executions": 0, "experiment": "fixture A_idle_close_detected", "physical_attempts": 600, "reps": 300, "upstream_received": 600}
+{"build": "fixed fdf8784", "client_ok": 0, "duplicate_executions": 0, "experiment": "fixture B_fresh_accept_then_close", "physical_attempts": 300, "reps": 300, "upstream_received": 0}
+{"build": "fixed fdf8784", "client_ok": 0, "duplicate_executions": 0, "experiment": "fixture C_partial_body_then_reset", "physical_attempts": 600, "reps": 300, "upstream_received": 0}
+{"build": "fixed fdf8784", "client_ok": 0, "duplicate_executions": 0, "experiment": "fixture D_fresh_full_request_then_close", "physical_attempts": 300, "reps": 300, "upstream_received": 300}
+{"build": "fixed fdf8784", "client_ok": 0, "duplicate_executions": 0, "experiment": "fixture D_reused_close_after_1500ms", "physical_attempts": 60, "reps": 30, "upstream_received": 60}
+{"build": "fixed fdf8784", "client_ok": 0, "duplicate_executions": 0, "experiment": "fixture E_headers_then_close", "physical_attempts": 600, "reps": 300, "upstream_received": 600}
+{"build": "fixed fdf8784", "client_ok": 0, "duplicate_executions": 0, "experiment": "fixture F_sse_cut_midstream", "physical_attempts": 300, "reps": 300, "upstream_received": 300}
+{"build": "fixed fdf8784", "client_ok": 0, "duplicate_executions": 0, "experiment": "fixture H_deadline_cancellation", "physical_attempts": 100, "reps": 100, "upstream_received": 100}
+{"build": "fixed fdf8784", "client_ok": 100, "duplicate_executions": 0, "experiment": "fixture I_backend_restart", "physical_attempts": 300, "reps": 100, "upstream_received": 100}
+{"build": "fixed fdf8784", "client_ok": 0, "duplicate_executions": 0, "experiment": "fixture J_protocol_mismatch", "physical_attempts": 100, "reps": 100, "upstream_received": 100}
+{"build": "fixed fdf8784", "client_ok": 3840, "duplicate_executions": 0, "experiment": "fixture K_pool_64_concurrent", "physical_attempts": 3840, "reps": 20, "upstream_received": 3840}
+{"build": "fixed fdf8784", "client_ok": 1000, "duplicate_executions": 0, "experiment": "fixture M_shared_health_and_metrics", "physical_attempts": 1000, "reps": 50, "upstream_received": 1000}

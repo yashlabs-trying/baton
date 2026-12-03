@@ -1,0 +1,25 @@
+{
+ "bundle_and_reports_zip_supplied": false,
+ "import_commit": "d2d42d4",
+ "import_tree": "80847d6c14339b1667db2f9b67c4f24e777e03d1",
+ "local_toolchain": "go1.24.7; net/http shouldRetryRequest and mapRoundTripError identical to go1.27.0 (diffed)",
+ "measured_13_6_binary_go_version": "go1.27.0 (module version v0.0.0-20261203044228-877907f18091+dirty)",
+ "measured_13_6_binary_sha256": "8cd68fd748d7b94615eb92a8beb96f944e212e10da4a8d3a43de62751f6f78b9",
+ "missing_13_6_artifacts": [
+  "request/response captures",
+  "gateway logs",
+  "vLLM server logs",
+  "ssh tunnel log (/tmp/tunnel136.log)",
+  "baton-phase13.6-measured-candidate.bundle",
+  "baton-phase13.6-real-validation-reports.zip"
+ ],
+ "phase13_5_head": "87a660d",
+ "phase13_5_tree": "b467c8756ecd4116acd4c310bd7c685d5147a6d0",
+ "phase13_6_bundle_sha256_reported": "4814092ea60bc78706aab105a73d9f82b84ec61ea050bca4411ae99048fea73e",
+ "phase13_6_reported_head": "879fd9d",
+ "phase13_6_reported_tag": "phase13.6-measured-candidate",
+ "phase13_6_reports_zip_sha256_reported": "ec6071779d419bc35e78b1e80346c9bae5ad9361d1d9bc6ac5a481e9ffb50d9b",
+ "phase13_6_snapshot_sha256": "fc81ca5d0b941cbb75fe7084e5134a02057888f805fe34fe9c6001feb19b4927",
+ "phase13_6_snapshot_zip": "baton-qual8-real-agent-validation-2026-12-03.zip",
+ "verification": "The snapshot has no .git, bundle or reports zip, so the two reported SHA-256 values could not be checked. Production source in the snapshot equals Phase 13.5 87a660d (tree b467c875...) plus the propertyNames fix (877907f in the original history), byte for byte; reproduced as import commit d2d42d4."
+}

@@ -1,0 +1,322 @@
+{
+ "all_arms_failed": [
+  "c04",
+  "c05",
+  "c12",
+  "d01",
+  "d02",
+  "d03",
+  "d04",
+  "d05",
+  "d06",
+  "l01",
+  "l02",
+  "l03",
+  "r01",
+  "r03",
+  "t02",
+  "t03"
+ ],
+ "all_arms_solved": [
+  "c01",
+  "c03",
+  "c06",
+  "c07",
+  "c11",
+  "r02"
+ ],
+ "baton_off_differs_from_direct": [
+  "c01",
+  "c09",
+  "d06",
+  "t01"
+ ],
+ "baton_off_identical_to_direct": [
+  "c02",
+  "c03",
+  "c04",
+  "c05",
+  "c06",
+  "c07",
+  "c08",
+  "c10",
+  "c11",
+  "c12",
+  "d01",
+  "d02",
+  "d03",
+  "d04",
+  "d05",
+  "l01",
+  "l02",
+  "l03",
+  "r01",
+  "r02",
+  "r03",
+  "t02",
+  "t03"
+ ],
+ "baton_off_transport_corrected_success": 10,
+ "classification_by_arm": {
+  "baton_masi": {
+   "MODEL_INVALID_JSON": [
+    "d04",
+    "d05",
+    "l01",
+    "l02",
+    "l03",
+    "r01"
+   ],
+   "MODEL_STOPPED_BEFORE_ARTIFACT": [
+    "c02",
+    "c04",
+    "c05",
+    "c09",
+    "c10",
+    "d01",
+    "d02",
+    "t01",
+    "t02",
+    "t03"
+   ],
+   "MODEL_WRONG_SOLUTION": [
+    "c12"
+   ],
+   "MODEL_WRONG_VALUE": [
+    "d03",
+    "d06"
+   ],
+   "TRANSPORT": [
+    "r03"
+   ]
+  },
+  "baton_off": {
+   "HARNESS": [
+    "t02"
+   ],
+   "MODEL_INVALID_JSON": [
+    "l01",
+    "l02",
+    "l03",
+    "r01"
+   ],
+   "MODEL_STOPPED_BEFORE_ARTIFACT": [
+    "c04",
+    "c05",
+    "c08",
+    "c12",
+    "d02",
+    "d03",
+    "d04",
+    "d05",
+    "t03"
+   ],
+   "MODEL_WRONG_VALUE": [
+    "d01",
+    "r03"
+   ],
+   "TRANSPORT": [
+    "c09",
+    "d06",
+    "t01"
+   ]
+  },
+  "direct": {
+   "HARNESS": [
+    "t02"
+   ],
+   "MODEL_INVALID_JSON": [
+    "l01",
+    "l02",
+    "l03",
+    "r01"
+   ],
+   "MODEL_STOPPED_BEFORE_ARTIFACT": [
+    "c04",
+    "c05",
+    "c08",
+    "c12",
+    "d02",
+    "d03",
+    "d04",
+    "d05",
+    "t03"
+   ],
+   "MODEL_WRONG_VALUE": [
+    "d01",
+    "d06",
+    "r03"
+   ]
+  },
+  "litellm": {
+   "HARNESS": [
+    "t02"
+   ],
+   "MODEL_INVALID_JSON": [
+    "l01",
+    "l02",
+    "l03",
+    "r01"
+   ],
+   "MODEL_STOPPED_BEFORE_ARTIFACT": [
+    "c04",
+    "c05",
+    "c08",
+    "c12",
+    "d02",
+    "d03",
+    "d04",
+    "d05",
+    "t03"
+   ],
+   "MODEL_WRONG_VALUE": [
+    "d01",
+    "d06",
+    "r03"
+   ]
+  }
+ },
+ "harness_import_failures_by_arm": {
+  "baton_masi": 8,
+  "baton_off": 10,
+  "direct": 11,
+  "litellm": 11
+ },
+ "litellm_identical_to_direct": [
+  "c01",
+  "c02",
+  "c03",
+  "c04",
+  "c05",
+  "c06",
+  "c07",
+  "c08",
+  "c09",
+  "c10",
+  "c11",
+  "c12",
+  "d01",
+  "d02",
+  "d03",
+  "d04",
+  "d05",
+  "l01",
+  "l02",
+  "l03",
+  "r01",
+  "r02",
+  "r03",
+  "t01",
+  "t02",
+  "t03"
+ ],
+ "missing_artifacts": [
+  "request/response captures",
+  "gateway logs",
+  "vLLM server logs",
+  "ssh tunnel log (/tmp/tunnel136.log)",
+  "baton-phase13.6-measured-candidate.bundle",
+  "baton-phase13.6-real-validation-reports.zip"
+ ],
+ "paired": [
+  {
+   "a": "direct",
+   "a_only": [],
+   "b": "litellm",
+   "b_only": [],
+   "both": 10,
+   "mcnemar_exact_p": 1.0,
+   "neither": 17
+  },
+  {
+   "a": "direct",
+   "a_only": [
+    "c09",
+    "t01"
+   ],
+   "b": "baton_off",
+   "b_only": [],
+   "both": 8,
+   "mcnemar_exact_p": 0.5,
+   "neither": 17
+  },
+  {
+   "a": "direct",
+   "a_only": [
+    "c02",
+    "c09",
+    "c10",
+    "t01"
+   ],
+   "b": "baton_masi",
+   "b_only": [
+    "c08"
+   ],
+   "both": 6,
+   "mcnemar_exact_p": 0.375,
+   "neither": 16
+  },
+  {
+   "a": "baton_off",
+   "a_only": [
+    "c02",
+    "c10"
+   ],
+   "b": "baton_masi",
+   "b_only": [
+    "c08"
+   ],
+   "both": 6,
+   "mcnemar_exact_p": 1.0,
+   "neither": 18
+  }
+ ],
+ "success": {
+  "baton_masi": 7,
+  "baton_off": 8,
+  "direct": 10,
+  "litellm": 10
+ },
+ "tasks": 27,
+ "transport_direct_vs_baton": {
+  "baton_calls": 254,
+  "baton_errors": 9,
+  "direct_calls": 135,
+  "direct_errors": 2,
+  "fisher_exact_p": 0.3426
+ },
+ "transport_error_rates": {
+  "fresh/baton_masi": {
+   "calls": 96,
+   "errors": 2
+  },
+  "fresh/baton_off": {
+   "calls": 94,
+   "errors": 4
+  },
+  "fresh/direct": {
+   "calls": 104,
+   "errors": 0
+  },
+  "fresh/litellm": {
+   "calls": 104,
+   "errors": 0
+  },
+  "historical/baton_masi": {
+   "calls": 32,
+   "errors": 1
+  },
+  "historical/baton_off": {
+   "calls": 32,
+   "errors": 2
+  },
+  "historical/direct": {
+   "calls": 31,
+   "errors": 2
+  },
+  "historical/litellm": {
+   "calls": 33,
+   "errors": 0
+  }
+ }
+}

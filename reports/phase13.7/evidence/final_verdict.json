@@ -1,0 +1,39 @@
+{
+ "admission": "1 MiB successes +70% under mixed load",
+ "blocking": [
+  "live sealed-holdout run (L1-L3)",
+  "Composio",
+  "multi-replica routing",
+  "hosted coverage",
+  "500/1000 concurrency soak"
+ ],
+ "championship": false,
+ "live_measurements_in_13_7": 0,
+ "masi": {
+  "always_on_fresh": "7/27 vs Direct 10/27, McNemar p=0.375",
+  "recover_mode": "implemented, experimental, offline estimate >= always-on in all partitions"
+ },
+ "race_tests": "pass (15 packages, 0 races)",
+ "schema_oracle": {
+  "disagreements": 0,
+  "instances": 191054,
+  "repair": "patternProperties"
+ },
+ "spend": "none",
+ "transparent_identity_13_6": "23/23 non-EOF tasks identical to Direct; transport-corrected 10/27 = Direct",
+ "transport": {
+  "field_attribution": "STRONG EVIDENCE",
+  "fixture_A_1000": {
+   "baseline": 1000,
+   "fixed": 0
+  },
+  "mechanism_confidence": "CONFIRMED (reproduction)",
+  "real_stack_2000": {
+   "baton_13_6": 335,
+   "baton_13_7": 0,
+   "direct": 341
+  },
+  "root_cause": "upstream keep-alive close racing a written request on a reused connection (uvicorn 5s, WAN ssh tunnel); no retry layer active"
+ },
+ "verdict": "NOT_READY"
+}

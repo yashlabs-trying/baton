@@ -1,0 +1,245 @@
+{
+ "entries": [
+  {
+   "area": "transport",
+   "commit": "fdf8784",
+   "evidence": "6/27 fresh Baton trajectories hit EOF; 2 successes lost",
+   "rank": 1,
+   "status": "IMPLEMENTED",
+   "title": "Stale-connection replay + dispatch classification"
+  },
+  {
+   "area": "transport",
+   "commit": "fdf8784",
+   "evidence": "Fixture D: 600 duplicate executions -> 0",
+   "rank": 2,
+   "status": "IMPLEMENTED",
+   "title": "Stop unsafe retries of dispatched-unknown requests"
+  },
+  {
+   "area": "transport",
+   "commit": "fdf8784",
+   "evidence": "0 stale events at 800 ms vs 1 s server",
+   "rank": 3,
+   "status": "IMPLEMENTED",
+   "title": "Per-backend idle_conn_timeout below upstream keep-alive"
+  },
+  {
+   "area": "model",
+   "commit": "4334c4d",
+   "evidence": "Offline: +1 vs always-on historical, +1 P12 fresh, avoids 13.6 fresh loss",
+   "rank": 4,
+   "status": "IMPLEMENTED (experimental)",
+   "title": "Failure-conditioned MASI recovery"
+  },
+  {
+   "area": "resources",
+   "commit": "2fdc95e",
+   "evidence": "+70% 1 MiB successes in mixed load",
+   "rank": 5,
+   "status": "IMPLEMENTED",
+   "title": "Size-aware memory admission"
+  },
+  {
+   "area": "correctness",
+   "commit": "1d845b2",
+   "evidence": "2 false accepts -> 0",
+   "rank": 6,
+   "status": "IMPLEMENTED",
+   "title": "patternProperties enforcement"
+  },
+  {
+   "area": "regeneration",
+   "commit": "24ce8c2",
+   "evidence": "Removes an unproven determinism assumption",
+   "rank": 7,
+   "status": "IMPLEMENTED",
+   "title": "Runtime-qualified regeneration suppression"
+  },
+  {
+   "area": "observability",
+   "commit": "fdf8784",
+   "evidence": "Field EOF attribution needs it",
+   "rank": 8,
+   "status": "IMPLEMENTED",
+   "title": "Optional content-free transport trace"
+  },
+  {
+   "area": "harness",
+   "commit": "7fe994b",
+   "evidence": "11 import failures per arm",
+   "rank": 9,
+   "status": "IMPLEMENTED (live runner)",
+   "title": "Harness: run_python workspace import"
+  },
+  {
+   "area": "methodology",
+   "commit": "7fe994b",
+   "evidence": "13.6 verifier defects in 4/27 tasks",
+   "rank": 10,
+   "status": "IMPLEMENTED",
+   "title": "Sealed validated holdout + preregistered analysis"
+  },
+  {
+   "area": "validation",
+   "commit": "",
+   "evidence": "Only live data can promote E",
+   "rank": 11,
+   "status": "PREPARED (needs GPU authorization)",
+   "title": "Live A-F holdout run"
+  },
+  {
+   "area": "context",
+   "commit": "",
+   "evidence": "~18% prompt tokens are unused-tool schemas",
+   "rank": 12,
+   "status": "HYPOTHESIS",
+   "title": "Client-authorized tool subsets"
+  },
+  {
+   "area": "model",
+   "commit": "",
+   "evidence": "Largest failure family (9-10/arm)",
+   "rank": 13,
+   "status": "HYPOTHESIS",
+   "title": "Final-artifact reminder via client contract"
+  },
+  {
+   "area": "cache",
+   "commit": "",
+   "evidence": "Placement accuracy on multi-replica",
+   "rank": 14,
+   "status": "HYPOTHESIS (needs ZMQ dependency)",
+   "title": "KV-event cache residency (vLLM ZMQ)"
+  },
+  {
+   "area": "routing",
+   "commit": "",
+   "evidence": "13.5 mechanism never tested live",
+   "rank": 15,
+   "status": "PREPARED",
+   "title": "Two-replica expected-completion routing live test"
+  },
+  {
+   "area": "context",
+   "commit": "",
+   "evidence": "~3% here; larger for long agents",
+   "rank": 16,
+   "status": "HYPOTHESIS",
+   "title": "Observation masking (client-authorized)"
+  },
+  {
+   "area": "model",
+   "commit": "",
+   "evidence": "No observed malformed calls in 13.6",
+   "rank": 17,
+   "status": "HYPOTHESIS",
+   "title": "Constrained decoding for tool calls (structural tags)"
+  },
+  {
+   "area": "model",
+   "commit": "",
+   "evidence": "0/16 all modes in P10.7/P12",
+   "rank": 18,
+   "status": "OPEN",
+   "title": "Escape-literal family: no MASI benefit; find another lever"
+  },
+  {
+   "area": "latency",
+   "commit": "7fe994b",
+   "evidence": "13.6 cells contradictory",
+   "rank": 19,
+   "status": "PREPARED",
+   "title": "Warm-latency 30-pair protocol"
+  },
+  {
+   "area": "resources",
+   "commit": "2fdc95e",
+   "evidence": "max_tenant_waiters untested under load",
+   "rank": 20,
+   "status": "PREPARED",
+   "title": "Multi-tenant admission fairness run"
+  },
+  {
+   "area": "model",
+   "commit": "",
+   "evidence": "Non-streaming only today",
+   "rank": 21,
+   "status": "DEFERRED",
+   "title": "Streaming MASI recovery"
+  },
+  {
+   "area": "model",
+   "commit": "",
+   "evidence": "Avoids repeated wasted calls on escape-literal tasks",
+   "rank": 22,
+   "status": "HYPOTHESIS",
+   "title": "Session-scoped recovery abstention after a failed recovery"
+  },
+  {
+   "area": "waste",
+   "commit": "",
+   "evidence": "3-7 per arm",
+   "rank": 23,
+   "status": "MEASURED",
+   "title": "Repeated identical tool-call diagnostics"
+  },
+  {
+   "area": "performance",
+   "commit": "",
+   "evidence": "10-30% of Direct throughput locally",
+   "rank": 24,
+   "status": "OPEN",
+   "title": "Direct-path proximity on zero-latency mock"
+  },
+  {
+   "area": "quality",
+   "commit": "",
+   "evidence": "13.6 could not run -race",
+   "rank": 25,
+   "status": "DONE locally",
+   "title": "Race qualification in CI"
+  },
+  {
+   "area": "integration",
+   "commit": "",
+   "evidence": "15 frozen enterprise tasks",
+   "rank": 26,
+   "status": "BLOCKED (no account)",
+   "title": "Composio read-only workflows"
+  },
+  {
+   "area": "coverage",
+   "commit": "",
+   "evidence": "2 families in 13.6",
+   "rank": 27,
+   "status": "BLOCKED (spend not authorized)",
+   "title": "Broad hosted model coverage"
+  },
+  {
+   "area": "performance",
+   "commit": "",
+   "evidence": "Not run this phase",
+   "rank": 28,
+   "status": "OPEN",
+   "title": "500/1000 concurrency soak"
+  },
+  {
+   "area": "methodology",
+   "commit": "",
+   "evidence": "LiteLLM success masks retries",
+   "rank": 29,
+   "status": "DONE (fixture)",
+   "title": "LiteLLM hidden-retry accounting in comparisons"
+  },
+  {
+   "area": "methodology",
+   "commit": "",
+   "evidence": "13.6 did not pin",
+   "rank": 30,
+   "status": "OPEN",
+   "title": "Pin model weights revision"
+  }
+ ],
+ "ranking_basis": "failure frequency, verified waste, evidence, controllability, cost, risk, generality"
+}

@@ -1,0 +1,256 @@
+{
+ "fresh_13.6/baton_masi": {
+  "by_category": {
+   "failed_model_invalid_json": {
+    "model_calls": 20,
+    "tokens": 21610,
+    "trajectories": 6
+   },
+   "failed_model_stopped_before_artifact": {
+    "model_calls": 30,
+    "tokens": 25686,
+    "trajectories": 10
+   },
+   "failed_model_wrong_solution": {
+    "model_calls": 4,
+    "tokens": 2759,
+    "trajectories": 1
+   },
+   "failed_model_wrong_value": {
+    "model_calls": 9,
+    "tokens": 9060,
+    "trajectories": 2
+   },
+   "transport_lost": {
+    "model_calls": 1,
+    "tokens": 0,
+    "trajectories": 1
+   },
+   "useful": {
+    "model_calls": 32,
+    "tokens": 23213,
+    "trajectories": 7
+   }
+  },
+  "calls_per_success": 13.71,
+  "failed_trajectory_token_share": 0.718,
+  "harness_import_failures": 8,
+  "model_calls": 96,
+  "repeated_identical_tool_calls": 3,
+  "successes": 7,
+  "tasks": 27,
+  "tokens": 82328,
+  "tokens_per_success": 11761.1
+ },
+ "fresh_13.6/baton_off": {
+  "by_category": {
+   "failed_harness": {
+    "model_calls": 3,
+    "tokens": 3906,
+    "trajectories": 1
+   },
+   "failed_model_invalid_json": {
+    "model_calls": 12,
+    "tokens": 15548,
+    "trajectories": 4
+   },
+   "failed_model_stopped_before_artifact": {
+    "model_calls": 27,
+    "tokens": 19996,
+    "trajectories": 9
+   },
+   "failed_model_wrong_value": {
+    "model_calls": 6,
+    "tokens": 3587,
+    "trajectories": 2
+   },
+   "transport_lost": {
+    "model_calls": 6,
+    "tokens": 2256,
+    "trajectories": 3
+   },
+   "useful": {
+    "model_calls": 40,
+    "tokens": 29772,
+    "trajectories": 8
+   }
+  },
+  "calls_per_success": 11.75,
+  "failed_trajectory_token_share": 0.6034,
+  "harness_import_failures": 10,
+  "model_calls": 94,
+  "repeated_identical_tool_calls": 5,
+  "successes": 8,
+  "tasks": 27,
+  "tokens": 75065,
+  "tokens_per_success": 9383.1
+ },
+ "fresh_13.6/direct": {
+  "by_category": {
+   "failed_harness": {
+    "model_calls": 3,
+    "tokens": 3906,
+    "trajectories": 1
+   },
+   "failed_model_invalid_json": {
+    "model_calls": 12,
+    "tokens": 15548,
+    "trajectories": 4
+   },
+   "failed_model_stopped_before_artifact": {
+    "model_calls": 27,
+    "tokens": 19996,
+    "trajectories": 9
+   },
+   "failed_model_wrong_value": {
+    "model_calls": 11,
+    "tokens": 7937,
+    "trajectories": 3
+   },
+   "useful": {
+    "model_calls": 51,
+    "tokens": 42283,
+    "trajectories": 10
+   }
+  },
+  "calls_per_success": 10.4,
+  "failed_trajectory_token_share": 0.5285,
+  "harness_import_failures": 11,
+  "model_calls": 104,
+  "repeated_identical_tool_calls": 7,
+  "successes": 10,
+  "tasks": 27,
+  "tokens": 89670,
+  "tokens_per_success": 8967.0
+ },
+ "fresh_13.6/litellm": {
+  "by_category": {
+   "failed_harness": {
+    "model_calls": 3,
+    "tokens": 3906,
+    "trajectories": 1
+   },
+   "failed_model_invalid_json": {
+    "model_calls": 12,
+    "tokens": 15548,
+    "trajectories": 4
+   },
+   "failed_model_stopped_before_artifact": {
+    "model_calls": 27,
+    "tokens": 19996,
+    "trajectories": 9
+   },
+   "failed_model_wrong_value": {
+    "model_calls": 11,
+    "tokens": 7938,
+    "trajectories": 3
+   },
+   "useful": {
+    "model_calls": 51,
+    "tokens": 42283,
+    "trajectories": 10
+   }
+  },
+  "calls_per_success": 10.4,
+  "failed_trajectory_token_share": 0.5285,
+  "harness_import_failures": 11,
+  "model_calls": 104,
+  "repeated_identical_tool_calls": 7,
+  "successes": 10,
+  "tasks": 27,
+  "tokens": 89671,
+  "tokens_per_success": 8967.1
+ },
+ "historical_p12/baton_masi_off": {
+  "by_category": {
+   "failed_model": {
+    "model_calls": 28,
+    "tokens": 11167,
+    "trajectories": 14
+   },
+   "useful": {
+    "model_calls": 5,
+    "tokens": 2108,
+    "trajectories": 2
+   }
+  },
+  "calls_per_success": 16.5,
+  "failed_trajectory_token_share": 0.8412,
+  "harness_import_failures": 0,
+  "model_calls": 33,
+  "repeated_identical_tool_calls": 0,
+  "successes": 2,
+  "tasks": 16,
+  "tokens": 13275,
+  "tokens_per_success": 6637.5
+ },
+ "historical_p12/baton_masi_on": {
+  "by_category": {
+   "failed_model": {
+    "model_calls": 2,
+    "tokens": 769,
+    "trajectories": 1
+   },
+   "useful": {
+    "model_calls": 30,
+    "tokens": 11551,
+    "trajectories": 15
+   }
+  },
+  "calls_per_success": 2.13,
+  "failed_trajectory_token_share": 0.0624,
+  "harness_import_failures": 0,
+  "model_calls": 32,
+  "repeated_identical_tool_calls": 0,
+  "successes": 15,
+  "tasks": 16,
+  "tokens": 12320,
+  "tokens_per_success": 821.3
+ },
+ "historical_p12/direct_original": {
+  "by_category": {
+   "failed_model": {
+    "model_calls": 28,
+    "tokens": 11167,
+    "trajectories": 14
+   },
+   "useful": {
+    "model_calls": 5,
+    "tokens": 2108,
+    "trajectories": 2
+   }
+  },
+  "calls_per_success": 16.5,
+  "failed_trajectory_token_share": 0.8412,
+  "harness_import_failures": 0,
+  "model_calls": 33,
+  "repeated_identical_tool_calls": 0,
+  "successes": 2,
+  "tasks": 16,
+  "tokens": 13275,
+  "tokens_per_success": 6637.5
+ },
+ "historical_p12/direct_transformed": {
+  "by_category": {
+   "failed_model": {
+    "model_calls": 2,
+    "tokens": 769,
+    "trajectories": 1
+   },
+   "useful": {
+    "model_calls": 30,
+    "tokens": 11551,
+    "trajectories": 15
+   }
+  },
+  "calls_per_success": 2.13,
+  "failed_trajectory_token_share": 0.0624,
+  "harness_import_failures": 0,
+  "model_calls": 32,
+  "repeated_identical_tool_calls": 0,
+  "successes": 15,
+  "tasks": 16,
+  "tokens": 12320,
+  "tokens_per_success": 821.3
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "sources": [
+  {
+   "finding": "POST that was written and then EOFs before a response byte is not retried unless replayable (idempotent method or Idempotency-Key); shouldRetryRequest/mapRoundTripError identical in both versions",
+   "sha256_go1_27_transport_go": "b3c0ef6ea21d8bfa3d8ee4d6f53e3f5e5982c5d6bfcd14536437adeb214a6933",
+   "source": "golang/go src/net/http/transport.go (go1.24.7 local, go1.27.0 fetched)",
+   "topic": "Go net/http retry semantics"
+  },
+  {
+   "finding": "Server closes idle connections after 5 s",
+   "source": "vLLM VLLM_HTTP_TIMEOUT_KEEP_ALIVE (default 5 s); uvicorn timeout_keep_alive default 5 s",
+   "topic": "vLLM keep-alive"
+  },
+  {
+   "finding": "Direct client expires idle connections at the same 5 s",
+   "source": "httpx docs: Limits.keepalive_expiry default 5.0",
+   "topic": "httpx keep-alive"
+  },
+  {
+   "finding": "Connection errors are retried internally",
+   "source": "litellm/llms/custom_httpx/http_handler.py (retry with new session on connection error); measured LiteLLM 1.112.0",
+   "topic": "LiteLLM transport"
+  },
+  {
+   "finding": "Remote close propagates as channel EOF after transport delay",
+   "source": "OpenSSH 9.6p1 (used in reproduction)",
+   "topic": "OpenSSH local forwarding"
+  },
+  {
+   "finding": "Temperature 0 is not deterministic under dynamic batching unless batch-invariant mode is enabled",
+   "source": "vLLM batch invariance docs (VLLM_BATCH_INVARIANT=1); SGLang --enable-deterministic-inference; LMSYS 2025-09-22 blog",
+   "topic": "Deterministic inference"
+  },
+  {
+   "finding": "Residency tracking requires a ZMQ consumer and must tolerate drops",
+   "source": "vLLM KVEventsConfig / distributed.kv_events (ZMQ publisher, BlockStored/BlockRemoved/AllBlocksCleared, hwm drops)",
+   "topic": "KV cache events"
+  },
+  {
+   "finding": "Observation masking halves cost at equal solve rate on SWE-bench Verified",
+   "source": "Lindenbauer et al., The Complexity Trap (arXiv 2508.21433)",
+   "topic": "Context management"
+  },
+  {
+   "finding": "Format guarantees exist; quality effects are model-dependent",
+   "source": "vLLM tool_choice=required guided decoding; NVIDIA Dynamo structural tags docs",
+   "topic": "Tool-call constrained decoding"
+  },
+  {
+   "finding": "Arguments are json.dumps of the model's JSON; doubled escapes in the model output survive parsing as literal backslashes",
+   "source": "vLLM hermes_tool_parser; Qwen docs (hermes parser for Qwen2.5)",
+   "topic": "Hermes parsing"
+  }
+ ]
+}

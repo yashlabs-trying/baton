@@ -1,0 +1,20 @@
+{"dataset": "p12_A", "experiment": "escape_signature_detector", "false_positive_tasks": [], "fn": 0, "fp": 0, "tn": 2, "tp": 14, "trajectories": 16}
+{"dataset": "p12_D", "experiment": "escape_signature_detector", "false_positive_tasks": [], "fn": 0, "fp": 0, "tn": 2, "tp": 14, "trajectories": 16}
+{"dataset": "p12_E", "experiment": "escape_signature_detector", "false_positive_tasks": [], "fn": 0, "fp": 0, "tn": 16, "tp": 0, "trajectories": 16}
+{"dataset": "p12_F", "experiment": "escape_signature_detector", "false_positive_tasks": [], "fn": 0, "fp": 0, "tn": 16, "tp": 0, "trajectories": 16}
+{"dataset": "p136_fresh_baton_masi", "experiment": "escape_signature_detector", "false_positive_tasks": [], "fn": 0, "fp": 0, "tn": 27, "tp": 0, "trajectories": 27}
+{"dataset": "p136_fresh_baton_off", "experiment": "escape_signature_detector", "false_positive_tasks": [], "fn": 0, "fp": 0, "tn": 27, "tp": 0, "trajectories": 27}
+{"dataset": "p136_fresh_direct", "experiment": "escape_signature_detector", "false_positive_tasks": [], "fn": 0, "fp": 0, "tn": 27, "tp": 0, "trajectories": 27}
+{"dataset": "p136_fresh_litellm", "experiment": "escape_signature_detector", "false_positive_tasks": [], "fn": 0, "fp": 0, "tn": 27, "tp": 0, "trajectories": 27}
+{"dataset": "p136_hist_baton_masi", "experiment": "escape_signature_detector", "false_positive_tasks": [], "fn": 0, "fp": 0, "tn": 16, "tp": 0, "trajectories": 16}
+{"dataset": "p136_hist_baton_off", "experiment": "escape_signature_detector", "false_positive_tasks": [], "fn": 0, "fp": 0, "tn": 2, "tp": 14, "trajectories": 16}
+{"dataset": "p136_hist_direct", "experiment": "escape_signature_detector", "false_positive_tasks": [], "fn": 0, "fp": 0, "tn": 3, "tp": 13, "trajectories": 16}
+{"dataset": "p136_hist_litellm", "experiment": "escape_signature_detector", "false_positive_tasks": [], "fn": 0, "fp": 0, "tn": 1, "tp": 15, "trajectories": 16}
+{"experiment":"masi_recovery_counterfactual","partition": "p12_gpu", "tasks": 16, "direct_success": 2, "always_transformed_success": 15, "recovery_success_estimate": 16, "first_turn_flagged": 14, "flagged_fixed_by_transform": 14, "extra_calls": 14, "always_on_regressions_avoided": ["q2_add_026"]}
+{"experiment":"masi_recovery_counterfactual","partition": "p12_escape", "tasks": 16, "direct_success": 0, "always_transformed_success": 0, "recovery_success_estimate": 0, "first_turn_flagged": 10, "flagged_fixed_by_transform": 0, "extra_calls": 10, "always_on_regressions_avoided": []}
+{"experiment":"masi_recovery_counterfactual","partition": "p12_fresh", "tasks": 16, "direct_success": 7, "always_transformed_success": 8, "recovery_success_estimate": 9, "first_turn_flagged": 6, "flagged_fixed_by_transform": 2, "extra_calls": 6, "always_on_regressions_avoided": ["p10c_011"]}
+{"experiment":"masi_recovery_counterfactual","partition": "p107_hist", "tasks": 16, "direct_success": 1, "always_transformed_success": 15, "recovery_success_estimate": 16, "first_turn_flagged": 15, "flagged_fixed_by_transform": 15, "extra_calls": 15, "always_on_regressions_avoided": ["q2_add_026"]}
+{"experiment":"masi_recovery_counterfactual","partition": "p107_escape", "tasks": 16, "direct_success": 0, "always_transformed_success": 0, "recovery_success_estimate": 0, "first_turn_flagged": 10, "flagged_fixed_by_transform": 0, "extra_calls": 10, "always_on_regressions_avoided": []}
+{"experiment":"masi_recovery_counterfactual","partition": "p107_fresh", "tasks": 16, "direct_success": 8, "always_transformed_success": 9, "recovery_success_estimate": 9, "first_turn_flagged": 4, "flagged_fixed_by_transform": 1, "extra_calls": 4, "always_on_regressions_avoided": []}
+{"experiment":"masi_recovery_counterfactual","partition": "p107_general", "tasks": 16, "direct_success": 0, "always_transformed_success": 0, "recovery_success_estimate": 0, "first_turn_flagged": 0, "flagged_fixed_by_transform": 0, "extra_calls": 0, "always_on_regressions_avoided": []}
+{"experiment": "escape_signature_detector_all_recorded", "files": 50, "trajectories": 811, "tool_calls": 1229, "flagged_calls": 290, "flagged_trajectories_success": 0, "flagged_trajectories_failed": 290}

@@ -1,0 +1,357 @@
+{
+ "admission": {
+  "p136_fifo/agent": [
+   179,
+   214,
+   222
+  ],
+  "p136_fifo/large": [
+   328,
+   436,
+   459
+  ],
+  "p137_sizeaware/agent": [
+   327,
+   324,
+   396
+  ],
+  "p137_sizeaware/large": [
+   394,
+   427,
+   434
+  ],
+  "p137_strict_fifo/agent": [
+   211,
+   221,
+   223
+  ],
+  "p137_strict_fifo/large": [
+   420,
+   459,
+   446
+  ]
+ },
+ "masi": {
+  "p107_escape": {
+   "always_on_regressions_avoided": [],
+   "always_transformed_success": 0,
+   "direct_success": 0,
+   "experiment": "masi_recovery_counterfactual",
+   "extra_calls": 10,
+   "first_turn_flagged": 10,
+   "flagged_fixed_by_transform": 0,
+   "partition": "p107_escape",
+   "recovery_success_estimate": 0,
+   "tasks": 16
+  },
+  "p107_fresh": {
+   "always_on_regressions_avoided": [],
+   "always_transformed_success": 9,
+   "direct_success": 8,
+   "experiment": "masi_recovery_counterfactual",
+   "extra_calls": 4,
+   "first_turn_flagged": 4,
+   "flagged_fixed_by_transform": 1,
+   "partition": "p107_fresh",
+   "recovery_success_estimate": 9,
+   "tasks": 16
+  },
+  "p107_general": {
+   "always_on_regressions_avoided": [],
+   "always_transformed_success": 0,
+   "direct_success": 0,
+   "experiment": "masi_recovery_counterfactual",
+   "extra_calls": 0,
+   "first_turn_flagged": 0,
+   "flagged_fixed_by_transform": 0,
+   "partition": "p107_general",
+   "recovery_success_estimate": 0,
+   "tasks": 16
+  },
+  "p107_hist": {
+   "always_on_regressions_avoided": [
+    "q2_add_026"
+   ],
+   "always_transformed_success": 15,
+   "direct_success": 1,
+   "experiment": "masi_recovery_counterfactual",
+   "extra_calls": 15,
+   "first_turn_flagged": 15,
+   "flagged_fixed_by_transform": 15,
+   "partition": "p107_hist",
+   "recovery_success_estimate": 16,
+   "tasks": 16
+  },
+  "p12_escape": {
+   "always_on_regressions_avoided": [],
+   "always_transformed_success": 0,
+   "direct_success": 0,
+   "experiment": "masi_recovery_counterfactual",
+   "extra_calls": 10,
+   "first_turn_flagged": 10,
+   "flagged_fixed_by_transform": 0,
+   "partition": "p12_escape",
+   "recovery_success_estimate": 0,
+   "tasks": 16
+  },
+  "p12_fresh": {
+   "always_on_regressions_avoided": [
+    "p10c_011"
+   ],
+   "always_transformed_success": 8,
+   "direct_success": 7,
+   "experiment": "masi_recovery_counterfactual",
+   "extra_calls": 6,
+   "first_turn_flagged": 6,
+   "flagged_fixed_by_transform": 2,
+   "partition": "p12_fresh",
+   "recovery_success_estimate": 9,
+   "tasks": 16
+  },
+  "p12_gpu": {
+   "always_on_regressions_avoided": [
+    "q2_add_026"
+   ],
+   "always_transformed_success": 15,
+   "direct_success": 2,
+   "experiment": "masi_recovery_counterfactual",
+   "extra_calls": 14,
+   "first_turn_flagged": 14,
+   "flagged_fixed_by_transform": 14,
+   "partition": "p12_gpu",
+   "recovery_success_estimate": 16,
+   "tasks": 16
+  }
+ },
+ "regeneration": "unit: phase135_regenguard_test (attested 2 calls, unattested varying 4, unattested identical 2)",
+ "schema": [
+  {
+   "build": "4334c4d..24ce8c2 (propertyNames enforced, patternProperties unenforced)",
+   "compile_errors": 0,
+   "description": "Phase 13.7 synthetic propertyNames/patternProperties semantics suite (21 schemas)",
+   "disagreements": [
+    {
+     "baton_valid": true,
+     "dialect": "json_schema",
+     "instance": {
+      "n_1": "v"
+     },
+     "oracle_valid": false,
+     "slug": "SYN_PN_WITH_PATTERNPROPS",
+     "unenforced_keywords": [
+      "patternProperties"
+     ]
+    },
+    {
+     "baton_valid": true,
+     "dialect": "openapi",
+     "instance": {
+      "n_1": "v"
+     },
+     "oracle_valid": false,
+     "slug": "SYN_PN_WITH_PATTERNPROPS",
+     "unenforced_keywords": [
+      "patternProperties"
+     ]
+    },
+    {
+     "baton_valid": true,
+     "dialect": "json_schema",
+     "instance": {
+      "n_": "v"
+     },
+     "oracle_valid": false,
+     "slug": "SYN_PN_WITH_PATTERNPROPS",
+     "unenforced_keywords": [
+      "patternProperties"
+     ]
+    },
+    {
+     "baton_valid": true,
+     "dialect": "openapi",
+     "instance": {
+      "n_": "v"
+     },
+     "oracle_valid": false,
+     "slug": "SYN_PN_WITH_PATTERNPROPS",
+     "unenforced_keywords": [
+      "patternProperties"
+     ]
+    }
+   ],
+   "instances_source": "tools/phase13_7/schema/propnames_witnesses.py PN_SYNTHETIC=1",
+   "oracle": "python-jsonschema 4.26.0 Draft 2020-12, ECMA ASCII regex classes",
+   "set": "pnsynth",
+   "stage": "before_patternProperties",
+   "totals": {
+    "json_schema": {
+     "Agree": 580,
+     "Checked": 582,
+     "FalseAccept": 2,
+     "FalseReject": 0
+    },
+    "openapi": {
+     "Agree": 580,
+     "Checked": 582,
+     "FalseAccept": 2,
+     "FalseReject": 0
+    }
+   },
+   "unenforced_keyword_schema_counts": {
+    "patternProperties": 1
+   }
+  },
+  {
+   "build": "HEAD (patternProperties enforced)",
+   "compile_errors": 0,
+   "description": "Phase 13.7 synthetic propertyNames/patternProperties semantics suite (21 schemas)",
+   "disagreements": [],
+   "instances_source": "tools/phase13_7/schema/propnames_witnesses.py PN_SYNTHETIC=1",
+   "oracle": "python-jsonschema 4.26.0 Draft 2020-12, ECMA ASCII regex classes",
+   "set": "pnsynth",
+   "stage": "after_patternProperties",
+   "totals": {
+    "json_schema": {
+     "Agree": 582,
+     "Checked": 582,
+     "FalseAccept": 0,
+     "FalseReject": 0
+    },
+    "openapi": {
+     "Agree": 582,
+     "Checked": 582,
+     "FalseAccept": 0,
+     "FalseReject": 0
+    }
+   },
+   "unenforced_keyword_schema_counts": {}
+  }
+ ],
+ "transport": [
+  {
+   "arm": "baton_base",
+   "baton_physical_attempts_header": {
+    "1": 137,
+    "None": 13
+   },
+   "config": "same",
+   "errors": 13,
+   "file": "b1_baton.jsonl",
+   "n": 150,
+   "ok": 137,
+   "upstream_chat_delta": 137
+  },
+  {
+   "arm": "baton_fix",
+   "baton_physical_attempts_header": {
+    "1": 135,
+    "2": 15
+   },
+   "config": "same",
+   "errors": 0,
+   "file": "b1_baton_fix.jsonl",
+   "n": 150,
+   "ok": 150,
+   "upstream_chat_delta": 150
+  },
+  {
+   "arm": "baton_fix_idle800",
+   "baton_physical_attempts_header": {
+    "1": 150
+   },
+   "config": "same + idle_conn_timeout 800ms",
+   "errors": 0,
+   "file": "b1_baton_fixidle.jsonl",
+   "n": 150,
+   "ok": 150,
+   "upstream_chat_delta": 150
+  },
+  {
+   "arm": "p137_replay_off",
+   "baton_physical_attempts_header": {
+    "1": 137,
+    "None": 13
+   },
+   "config": "keepalive 1.0s, delay 40ms, gaps U(0.6,1.3)s; p137 with connection_replay off (ablation)",
+   "errors": 13,
+   "file": "b1_abl_off.jsonl",
+   "n": 150,
+   "ok": 137,
+   "upstream_chat_delta": 137
+  },
+  {
+   "arm": "p137_replay_off_idle800",
+   "baton_physical_attempts_header": {
+    "1": 150
+   },
+   "config": "same; p137 replay off + idle_conn_timeout 800ms (ablation)",
+   "errors": 0,
+   "file": "b1_abl_offidle.jsonl",
+   "n": 150,
+   "ok": 150,
+   "upstream_chat_delta": 150
+  },
+  {
+   "arm": "baton_base",
+   "baton_physical_attempts_header": {
+    "1": 1665,
+    "None": 335
+   },
+   "config": "same",
+   "errors": 335,
+   "file": "rep_base.jsonl",
+   "n": 2000,
+   "ok": 1665,
+   "upstream_chat_delta": 1665
+  },
+  {
+   "arm": "baton_fix",
+   "baton_physical_attempts_header": {
+    "1": 1568,
+    "2": 432
+   },
+   "config": "same",
+   "errors": 0,
+   "file": "rep_fix.jsonl",
+   "n": 2000,
+   "ok": 2000,
+   "upstream_chat_delta": 2000
+  },
+  {
+   "arm": "direct",
+   "baton_physical_attempts_header": {
+    "None": 2000
+   },
+   "config": "keepalive 0.25s, delay 20ms, gaps U(0.12,0.32)s, seed 1371, separate stack per arm",
+   "errors": 341,
+   "file": "rep_direct.jsonl",
+   "n": 2000,
+   "ok": 1659,
+   "upstream_chat_delta": 1659
+  },
+  {
+   "arm": "direct",
+   "baton_physical_attempts_header": {
+    "None": 150
+   },
+   "config": "keepalive 1.0s, one-way delay 40ms, gaps U(0.6,1.3)s",
+   "errors": 13,
+   "file": "b1_direct.jsonl",
+   "n": 150,
+   "ok": 137,
+   "upstream_chat_delta": 137
+  },
+  {
+   "arm": "litellm",
+   "baton_physical_attempts_header": {
+    "None": 150
+   },
+   "config": "same, LiteLLM 1.112.0",
+   "errors": 0,
+   "file": "b1_litellm.jsonl",
+   "n": 150,
+   "ok": 150,
+   "upstream_chat_delta": 150
+  }
+ ]
+}

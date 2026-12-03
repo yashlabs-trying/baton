@@ -1,0 +1,67 @@
+{
+ "fresh_13_6_baton_off_transport_corrected": 10,
+ "fresh_13_6_success": {
+  "baton_masi": 7,
+  "baton_off": 8,
+  "direct": 10,
+  "litellm": 10
+ },
+ "gateway_throughput_local": "13.7 == 13.6 within noise; 10-30% of Direct on a zero-latency mock (2 vCPU)",
+ "historical_13_6_success": {
+  "baton_masi": 15,
+  "baton_off": 1,
+  "direct": 1,
+  "litellm": 1
+ },
+ "litellm_hidden_retries": "confirmed in reproduction (race-window latency 980 ms median)",
+ "live_claims": "none: no live GPU run in 13.7",
+ "masi_recovery_offline": {
+  "p107_escape": {
+   "always_on": 0,
+   "direct": 0,
+   "extra_calls": 10,
+   "recover": 0
+  },
+  "p107_fresh": {
+   "always_on": 9,
+   "direct": 8,
+   "extra_calls": 4,
+   "recover": 9
+  },
+  "p107_general": {
+   "always_on": 0,
+   "direct": 0,
+   "extra_calls": 0,
+   "recover": 0
+  },
+  "p107_hist": {
+   "always_on": 15,
+   "direct": 1,
+   "extra_calls": 15,
+   "recover": 16
+  },
+  "p12_escape": {
+   "always_on": 0,
+   "direct": 0,
+   "extra_calls": 10,
+   "recover": 0
+  },
+  "p12_fresh": {
+   "always_on": 8,
+   "direct": 7,
+   "extra_calls": 6,
+   "recover": 9
+  },
+  "p12_gpu": {
+   "always_on": 15,
+   "direct": 2,
+   "extra_calls": 14,
+   "recover": 16
+  }
+ },
+ "transport_real_stack_2000": {
+  "rep_base.jsonl": 335,
+  "rep_direct.jsonl": 341,
+  "rep_fix.jsonl": 0
+ }
+}
