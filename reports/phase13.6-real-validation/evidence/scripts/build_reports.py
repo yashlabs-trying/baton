@@ -16,7 +16,7 @@ HOST = S["hosted"]
 
 
 def row(name, s):
-    return f"| {name} | {s['success']}/{s['tasks']} ({s['success_rate']*100:.1f}%) | {s['prompt_tokens']}+{s['completion_tokens']} | {s['prompt_tokens']/s['success'] if s['success'] else 'undefined'} | {s['turns']} | {s['tool_calls']} | {s['wall_s']:.1f} | {s['gateway_errors']} |"
+    return f"| {name} | {s['success']}/{s['tasks']} ({s['success_rate']*100:.1f}%) | {s['prompt_tokens']}+{s['completion_tokens']} | {(s['prompt_tokens']/s['success']):.1f} | {s['turns']} | {s['tool_calls']} | {s['wall_s']:.1f} | {s['gateway_errors']} |"
 
 
 def table(title, data):
@@ -36,7 +36,7 @@ R["00_EXECUTIVE_VERDICT.md"] = f"""# Phase 13.6 executive verdict
 - Real GPU: RTX A4000 16 GB, driver 595.112.07, CUDA 13.2, vLLM 0.10.2, Qwen2.5-7B-Instruct-AWQ, Hermes, 16,384 context, native prefix caching. Chat-template SHA-256 matched the registered profile exactly.
 - Historical 16-task partition: Direct **1/16**, LiteLLM **1/16**, Baton-off **1/16**, Baton MASI **15/16**. This is a large, reproduced causal effect of the model-facing schema transformation, not gateway overhead alone.
 - Fresh 27-task matched block: Direct **10/27**, LiteLLM **10/27**, Baton MASI **7/27**, Baton-off **8/27**. Baton had 4 direct-only losses and only 1 Baton-only win. This is a negative fresh-task result. Two Baton runs hit a 502 `backend_unreachable`/EOF; four did in the Baton-off run.
-- Hosted AICredits: only two model families completed. Gemini was 3/4 for all arms. Mistral was Direct 4/4, Baton 4/4, LiteLLM 3/4. Actual hosted spend was **₹1.317184**.
+- Hosted AICredits: only two model families completed. Gemini was 3/4 for all arms. Mistral was Direct 4/4, Baton 4/4, LiteLLM 3/4. Actual hosted spend was **INR 1.317184**.
 - Cache: all arms issued 1,187-1,193 prompt tokens on the probe; every arm hit 1,184 cached tokens on repeat. Baton warm latency was 920 ms vs Direct 537 ms and LiteLLM 2,216 ms in the measured cell.
 - Gateway: at 64-way concurrency, Direct 682/596/227 rps and Baton 608/483/182 rps for 1 KiB/100 KiB/1 MiB; one-worker LiteLLM 62/59/44 rps. Baton's p95 was higher than Direct's.
 - Composio: **BLOCKED**. No Composio API key or connected account was supplied in this phase; zero real application workflows executed.
@@ -80,7 +80,7 @@ R["02_EXPERIMENTAL_FAIRNESS_AND_RESOURCES.md"] = f"""# Experimental fairness and
 - Historical validation: the supplied 16-task Phase 10.7 manifest, identical to the earlier causal partition.
 - Model: one runtime/revision, Qwen2.5-7B-Instruct-AWQ. Hosted: Gemini 3.1 Flash Lite and Ministral 3B; Qwen 3.5 9B timed out and was excluded.
 - LiteLLM: **1.111.1**, one worker, local OpenAI-compatible proxy. The brief named 1.112.0; it was not available and no attempt is made to call this an exact version match.
-- Resources: AICredits usage moved **7.084197 → 8.401381** (actual delta **₹1.317184**); credits **₹191.5986**; authorized cap ₹70. No paid Composio tool executed.
+- Resources: AICredits usage moved **7.084197 → 8.401381** (actual delta **INR 1.317184**); credits **INR 191.5986**; authorized cap INR 70. No paid Composio tool executed.
 - GPU observed from about **04:38 to 05:33 UTC** (55 minutes); provider rental cost is not exposed. Memory returned to 1 MiB after services stopped; termination is not confirmed.
 """
 
@@ -123,7 +123,7 @@ Only two model families completed; this is a compatibility sample, not a 6-10 mo
 - Gemini's `r01` research task failed in every arm with a non-JSON answer; this is a model/format failure, not a gateway difference.
 - On Ministral, Baton matched Direct success with 10.4% fewer total tokens and 25.7% fewer than LiteLLM, but this is four tasks only.
 - Qwen 3.5 9B requests timed out on both Direct and LiteLLM and returned 502 through Baton; excluded from comparison. Other families were not tested.
-- Hosted spend: **₹1.317184** actual account delta. Direct model names had to match AICredits upstream names; Baton routes used the same names. AICredits-mediated success is not direct-provider integration proof.
+- Hosted spend: **INR 1.317184** actual account delta. Direct model names had to match AICredits upstream names; Baton routes used the same names. AICredits-mediated success is not direct-provider integration proof.
 """
 
 R["06_REAL_COMPOSIO_WORKFLOWS.md"] = """# Real Composio workflows
@@ -177,7 +177,7 @@ R["10_INFERENCE_TOKEN_AND_COST_EFFICIENCY.md"] = """# Inference token and cost e
 
 - Historical economics are strong because the success rate changes from 1/16 to 15/16; this is not a fair estimate for arbitrary tasks.
 - Fresh economics are worse for Baton: more completion tokens and fewer successes.
-- Hosted actual expenditure was ₹1.317184 for all 24 hosted runs; per-arm cost was not separable in the AICredits account. Per-success hosted figures are token efficiency, not billed monetary cost.
+- Hosted actual expenditure was INR 1.317184 for all 24 hosted runs; per-arm cost was not separable in the AICredits account. Per-success hosted figures are token efficiency, not billed monetary cost.
 - Failed trajectories are included. Undefined metrics are left undefined, never zero.
 - GPU rental minutes (55.3) are not GPU compute time; per-task GPU time was not attributable.
 """

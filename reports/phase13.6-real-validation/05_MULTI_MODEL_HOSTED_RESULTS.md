@@ -14,4 +14,4 @@ Only two model families completed; this is a compatibility sample, not a 6-10 mo
 - Gemini's `r01` research task failed in every arm with a non-JSON answer; this is a model/format failure, not a gateway difference.
 - On Ministral, Baton matched Direct success with 10.4% fewer total tokens and 25.7% fewer than LiteLLM, but this is four tasks only.
 - Qwen 3.5 9B requests timed out on both Direct and LiteLLM and returned 502 through Baton; excluded from comparison. Other families were not tested.
-- Hosted spend: **₹1.317184** actual account delta. Direct model names had to match AICredits upstream names; Baton routes used the same names. AICredits-mediated success is not direct-provider integration proof.
+- Hosted spend: **INR 1.317184** actual account delta. Direct model names had to match AICredits upstream names; Baton routes used the same names. AICredits-mediated success is not direct-provider integration proof.
