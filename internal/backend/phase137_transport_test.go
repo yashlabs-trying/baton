@@ -97,7 +97,7 @@ func TestP137StaleConnectionReplayedOnce(t *testing.T) {
 	})
 	var replays atomic.Int64
 	var recs []AttemptRecord
-	tr := NewTransport(TransportOptions{Timeout: 5 * time.Second, OnReplay: func() { replays.Add(1) },
+	tr := NewTransport(TransportOptions{Timeout: 5 * time.Second, StaleReplays: 1, OnReplay: func() { replays.Add(1) },
 		OnAttempt: func(r AttemptRecord) { recs = append(recs, r) }})
 	if _, err := p137Post(t, tr, s.url()); err != nil {
 		t.Fatal(err)
@@ -121,7 +121,7 @@ func TestP137StreamingStaleReplayNoConcatenation(t *testing.T) {
 		}
 		return "sse", 0
 	})
-	tr := NewTransport(TransportOptions{Timeout: 5 * time.Second})
+	tr := NewTransport(TransportOptions{Timeout: 5 * time.Second, StaleReplays: 1})
 	b, err := NewOpenAIBackend(OpenAIOptions{Name: "s", BaseURL: s.url(), Timeout: 5 * time.Second, Model: "m",
 		Caps: Capabilities{NativeToolParsing: true}, Transport: tr})
 	if err != nil {
@@ -174,7 +174,7 @@ func TestP137LateCloseOnReusedConnNotReplayed(t *testing.T) {
 		}
 		return "ok", 0
 	})
-	tr := NewTransport(TransportOptions{Timeout: 5 * time.Second, StaleWindow: 100 * time.Millisecond})
+	tr := NewTransport(TransportOptions{Timeout: 5 * time.Second, StaleReplays: 1, StaleWindow: 100 * time.Millisecond})
 	p137Post(t, tr, s.url())
 	phys, err := p137Post(t, tr, s.url())
 	var be *Error
@@ -186,7 +186,7 @@ func TestP137LateCloseOnReusedConnNotReplayed(t *testing.T) {
 // Replays share one bounded budget: every request on a reused connection is
 // dropped, so the transport gives up after 1+max(retries, stale) attempts.
 func TestP137ReplayBudgetBoundedAndShared(t *testing.T) {
-	for _, tc := range []struct{ retries, stale, want int }{{0, 0, 2}, {0, -1, 1}, {0, 2, 3}, {2, 1, 3}} {
+	for _, tc := range []struct{ retries, stale, want int }{{0, 0, 1}, {0, -1, 1}, {0, 1, 2}, {0, 2, 3}, {2, 1, 3}, {2, 0, 1}} {
 		s := newP137Server(t, func(n int) (string, time.Duration) {
 			if n >= 2 {
 				return "close", 0

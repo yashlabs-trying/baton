@@ -23,8 +23,8 @@ func TestP137TransportReliabilityConfig(t *testing.T) {
 		t.Fatalf("off must disable replay: %v %d", err, c.Backend.StaleReplays())
 	}
 	d := Default()
-	if d.Backend.StaleReplays() != 0 || d.Backend.RetryUnknownDispatch || d.Telemetry.TransportTrace {
-		t.Fatal("defaults: replay default (1 via transport), unknown-dispatch retry off, trace off")
+	if d.Backend.StaleReplays() >= 0 || d.Backend.RetryUnknownDispatch || d.Telemetry.TransportTrace {
+		t.Fatal("defaults: replay off, unknown-dispatch retry off, trace off")
 	}
 	for _, bad := range []string{
 		"  connection_replay: {mode: always}\n",

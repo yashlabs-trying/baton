@@ -29,9 +29,14 @@ type TransportOptions struct {
 	IdleConnTimeout       time.Duration
 	ResponseHeaderTimeout time.Duration
 	// StaleReplays bounds replays of a request lost to the keep-alive close
-	// race (see Error.Stale). 0 selects the default of 1; negative disables.
-	// When Retries > 0 a replay consumes the shared retry budget instead, so
-	// physical attempts never exceed 1 + max(Retries, StaleReplays).
+	// race (see Error.Stale). 0 (the default) disables replay: a backend can
+	// receive the complete request, start inference and close the connection
+	// without headers inside the window, which a client cannot distinguish
+	// from the race (research lab finding, lab_replay_safety_test.go). Enable
+	// only for upstreams that never start work before the connection is
+	// otherwise idle-closed; prefer IdleConnTimeout below the upstream
+	// keep-alive. When enabled, physical attempts never exceed
+	// 1 + max(Retries, StaleReplays).
 	StaleReplays int
 	// StaleWindow is the longest delay between writing the request and the
 	// connection closing for the failure to count as the keep-alive race. A
@@ -120,8 +125,6 @@ func NewTransport(opt TransportOptions) *Transport {
 		opt.ResponseHeaderTimeout = opt.Timeout
 	}
 	switch {
-	case opt.StaleReplays == 0:
-		opt.StaleReplays = 1
 	case opt.StaleReplays < 0:
 		opt.StaleReplays = 0
 	case opt.StaleReplays > 3:
@@ -172,9 +175,12 @@ func (t *Transport) Backoff() time.Duration  { return t.retryBackoff }
 func (t *Transport) Post(ctx context.Context, rawURL string, header http.Header, body []byte) (*http.Response, error) {
 	// extra counts attempts beyond the first. Stale replays may use up to
 	// max(retries, staleReplays) of them; generic retries up to retries.
-	staleBudget := t.retries
-	if t.staleReplays > staleBudget {
+	staleBudget := 0
+	if t.staleReplays > 0 {
 		staleBudget = t.staleReplays
+		if t.retries > staleBudget {
+			staleBudget = t.retries
+		}
 	}
 	extra, generic := 0, 0
 	replay := false

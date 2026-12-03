@@ -400,8 +400,9 @@ func (s SessionConfig) SessionHeaders() []string {
 	return out
 }
 
-// ConnectionReplayConfig bounds stale-connection replays. Mode is
-// "stale_only" (default) or "off". Max is at most 3 and defaults to 1;
+// ConnectionReplayConfig bounds stale-connection replays. Mode is "off"
+// (default) or "stale_only" (opt-in: may duplicate inference when an upstream
+// closes right after accepting a request). Max is at most 3 and defaults to 1;
 // Window (default 1s) is the longest write-to-close delay still treated as
 // the keep-alive race.
 type ConnectionReplayConfig struct {
@@ -929,8 +930,11 @@ func (c *Config) Tokens() []security.StaticToken {
 // StaleReplays maps connection_replay to the transport option (negative
 // disables replay).
 func (b BackendConfig) StaleReplays() int {
-	if b.ConnectionReplay.Mode == "off" {
-		return -1
+	if b.ConnectionReplay.Mode != "stale_only" {
+		return -1 // off unless explicitly enabled
+	}
+	if b.ConnectionReplay.Max <= 0 {
+		return 1
 	}
 	return b.ConnectionReplay.Max
 }
