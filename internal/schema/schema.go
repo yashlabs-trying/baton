@@ -80,7 +80,19 @@ func detectDialect(v *parser.Value) (dialect, error) {
 }
 
 // Compile parses and compiles a JSON Schema document.
-func Compile(raw []byte) (*Schema, error) {
+// Options selects dialect behaviour that a schema document does not declare
+// itself.
+type Options struct {
+	// OpenAPINullable interprets "nullable": true (OpenAPI 3.0) as adding
+	// "null" to the node's declared types. JSON Schema has no such keyword
+	// and ignores it, which is the default.
+	OpenAPINullable bool
+}
+
+func Compile(raw []byte) (*Schema, error) { return CompileWith(raw, Options{}) }
+
+// CompileWith compiles raw with explicit dialect options.
+func CompileWith(raw []byte, opt Options) (*Schema, error) {
 	if len(raw) == 0 {
 		return nil, fmt.Errorf("empty schema")
 	}
@@ -101,7 +113,7 @@ func Compile(raw []byte) (*Schema, error) {
 		}
 		return nil, fmt.Errorf("schema must be an object or boolean")
 	}
-	c := &compiler{defs: map[string]*node{}}
+	c := &compiler{defs: map[string]*node{}, opt: opt}
 	d, err := detectDialect(v)
 	if err != nil {
 		return nil, err
@@ -115,6 +127,7 @@ func Compile(raw []byte) (*Schema, error) {
 }
 
 type compiler struct {
+	opt      Options
 	defs     map[string]*node
 	dialect  dialect
 	warnings []string
@@ -129,8 +142,13 @@ func (c *compiler) compile(v *parser.Value, path string) (*node, error) {
 		return nil, fmt.Errorf("%s: schema must be an object", path)
 	}
 	n := &node{}
+	nullable := false
 	for _, m := range v.Obj {
 		switch m.Key {
+		case "nullable":
+			if c.opt.OpenAPINullable && m.Value.Kind == parser.VBool && m.Value.Bool {
+				nullable = true
+			}
 		case "type":
 			n.types = map[string]bool{}
 			switch m.Value.Kind {
@@ -341,6 +359,11 @@ func (c *compiler) compile(v *parser.Value, path string) (*node, error) {
 		default:
 			c.warnings = append(c.warnings, fmt.Sprintf("%s: unsupported keyword %q (not enforced)", path, m.Key))
 		}
+	}
+	if nullable && n.types != nil {
+		// OpenAPI 3.0.3: nullable adds null to the allowed types; enum and
+		// other constraints still apply.
+		n.types["null"] = true
 	}
 	return n, nil
 }

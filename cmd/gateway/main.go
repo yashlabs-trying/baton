@@ -283,7 +283,7 @@ func buildBackends(cfg *controlplane.Config, def backend.Backend, tr *backend.Tr
 			return tenantCredentials(tc), true
 		}
 		ub, err := backend.NewUniversalBackend(backend.UniversalOptions{
-			Name: pc.Name + ":" + upstream, Provider: prov, Engine: compat.New(cat.Registry, compat.Options{TrustedIngress: true, SchemaRelaxation: pc.SchemaRelaxation}),
+			Name: pc.Name + ":" + upstream, Provider: prov, Engine: compat.New(cat.Registry, compat.Options{TrustedIngress: true, SchemaRelaxation: pc.SchemaRelaxation, NullableDialect: cfg.Reliability.NullableDialect}),
 			Upstream:             upstream,
 			Creds:                defaultCreds,
 			CredentialsForTenant: resolver,

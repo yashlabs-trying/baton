@@ -158,7 +158,7 @@ func (geminiEngine) EncodeRequest(dst []byte, req *ChatRequest, p *Provider, mod
 			// Exact translations always (each rewrite accepts exactly the same
 			// instances); relaxations only as the configured policy allows.
 			// Anything else is refused before any network call.
-			tr, err := translateGeminiSchema(t.Function.Parameters, t.Function.Name, req.schemaPolicy)
+			tr, err := translateGeminiSchemaDialect(t.Function.Parameters, t.Function.Name, req.schemaPolicy, req.openapiNullable)
 			if err != nil {
 				return nil, err
 			}

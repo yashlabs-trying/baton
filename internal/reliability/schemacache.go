@@ -35,6 +35,7 @@ type SchemaCache struct {
 
 type schemaKey struct {
 	tenant string
+	opt    schema.Options
 	sum    [sha256.Size]byte
 }
 
@@ -66,10 +67,14 @@ func (c *SchemaCache) Stats() (hits, misses, evictions int64, entries int, bytes
 }
 
 func (c *SchemaCache) compile(tenant string, raw []byte) (*schema.Schema, error) {
+	return c.compileWith(tenant, raw, schema.Options{})
+}
+
+func (c *SchemaCache) compileWith(tenant string, raw []byte, opt schema.Options) (*schema.Schema, error) {
 	if c == nil || int64(len(raw)) > c.maxBytes {
-		return schema.Compile(raw)
+		return schema.CompileWith(raw, opt)
 	}
-	k := schemaKey{tenant: tenant, sum: sha256.Sum256(raw)}
+	k := schemaKey{tenant: tenant, opt: opt, sum: sha256.Sum256(raw)}
 	c.mu.Lock()
 	if el, ok := c.m[k]; ok {
 		c.ll.MoveToFront(el)
@@ -80,7 +85,7 @@ func (c *SchemaCache) compile(tenant string, raw []byte) (*schema.Schema, error)
 	}
 	c.mu.Unlock()
 	c.misses.Add(1)
-	sc, err := schema.Compile(raw)
+	sc, err := schema.CompileWith(raw, opt)
 	if err != nil {
 		return nil, err
 	}
@@ -107,5 +112,11 @@ func (c *SchemaCache) compile(tenant string, raw []byte) (*schema.Schema, error)
 // BuildToolSetCached is BuildToolSet with compiled schemas reused from cache
 // for this tenant. A nil cache compiles every schema.
 func BuildToolSetCached(tools []protocol.Tool, tenant string, cache *SchemaCache) (*ToolSet, error) {
-	return buildToolSet(tools, func(raw []byte) (*schema.Schema, error) { return cache.compile(tenant, raw) })
+	return BuildToolSetWith(tools, tenant, cache, schema.Options{})
+}
+
+// BuildToolSetWith compiles with explicit dialect options (cached per
+// tenant, options and exact bytes).
+func BuildToolSetWith(tools []protocol.Tool, tenant string, cache *SchemaCache, opt schema.Options) (*ToolSet, error) {
+	return buildToolSet(tools, func(raw []byte) (*schema.Schema, error) { return cache.compileWith(tenant, raw, opt) })
 }

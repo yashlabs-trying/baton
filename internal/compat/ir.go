@@ -42,8 +42,9 @@ type ChatRequest struct {
 
 	// schemaPolicy and schemaChanges carry the provider schema-translation
 	// policy into EncodeRequest and the recorded changes back out.
-	schemaPolicy  geminiPolicy
-	schemaChanges []SchemaChange
+	schemaPolicy    geminiPolicy
+	openapiNullable bool
+	schemaChanges   []SchemaChange
 }
 
 type StreamOptions struct {
