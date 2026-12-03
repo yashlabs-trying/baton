@@ -1,0 +1,6 @@
+[
+ {
+  "reason": "No cold/warm cache campaign completed; vLLM cache details unavailable.",
+  "status": "UNKNOWN"
+ }
+]

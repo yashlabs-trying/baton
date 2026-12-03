@@ -1,0 +1,21 @@
+{
+ "adaptive": "NO GAIN; selected k8 behavior on confirmation (24/24, 252,020) and 2/60 on generalization",
+ "championship": "DO NOT INITIATE",
+ "cross_model_tokens": "Gemini sanitized k2 3,363 vs k8 8,108 vs full 14,815 tokens/success; Qwen30 k2 5,458 vs k8 15,015 vs full 54,391",
+ "final_policy": "round2 k8 reference; no new universal policy",
+ "gates_failed": [
+  "adaptive improvement",
+  "dependency",
+  "selective restoration",
+  "combined",
+  "cache/compute",
+  "enterprise",
+  "cross-model guided"
+ ],
+ "gemini_invalid_names": "Full/k8 unsanitized blocked by provider-invalid Composio decoy names; k2 avoided them",
+ "gpu_termination_confirmed": false,
+ "guided": "Round3 23/24 valid, 20/24 semantic; not integrated",
+ "production": "NO INTEGRATION",
+ "sealed": "UNTOUCHED",
+ "strong_model_baseline": "Gemini sanitized 12/12; Qwen30 11/12"
+}

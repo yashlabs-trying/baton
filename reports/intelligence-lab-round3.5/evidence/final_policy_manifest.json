@@ -1,0 +1,31 @@
+{
+ "activation": {
+  "client_authorization": true,
+  "core": [
+   "read_file",
+   "write_file",
+   "list_files",
+   "run_python"
+  ],
+  "min_tools": 20,
+  "restore_on_requested_pruned_tool": true,
+  "shortlist_k": 8
+ },
+ "guided_json": "qualified structurally but not integrated",
+ "limitations": [
+  "no cache/compute evidence",
+  "no combined arm",
+  "no enterprise accounts",
+  "no cross-model guided generation"
+ ],
+ "policy": "round2_large_catalog_lexical_prune_v1",
+ "rejected": [
+  "k2 universal",
+  "adaptive heuristic (no improvement)",
+  "JSON reminder",
+  "completion",
+  "typed JSON",
+  "dependency/restore untested"
+ ],
+ "status": "FROZEN REFERENCE; NO ROUND 3.5 REPLACEMENT"
+}

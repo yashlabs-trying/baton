@@ -1,0 +1,87 @@
+{
+ "sanitized": {
+  "Gemini_full": {
+   "calls": 36,
+   "calls_per_success": 3.0,
+   "success": 12,
+   "tasks": 12,
+   "tokens": 177778,
+   "tokens_per_success": 14814.8,
+   "wall_s": 73.9
+  },
+  "Gemini_k2": {
+   "calls": 53,
+   "calls_per_success": 4.42,
+   "success": 12,
+   "tasks": 12,
+   "tokens": 40359,
+   "tokens_per_success": 3363.2,
+   "wall_s": 98.3
+  },
+  "Gemini_k8": {
+   "calls": 53,
+   "calls_per_success": 4.42,
+   "success": 12,
+   "tasks": 12,
+   "tokens": 97290,
+   "tokens_per_success": 8107.5,
+   "wall_s": 102.8
+  }
+ },
+ "unsanitized": {
+  "Gemini_full": {
+   "calls": 12,
+   "calls_per_success": null,
+   "success": 0,
+   "tasks": 12,
+   "tokens": 0,
+   "tokens_per_success": null,
+   "wall_s": 43.1
+  },
+  "Gemini_k2": {
+   "calls": 52,
+   "calls_per_success": 4.33,
+   "success": 12,
+   "tasks": 12,
+   "tokens": 42895,
+   "tokens_per_success": 3574.6,
+   "wall_s": 100.0
+  },
+  "Gemini_k8": {
+   "calls": 14,
+   "calls_per_success": 14.0,
+   "success": 1,
+   "tasks": 12,
+   "tokens": 6627,
+   "tokens_per_success": 6627.0,
+   "wall_s": 44.4
+  },
+  "Qwen30_full": {
+   "calls": 40,
+   "calls_per_success": 3.64,
+   "success": 11,
+   "tasks": 12,
+   "tokens": 598304,
+   "tokens_per_success": 54391.3,
+   "wall_s": 102.0
+  },
+  "Qwen30_k2": {
+   "calls": 40,
+   "calls_per_success": 3.64,
+   "success": 11,
+   "tasks": 12,
+   "tokens": 60039,
+   "tokens_per_success": 5458.1,
+   "wall_s": 59.7
+  },
+  "Qwen30_k8": {
+   "calls": 40,
+   "calls_per_success": 3.64,
+   "success": 11,
+   "tasks": 12,
+   "tokens": 165165,
+   "tokens_per_success": 15015.0,
+   "wall_s": 77.5
+  }
+ }
+}

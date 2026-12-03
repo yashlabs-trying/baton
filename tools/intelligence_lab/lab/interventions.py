@@ -469,6 +469,42 @@ class TokenBudgetPrune(Intervention):
         return msg
 
 
+@register
+class AdaptivePrune(Intervention):
+    """R3.5 candidate: k4 for single-operation requests, k8 for explicit multi-step language."""
+    name, hypothesis, level = "adaptive_prune", "R3.5", 2
+
+    def transform_request(self, req, ctx):
+        st = ctx["episode"]
+        if st.get("full_catalog_restored"):
+            return req
+        core = set(self.params.get("core", ["read_file", "write_file", "list_files", "run_python"]))
+        tools = _tools(req)
+        if "kept" not in st:
+            query = next((m["content"] for m in req["messages"] if m["role"] == "user"), "") or ""
+            low = " " + query.lower() + " "
+            complex_markers = (" then ", " and ", "both ", "sum", "total", "multiple", "after ", "before ", "invoice", "order")
+            k = 8 if any(x in low for x in complex_markers) else 4
+            docs = {t["function"]["name"]: _words(_tool_text(t)) for t in tools}
+            st["kept"] = sorted(core & set(docs)) + [n for n, _ in _bm25(_words(query), docs, k) if n not in core]
+            st["catalog_names"] = list(docs)
+            st["adaptive_k"] = k
+        keep = set(st["kept"]) | set(st.get("called", []))
+        req = copy.deepcopy(req)
+        before = len(_tools(req))
+        req["tools"] = [t for t in _tools(req) if t["function"]["name"] in keep]
+        ctx["edits"].append({"op": "adaptive_prune", "from": before, "to": len(req["tools"]), "k": st.get("adaptive_k")})
+        return req
+
+    def transform_response(self, msg, ctx):
+        st = ctx["episode"]
+        for c in msg.get("tool_calls") or []:
+            st.setdefault("called", []).append(c["function"]["name"])
+            if c["function"]["name"] not in st.get("kept", []) and c["function"]["name"] in st.get("catalog_names", []):
+                st["full_catalog_restored"] = True
+        return msg
+
+
 def build(spec):
     """spec: list of names or {"name":..., params...}"""
     out = []

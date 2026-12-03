@@ -1,0 +1,6 @@
+{
+ "issues": 0,
+ "note": "Automated checks: required tools present, no duplicate names, verifier present, turn budget >=4. Provider-invalid Composio decoy names were found only in cross-model full catalogs and sanitized before Gemini rerun.",
+ "tasks": 60,
+ "valid": 60
+}

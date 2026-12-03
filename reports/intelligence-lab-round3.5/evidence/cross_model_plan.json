@@ -1,0 +1,104 @@
+{
+    "description":  "Stage B screening on the screening partition, Qwen2.5-7B-AWQ local. Arm D = Direct + lab-applied intervention.",
+    "arms":  {
+                 "gemini":  {
+                                "base_url":  "https://api.aicredits.in/v1",
+                                "model":  "google/gemini-3.1-flash-lite",
+                                "api_key_env":  "AICREDITS_API_KEY",
+                                "qwen_tokenizer":  true
+                            },
+                 "qwen30":  {
+                                "base_url":  "https://api.aicredits.in/v1",
+                                "model":  "qwen/qwen3-30b-a3b-instruct-2507",
+                                "api_key_env":  "AICREDITS_API_KEY",
+                                "qwen_tokenizer":  true
+                            }
+             },
+    "conditions":  [
+                       {
+                           "label":  "Gemini_full",
+                           "arm":  "gemini",
+                           "interventions":  [
+
+                                             ],
+                           "families":  [
+                                            "lc"
+                                        ],
+                           "repeats":  1
+                       },
+                       {
+                           "label":  "Gemini_k8",
+                           "arm":  "gemini",
+                           "interventions":  [
+                                                 {
+                                                     "name":  "lexical_prune",
+                                                     "k":  8,
+                                                     "restore":  true
+                                                 }
+                                             ],
+                           "families":  [
+                                            "lc"
+                                        ],
+                           "repeats":  1
+                       },
+                       {
+                           "label":  "Gemini_k2",
+                           "arm":  "gemini",
+                           "interventions":  [
+                                                 {
+                                                     "name":  "lexical_prune",
+                                                     "k":  2,
+                                                     "restore":  true
+                                                 }
+                                             ],
+                           "families":  [
+                                            "lc"
+                                        ],
+                           "repeats":  1
+                       },
+                       {
+                           "label":  "Qwen30_full",
+                           "arm":  "qwen30",
+                           "interventions":  [
+
+                                             ],
+                           "families":  [
+                                            "lc"
+                                        ],
+                           "repeats":  1
+                       },
+                       {
+                           "label":  "Qwen30_k8",
+                           "arm":  "qwen30",
+                           "interventions":  [
+                                                 {
+                                                     "name":  "lexical_prune",
+                                                     "k":  8,
+                                                     "restore":  true
+                                                 }
+                                             ],
+                           "families":  [
+                                            "lc"
+                                        ],
+                           "repeats":  1
+                       },
+                       {
+                           "label":  "Qwen30_k2",
+                           "arm":  "qwen30",
+                           "interventions":  [
+                                                 {
+                                                     "name":  "lexical_prune",
+                                                     "k":  2,
+                                                     "restore":  true
+                                                 }
+                                             ],
+                           "families":  [
+                                            "lc"
+                                        ],
+                           "repeats":  1
+                       }
+                   ],
+    "partition_file":  "reports/cross_model_manifest.json",
+    "partition":  "D3",
+    "repeats":  1
+}

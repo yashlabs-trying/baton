@@ -10,6 +10,7 @@ MockAdapter is a scripted policy for harness self-tests. It is NOT a model and i
 results are never intelligence evidence (records carry evidence_class=harness_selftest).
 """
 import json
+import os
 import time
 import uuid
 
@@ -44,7 +45,7 @@ class OpenAICompatAdapter:
 def make(arm_cfg, policy=None):
     if arm_cfg["base_url"] == "mock://":
         return MockAdapter(policy)
-    return OpenAICompatAdapter(arm_cfg["base_url"], arm_cfg.get("api_key", "EMPTY"))
+    return OpenAICompatAdapter(arm_cfg["base_url"], arm_cfg.get("api_key") or os.environ.get(arm_cfg.get("api_key_env", ""), "EMPTY"))
 
 
 def new_call_id():

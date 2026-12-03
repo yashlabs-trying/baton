@@ -1,0 +1,11 @@
+{
+ "aicredits_delta_inr": 17.937144,
+ "composio_inr": 0,
+ "credits_remaining_inr": 173.66146172273997,
+ "gpu_cost_inr": null,
+ "local_gpu": "RTX 4000 Ada 20GB",
+ "observed_minutes": 30.4,
+ "observed_start_utc": "2026-12-03T13:37:00Z",
+ "observed_stop_utc": "2026-12-03T14:07:25Z",
+ "termination_confirmed": false
+}

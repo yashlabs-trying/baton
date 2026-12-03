@@ -1,0 +1,16 @@
+{
+ "components": [
+  "catalog index",
+  "recall-guarded k8 selection",
+  "full restore",
+  "optional guided JSON profile"
+ ],
+ "gates": [
+  "sealed qualification",
+  "cache tests",
+  "cross-model confirmation",
+  "authorization review"
+ ],
+ "plan_only": true,
+ "status": "NO PRODUCTION CODE CHANGED"
+}

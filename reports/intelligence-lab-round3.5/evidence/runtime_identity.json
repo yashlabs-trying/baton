@@ -1,0 +1,14 @@
+{
+ "context_limit": 16384,
+ "cuda": "13.2",
+ "driver": "595.112.07",
+ "hosted_models": [
+  "google/gemini-3.1-flash-lite",
+  "qwen/qwen3-30b-a3b-instruct-2507"
+ ],
+ "local_gpu": "NVIDIA RTX 4000 Ada Generation",
+ "model": "Qwen2.5-7B-Instruct-AWQ",
+ "tool_parser": "hermes",
+ "vllm": "0.10.2",
+ "vram_mib": 20475
+}

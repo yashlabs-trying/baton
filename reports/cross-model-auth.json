@@ -1,0 +1,27 @@
+{
+    "max_prompt_tokens":  4000000,
+    "max_completion_tokens":  300000,
+    "expires":  "2026-12-04T00:00:00Z",
+    "endpoints":  {
+                      "gemini":  "https://api.aicredits.in/v1",
+                      "qwen30":  "https://api.aicredits.in/v1"
+                  },
+    "max_inr":  70,
+    "prices_inr_per_token":  {
+                                 "google/gemini-3.1-flash-lite":  {
+                                                                      "in":  2.4433681125E-05,
+                                                                      "out":  0.00014660208675
+                                                                  },
+                                 "qwen/qwen3-30b-a3b-instruct-2507":  {
+                                                                          "in":  9.77347245E-06,
+                                                                          "out":  2.932041735E-05
+                                                                      }
+                             },
+    "max_physical_calls":  1200,
+    "models":  [
+                   "google/gemini-3.1-flash-lite",
+                   "qwen/qwen3-30b-a3b-instruct-2507"
+               ],
+    "authorized_by":  "user (explicit Round 3.5 strong-model qualification)",
+    "confirm":  "I authorize this resource use"
+}

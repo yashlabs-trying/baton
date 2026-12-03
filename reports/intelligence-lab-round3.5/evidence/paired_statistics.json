@@ -1,0 +1,81 @@
+{
+ "adaptive_confirmation_vs_frozen_k8": {
+  "note": "Adaptive selected k8 behavior; 24/24 same 252,020 tokens"
+ },
+ "adaptive_generalization": {
+  "adaptive": {
+   "calls": 170,
+   "calls_per_success": 85.0,
+   "success": 2,
+   "tasks": 60,
+   "tokens": 450257,
+   "tokens_per_success": 225128.5,
+   "wall_s": 337.9
+  },
+  "frozen_k8_round3": {
+   "success": 2,
+   "tasks": 60,
+   "tokens": 451680
+  }
+ },
+ "gemini_sanitized": [
+  {
+   "a": "Gemini_full",
+   "a_wins": 0,
+   "b": "Gemini_k8",
+   "b_wins": 0,
+   "both_failure": 0,
+   "both_success": 12,
+   "n": 12
+  },
+  {
+   "a": "Gemini_full",
+   "a_wins": 0,
+   "b": "Gemini_k2",
+   "b_wins": 0,
+   "both_failure": 0,
+   "both_success": 12,
+   "n": 12
+  }
+ ],
+ "gemini_unsanitized": [
+  {
+   "a": "Gemini_full",
+   "a_wins": 0,
+   "b": "Gemini_k2",
+   "b_wins": 12,
+   "both_failure": 0,
+   "both_success": 0,
+   "n": 12
+  },
+  {
+   "a": "Gemini_k8",
+   "a_wins": 0,
+   "b": "Gemini_k2",
+   "b_wins": 11,
+   "both_failure": 0,
+   "both_success": 1,
+   "n": 12
+  }
+ ],
+ "qwen30": [
+  {
+   "a": "Qwen30_full",
+   "a_wins": 0,
+   "b": "Qwen30_k8",
+   "b_wins": 0,
+   "both_failure": 1,
+   "both_success": 11,
+   "n": 12
+  },
+  {
+   "a": "Qwen30_full",
+   "a_wins": 0,
+   "b": "Qwen30_k2",
+   "b_wins": 0,
+   "both_failure": 1,
+   "both_success": 11,
+   "n": 12
+  }
+ ]
+}

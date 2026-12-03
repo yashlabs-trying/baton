@@ -1,0 +1,60 @@
+{"task_id": "G_A00", "family": "ambiguous", "catalog_size": 10, "required": ["current_customer_lookup"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_A01", "family": "ambiguous", "catalog_size": 10, "required": ["current_customer_lookup"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_A02", "family": "ambiguous", "catalog_size": 10, "required": ["current_customer_lookup"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_A03", "family": "ambiguous", "catalog_size": 10, "required": ["current_customer_lookup"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_A04", "family": "ambiguous", "catalog_size": 10, "required": ["current_customer_lookup"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_A05", "family": "ambiguous", "catalog_size": 10, "required": ["current_customer_lookup"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_A06", "family": "ambiguous", "catalog_size": 10, "required": ["current_customer_lookup"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_A07", "family": "ambiguous", "catalog_size": 10, "required": ["current_customer_lookup"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_A08", "family": "ambiguous", "catalog_size": 10, "required": ["current_customer_lookup"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_A09", "family": "ambiguous", "catalog_size": 10, "required": ["current_customer_lookup"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_B00", "family": "similar", "catalog_size": 10, "required": ["search_customer_live"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_B01", "family": "similar", "catalog_size": 10, "required": ["search_customer_live"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_B02", "family": "similar", "catalog_size": 10, "required": ["search_customer_live"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_B03", "family": "similar", "catalog_size": 10, "required": ["search_customer_live"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_B04", "family": "similar", "catalog_size": 10, "required": ["search_customer_live"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_B05", "family": "similar", "catalog_size": 10, "required": ["search_customer_live"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_B06", "family": "similar", "catalog_size": 10, "required": ["search_customer_live"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_B07", "family": "similar", "catalog_size": 10, "required": ["search_customer_live"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_B08", "family": "similar", "catalog_size": 10, "required": ["search_customer_live"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_B09", "family": "similar", "catalog_size": 10, "required": ["search_customer_live"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_C00", "family": "multistep", "catalog_size": 20, "required": ["get_contact", "search_contacts"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_C01", "family": "multistep", "catalog_size": 20, "required": ["get_contact", "search_contacts"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_C02", "family": "multistep", "catalog_size": 20, "required": ["get_contact", "search_contacts"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_C03", "family": "multistep", "catalog_size": 20, "required": ["get_contact", "search_contacts"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_C04", "family": "multistep", "catalog_size": 20, "required": ["get_contact", "search_contacts"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_C05", "family": "multistep", "catalog_size": 20, "required": ["get_contact", "search_contacts"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_C06", "family": "multistep", "catalog_size": 20, "required": ["get_contact", "search_contacts"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_C07", "family": "multistep", "catalog_size": 20, "required": ["get_contact", "search_contacts"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_C08", "family": "multistep", "catalog_size": 20, "required": ["get_contact", "search_contacts"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_C09", "family": "multistep", "catalog_size": 20, "required": ["get_contact", "search_contacts"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_D00", "family": "multistep", "catalog_size": 20, "required": ["get_invoice", "search_orders"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_D01", "family": "multistep", "catalog_size": 20, "required": ["get_invoice", "search_orders"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_D02", "family": "multistep", "catalog_size": 20, "required": ["get_invoice", "search_orders"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_D03", "family": "multistep", "catalog_size": 20, "required": ["get_invoice", "search_orders"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_D04", "family": "multistep", "catalog_size": 20, "required": ["get_invoice", "search_orders"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_D05", "family": "multistep", "catalog_size": 20, "required": ["get_invoice", "search_orders"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_D06", "family": "multistep", "catalog_size": 20, "required": ["get_invoice", "search_orders"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_D07", "family": "multistep", "catalog_size": 20, "required": ["get_invoice", "search_orders"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_D08", "family": "multistep", "catalog_size": 20, "required": ["get_invoice", "search_orders"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_D09", "family": "multistep", "catalog_size": 20, "required": ["get_invoice", "search_orders"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_E00", "family": "cross-app", "catalog_size": 20, "required": ["billing_lookup", "crm_lookup"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_E01", "family": "cross-app", "catalog_size": 20, "required": ["billing_lookup", "crm_lookup"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_E02", "family": "cross-app", "catalog_size": 20, "required": ["billing_lookup", "crm_lookup"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_E03", "family": "cross-app", "catalog_size": 20, "required": ["billing_lookup", "crm_lookup"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_E04", "family": "cross-app", "catalog_size": 20, "required": ["billing_lookup", "crm_lookup"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_E05", "family": "cross-app", "catalog_size": 20, "required": ["billing_lookup", "crm_lookup"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_E06", "family": "cross-app", "catalog_size": 20, "required": ["billing_lookup", "crm_lookup"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_E07", "family": "cross-app", "catalog_size": 20, "required": ["billing_lookup", "crm_lookup"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_E08", "family": "cross-app", "catalog_size": 20, "required": ["billing_lookup", "crm_lookup"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_E09", "family": "cross-app", "catalog_size": 20, "required": ["billing_lookup", "crm_lookup"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_F00", "family": "long-horizon", "catalog_size": 50, "required": ["lookup_record"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_F01", "family": "long-horizon", "catalog_size": 50, "required": ["lookup_record"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_F02", "family": "long-horizon", "catalog_size": 50, "required": ["lookup_record"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_F03", "family": "long-horizon", "catalog_size": 50, "required": ["lookup_record"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_F04", "family": "long-horizon", "catalog_size": 50, "required": ["lookup_record"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_F05", "family": "long-horizon", "catalog_size": 50, "required": ["lookup_record"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_F06", "family": "long-horizon", "catalog_size": 50, "required": ["lookup_record"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_F07", "family": "long-horizon", "catalog_size": 50, "required": ["lookup_record"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_F08", "family": "long-horizon", "catalog_size": 50, "required": ["lookup_record"], "required_present": true, "issues": [], "status": "valid"}
+{"task_id": "G_F09", "family": "long-horizon", "catalog_size": 50, "required": ["lookup_record"], "required_present": true, "issues": [], "status": "valid"}

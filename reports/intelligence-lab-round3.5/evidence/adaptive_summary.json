@@ -1,0 +1,24 @@
+{
+ "confirmation": {
+  "D+adaptive_prune": {
+   "calls": 72,
+   "calls_per_success": 3.0,
+   "success": 24,
+   "tasks": 24,
+   "tokens": 252020,
+   "tokens_per_success": 10500.8,
+   "wall_s": 114.1
+  }
+ },
+ "generalization": {
+  "D+adaptive_prune": {
+   "calls": 170,
+   "calls_per_success": 85.0,
+   "success": 2,
+   "tasks": 60,
+   "tokens": 450257,
+   "tokens_per_success": 225128.5,
+   "wall_s": 337.9
+  }
+ }
+}

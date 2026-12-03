@@ -1,0 +1,12 @@
+{
+ "arms": [
+  "Direct",
+  "LiteLLM",
+  "Baton transparent",
+  "Baton frozen k8",
+  "Direct equivalent k8"
+ ],
+ "authorization": "separate",
+ "holdout": "untouched",
+ "status": "PREPARED, NOT EXECUTED"
+}
