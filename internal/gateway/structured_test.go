@@ -93,12 +93,12 @@ func TestResponseFormatObserveNeverRejects(t *testing.T) {
 	}
 }
 
-func TestResponseFormatUnenforcedKeywordIsUnverified(t *testing.T) {
+func TestResponseFormatObserveUnenforcedIsPartiallyVerified(t *testing.T) {
 	schema := `{"type":"object","properties":{"a":{"type":"string"}},"dependentRequired":{"a":["b"]}}`
 	_, srv, _ := rfGateway(t, `{"a":"x"}`, structuredCaps, nil)
 	resp, _ := post(t, srv, rfBody(false, schema, ""), nil)
-	if v := resp.Header.Get("X-Baton-Response-Validation"); v != "unverified" {
-		t.Fatalf("validation %q, want unverified (dependentRequired is not enforced)", v)
+	if v := resp.Header.Get("X-Baton-Response-Validation"); v != "partially_verified" {
+		t.Fatalf("validation %q, want partially_verified (dependentRequired is not enforced)", v)
 	}
 }
 

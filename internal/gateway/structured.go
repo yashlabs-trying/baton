@@ -3,6 +3,7 @@ package gateway
 import (
 	"fmt"
 	"net/http"
+	"strings"
 
 	"github.com/yashlabs-opensource/baton/internal/backend"
 	"github.com/yashlabs-opensource/baton/internal/parser"
@@ -16,7 +17,17 @@ import (
 // the backend (which applies its native constrained decoding) and the client's
 // original schema stays authoritative for validation here.
 
-const codeResponseFormatViolation = "response_format_violation"
+const (
+	codeResponseFormatViolation = "response_format_violation"
+	codeUnenforceableSchema     = "unenforceable_schema"
+)
+
+func summarizeList(xs []string, n int) string {
+	if len(xs) <= n {
+		return strings.Join(xs, "; ")
+	}
+	return strings.Join(xs[:n], "; ") + fmt.Sprintf("; and %d more", len(xs)-n)
+}
 
 func jsonResponseFormat(ir *protocol.Request) *protocol.ResponseFormat {
 	rf := ir.ResponseFormat
@@ -52,10 +63,18 @@ func (g *Gateway) checkStructuredEligibility(ir *protocol.Request, b backend.Bac
 			Message: "vLLM 0.10 applies one guided-decoding constraint per request: with tools, response_format is overridden by the tool schema (required/named) or makes tool calls unreachable (auto)"}
 	}
 	// Only enforce mode must be able to check the schema; observe and off
-	// forward any schema the client sends, as before.
+	// forward any schema the client sends, as before. Enforce promises that
+	// a delivered response satisfies the complete original contract, so a
+	// schema with mandatory semantics the validator cannot check is refused
+	// before any inference is dispatched.
 	if rf.Mode == protocol.ResponseFormatJSONSchema && g.responseValidation() == "enforce" {
-		if _, err := schema.Compile(rf.Schema); err != nil {
+		s, err := schema.Compile(rf.Schema)
+		if err != nil {
 			return &protocol.StreamError{Code: "invalid_schema", Message: "response_format.json_schema.schema: " + err.Error()}
+		}
+		if len(s.Unenforced) > 0 {
+			return &protocol.StreamError{Code: codeUnenforceableSchema,
+				Message: "response_format_validation=enforce cannot verify this schema: " + summarizeList(s.Unenforced, 3)}
 		}
 	}
 	return nil
@@ -63,11 +82,12 @@ func (g *Gateway) checkStructuredEligibility(ir *protocol.Request, b backend.Bac
 
 // Validation results, reported in X-Baton-Response-Validation.
 const (
-	rfValid      = "valid"
-	rfInvalid    = "invalid"
-	rfUnverified = "unverified" // passed every enforced keyword; some keywords are not enforced
-	rfNotJSON    = "not_json"
-	rfNoSchema   = "unsupported_schema" // the validator cannot compile the client schema
+	rfValid       = "valid"
+	rfInvalid     = "invalid"
+	rfPartial     = "partially_verified" // passed every enforced keyword; the schema has unenforced mandatory semantics
+	rfNotJSON     = "not_json"
+	rfNoSchema    = "unsupported_schema" // the validator cannot compile the client schema
+	rfUnavailable = "unavailable"        // observe mode on a stream: bytes were forwarded before completion
 )
 
 // validateResponseFormat checks text against the original contract.
@@ -89,8 +109,8 @@ func validateResponseFormat(rf *protocol.ResponseFormat, text string) (string, s
 	if vs := s.Validate(v); len(vs) > 0 {
 		return rfInvalid, schema.Summary(vs)
 	}
-	if len(s.Warnings) > 0 {
-		return rfUnverified, ""
+	if len(s.Unenforced) > 0 {
+		return rfPartial, "not enforced: " + summarizeList(s.Unenforced, 3)
 	}
 	return rfValid, ""
 }
@@ -105,7 +125,8 @@ func (g *Gateway) responseFormatOutcome(ir *protocol.Request, text string) (resu
 	}
 	result, detail := validateResponseFormat(rf, text)
 	g.metrics.Inc("baton_response_format_validation_total", telemetry.Labels{"result": result, "mode": mode})
-	if mode == "enforce" && (result == rfInvalid || result == rfNotJSON) {
+	// Enforce accepts only a complete, successful verification.
+	if mode == "enforce" && result != rfValid {
 		return result, reliability.Outcome{AllValid: false, Code: codeResponseFormatViolation, Message: detail}, false
 	}
 	return result, reliability.Outcome{AllValid: true}, true

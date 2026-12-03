@@ -581,6 +581,8 @@ func (g *Gateway) handleStreaming(w http.ResponseWriter, cc *chatContext, sessio
 				if !ok {
 					outcome = rfo
 				}
+			} else if jsonResponseFormat(ir) != nil && g.responseValidation() == "observe" {
+				g.metrics.Inc("baton_response_format_validation_total", telemetry.Labels{"result": rfUnavailable, "mode": "observe"})
 			}
 		}
 		lastOutcome = outcome

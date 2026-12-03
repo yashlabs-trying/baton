@@ -231,6 +231,17 @@ func validateOne(c Candidate, ts *ToolSet, pol Policy) CallResult {
 		r.Arguments = args
 		return r
 	}
+	if r.Repaired && len(sc.Unenforced) > 0 {
+		// Repairs rewrite model output and are safe only because the result
+		// is revalidated. This tool's schema has semantics the validator does
+		// not enforce, so a repaired call cannot be shown to satisfy the
+		// original contract; reject it instead of delivering it as verified.
+		// Unrepaired calls keep the transparent behavior.
+		r.Code = "repair_unverifiable"
+		r.Detail = "repaired arguments cannot be fully verified: schema has unenforced semantics"
+		r.Arguments = args
+		return r
+	}
 	r.Arguments = args
 	r.Valid = true
 	return r

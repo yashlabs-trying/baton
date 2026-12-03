@@ -41,6 +41,27 @@ type Schema struct {
 	dialect  dialect
 	Warnings []string
 	IDs      []string
+	// Unenforced lists mandatory validation semantics present in the schema
+	// that this validator does not enforce (a subset of Warnings): standard
+	// assertion/applicator keywords outside the supported scope, unsupported
+	// or unresolved references, and nested dialect or base-URI switches.
+	// Annotations (title, description, format, examples, vendor x-* keys, …)
+	// never appear here. A schema with Unenforced entries can be checked only
+	// partially: a passing result must not be reported as fully verified.
+	Unenforced []string
+}
+
+// unenforcedKeywords are standard JSON Schema (draft-07, 2019-09, 2020-12)
+// keywords that constrain validity and are not implemented here. Unknown
+// non-standard keywords are annotations per the specification and are not
+// listed.
+var unenforcedKeywords = map[string]bool{
+	"multipleOf": true, "additionalItems": true, "prefixItems": true,
+	"contains": true, "minContains": true, "maxContains": true,
+	"dependencies": true, "dependentRequired": true, "dependentSchemas": true,
+	"unevaluatedItems": true, "unevaluatedProperties": true,
+	"if": true, "then": true, "else": true,
+	"$dynamicRef": true, "$recursiveRef": true,
 }
 
 // dialect selects reference-sibling semantics. Absent $schema and the
@@ -127,7 +148,15 @@ func CompileWith(raw []byte, opt Options) (*Schema, error) {
 	if err := c.resolvePointers(v); err != nil {
 		return nil, err
 	}
-	return &Schema{root: root, defs: c.defs, ptrs: c.ptrs, dialect: c.dialect, Warnings: c.warnings, IDs: c.ids}, nil
+	for _, ref := range c.defRefs {
+		parts := strings.Split(strings.TrimPrefix(ref, "#/"), "/")
+		if from, ok := c.defFrom[parts[1]]; !ok || from != parts[0] {
+			// Validation would fail closed on every value; refuse to claim
+			// the schema is enforceable instead of dispatching hopelessly.
+			c.unenforceable(fmt.Sprintf("$ref %q: unresolved definition", ref))
+		}
+	}
+	return &Schema{root: root, defs: c.defs, ptrs: c.ptrs, dialect: c.dialect, Warnings: c.warnings, Unenforced: c.unenforced, IDs: c.ids}, nil
 }
 
 // maxPointerRefs bounds how many distinct local JSON Pointer targets one
@@ -152,7 +181,7 @@ func (c *compiler) resolvePointers(root *parser.Value) error {
 		target := lookupPointer(root, ref)
 		if target == nil {
 			c.ptrs[ref] = nil
-			c.warnings = append(c.warnings, fmt.Sprintf("$ref %q: unresolved local pointer", ref))
+			c.unenforceable(fmt.Sprintf("$ref %q: unresolved local pointer", ref))
 			continue
 		}
 		n, err := c.compile(target, "$ref("+ref+")")
@@ -201,9 +230,18 @@ type compiler struct {
 	ptrs     map[string]*node // compiled targets of local pointer refs
 	pending  []string         // pointer refs awaiting compilation
 	defs     map[string]*node
-	dialect  dialect
-	warnings []string
-	ids      []string
+	dialect    dialect
+	warnings   []string
+	unenforced []string
+	ids        []string
+	defFrom    map[string]string // definition name -> "$defs" or "definitions"
+	defRefs    []string          // supported "#/$defs/x" / "#/definitions/x" refs seen
+}
+
+// unenforceable records a mandatory semantic the validator does not check.
+func (c *compiler) unenforceable(msg string) {
+	c.warnings = append(c.warnings, msg)
+	c.unenforced = append(c.unenforced, msg)
 }
 
 // patternProp is one compiled patternProperties entry (RE2: ECMA-262 ASCII
@@ -425,10 +463,11 @@ func (c *compiler) compile(v *parser.Value, path string) (*node, error) {
 			n.ref = m.Value.Str
 			switch {
 			case supportedLocalRef(n.ref):
+				c.defRefs = append(c.defRefs, n.ref)
 			case localPointerRef(n.ref):
 				c.pending = append(c.pending, n.ref)
 			default:
-				c.warnings = append(c.warnings, fmt.Sprintf("%s.$ref: unsupported reference %q", path, n.ref))
+				c.unenforceable(fmt.Sprintf("%s.$ref: unsupported reference %q", path, n.ref))
 			}
 		case "$defs", "definitions":
 			if m.Value.Kind != parser.VObject {
@@ -446,11 +485,21 @@ func (c *compiler) compile(v *parser.Value, path string) (*node, error) {
 				if err != nil {
 					return nil, err
 				}
+				if from, dup := c.defFrom[d.Key]; dup && from != m.Key {
+					// Definitions share one name space here; the same name in
+					// both containers would make one reference silently use
+					// the other's schema.
+					c.unenforceable(fmt.Sprintf("%s.%s.%s: name also defined under %s", path, m.Key, d.Key, from))
+				}
 				c.defs[d.Key] = child
+				if c.defFrom == nil {
+					c.defFrom = map[string]string{}
+				}
+				c.defFrom[d.Key] = m.Key
 			}
 		case "$schema":
 			if path != "$" {
-				c.warnings = append(c.warnings, fmt.Sprintf("%s: nested $schema is not a dialect switch", path))
+				c.unenforceable(fmt.Sprintf("%s: nested $schema is not a dialect switch", path))
 			}
 			c.ids = append(c.ids, m.Key)
 		case "$id", "title", "description", "default", "examples",
@@ -458,10 +507,24 @@ func (c *compiler) compile(v *parser.Value, path string) (*node, error) {
 			"contentMediaType", "contentEncoding", "contentSchema":
 			c.ids = append(c.ids, m.Key)
 			if m.Key == "$id" {
-				c.warnings = append(c.warnings, fmt.Sprintf("%s: $id base resolution is unsupported", path))
+				msg := fmt.Sprintf("%s: $id base resolution is unsupported", path)
+				if path == "$" {
+					// A root $id only names the document; supported "#/..."
+					// references still resolve against it.
+					c.warnings = append(c.warnings, msg)
+				} else {
+					// A nested $id starts an embedded resource whose "#/..."
+					// references resolve differently.
+					c.unenforceable(msg)
+				}
 			}
 		default:
-			c.warnings = append(c.warnings, fmt.Sprintf("%s: unsupported keyword %q (not enforced)", path, m.Key))
+			msg := fmt.Sprintf("%s: unsupported keyword %q (not enforced)", path, m.Key)
+			if unenforcedKeywords[m.Key] {
+				c.unenforceable(msg)
+			} else {
+				c.warnings = append(c.warnings, msg)
+			}
 		}
 	}
 	if nullable && n.types != nil {
