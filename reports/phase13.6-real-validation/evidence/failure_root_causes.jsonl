@@ -1,0 +1,39 @@
+{"cause": "Code behavior failed the independent assertion", "classification": "MODEL_FAILURE", "condition": "baton_masi", "confidence": "STRONG EVIDENCE", "task_id": "c02"}
+{"cause": "Code behavior failed the independent assertion", "classification": "MODEL_FAILURE", "condition": "baton_masi", "confidence": "STRONG EVIDENCE", "task_id": "c04"}
+{"cause": "Code behavior failed the independent assertion", "classification": "MODEL_FAILURE", "condition": "baton_masi", "confidence": "STRONG EVIDENCE", "task_id": "c05"}
+{"cause": "Code behavior failed the independent assertion", "classification": "MODEL_FAILURE", "condition": "baton_masi", "confidence": "STRONG EVIDENCE", "task_id": "c09"}
+{"cause": "Code behavior failed the independent assertion", "classification": "MODEL_FAILURE", "condition": "baton_masi", "confidence": "STRONG EVIDENCE", "task_id": "c10"}
+{"cause": "Code behavior failed the independent assertion", "classification": "MODEL_FAILURE", "condition": "baton_masi", "confidence": "STRONG EVIDENCE", "task_id": "c12"}
+{"cause": "Model stopped after a tool call or selection without writing the required artifact", "classification": "MODEL_FAILURE", "condition": "baton_masi", "confidence": "STRONG EVIDENCE", "task_id": "d01"}
+{"cause": "Model stopped after a tool call or selection without writing the required artifact", "classification": "MODEL_FAILURE", "condition": "baton_masi", "confidence": "STRONG EVIDENCE", "task_id": "d02"}
+{"cause": "key A got None want 15", "classification": "MODEL_FAILURE", "condition": "baton_masi", "confidence": "STRONG EVIDENCE", "task_id": "d03"}
+{"cause": "Model wrote Python-style or non-JSON content", "classification": "MODEL_FAILURE", "condition": "baton_masi", "confidence": "STRONG EVIDENCE", "task_id": "d04"}
+{"cause": "Model wrote Python-style or non-JSON content", "classification": "MODEL_FAILURE", "condition": "baton_masi", "confidence": "STRONG EVIDENCE", "task_id": "d05"}
+{"cause": "exact mismatch", "classification": "MODEL_FAILURE", "condition": "baton_masi", "confidence": "STRONG EVIDENCE", "task_id": "d06"}
+{"cause": "Model stopped after a tool call or selection without writing the required artifact", "classification": "MODEL_FAILURE", "condition": "baton_masi", "confidence": "STRONG EVIDENCE", "task_id": "t01"}
+{"cause": "Model stopped after a tool call or selection without writing the required artifact", "classification": "MODEL_FAILURE", "condition": "baton_masi", "confidence": "STRONG EVIDENCE", "task_id": "t02"}
+{"cause": "Model stopped after a tool call or selection without writing the required artifact", "classification": "MODEL_FAILURE", "condition": "baton_masi", "confidence": "STRONG EVIDENCE", "task_id": "t03"}
+{"cause": "Model wrote Python-style or non-JSON content", "classification": "MODEL_FAILURE", "condition": "baton_masi", "confidence": "STRONG EVIDENCE", "task_id": "r01"}
+{"cause": "Baton returned 502 backend_unreachable/EOF; upstream connection not retried", "classification": "GATEWAY_FAILURE", "condition": "baton_masi", "confidence": "CONFIRMED", "task_id": "r03"}
+{"cause": "Model wrote Python-style or non-JSON content", "classification": "MODEL_FAILURE", "condition": "baton_masi", "confidence": "STRONG EVIDENCE", "task_id": "l01"}
+{"cause": "Model wrote Python-style or non-JSON content", "classification": "MODEL_FAILURE", "condition": "baton_masi", "confidence": "STRONG EVIDENCE", "task_id": "l02"}
+{"cause": "Model wrote Python-style or non-JSON content", "classification": "MODEL_FAILURE", "condition": "baton_masi", "confidence": "STRONG EVIDENCE", "task_id": "l03"}
+{"cause": "Code behavior failed the independent assertion", "classification": "MODEL_FAILURE", "condition": "baton_off", "confidence": "STRONG EVIDENCE", "task_id": "c04"}
+{"cause": "Code behavior failed the independent assertion", "classification": "MODEL_FAILURE", "condition": "baton_off", "confidence": "STRONG EVIDENCE", "task_id": "c05"}
+{"cause": "Code behavior failed the independent assertion", "classification": "MODEL_FAILURE", "condition": "baton_off", "confidence": "STRONG EVIDENCE", "task_id": "c08"}
+{"cause": "Baton returned 502 backend_unreachable/EOF; upstream connection not retried", "classification": "GATEWAY_FAILURE", "condition": "baton_off", "confidence": "CONFIRMED", "task_id": "c09"}
+{"cause": "Code behavior failed the independent assertion", "classification": "MODEL_FAILURE", "condition": "baton_off", "confidence": "STRONG EVIDENCE", "task_id": "c12"}
+{"cause": "key total got 39.5 want 40.0", "classification": "MODEL_FAILURE", "condition": "baton_off", "confidence": "STRONG EVIDENCE", "task_id": "d01"}
+{"cause": "Model stopped after a tool call or selection without writing the required artifact", "classification": "MODEL_FAILURE", "condition": "baton_off", "confidence": "STRONG EVIDENCE", "task_id": "d02"}
+{"cause": "Model stopped after a tool call or selection without writing the required artifact", "classification": "MODEL_FAILURE", "condition": "baton_off", "confidence": "STRONG EVIDENCE", "task_id": "d03"}
+{"cause": "Model stopped after a tool call or selection without writing the required artifact", "classification": "MODEL_FAILURE", "condition": "baton_off", "confidence": "STRONG EVIDENCE", "task_id": "d04"}
+{"cause": "Model stopped after a tool call or selection without writing the required artifact", "classification": "MODEL_FAILURE", "condition": "baton_off", "confidence": "STRONG EVIDENCE", "task_id": "d05"}
+{"cause": "Baton returned 502 backend_unreachable/EOF; upstream connection not retried", "classification": "GATEWAY_FAILURE", "condition": "baton_off", "confidence": "CONFIRMED", "task_id": "d06"}
+{"cause": "Baton returned 502 backend_unreachable/EOF; upstream connection not retried", "classification": "GATEWAY_FAILURE", "condition": "baton_off", "confidence": "CONFIRMED", "task_id": "t01"}
+{"cause": "verifier exception: 'list' object has no attribute 'get'", "classification": "MODEL_FAILURE", "condition": "baton_off", "confidence": "STRONG EVIDENCE", "task_id": "t02"}
+{"cause": "Model stopped after a tool call or selection without writing the required artifact", "classification": "MODEL_FAILURE", "condition": "baton_off", "confidence": "STRONG EVIDENCE", "task_id": "t03"}
+{"cause": "Model wrote Python-style or non-JSON content", "classification": "MODEL_FAILURE", "condition": "baton_off", "confidence": "STRONG EVIDENCE", "task_id": "r01"}
+{"cause": "key answer got 'Unix V6' want '1.2'", "classification": "MODEL_FAILURE", "condition": "baton_off", "confidence": "STRONG EVIDENCE", "task_id": "r03"}
+{"cause": "Model wrote Python-style or non-JSON content", "classification": "MODEL_FAILURE", "condition": "baton_off", "confidence": "STRONG EVIDENCE", "task_id": "l01"}
+{"cause": "Model wrote Python-style or non-JSON content", "classification": "MODEL_FAILURE", "condition": "baton_off", "confidence": "STRONG EVIDENCE", "task_id": "l02"}
+{"cause": "Model wrote Python-style or non-JSON content", "classification": "MODEL_FAILURE", "condition": "baton_off", "confidence": "STRONG EVIDENCE", "task_id": "l03"}

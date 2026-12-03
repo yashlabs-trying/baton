@@ -1,0 +1,50 @@
+[
+  {
+    "condition": "direct",
+    "logical_turns": 104,
+    "physical_gateway_errors": 0,
+    "tasks": 27
+  },
+  {
+    "condition": "litellm",
+    "logical_turns": 104,
+    "physical_gateway_errors": 0,
+    "tasks": 27
+  },
+  {
+    "condition": "baton_masi",
+    "logical_turns": 96,
+    "physical_gateway_errors": 2,
+    "tasks": 27
+  },
+  {
+    "condition": "baton_off",
+    "logical_turns": 94,
+    "physical_gateway_errors": 4,
+    "tasks": 27
+  },
+  {
+    "condition": "hist_direct",
+    "logical_turns": 31,
+    "physical_gateway_errors": 2,
+    "tasks": 16
+  },
+  {
+    "condition": "hist_litellm",
+    "logical_turns": 33,
+    "physical_gateway_errors": 0,
+    "tasks": 16
+  },
+  {
+    "condition": "hist_baton_masi",
+    "logical_turns": 32,
+    "physical_gateway_errors": 1,
+    "tasks": 16
+  },
+  {
+    "condition": "hist_baton_off",
+    "logical_turns": 32,
+    "physical_gateway_errors": 2,
+    "tasks": 16
+  }
+]

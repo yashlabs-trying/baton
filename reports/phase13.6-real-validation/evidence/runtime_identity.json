@@ -1,0 +1,21 @@
+{
+  "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+  "cuda": "13.2",
+  "driver": "595.112.07",
+  "gpu": "NVIDIA RTX A4000",
+  "gpu_memory_after_stop_mib": 1,
+  "max_model_len": 16384,
+  "model": "Qwen2.5-7B-Instruct-AWQ",
+  "model_revision_pinned": false,
+  "multi_replica": false,
+  "observed_pod_start_utc": "2026-12-03T04:38:00Z",
+  "prefix_caching": true,
+  "quantization": "AWQ 4-bit",
+  "served_model": "qwen2.5-7b-instruct-awq",
+  "template_verified": true,
+  "tool_parser": "hermes",
+  "vllm": "0.10.2",
+  "vllm_service_stop_utc": "2026-12-03T05:33:19Z",
+  "vram_mib": 16376,
+  "weights": "/root/qwen7b"
+}

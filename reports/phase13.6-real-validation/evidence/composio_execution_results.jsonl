@@ -1,0 +1,6 @@
+[
+  {
+    "reason": "No Composio API key or connected account was supplied in this phase; catalog/application execution not attempted",
+    "status": "BLOCKED"
+  }
+]

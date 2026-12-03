@@ -1,0 +1,44 @@
+{
+  "historical_baton_off_vs_baton_masi": {
+    "a_wins": 1,
+    "b_wins": 15,
+    "both_failure": 0,
+    "both_success": 0,
+    "n": 16
+  },
+  "historical_direct_vs_baton_masi": {
+    "a_wins": 1,
+    "b_wins": 15,
+    "both_failure": 0,
+    "both_success": 0,
+    "n": 16
+  },
+  "historical_litellm_vs_baton_masi": {
+    "a_wins": 1,
+    "b_wins": 15,
+    "both_failure": 0,
+    "both_success": 0,
+    "n": 16
+  },
+  "main_direct_vs_baton_masi": {
+    "a_wins": 4,
+    "b_wins": 1,
+    "both_failure": 16,
+    "both_success": 6,
+    "n": 27
+  },
+  "main_direct_vs_litellm": {
+    "a_wins": 0,
+    "b_wins": 0,
+    "both_failure": 17,
+    "both_success": 10,
+    "n": 27
+  },
+  "main_litellm_vs_baton_masi": {
+    "a_wins": 4,
+    "b_wins": 1,
+    "both_failure": 16,
+    "both_success": 6,
+    "n": 27
+  }
+}

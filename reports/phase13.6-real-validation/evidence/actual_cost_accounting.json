@@ -1,0 +1,10 @@
+{
+  "composio_inr": 0,
+  "gpu_inr": null,
+  "gpu_minutes": 55.3,
+  "gpu_termination_confirmed": false,
+  "hosted_cost_per_success_inr": 0.0659,
+  "hosted_inference_inr": 1.317184,
+  "hosted_successes": 20,
+  "hosted_tasks": 24
+}

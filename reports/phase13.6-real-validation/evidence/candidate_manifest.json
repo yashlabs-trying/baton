@@ -1,0 +1,33 @@
+{
+  "binary": "bin/baton_p13.6_linux_amd64",
+  "binary_sha256": "8cd68fd748d7b94615eb92a8beb96f944e212e10da4a8d3a43de62751f6f78b9",
+  "branch": "qualification/phase13.6-real-agent-validation",
+  "freeze": "Frozen task manifest before comparative GPU runs; production code not changed after observing GPU outcomes; P0 propertyNames fix was committed before the comparative runs.",
+  "integrated_worktree": "C:\\Users\\yashs\\baton-qual8-real-agent-validation",
+  "p0_fix_commit": "877907f",
+  "phase": "13.6",
+  "phase13_5_base": "4672f65",
+  "phase13_5_expected_tree": "b467c8756ecd4116acd4c310bd7c685d5147a6d0",
+  "source_identity": "Phase 13.5 production source plus P0 propertyNames enforcement",
+  "tested_runtime": {
+    "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+    "cuda": "13.2",
+    "driver": "595.112.07",
+    "gpu": "NVIDIA RTX A4000",
+    "gpu_memory_after_stop_mib": 1,
+    "max_model_len": 16384,
+    "model": "Qwen2.5-7B-Instruct-AWQ",
+    "model_revision_pinned": false,
+    "multi_replica": false,
+    "observed_pod_start_utc": "2026-12-03T04:38:00Z",
+    "prefix_caching": true,
+    "quantization": "AWQ 4-bit",
+    "served_model": "qwen2.5-7b-instruct-awq",
+    "template_verified": true,
+    "tool_parser": "hermes",
+    "vllm": "0.10.2",
+    "vllm_service_stop_utc": "2026-12-03T05:33:19Z",
+    "vram_mib": 16376,
+    "weights": "/root/qwen7b"
+  }
+}

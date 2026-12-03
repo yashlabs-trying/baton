@@ -1,0 +1,29 @@
+[
+  {
+    "baton_after_fix": false,
+    "fixture": "propertyNames_pattern_bad",
+    "independent_expected": false,
+    "status": "agree"
+  },
+  {
+    "baton_after_fix": true,
+    "fixture": "propertyNames_pattern_good",
+    "independent_expected": true,
+    "status": "agree"
+  },
+  {
+    "baton_after_fix": false,
+    "fixture": "propertyNames_length_bad",
+    "independent_expected": false,
+    "status": "agree"
+  },
+  {
+    "baton_after_fix": false,
+    "fixture": "propertyNames_false_schema_nonempty",
+    "independent_expected": false,
+    "status": "agree"
+  },
+  {
+    "note": "Independent local fixtures, not the full 188,321-instance oracle; source schema corpus required by TestP135ContractOracle was not present in the package."
+  }
+]

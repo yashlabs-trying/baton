@@ -1,0 +1,20 @@
+{
+  "budget": {
+    "gpu_cost_inr": null,
+    "gpu_minutes": 55.3,
+    "hosted_inr": 1.317184
+  },
+  "cache": "All arms preserved 1184/1187-1193 prefix tokens; Baton warm latency 920 ms vs direct 537 ms and LiteLLM 2216 ms in the measured cells",
+  "candidate_commit": "877907f",
+  "causal_historical": "CONFIRMED: Direct 1/16, LiteLLM 1/16, Baton-off 1/16, Baton MASI 15/16",
+  "championship": "DO NOT INITIATE",
+  "composio": "BLOCKED: no key/connected account",
+  "fresh_agent_intelligence": "NOT IMPROVED: Direct 10/27, LiteLLM 10/27, Baton MASI 7/27, Baton-off 8/27",
+  "gateway": "Direct and Baton similar sequential latency; Baton 607/483/182 rps vs LiteLLM 62/59/44 at 64 concurrency; Baton p95 higher than direct",
+  "gpu_termination_confirmed": false,
+  "hosted_agent": "TIE/limited positive: Gemini 3/4 all arms; Mistral Direct/Baton 4/4, LiteLLM 3/4; only 2 models",
+  "memory": "Live admission NOT tested; Phase 13.5 unit tests pass",
+  "production_candidate": "phase13.5 integrated source + propertyNames P0",
+  "schema": "propertyNames bug confirmed and fixed; full 188k oracle NOT rerun",
+  "telemetry": "Single backend; real multi-replica routing NOT TESTED"
+}

@@ -1,0 +1,6 @@
+{
+  "execution_block": 27,
+  "frozen_manifest": "reports/phase13.6-real-validation/frozen_task_manifest.json",
+  "historical_manifest": "reports/phase10.7/evidence/historical_16_manifest.json",
+  "task_count": 100
+}

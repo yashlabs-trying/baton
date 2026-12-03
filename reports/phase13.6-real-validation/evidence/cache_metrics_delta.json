@@ -1,0 +1,38 @@
+[
+ {
+  "arm": "direct",
+  "prefix_tokens": 1187,
+  "cold_ms": 2340.91,
+  "warm_ms": 536.74,
+  "queries_delta_cold": 1187,
+  "hits_delta_cold": 16,
+  "queries_delta_warm": 1187,
+  "hits_delta_warm": 1184,
+  "usage_cached_cold": 0,
+  "usage_cached_warm": 0
+ },
+ {
+  "arm": "litellm",
+  "prefix_tokens": 1193,
+  "cold_ms": 3913.14,
+  "warm_ms": 2215.92,
+  "queries_delta_cold": 1193,
+  "hits_delta_cold": 16,
+  "queries_delta_warm": 1193,
+  "hits_delta_warm": 1184,
+  "usage_cached_cold": 0,
+  "usage_cached_warm": 0
+ },
+ {
+  "arm": "baton",
+  "prefix_tokens": 1189,
+  "cold_ms": 5377.56,
+  "warm_ms": 920.39,
+  "queries_delta_cold": 1189,
+  "hits_delta_cold": 16,
+  "queries_delta_warm": 1189,
+  "hits_delta_warm": 1184,
+  "usage_cached_cold": 0,
+  "usage_cached_warm": 0
+ }
+]
