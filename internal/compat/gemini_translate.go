@@ -293,6 +293,14 @@ func detectDraft(root *oobj) string {
 // policy, recorded relaxations) and returns a schema inside the conservative
 // Gemini dialect, or an ErrUnsupported error.
 func translateGeminiSchema(raw json.RawMessage, toolName string, policy geminiPolicy) (geminiTranslation, error) {
+	return translateGeminiSchemaDialect(raw, toolName, policy, false)
+}
+
+// translateGeminiSchemaDialect is translateGeminiSchema with an explicit
+// interpretation of the OpenAPI "nullable" keyword in the source schema; it
+// must match the gateway's authoritative validator
+// (reliability.nullable_dialect).
+func translateGeminiSchemaDialect(raw json.RawMessage, toolName string, policy geminiPolicy, openapiNullable bool) (geminiTranslation, error) {
 	if len(bytes.TrimSpace(raw)) == 0 {
 		return geminiTranslation{Schema: raw}, nil
 	}
@@ -305,6 +313,7 @@ func translateGeminiSchema(raw json.RawMessage, toolName string, policy geminiPo
 		return geminiTranslation{}, fmt.Errorf("%w: tool %q schema must be an object", ErrUnsupported, toolName)
 	}
 	t := &gemTranslator{policy: policy, tool: toolName, root: root, draft: detectDraft(root)}
+	t.normalizeNullable(root, "", openapiNullable)
 	out, err := t.node(root, "")
 	if err != nil {
 		return geminiTranslation{}, err
@@ -471,6 +480,66 @@ func (t *gemTranslator) refOutsideDefs(root *oobj) bool {
 		}
 	}
 	return false
+}
+
+// normalizeNullable makes the source schema's "nullable" keyword mean, for
+// Gemini, exactly what the gateway's validator will enforce. Gemini's Schema
+// follows OpenAPI 3.0, where "nullable": true admits null.
+//
+//   - json_schema dialect (default): JSON Schema defines no "nullable"; it is
+//     an annotation and null stays invalid unless "type" allows it. Passing
+//     it to Gemini would let the model emit nulls the contract rejects, so
+//     it is removed (exact: the instance set is unchanged).
+//   - openapi dialect: the validator adds null to the declared types, the
+//     same meaning Gemini gives it, so "nullable": true passes through;
+//     "nullable": false is the default and is dropped.
+//
+// Runs before translation, so nullable produced by the translator from null
+// unions is never touched. Walks schema positions only.
+func (t *gemTranslator) normalizeNullable(v any, path string, openapi bool) {
+	o, ok := v.(*oobj)
+	if !ok {
+		return
+	}
+	if nv, ok := o.get("nullable"); ok {
+		b, isBool := nv.(bool)
+		switch {
+		case openapi && isBool && b:
+		case openapi:
+			o.del("nullable")
+			t.record(path+"/nullable", "drop_default_nullable", true)
+		default:
+			o.del("nullable")
+			t.record(path+"/nullable", "drop_nullable_annotation_json_schema", true)
+		}
+	}
+	for _, k := range append([]string(nil), o.keys...) {
+		child := o.vals[k]
+		cp := path + "/" + escapePointer(k)
+		switch k {
+		case "properties", "patternProperties", "$defs", "definitions", "dependentSchemas":
+			if m, ok := child.(*oobj); ok {
+				for _, name := range m.keys {
+					t.normalizeNullable(m.vals[name], cp+"/"+escapePointer(name), openapi)
+				}
+			}
+		case "items", "additionalProperties", "not", "if", "then", "else", "contains", "propertyNames":
+			t.normalizeNullable(child, cp, openapi)
+		case "anyOf", "oneOf", "allOf", "prefixItems":
+			if arr, ok := child.([]any); ok {
+				for i, e := range arr {
+					t.normalizeNullable(e, fmt.Sprintf("%s/%d", cp, i), openapi)
+				}
+			}
+		}
+		if k == "items" {
+			if arr, ok := child.([]any); ok {
+				for i, e := range arr {
+					t.normalizeNullable(e, fmt.Sprintf("%s/%d", cp, i), openapi)
+				}
+			}
+		}
+	}
 }
 
 func (t *gemTranslator) anyRef(v any) bool {

@@ -88,6 +88,10 @@ type Options struct {
 	// (reliability.mode is strict or strict_full), so a relaxed generation
 	// schema never relaxes the contract the client sees.
 	SchemaRelaxation string
+	// NullableDialect mirrors reliability.nullable_dialect ("openapi" or the
+	// default json_schema) so provider translation gives "nullable" the same
+	// meaning the gateway's validator enforces.
+	NullableDialect string
 }
 
 type Compat struct {
@@ -132,6 +136,7 @@ func (c *Compat) Prepare(p *Provider, upstreamModel string, body []byte, cred *C
 		if c.Opts.SchemaRelaxation == "closed_objects" {
 			req.schemaPolicy = geminiRelaxClosedObjects
 		}
+		req.openapiNullable = c.Opts.NullableDialect == "openapi"
 		skeleton, err := p.engine.EncodeRequest(nil, req, p, upstreamModel)
 		if err != nil {
 			return nil, err

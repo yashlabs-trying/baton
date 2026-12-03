@@ -9,6 +9,7 @@ import (
 	"testing"
 
 	"github.com/yashlabs-opensource/baton/internal/protocol"
+	"github.com/yashlabs-opensource/baton/internal/schema"
 )
 
 func TestSchemaCacheTenantPartitionAndHits(t *testing.T) {
@@ -154,5 +155,21 @@ func TestBuildToolSetCachedMatchesUncached(t *testing.T) {
 	}
 	if h, _, ev, _, _ := cache.Stats(); h == 0 || ev == 0 {
 		t.Fatalf("test did not exercise hits (%d) and evictions (%d)", h, ev)
+	}
+}
+
+func TestSchemaCacheKeyedByDialect(t *testing.T) {
+	c := NewSchemaCache(16, 1<<20)
+	raw := []byte(`{"type":"string","nullable":true}`)
+	a, _ := c.compileWith("t", raw, schema.Options{})
+	b, _ := c.compileWith("t", raw, schema.Options{OpenAPINullable: true})
+	if a == b {
+		t.Fatal("dialects must not share a compiled schema")
+	}
+	if v, _ := a.ValidateJSON([]byte(`null`)); len(v) == 0 {
+		t.Fatal("json_schema dialect accepted null")
+	}
+	if v, _ := b.ValidateJSON([]byte(`null`)); len(v) != 0 {
+		t.Fatalf("openapi dialect rejected null: %v", v)
 	}
 }

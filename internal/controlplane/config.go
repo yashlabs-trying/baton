@@ -266,6 +266,12 @@ type ReliabilityConfig struct {
 	// Either set to 0 disables the cache.
 	SchemaCacheEntries int   `yaml:"schema_cache_entries"`
 	SchemaCacheBytes   int64 `yaml:"schema_cache_bytes"`
+	// NullableDialect fixes how "nullable" (an OpenAPI 3.0 keyword that JSON
+	// Schema does not define) is interpreted in tool schemas: json_schema
+	// (default; an annotation, null only if "type" allows it) or openapi
+	// (nullable: true adds null to the declared types). Provider schema
+	// translation follows the same choice.
+	NullableDialect string `yaml:"nullable_dialect"`
 }
 
 // ToolArgumentRepairConfig enables the narrow, opt-in correction for models
@@ -585,6 +591,11 @@ func (c *Config) Validate() error {
 	case "strict", "strict_full":
 	default:
 		return fmt.Errorf("reliability.mode must be strict or strict_full")
+	}
+	switch c.Reliability.NullableDialect {
+	case "", "json_schema", "openapi":
+	default:
+		return fmt.Errorf("reliability.nullable_dialect must be json_schema or openapi")
 	}
 	if c.Reliability.SchemaCacheEntries < 0 || c.Reliability.SchemaCacheBytes < 0 {
 		return fmt.Errorf("reliability.schema_cache_entries and schema_cache_bytes must not be negative")

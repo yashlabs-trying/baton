@@ -17,6 +17,7 @@ import (
 	"github.com/yashlabs-opensource/baton/internal/parser"
 	"github.com/yashlabs-opensource/baton/internal/protocol"
 	"github.com/yashlabs-opensource/baton/internal/reliability"
+	"github.com/yashlabs-opensource/baton/internal/schema"
 	"github.com/yashlabs-opensource/baton/internal/security"
 	"github.com/yashlabs-opensource/baton/internal/storage"
 	"github.com/yashlabs-opensource/baton/internal/telemetry"
@@ -158,7 +159,8 @@ func (g *Gateway) pathFor(ir *protocol.Request, b backend.Backend) (string, erro
 }
 
 func (g *Gateway) buildToolSet(cc *chatContext) (*reliability.ToolSet, error) {
-	ts, err := reliability.BuildToolSetCached(cc.ir.Tools, cc.identity.Tenant, g.schemaCache)
+	ts, err := reliability.BuildToolSetWith(cc.ir.Tools, cc.identity.Tenant, g.schemaCache,
+		schema.Options{OpenAPINullable: g.cfg.Reliability.NullableDialect == "openapi"})
 	if g.schemaCache != nil && len(cc.ir.Tools) > 0 {
 		hits, misses, evictions, entries, bytes := g.schemaCache.Stats()
 		g.metrics.SetGauge("baton_schema_cache_hits", float64(hits), nil)
