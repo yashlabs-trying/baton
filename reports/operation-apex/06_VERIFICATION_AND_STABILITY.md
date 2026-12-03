@@ -1,6 +1,9 @@
 # 06 — Verification and stability
 
-Final source: tag `baton-apex-rc1`. Raw logs are in the evidence archive under
+Final source: tag `baton-apex-rc1` (code verified at `af5792a`; later commits change
+only reports and evidence). The fuzz campaign and the soak ran on `22e90c6`. The two
+later code commits (prompt-HMAC skip, observe-mode schema handling) touch no fuzz
+target; the soak was not repeated after them. Raw logs are in the evidence archive under
 `final/`; `summary.txt` records the commit and Go version.
 
 ## Final regression (after the last source change)

@@ -35,8 +35,8 @@ live-verified. See `reports/phase7/`.
 dependency (`yaml.v3`; SQLite removed), a research-equivalent tool-catalog
 shortlist (13,000-case differential vs the frozen Python reference), reversible
 Gemini tool names, and enforceable `response_format` contracts. Historical
-`reports/` paths cited below now live in `baton-history-evidence.zip`
-(byte-identical). Status and open gates: `reports/operation-apex/`. The full test
+`reports/` paths cited below are preserved byte-for-byte at git tag
+`apex-baseline`. Status and open gates: `reports/operation-apex/`. The full test
 suite with real dependencies, binaries and the container are not yet verified for
 this source; run `scripts/verify.sh` first.
 

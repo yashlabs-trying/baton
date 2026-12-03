@@ -13,7 +13,7 @@
  },
  "A4": {
   "status": "PASS",
-  "evidence": "tag baton-apex-rc1 -> bd52030"
+  "evidence": "tag baton-apex-rc1 -> af5792a"
  },
  "B1": {
   "status": "PASS",
@@ -181,7 +181,7 @@
  },
  "F6": {
   "status": "PASS",
-  "evidence": "20 targets x 90s, 33,619,810 execs; 2 harness defects fixed + re-fuzzed clean; 0 production defects"
+  "evidence": "20 targets x 90s on 22e90c6, 33,619,810 execs; 2 harness defects fixed + re-fuzzed clean; 0 production defects; later code commits touch no fuzz target"
  },
  "F7": {
   "status": "PASS",
@@ -189,7 +189,7 @@
  },
  "F8": {
   "status": "IMPLEMENTED_UNVERIFIED",
-  "evidence": "40 min (30 mixed + 10 adversarial), 1,300,004 successes; goroutines 3->3; cache and session state at bounds; TestApexSoak PASS"
+  "evidence": "40 min (30 mixed + 10 adversarial) on 22e90c6, 1,300,004 successes; goroutines 3->3; cache and session state at bounds; TestApexSoak PASS"
  },
  "F9": {
   "status": "IMPLEMENTED_UNVERIFIED",

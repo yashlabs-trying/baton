@@ -1,5 +1,5 @@
 {
- "source_commit": "bd52030",
+ "source_commit": "af5792a",
  "go": "go1.24.7",
  "command": "CGO_ENABLED=1 go test -race -count=1 <pkgs>",
  "real_dependencies": {

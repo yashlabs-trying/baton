@@ -2,7 +2,7 @@
  "verdict": "NO-GO - ENGINEERING INCOMPLETE",
  "reason": "Environment-blocked gates: full build/regression/race/mod-verify with real dependencies, release binary, container, quickstart, binary-level smoke and performance. No unresolved critical defect is known.",
  "fastest_path_to_strongest_supported_verdict": "On a networked machine: scripts/verify.sh, make release, docker build, qualsmoke --baton, TestApexSoak. If all pass: CONDITIONAL GO (transparent core + tool-name translation qualified; tool_catalog and structured-output enforcement remain experimental until live qualification).",
- "source_commit": "bd52030",
+ "source_commit": "af5792a",
  "gate_counts": {
   "FAIL": 1,
   "PASS": 27,
