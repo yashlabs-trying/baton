@@ -99,7 +99,7 @@ func run() error {
 
 	var store *storage.Store
 	if cfg.Sessions.Enabled {
-		store, err = storage.Open(cfg.Sessions.JournalPath)
+		store, err = storage.OpenWith(storage.Options{JournalPath: cfg.Sessions.JournalPath, JournalMaxBytes: cfg.Sessions.JournalMaxBytes})
 		if err != nil {
 			return err
 		}

@@ -152,3 +152,21 @@ func TestRuntimeRuleScopedToPrimaryBackend(t *testing.T) {
 		t.Fatalf("unrelated backend must not inherit the rule: status %d calls %d %s", resp.StatusCode, calls2.Load(), body)
 	}
 }
+
+// Enforce-mode streams are buffered until validated. The buffer is bounded by
+// reliability.max_buffer_bytes: an oversized answer fails with a typed error,
+// nothing of it reaches the client, and no extra inference is attempted.
+func TestEnforceStreamBufferIsBounded(t *testing.T) {
+	big := `{"name":"` + strings.Repeat("a", 64<<10) + `","port":1,"tags":[]}`
+	_, srv, calls := rfGateway(t, big, structuredCaps, func(c *controlplane.Config) {
+		c.Generation.Validation = "enforce"
+		c.Reliability.MaxBufferBytes = 16 << 10
+	})
+	resp, body := post(t, srv, rfBody(true, rfSchema, ""), nil)
+	if strings.Contains(string(body), "aaaaaaaaaaaaaaaa") {
+		t.Fatalf("buffered content leaked: %.200s", body)
+	}
+	if !strings.Contains(string(body), "buffer_limit_exceeded") || calls.Load() != 1 {
+		t.Fatalf("status %d calls %d body %.300s", resp.StatusCode, calls.Load(), body)
+	}
+}

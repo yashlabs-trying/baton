@@ -2,6 +2,7 @@ package storage
 
 import (
 	"context"
+	"errors"
 	"encoding/json"
 	"fmt"
 	"os"
@@ -126,5 +127,74 @@ func TestJournalingReportsPersistence(t *testing.T) {
 	defer j.Close()
 	if !j.Journaling() {
 		t.Fatal("journal store must report journaling")
+	}
+}
+
+func TestJournalCapStopsOnceAndCountersContinue(t *testing.T) {
+	p := filepath.Join(t.TempDir(), "j.jsonl")
+	s, err := OpenWith(Options{JournalPath: p, JournalMaxBytes: 600})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	ctx := context.Background()
+	stops := 0
+	for i := 0; i < 20; i++ {
+		sig, err := s.RecordTurn(ctx, TurnRecord{SessionID: "s", Tenant: "t", ToolCallHashes: []ToolCallRecord{{Name: "e", ArgsSHA256: "h"}}})
+		if errors.Is(err, ErrJournalStopped) {
+			stops++
+		} else if err != nil {
+			t.Fatal(err)
+		}
+		if i >= 2 && len(sig) != 1 {
+			t.Fatalf("turn %d: repeat counter stopped working after journal cap", i)
+		}
+	}
+	st, _ := os.Stat(p)
+	if stops != 1 || st.Size() > 600 || s.JournalStopped() == "" || s.Journaling() {
+		t.Fatalf("stops=%d size=%d reason=%q", stops, st.Size(), s.JournalStopped())
+	}
+}
+
+func TestJournalTightensExistingPermissionsAndSurvivesCopyTruncate(t *testing.T) {
+	p := filepath.Join(t.TempDir(), "j.jsonl")
+	if err := os.WriteFile(p, []byte("old\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	s, err := OpenWith(Options{JournalPath: p, JournalMaxBytes: 1 << 20})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	if st, _ := os.Stat(p); st.Mode().Perm() != 0o600 {
+		t.Fatalf("mode %v", st.Mode().Perm())
+	}
+	ctx := context.Background()
+	s.RecordTurn(ctx, TurnRecord{SessionID: "s"})
+	if err := os.Truncate(p, 0); err != nil { // copy-truncate rotation
+		t.Fatal(err)
+	}
+	if _, err := s.RecordTurn(ctx, TurnRecord{SessionID: "s"}); err != nil {
+		t.Fatal(err)
+	}
+	b, _ := os.ReadFile(p)
+	if n := strings.Count(string(b), "\n"); n != 1 || b[0] != '{' {
+		t.Fatalf("after truncate: %q", b)
+	}
+}
+
+// Session counters are advisory and process-local by contract.
+func TestCountersResetAcrossRestart(t *testing.T) {
+	p := filepath.Join(t.TempDir(), "j.jsonl")
+	ctx := context.Background()
+	rec := TurnRecord{SessionID: "s", ToolCallHashes: []ToolCallRecord{{Name: "e", ArgsSHA256: "h"}}}
+	a, _ := Open(p)
+	a.RecordTurn(ctx, rec)
+	a.RecordTurn(ctx, rec)
+	a.Close()
+	b, _ := Open(p)
+	defer b.Close()
+	if sig, _ := b.RecordTurn(ctx, rec); len(sig) != 0 {
+		t.Fatal("journal must not be replayed into counters after restart")
 	}
 }

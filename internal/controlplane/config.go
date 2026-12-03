@@ -391,6 +391,10 @@ type SessionConfig struct {
 	// JournalPath optionally appends one JSONL record per turn (hashes and
 	// counts only). Empty keeps session state in memory only.
 	JournalPath string `yaml:"journal_path"`
+	// JournalMaxBytes caps the journal (default 256 MiB). When reached, the
+	// journal stops (logged once, metric baton_session_journal_stopped_total)
+	// and in-memory session state continues. Rotate with copy-truncate.
+	JournalMaxBytes int64 `yaml:"journal_max_bytes"`
 	// SQLitePath is the removed pre-Apex SQLite store. It is still parsed so
 	// that existing configs fail with a migration message instead of an
 	// unknown-field error; any non-empty value is rejected.
@@ -702,8 +706,15 @@ func (c *Config) Validate() error {
 	if c.Reliability.MaxBufferBytes <= 0 || c.Reliability.MaxToolCalls <= 0 || c.Reliability.MaxJSONDepth <= 0 {
 		return fmt.Errorf("reliability limits must be positive")
 	}
-	if c.Reliability.MaxToolCalls > 1024 || c.Reliability.MaxTools > 1024 {
-		return fmt.Errorf("reliability tool limits must not exceed 1024")
+	// Catalogs above 1024 tools are only useful with the authorized
+	// shortlist: the model sees at most k+core tools while every original
+	// schema is still compiled and kept for authorization and validation.
+	maxTools := 1024
+	if c.ToolCatalog.Mode == "experimental" {
+		maxTools = 8192
+	}
+	if c.Reliability.MaxToolCalls > 1024 || c.Reliability.MaxTools > maxTools {
+		return fmt.Errorf("reliability.max_tool_calls must not exceed 1024 and reliability.max_tools must not exceed %d (8192 requires tool_catalog.mode=experimental)", maxTools)
 	}
 	if c.Reliability.Regeneration.MaxAttempts < 0 {
 		return fmt.Errorf("reliability.regeneration.max_attempts must not be negative")
@@ -770,6 +781,9 @@ func (c *Config) Validate() error {
 		if t.Tenant != "" && len(t.Tenant) > 128 {
 			return fmt.Errorf("auth.tokens[%d].tenant is too long", i)
 		}
+	}
+	if c.Sessions.JournalMaxBytes != 0 && c.Sessions.JournalMaxBytes < 1<<20 {
+		return fmt.Errorf("sessions.journal_max_bytes must be at least 1048576 (1 MiB) when set")
 	}
 	if c.Sessions.SQLitePath != "" {
 		return fmt.Errorf("sessions.sqlite_path is no longer supported: session state is in memory; set sessions.journal_path for an optional JSONL turn journal")

@@ -1008,7 +1008,12 @@ func (g *Gateway) finishTurn(cc *chatContext, sessionID string, inferred bool, t
 		}
 		signals, err := g.store.RecordTurn(ctx, rec)
 		if err != nil {
+			// The store returns a journal error once, when it stops the
+			// journal; it never repeats per turn.
 			g.log.Warn("session record failed", "error", err.Error(), "session", sessionID)
+			if errors.Is(err, storage.ErrJournalStopped) {
+				g.metrics.Inc("baton_session_journal_stopped_total", nil)
+			}
 		}
 		for _, sig := range signals {
 			g.metrics.Inc("baton_session_signals_total", telemetry.Labels{"kind": sig.Kind})
