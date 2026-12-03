@@ -50,10 +50,19 @@ func main() {
 	out := flag.String("out", "loadharness.jsonl", "JSONL output")
 	path := flag.String("path", "/v1/chat/completions", "request path")
 	auth := flag.String("auth", "", "bearer token")
+	mix := flag.String("mix", "", "mixed mode: name:size:concurrency[:stream],... run together (Phase 13.5)")
+	duration := flag.Duration("duration", 15*time.Second, "mixed-mode run time")
+	delay := flag.Duration("delay", 0, "mock: upstream delay before answering (simulates generation time)")
 	flag.Parse()
 	switch *mode {
 	case "mock":
+		mockDelay = *delay
 		runMock(*addr)
+	case "mixed":
+		if len(targets) != 1 {
+			log.Fatal("mixed mode takes exactly one -target")
+		}
+		runMixed(parseTarget(targets[0]), *path, *auth, *mix, *duration, *out)
 	case "drive":
 		f, err := os.Create(*out)
 		if err != nil {
@@ -276,9 +285,18 @@ func runMock(addr string) {
 	mux := http.NewServeMux()
 	resp := []byte(`{"id":"chatcmpl-mock","object":"chat.completion","created":1764633600,"model":"qwen2.5-7b-instruct-awq","choices":[{"index":0,"message":{"role":"assistant","content":"ok"},"finish_reason":"stop"}],"usage":{"prompt_tokens":10,"completion_tokens":1,"total_tokens":11}}`)
 	mux.HandleFunc("/v1/chat/completions", func(w http.ResponseWriter, r *http.Request) {
-		n, _ := io.Copy(io.Discard, r.Body)
+		body, _ := io.ReadAll(r.Body)
 		reqs.Add(1)
-		bytesIn.Add(n)
+		bytesIn.Add(int64(len(body)))
+		if mockDelay > 0 {
+			time.Sleep(mockDelay)
+		}
+		if bytes.Contains(body, []byte(`"stream":true`)) {
+			w.Header().Set("Content-Type", "text/event-stream")
+			io.WriteString(w, `data: {"id":"chatcmpl-mock","object":"chat.completion.chunk","created":1764633600,"model":"qwen2.5-7b-instruct-awq","choices":[{"index":0,"delta":{"role":"assistant","content":"ok"},"finish_reason":null}]}`+"\n\n")
+			io.WriteString(w, `data: {"id":"chatcmpl-mock","object":"chat.completion.chunk","created":1764633600,"model":"qwen2.5-7b-instruct-awq","choices":[{"index":0,"delta":{},"finish_reason":"stop"}],"usage":{"prompt_tokens":10,"completion_tokens":1,"total_tokens":11}}`+"\n\ndata: [DONE]\n\n")
+			return
+		}
 		w.Header().Set("Content-Type", "application/json")
 		w.Header().Set("Content-Length", strconv.Itoa(len(resp)))
 		w.Write(resp)
@@ -294,4 +312,136 @@ func runMock(addr string) {
 	srv := &http.Server{Addr: addr, Handler: mux, ReadHeaderTimeout: 10 * time.Second}
 	log.Printf("mock upstream on %s", addr)
 	log.Fatal(srv.ListenAndServe())
+}
+
+var mockDelay time.Duration
+
+type mixClass struct {
+	name        string
+	size, conc  int
+	stream      bool
+	body        []byte
+	mu          sync.Mutex
+	lat, waitMs []float64
+	statuses    map[string]int
+}
+
+// runMixed drives several traffic classes against one target at once and
+// reports, per class, statuses, latency percentiles and admission wait, plus
+// the target's peak RSS and RSS 3 s after the run (Phase 13.5 fairness).
+func runMixed(t target, path, auth, spec string, d time.Duration, out string) {
+	var classes []*mixClass
+	for _, part := range strings.Split(spec, ",") {
+		f := strings.Split(part, ":")
+		if len(f) < 3 {
+			log.Fatalf("bad mix part %q", part)
+		}
+		c, _ := strconv.Atoi(f[2])
+		mc := &mixClass{name: f[0], size: parseSize(f[1]), conc: c, stream: len(f) > 3 && f[3] == "stream", statuses: map[string]int{}}
+		mc.body = agentpayload.Generate(mc.size, mc.stream)
+		classes = append(classes, mc)
+	}
+	total := 0
+	for _, c := range classes {
+		total += c.conc
+	}
+	tr := &http.Transport{MaxIdleConns: total + 16, MaxIdleConnsPerHost: total + 16, DisableCompression: true}
+	client := &http.Client{Transport: tr, Timeout: 120 * time.Second}
+	before := rssKiB(t.pid)
+	var peak atomic.Int64
+	stop := make(chan struct{})
+	go func() {
+		tk := time.NewTicker(20 * time.Millisecond)
+		defer tk.Stop()
+		for {
+			select {
+			case <-stop:
+				return
+			case <-tk.C:
+				if r := rssKiB(t.pid); r > peak.Load() {
+					peak.Store(r)
+				}
+			}
+		}
+	}()
+	deadline := time.Now().Add(d)
+	start := time.Now()
+	var wg sync.WaitGroup
+	for _, c := range classes {
+		for i := 0; i < c.conc; i++ {
+			wg.Add(1)
+			go func(c *mixClass) {
+				defer wg.Done()
+				for time.Now().Before(deadline) {
+					req, _ := http.NewRequest(http.MethodPost, t.url+path, bytes.NewReader(c.body))
+					req.Header.Set("Content-Type", "application/json")
+					if a := cmp.Or(t.auth, auth); a != "" {
+						req.Header.Set("Authorization", "Bearer "+a)
+					}
+					st := time.Now()
+					resp, err := client.Do(req)
+					status := "transport"
+					var wait float64 = -1
+					if err == nil {
+						io.Copy(io.Discard, resp.Body)
+						resp.Body.Close()
+						status = strconv.Itoa(resp.StatusCode)
+						if v := resp.Header.Get("X-Baton-Admission-Wait-Ms"); v != "" {
+							wait, _ = strconv.ParseFloat(v, 64)
+						}
+					}
+					el := float64(time.Since(st).Microseconds()) / 1000
+					c.mu.Lock()
+					c.statuses[status]++
+					if status == "200" {
+						c.lat = append(c.lat, el)
+					}
+					if wait >= 0 {
+						c.waitMs = append(c.waitMs, wait)
+					}
+					c.mu.Unlock()
+				}
+			}(c)
+		}
+	}
+	wg.Wait()
+	wall := time.Since(start).Seconds()
+	close(stop)
+	time.Sleep(3 * time.Second)
+	after := rssKiB(t.pid)
+	f, err := os.Create(out)
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer f.Close()
+	enc := json.NewEncoder(f)
+	q := func(v []float64, p float64) float64 {
+		if len(v) == 0 {
+			return 0
+		}
+		sort.Float64s(v)
+		return v[min(len(v)-1, int(p*float64(len(v))))]
+	}
+	for _, c := range classes {
+		n := 0
+		for _, v := range c.statuses {
+			n += v
+		}
+		row := map[string]any{"target": t.name, "class": c.name, "size": c.size, "concurrency": c.conc, "stream": c.stream,
+			"requests": n, "ok": c.statuses["200"], "statuses": c.statuses,
+			"ok_per_s": float64(c.statuses["200"]) / wall, "p50_ms": q(c.lat, 0.5), "p99_ms": q(c.lat, 0.99), "max_ms": q(c.lat, 1),
+			"admission_wait_p50_ms": q(c.waitMs, 0.5), "admission_wait_p99_ms": q(c.waitMs, 0.99), "admission_wait_samples": len(c.waitMs),
+			"wall_s": wall, "measured": "client-observed, local loopback"}
+		enc.Encode(row)
+		log.Printf("%-10s %-7s c=%-3d ok=%-5d statuses=%v p50=%.1fms p99=%.1fms wait_p99=%.0fms", c.name, sizeName(c.size), c.conc, c.statuses["200"], c.statuses, q(c.lat, 0.5), q(c.lat, 0.99), q(c.waitMs, 0.99))
+	}
+	enc.Encode(map[string]any{"target": t.name, "class": "_process", "before_rss_kib": before, "peak_rss_kib": peak.Load(), "after_3s_rss_kib": after, "wall_s": wall})
+	log.Printf("%s peak RSS %.0f MiB, after 3 s %.0f MiB", t.name, float64(peak.Load())/1024, float64(after)/1024)
+}
+
+func sizeName(n int) string {
+	if n >= 1<<20 {
+		return fmt.Sprintf("%dMiB", n>>20)
+	}
+	return fmt.Sprintf("%dKiB", n>>10)
 }
