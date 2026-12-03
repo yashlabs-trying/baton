@@ -168,7 +168,7 @@ func TestAbstentions(t *testing.T) {
 		{"chat_template_kwargs", req(base, `,"chat_template_kwargs":{"x":1}`), ReasonUnverifiedField},
 		{"guided_json", req(base, `,"guided_json":{}`), ReasonUnverifiedField},
 		{"root ref", req("["+tool("f", `{"$ref":"#/$defs/A","type":"object","additionalProperties":false,"$defs":{"A":{"type":"object"}}}`)+"]", ""), ReasonValidationIncomplete},
-		{"unenforced keyword", req("["+tool("f", `{"type":"object","patternProperties":{"^x":{}},"additionalProperties":false}`)+"]", ""), ReasonValidationIncomplete},
+		{"unenforced keyword", req("["+tool("f", `{"type":"object","dependentSchemas":{"x":{}},"additionalProperties":false}`)+"]", ""), ReasonValidationIncomplete},
 		{"untyped root", req("["+tool("f", `{"properties":{},"additionalProperties":false}`)+"]", ""), ReasonSchemaLocation},
 		{"params not object", req("["+tool("f", `true`)+"]", ""), ReasonSchemaLocation},
 		{"custom tool", req(`[{"type":"custom","custom":{"name":"f"}}]`, ""), ReasonToolType},

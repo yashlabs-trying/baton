@@ -206,6 +206,13 @@ type compiler struct {
 	ids      []string
 }
 
+// patternProp is one compiled patternProperties entry (RE2: ECMA-262 ASCII
+// character classes, which JSON Schema specifies).
+type patternProp struct {
+	re   *regexp.Regexp
+	node *node
+}
+
 func (c *compiler) compile(v *parser.Value, path string) (*node, error) {
 	if v.Kind == parser.VBool {
 		return &node{falseSchema: !v.Bool}, nil
@@ -372,6 +379,21 @@ func (c *compiler) compile(v *parser.Value, path string) (*node, error) {
 				return nil, err
 			}
 			n.propertyNames = child
+		case "patternProperties":
+			if m.Value.Kind != parser.VObject {
+				return nil, fmt.Errorf("%s.patternProperties: must be an object", path)
+			}
+			for _, pm := range m.Value.Obj {
+				re, err := regexp.Compile(pm.Key)
+				if err != nil {
+					return nil, fmt.Errorf("%s.patternProperties[%q]: %w", path, pm.Key, err)
+				}
+				child, err := c.compile(pm.Value, path+".patternProperties["+pm.Key+"]")
+				if err != nil {
+					return nil, err
+				}
+				n.patternProps = append(n.patternProps, patternProp{re: re, node: child})
+			}
 		case "anyOf":
 			children, err := c.compileList(m.Value, path+".anyOf")
 			if err != nil {
@@ -488,6 +510,7 @@ type node struct {
 	minProperties    *int
 	maxProperties    *int
 	propertyNames    *node
+	patternProps     []patternProp
 	anyOf            []*node
 	allOf            []*node
 	oneOf            []*node
@@ -616,8 +639,20 @@ func (s *Schema) validate(n *node, v *parser.Value, path string, depth int, out 
 					*out = append(*out, Violation{Path: path + "." + m.Key, Code: "schema_property_names"})
 				}
 			}
+			// properties and patternProperties both apply; additionalProperties
+			// only to members matched by neither (JSON Schema 2020-12 10.3.2).
+			matched := false
 			if prop, ok := n.properties[m.Key]; ok {
 				s.validate(prop, m.Value, path+"."+m.Key, depth+1, out)
+				matched = true
+			}
+			for _, pp := range n.patternProps {
+				if pp.re.MatchString(m.Key) {
+					s.validate(pp.node, m.Value, path+"."+m.Key, depth+1, out)
+					matched = true
+				}
+			}
+			if matched {
 				continue
 			}
 			if n.additionalSchema != nil {
