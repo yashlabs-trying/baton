@@ -273,7 +273,7 @@ func (b *UniversalBackend) ChatStream(ctx context.Context, req *protocol.Request
 				idx := tc.Index
 				slot, id, isNew := slots.assign(&idx, tc.ID)
 				if isNew {
-					if err := emit(protocol.StreamEvent{Type: protocol.EventToolCallStart, ToolCall: &protocol.ToolCallStream{Index: slot, ID: id, Name: tc.Function.Name}}); err != nil {
+					if err := emit(protocol.StreamEvent{Type: protocol.EventToolCallStart, ToolCall: &protocol.ToolCallStream{Index: slot, ID: id, Name: out.ToolNames.Original(tc.Function.Name)}}); err != nil {
 						return err
 					}
 				}

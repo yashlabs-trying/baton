@@ -277,3 +277,60 @@ func TestUniversalTenantCredentialsAreIsolated(t *testing.T) {
 		t.Fatalf("tenant keys leaked: %+v", seen)
 	}
 }
+
+// Gemini rejects tool names that start with a digit or contain '/'. Baton
+// sends provider-valid names and maps calls back in both response modes.
+func TestUniversalGeminiToolNameRoundTrip(t *testing.T) {
+	var sawDecl []string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var body struct {
+			Tools []struct {
+				FunctionDeclarations []struct {
+					Name string `json:"name"`
+				} `json:"function_declarations"`
+			} `json:"tools"`
+		}
+		raw, _ := io.ReadAll(r.Body)
+		_ = json.Unmarshal(raw, &body)
+		sawDecl = sawDecl[:0]
+		for _, d := range body.Tools[0].FunctionDeclarations {
+			sawDecl = append(sawDecl, d.Name)
+		}
+		if strings.Contains(r.URL.Path, "streamGenerateContent") {
+			w.Header().Set("Content-Type", "text/event-stream")
+			io.WriteString(w, "data: {\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"functionCall\":{\"name\":\"_e.1tool\",\"args\":{\"x\":1}}}]},\"finishReason\":\"STOP\"}]}\n\n")
+			return
+		}
+		w.Header().Set("Content-Type", "application/json")
+		io.WriteString(w, `{"candidates":[{"content":{"role":"model","parts":[{"functionCall":{"name":"_e.tool-2frun","args":{"x":1}}}]},"finishReason":"STOP"}]}`)
+	}))
+	defer srv.Close()
+	b := newUniversal(t, testCompat(t), "gemini", "gemini-x", srv.URL, compat.Credentials{APIKey: "k"})
+	tools := []protocol.Tool{{Name: "1tool", Parameters: json.RawMessage(`{"type":"object"}`)}, {Name: "tool/run", Parameters: json.RawMessage(`{"type":"object"}`)}}
+	ir := &protocol.Request{Model: "gemini-x", Tools: tools,
+		Messages: []protocol.Message{{Role: protocol.RoleUser, Content: []protocol.ContentBlock{{Type: protocol.ContentText, Text: "go"}}}}}
+	resp, err := b.Chat(context.Background(), ir)
+	if err != nil {
+		t.Fatalf("chat: %v", err)
+	}
+	if strings.Join(sawDecl, ",") != "_e.1tool,_e.tool-2frun" {
+		t.Fatalf("declared %v", sawDecl)
+	}
+	if len(resp.Message.ToolCalls) != 1 || resp.Message.ToolCalls[0].Name != "tool/run" {
+		t.Fatalf("non-stream calls %+v", resp.Message.ToolCalls)
+	}
+	ir.Stream = true
+	var names []string
+	_, _, err = b.ChatStream(context.Background(), ir, func(ev protocol.StreamEvent) error {
+		if ev.Type == protocol.EventToolCallStart {
+			names = append(names, ev.ToolCall.Name)
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatalf("stream: %v", err)
+	}
+	if strings.Join(names, ",") != "1tool" {
+		t.Fatalf("stream names %v", names)
+	}
+}

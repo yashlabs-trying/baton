@@ -45,6 +45,9 @@ type ChatRequest struct {
 	schemaPolicy    geminiPolicy
 	openapiNullable bool
 	schemaChanges   []SchemaChange
+	// toolNames is the provider tool-name bijection set by EncodeRequest when
+	// the target protocol restricts tool names (nil = identity).
+	toolNames *ToolNameMap
 }
 
 type StreamOptions struct {

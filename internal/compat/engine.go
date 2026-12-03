@@ -53,6 +53,9 @@ type Outbound struct {
 	// SchemaChanges lists tool-schema translations and relaxations applied
 	// for the target protocol (none on the passthrough path).
 	SchemaChanges []SchemaChange
+	// ToolNames maps provider-facing tool names back to the client's original
+	// names (nil when no name was translated).
+	ToolNames *ToolNameMap
 
 	buf *[]byte // pooled body buffer, released by Release()
 }
@@ -142,6 +145,7 @@ func (c *Compat) Prepare(p *Provider, upstreamModel string, body []byte, cred *C
 			return nil, err
 		}
 		out.SchemaChanges = req.schemaChanges
+		out.ToolNames = req.toolNames
 		bp := bufPool.Get().(*[]byte)
 		nb := req.raw.splice(skeleton, (*bp)[:0])
 		*bp = nb
@@ -351,6 +355,14 @@ func (o *Outbound) TranslateResponse(body []byte) ([]byte, *Usage, error) {
 	}
 	if resp.Model == "" {
 		resp.Model = o.UpstreamModel
+	}
+	if o.ToolNames != nil {
+		for i := range resp.Choices {
+			for j := range resp.Choices[i].Message.ToolCalls {
+				f := &resp.Choices[i].Message.ToolCalls[j].Function
+				f.Name = o.ToolNames.Original(f.Name)
+			}
+		}
 	}
 	b, err := json.Marshal(resp)
 	return b, resp.Usage, err

@@ -104,6 +104,11 @@ func contentToGemParts(req *ChatRequest, raw json.RawMessage) []gemPart {
 
 func (geminiEngine) EncodeRequest(dst []byte, req *ChatRequest, p *Provider, model string) ([]byte, error) {
 	gr := gemReq{}
+	nm, err := buildToolNameMap(req, geminiToolName)
+	if err != nil {
+		return nil, err
+	}
+	req.toolNames = nm
 	names := toolNames(req.Messages)
 	push := func(role string, parts []gemPart) {
 		if len(parts) == 0 {
@@ -133,7 +138,7 @@ func (geminiEngine) EncodeRequest(dst []byte, req *ChatRequest, p *Provider, mod
 				parts = append(parts, gemPart{Text: &t})
 			}
 			for _, tc := range m.ToolCalls {
-				parts = append(parts, gemPart{FunctionCall: &gemFunctionCall{Name: tc.Function.Name, Args: argsObject(tc.Function.Arguments)}})
+				parts = append(parts, gemPart{FunctionCall: &gemFunctionCall{Name: nm.Provider(tc.Function.Name), Args: argsObject(tc.Function.Arguments)}})
 			}
 			push("model", parts)
 		case "tool":
@@ -143,7 +148,7 @@ func (geminiEngine) EncodeRequest(dst []byte, req *ChatRequest, p *Provider, mod
 			if name == "" {
 				name = m.Name
 			}
-			push("user", []gemPart{{FunctionResponse: &gemFuncResp{Name: name, Response: resp}}})
+			push("user", []gemPart{{FunctionResponse: &gemFuncResp{Name: nm.Provider(name), Response: resp}}})
 		default:
 			return nil, fmt.Errorf("%w: role %q", ErrUnsupported, m.Role)
 		}
@@ -166,7 +171,7 @@ func (geminiEngine) EncodeRequest(dst []byte, req *ChatRequest, p *Provider, mod
 				ch.Path = "tools/" + t.Function.Name + ch.Path
 				req.schemaChanges = append(req.schemaChanges, ch)
 			}
-			decls = append(decls, gemFuncDecl{Name: t.Function.Name, Description: t.Function.Description,
+			decls = append(decls, gemFuncDecl{Name: nm.Provider(t.Function.Name), Description: t.Function.Description,
 				Parameters: tr.Schema})
 		}
 		gr.Tools = []gemTool{{FunctionDeclarations: decls}}
@@ -179,7 +184,7 @@ func (geminiEngine) EncodeRequest(dst []byte, req *ChatRequest, p *Provider, mod
 		case "required":
 			fc["mode"] = "ANY"
 		case "function":
-			fc["mode"], fc["allowed_function_names"] = "ANY", []string{tc.Name}
+			fc["mode"], fc["allowed_function_names"] = "ANY", []string{nm.Provider(tc.Name)}
 		}
 		gr.ToolConfig, _ = json.Marshal(map[string]any{"functionCallingConfig": fc})
 	}
