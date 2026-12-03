@@ -298,6 +298,11 @@ type BudgetsConfig struct {
 type RegenerationConfig struct {
 	Enabled     bool `yaml:"enabled"`
 	MaxAttempts int  `yaml:"max_attempts"`
+	// SuppressIneffective stops a regeneration when the model repeated an
+	// identical invalid output, or when the regenerated request would be
+	// identical to one already sent under deterministic sampling (default
+	// true; applies only when regeneration is enabled).
+	SuppressIneffective bool `yaml:"suppress_ineffective"`
 }
 
 type RepairConfig struct {
@@ -396,7 +401,7 @@ func Default() *Config {
 			SchemaCacheEntries: 512, SchemaCacheBytes: 2 << 20,
 			Mode: "strict", MaxBufferBytes: 8 << 20, MaxToolCalls: 32,
 			MaxJSONDepth: 64, MaxTools: 128,
-			Regeneration: RegenerationConfig{Enabled: false, MaxAttempts: 0},
+			Regeneration: RegenerationConfig{Enabled: false, MaxAttempts: 0, SuppressIneffective: true},
 			Repair:       RepairConfig{EscapeControlChars: true, RemoveTrailingComma: true, CloseContainers: true, MaxClosers: 8},
 			Budgets:      BudgetsConfig{MaxTrackedSessions: 4096, IdleTTL: time.Hour},
 		},
