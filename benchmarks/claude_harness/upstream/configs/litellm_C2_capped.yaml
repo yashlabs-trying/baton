@@ -1,0 +1,121 @@
+model_list:
+- model_name: ok
+  litellm_params:
+    model: hosted_vllm/mock
+    api_base: http://127.0.0.1:9000/m/ok/c32/v1
+    api_key: sk-mock
+- model_name: okslow
+  litellm_params:
+    model: hosted_vllm/mock
+    api_base: http://127.0.0.1:9000/m/ok/c64/d15/t200/v1
+    api_key: sk-mock
+- model_name: tool
+  litellm_params:
+    model: hosted_vllm/mock
+    api_base: http://127.0.0.1:9000/m/tool/v1
+    api_key: sk-mock
+- model_name: ptool
+  litellm_params:
+    model: hosted_vllm/mock
+    api_base: http://127.0.0.1:9000/m/ptool/v1
+    api_key: sk-mock
+- model_name: ptool_noindex
+  litellm_params:
+    model: hosted_vllm/mock
+    api_base: http://127.0.0.1:9000/m/ptool_noindex/v1
+    api_key: sk-mock
+- model_name: ptool_interleave
+  litellm_params:
+    model: hosted_vllm/mock
+    api_base: http://127.0.0.1:9000/m/ptool_interleave/v1
+    api_key: sk-mock
+- model_name: badargs
+  litellm_params:
+    model: hosted_vllm/mock
+    api_base: http://127.0.0.1:9000/m/badargs/v1
+    api_key: sk-mock
+- model_name: e429
+  litellm_params:
+    model: hosted_vllm/mock
+    api_base: http://127.0.0.1:9000/m/e429/v1
+    api_key: sk-mock
+- model_name: e500
+  litellm_params:
+    model: hosted_vllm/mock
+    api_base: http://127.0.0.1:9000/m/e500/v1
+    api_key: sk-mock
+- model_name: e503
+  litellm_params:
+    model: hosted_vllm/mock
+    api_base: http://127.0.0.1:9000/m/e503/v1
+    api_key: sk-mock
+- model_name: e503b
+  litellm_params:
+    model: hosted_vllm/mock
+    api_base: http://127.0.0.1:9000/m/e503/v1
+    api_key: sk-mock
+- model_name: rst
+  litellm_params:
+    model: hosted_vllm/mock
+    api_base: http://127.0.0.1:9000/m/rst/v1
+    api_key: sk-mock
+- model_name: notdone
+  litellm_params:
+    model: hosted_vllm/mock
+    api_base: http://127.0.0.1:9000/m/notdone/c32/v1
+    api_key: sk-mock
+- model_name: midrst
+  litellm_params:
+    model: hosted_vllm/mock
+    api_base: http://127.0.0.1:9000/m/midrst/c32/d5/v1
+    api_key: sk-mock
+- model_name: echo
+  litellm_params:
+    model: hosted_vllm/mock
+    api_base: http://127.0.0.1:9000/m/echo/v1
+    api_key: sk-mock
+- model_name: flaky2
+  litellm_params:
+    model: hosted_vllm/mock
+    api_base: http://127.0.0.1:9000/m/flaky2/v1
+    api_key: sk-mock
+- model_name: cancel
+  litellm_params:
+    model: hosted_vllm/mock
+    api_base: http://127.0.0.1:9000/m/ok/c400/d10/v1
+    api_key: sk-mock
+- model_name: dead
+  litellm_params:
+    model: hosted_vllm/mock
+    api_base: http://127.0.0.1:9000/m/e503/v1
+    api_key: sk-mock
+- model_name: dead429
+  litellm_params:
+    model: hosted_vllm/mock
+    api_base: http://127.0.0.1:9000/m/e429/v1
+    api_key: sk-mock
+litellm_settings:
+  set_verbose: false
+  json_logs: true
+  request_timeout: 600
+  num_retries: 2
+  telemetry: false
+  num_retries_per_request: 2
+router_settings:
+  num_retries: 2
+  retry_after: 0
+  fallbacks:
+  - e503:
+    - e503b
+  - e503b:
+    - ok
+  - e429:
+    - ok
+  - e500:
+    - ok
+  - rst:
+    - ok
+  allowed_fails: 1000
+  cooldown_time: 0
+general_settings:
+  master_key: sk-bench-1234

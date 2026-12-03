@@ -1,0 +1,23 @@
+# Phase 14 experimental large-catalog shortlist. Disabled by default.
+# Enable only for explicitly authorized deployments; the original tool catalog
+# remains authoritative for validation.
+server:
+  addr: "127.0.0.1:8080"
+  profiles_dir: "./profiles/models"
+model:
+  id: "qwen2.5-7b-instruct-awq"
+  execution: native
+backend:
+  name: vllm
+  type: openai
+  base_url: "http://127.0.0.1:8000"
+  model: "qwen2.5-7b-instruct-awq"
+tool_catalog:
+  mode: experimental
+  min_tools: 20
+  k: 8
+  core:
+    - read_file
+    - write_file
+    - list_files
+    - run_python

@@ -1,0 +1,1 @@
+{"id": "co-fix-1", "finish_reason": "COMPLETE", "message": {"role": "assistant", "content": [{"type": "text", "text": "Paris: 18C and cloudy."}]}, "usage": {"billed_units": {"input_tokens": 42, "output_tokens": 11}, "tokens": {"input_tokens": 42, "output_tokens": 11}}}

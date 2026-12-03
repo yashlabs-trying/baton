@@ -1,0 +1,14 @@
+data: {"id": "chatcmpl-fix-1", "object": "chat.completion.chunk", "created": 1700000000, "model": "{model}", "choices": [{"index": 0, "delta": {"role": "assistant", "content": ""}, "finish_reason": null}]}
+
+data: {"id": "chatcmpl-fix-1", "object": "chat.completion.chunk", "created": 1700000000, "model": "{model}", "choices": [{"index": 0, "delta": {"content": "Paris: "}, "finish_reason": null}]}
+
+data: {"id": "chatcmpl-fix-1", "object": "chat.completion.chunk", "created": 1700000000, "model": "{model}", "choices": [{"index": 0, "delta": {"content": "18C and "}, "finish_reason": null}]}
+
+data: {"id": "chatcmpl-fix-1", "object": "chat.completion.chunk", "created": 1700000000, "model": "{model}", "choices": [{"index": 0, "delta": {"content": "cloudy."}, "finish_reason": null}]}
+
+data: {"id": "chatcmpl-fix-1", "object": "chat.completion.chunk", "created": 1700000000, "model": "{model}", "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
+
+data: {"id": "chatcmpl-fix-1", "object": "chat.completion.chunk", "created": 1700000000, "model": "{model}", "choices": [], "usage": {"prompt_tokens": 42, "completion_tokens": 11, "total_tokens": 53}}
+
+data: [DONE]
+

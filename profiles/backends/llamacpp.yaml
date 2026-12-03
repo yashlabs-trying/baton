@@ -1,0 +1,17 @@
+name: llama.cpp
+type: openai
+status: live-cpu-verified-protocol-only
+version: "llama-cpp-python 0.3.38"
+endpoints:
+  completions: /v1/completions
+  chat: /v1/chat/completions
+capabilities:
+  native_tool_parsing: false
+  structured_output: false
+  raw_completion: true
+  usage: false
+  cancellation: true
+notes:
+  - "Used only for the gateway-owned raw-generation path in Phase 1."
+  - "Chat-completion tool handling depends on model-specific jinja handlers; Baton does not rely on them."
+  - "Usage is unavailable on the streaming completions path used here, so token metrics are reported as unavailable for live CPU runs."

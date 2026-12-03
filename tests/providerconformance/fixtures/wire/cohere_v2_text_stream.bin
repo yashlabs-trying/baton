@@ -1,0 +1,21 @@
+event: message-start
+data: {"type": "message-start", "id": "co-fix-1", "delta": {"message": {"role": "assistant"}}}
+
+event: content-start
+data: {"type": "content-start", "index": 0, "delta": {"message": {"content": {"type": "text", "text": ""}}}}
+
+event: content-delta
+data: {"type": "content-delta", "index": 0, "delta": {"message": {"content": {"text": "Paris: "}}}}
+
+event: content-delta
+data: {"type": "content-delta", "index": 0, "delta": {"message": {"content": {"text": "18C and "}}}}
+
+event: content-delta
+data: {"type": "content-delta", "index": 0, "delta": {"message": {"content": {"text": "cloudy."}}}}
+
+event: content-end
+data: {"type": "content-end", "index": 0}
+
+event: message-end
+data: {"type": "message-end", "delta": {"finish_reason": "COMPLETE", "usage": {"tokens": {"input_tokens": 42, "output_tokens": 11}}}}
+

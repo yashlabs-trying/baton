@@ -1,0 +1,6092 @@
+{
+ "matrix": {
+  "('normal', 'normal')": 113,
+  "('normal', 'none')": 10,
+  "('none', 'normal')": 1,
+  "('double_escaped', 'normal')": 24,
+  "('double_escaped', 'double_escaped')": 6,
+  "('normal', 'double_escaped')": 6
+ },
+ "tasks": [
+  {
+   "task": "q2_add_026",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_026.py\"}",
+    "turns": 3,
+    "tokens": 1307
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_026.py\"}",
+    "turns": 2,
+    "tokens": 769
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_026.py\"}",
+    "turns": 3,
+    "tokens": 1307
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_026.py\"}",
+    "turns": 3,
+    "tokens": 1307
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_026.py\"}",
+    "turns": 3,
+    "tokens": 1307
+   }
+  },
+  {
+   "task": "q2_add_027",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_027.py\"}",
+    "turns": 2,
+    "tokens": 799
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_027.py\"}",
+    "turns": 2,
+    "tokens": 769
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_027.py\"}",
+    "turns": 2,
+    "tokens": 799
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_027.py\"}",
+    "turns": 2,
+    "tokens": 799
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_027.py\"}",
+    "turns": 3,
+    "tokens": 1307
+   }
+  },
+  {
+   "task": "q2_add_028",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_028.py\"}",
+    "turns": 2,
+    "tokens": 800
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_028.py\"}",
+    "turns": 2,
+    "tokens": 770
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_028.py\"}",
+    "turns": 2,
+    "tokens": 800
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_028.py\"}",
+    "turns": 2,
+    "tokens": 800
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_028.py\"}",
+    "turns": 3,
+    "tokens": 1308
+   }
+  },
+  {
+   "task": "q2_add_029",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_029.py\"}",
+    "turns": 2,
+    "tokens": 800
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_029.py\"}",
+    "turns": 2,
+    "tokens": 769
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_029.py\"}",
+    "turns": 2,
+    "tokens": 800
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_029.py\"}",
+    "turns": 2,
+    "tokens": 800
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_029.py\"}",
+    "turns": 3,
+    "tokens": 1309
+   }
+  },
+  {
+   "task": "q2_add_030",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_030.py\"}",
+    "turns": 2,
+    "tokens": 799
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_030.py\"}",
+    "turns": 2,
+    "tokens": 769
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_030.py\"}",
+    "turns": 2,
+    "tokens": 799
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_030.py\"}",
+    "turns": 2,
+    "tokens": 799
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_030.py\"}",
+    "turns": 3,
+    "tokens": 1307
+   }
+  },
+  {
+   "task": "q2_add_031",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_031.py\"}",
+    "turns": 2,
+    "tokens": 822
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_031.py\"}",
+    "turns": 2,
+    "tokens": 770
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_031.py\"}",
+    "turns": 2,
+    "tokens": 822
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_031.py\"}",
+    "turns": 2,
+    "tokens": 822
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_031.py\"}",
+    "turns": 3,
+    "tokens": 1356
+   }
+  },
+  {
+   "task": "q2_add_032",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_032.py\"}",
+    "turns": 2,
+    "tokens": 799
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_032.py\"}",
+    "turns": 2,
+    "tokens": 769
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_032.py\"}",
+    "turns": 2,
+    "tokens": 799
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_032.py\"}",
+    "turns": 2,
+    "tokens": 799
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_032.py\"}",
+    "turns": 3,
+    "tokens": 1306
+   }
+  },
+  {
+   "task": "q2_add_033",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_033.py\"}",
+    "turns": 2,
+    "tokens": 799
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_033.py\"}",
+    "turns": 2,
+    "tokens": 769
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_033.py\"}",
+    "turns": 2,
+    "tokens": 799
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_033.py\"}",
+    "turns": 2,
+    "tokens": 799
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_033.py\"}",
+    "turns": 3,
+    "tokens": 1309
+   }
+  },
+  {
+   "task": "q2_add_034",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_034.py\"}",
+    "turns": 2,
+    "tokens": 799
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_034.py\"}",
+    "turns": 2,
+    "tokens": 770
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_034.py\"}",
+    "turns": 2,
+    "tokens": 799
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_034.py\"}",
+    "turns": 2,
+    "tokens": 799
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_034.py\"}",
+    "turns": 3,
+    "tokens": 1307
+   }
+  },
+  {
+   "task": "q2_add_035",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_035.py\"}",
+    "turns": 2,
+    "tokens": 799
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_035.py\"}",
+    "turns": 2,
+    "tokens": 769
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_035.py\"}",
+    "turns": 2,
+    "tokens": 799
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_035.py\"}",
+    "turns": 2,
+    "tokens": 799
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_035.py\"}",
+    "turns": 3,
+    "tokens": 1310
+   }
+  },
+  {
+   "task": "q2_add_036",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_036.py\"}",
+    "turns": 2,
+    "tokens": 802
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_036.py\"}",
+    "turns": 2,
+    "tokens": 772
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_036.py\"}",
+    "turns": 2,
+    "tokens": 802
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_036.py\"}",
+    "turns": 2,
+    "tokens": 802
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_036.py\"}",
+    "turns": 3,
+    "tokens": 1317
+   }
+  },
+  {
+   "task": "q2_add_037",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_037.py\"}",
+    "turns": 2,
+    "tokens": 802
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_037.py\"}",
+    "turns": 2,
+    "tokens": 772
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_037.py\"}",
+    "turns": 2,
+    "tokens": 802
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_037.py\"}",
+    "turns": 2,
+    "tokens": 802
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_037.py\"}",
+    "turns": 3,
+    "tokens": 1316
+   }
+  },
+  {
+   "task": "q2_add_038",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_038.py\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_038.py\"}",
+    "turns": 2,
+    "tokens": 771
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_038.py\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_038.py\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_038.py\"}",
+    "turns": 3,
+    "tokens": 1314
+   }
+  },
+  {
+   "task": "q2_add_039",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_039.py\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_039.py\"}",
+    "turns": 2,
+    "tokens": 771
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_039.py\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_039.py\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_039.py\"}",
+    "turns": 3,
+    "tokens": 1314
+   }
+  },
+  {
+   "task": "q2_add_040",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_040.py\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_040.py\"}",
+    "turns": 2,
+    "tokens": 771
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_040.py\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_040.py\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_040.py\"}",
+    "turns": 3,
+    "tokens": 1315
+   }
+  },
+  {
+   "task": "q2_add_041",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_041.py\"}",
+    "turns": 2,
+    "tokens": 814
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_041.py\"}",
+    "turns": 2,
+    "tokens": 769
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_041.py\"}",
+    "turns": 2,
+    "tokens": 814
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_041.py\"}",
+    "turns": 2,
+    "tokens": 814
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_041.py\"}",
+    "turns": 3,
+    "tokens": 1340
+   }
+  },
+  {
+   "task": "q2_add_042",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_042.py\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_042.py\"}",
+    "turns": 2,
+    "tokens": 771
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_042.py\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_042.py\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_042.py\"}",
+    "turns": 3,
+    "tokens": 1314
+   }
+  },
+  {
+   "task": "q2_add_043",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_043.py\"}",
+    "turns": 2,
+    "tokens": 802
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_043.py\"}",
+    "turns": 2,
+    "tokens": 772
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_043.py\"}",
+    "turns": 2,
+    "tokens": 802
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_043.py\"}",
+    "turns": 2,
+    "tokens": 802
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_043.py\"}",
+    "turns": 3,
+    "tokens": 1317
+   }
+  },
+  {
+   "task": "q2_add_044",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_044.py\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_044.py\"}",
+    "turns": 2,
+    "tokens": 771
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_044.py\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_044.py\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_044.py\"}",
+    "turns": 3,
+    "tokens": 1314
+   }
+  },
+  {
+   "task": "q2_add_045",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_045.py\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_045.py\"}",
+    "turns": 2,
+    "tokens": 771
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_045.py\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_045.py\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_045.py\"}",
+    "turns": 3,
+    "tokens": 1314
+   }
+  },
+  {
+   "task": "q2_add_046",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_046.py\"}",
+    "turns": 2,
+    "tokens": 802
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_046.py\"}",
+    "turns": 2,
+    "tokens": 771
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_046.py\"}",
+    "turns": 2,
+    "tokens": 802
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_046.py\"}",
+    "turns": 2,
+    "tokens": 802
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_046.py\"}",
+    "turns": 3,
+    "tokens": 1316
+   }
+  },
+  {
+   "task": "q2_add_047",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_047.py\"}",
+    "turns": 2,
+    "tokens": 814
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_047.py\"}",
+    "turns": 2,
+    "tokens": 784
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_047.py\"}",
+    "turns": 2,
+    "tokens": 814
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_047.py\"}",
+    "turns": 2,
+    "tokens": 814
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_047.py\"}",
+    "turns": 3,
+    "tokens": 1340
+   }
+  },
+  {
+   "task": "q2_add_048",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_048.py\"}",
+    "turns": 2,
+    "tokens": 802
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_048.py\"}",
+    "turns": 2,
+    "tokens": 771
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_048.py\"}",
+    "turns": 2,
+    "tokens": 802
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_048.py\"}",
+    "turns": 2,
+    "tokens": 802
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_048.py\"}",
+    "turns": 3,
+    "tokens": 1316
+   }
+  },
+  {
+   "task": "q2_add_049",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_049.py\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_049.py\"}",
+    "turns": 2,
+    "tokens": 771
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_049.py\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_049.py\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_049.py\"}",
+    "turns": 3,
+    "tokens": 1314
+   }
+  },
+  {
+   "task": "q2_add_050",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_050.py\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_050.py\"}",
+    "turns": 2,
+    "tokens": 771
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_050.py\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_050.py\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_add_050.py\"}",
+    "turns": 3,
+    "tokens": 1315
+   }
+  },
+  {
+   "task": "q2_config_081",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_081.json\", \"content\": \"{\\\"value\\\": 984, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 782
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_081.json\", \"content\": \"{\\\"value\\\": 984, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 748
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_081.json\", \"content\": \"{\\\"value\\\": 984, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 782
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_081.json\", \"content\": \"{\\\"value\\\": 984, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 782
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_081.json\", \"content\": \"{\\\"value\\\": 984, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 782
+   }
+  },
+  {
+   "task": "q2_config_082",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_082.json\", \"content\": \"{\\\"value\\\": 522, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 779
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "none",
+    "args": null,
+    "turns": 1,
+    "tokens": 349
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_082.json\", \"content\": \"{\\\"value\\\": 522, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 779
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_082.json\", \"content\": \"{\\\"value\\\": 522, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 779
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_082.json\", \"content\": \"{\\\"value\\\": 522, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 779
+   }
+  },
+  {
+   "task": "q2_config_083",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_083.json\", \"content\": \"{\\\"value\\\": 965, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 779
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_083.json\"}",
+    "turns": 2,
+    "tokens": 1073
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_083.json\", \"content\": \"{\\\"value\\\": 965, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 779
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_083.json\", \"content\": \"{\\\"value\\\": 965, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 779
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_083.json\", \"content\": \"{\\\"value\\\": 965, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 779
+   }
+  },
+  {
+   "task": "q2_config_084",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_084.json\", \"content\": \"{\\\"value\\\": 338, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 778
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "none",
+    "args": null,
+    "turns": 1,
+    "tokens": 349
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_084.json\", \"content\": \"{\\\"value\\\": 338, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 778
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_084.json\", \"content\": \"{\\\"value\\\": 338, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 778
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_084.json\", \"content\": \"{\\\"value\\\": 338, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 778
+   }
+  },
+  {
+   "task": "q2_config_085",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_085.json\", \"content\": \"{\\\"value\\\": 935, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 782
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_085.json\"}",
+    "turns": 2,
+    "tokens": 958
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_085.json\", \"content\": \"{\\\"value\\\": 935, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 782
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_085.json\", \"content\": \"{\\\"value\\\": 935, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 782
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_085.json\", \"content\": \"{\\\"value\\\": 935, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 782
+   }
+  },
+  {
+   "task": "q2_config_086",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_086.json\", \"content\": \"{\\\"value\\\": 656, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 779
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_086.json\"}",
+    "turns": 2,
+    "tokens": 942
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_086.json\", \"content\": \"{\\\"value\\\": 656, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 779
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_086.json\", \"content\": \"{\\\"value\\\": 656, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 779
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_086.json\", \"content\": \"{\\\"value\\\": 656, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 779
+   }
+  },
+  {
+   "task": "q2_config_087",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_087.json\", \"content\": \"{\\\"value\\\": 695, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 782
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "none",
+    "args": null,
+    "turns": 1,
+    "tokens": 349
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_087.json\", \"content\": \"{\\\"value\\\": 695, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 782
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_087.json\", \"content\": \"{\\\"value\\\": 695, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 782
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_087.json\", \"content\": \"{\\\"value\\\": 695, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 782
+   }
+  },
+  {
+   "task": "q2_config_088",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_088.json\", \"content\": \"{\\\"value\\\": 230, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 782
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "none",
+    "args": null,
+    "turns": 1,
+    "tokens": 349
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_088.json\", \"content\": \"{\\\"value\\\": 230, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 782
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_088.json\", \"content\": \"{\\\"value\\\": 230, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 782
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_088.json\", \"content\": \"{\\\"value\\\": 230, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 782
+   }
+  },
+  {
+   "task": "q2_config_089",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_089.json\", \"content\": \"{\\\"value\\\": 650, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 779
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "none",
+    "args": null,
+    "turns": 1,
+    "tokens": 349
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_089.json\", \"content\": \"{\\\"value\\\": 650, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 779
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_089.json\", \"content\": \"{\\\"value\\\": 650, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 779
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_089.json\", \"content\": \"{\\\"value\\\": 650, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 779
+   }
+  },
+  {
+   "task": "q2_config_090",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_090.json\", \"content\": \"{\\\"value\\\": 391, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 782
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "none",
+    "args": null,
+    "turns": 1,
+    "tokens": 349
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_090.json\", \"content\": \"{\\\"value\\\": 391, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 782
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_090.json\", \"content\": \"{\\\"value\\\": 391, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 782
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_090.json\", \"content\": \"{\\\"value\\\": 391, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 782
+   }
+  },
+  {
+   "task": "q2_config_091",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_091.json\", \"content\": \"{\\\"value\\\": 575, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 779
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "none",
+    "args": null,
+    "turns": 1,
+    "tokens": 349
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_091.json\", \"content\": \"{\\\"value\\\": 575, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 779
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_091.json\", \"content\": \"{\\\"value\\\": 575, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 779
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_091.json\", \"content\": \"{\\\"value\\\": 575, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 779
+   }
+  },
+  {
+   "task": "q2_config_092",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_092.json\", \"content\": \"{\\\"value\\\": 146, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 777
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "none",
+    "args": null,
+    "turns": 1,
+    "tokens": 349
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_092.json\", \"content\": \"{\\\"value\\\": 146, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 777
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_092.json\", \"content\": \"{\\\"value\\\": 146, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 777
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_092.json\", \"content\": \"{\\\"value\\\": 146, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 777
+   }
+  },
+  {
+   "task": "q2_config_093",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_093.json\", \"content\": \"{\\\"value\\\": 331, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 779
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "none",
+    "args": null,
+    "turns": 1,
+    "tokens": 349
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_093.json\", \"content\": \"{\\\"value\\\": 331, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 779
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_093.json\", \"content\": \"{\\\"value\\\": 331, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 779
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_093.json\", \"content\": \"{\\\"value\\\": 331, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 779
+   }
+  },
+  {
+   "task": "q2_config_094",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_094.json\", \"content\": \"{\\\"value\\\": 421, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 779
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "none",
+    "args": null,
+    "turns": 1,
+    "tokens": 349
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_094.json\", \"content\": \"{\\\"value\\\": 421, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 779
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_094.json\", \"content\": \"{\\\"value\\\": 421, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 779
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_094.json\", \"content\": \"{\\\"value\\\": 421, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 779
+   }
+  },
+  {
+   "task": "q2_config_095",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_095.json\", \"content\": \"{\\\"value\\\": 218, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 778
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_095.json\"}",
+    "turns": 2,
+    "tokens": 942
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_095.json\", \"content\": \"{\\\"value\\\": 218, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 778
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_095.json\", \"content\": \"{\\\"value\\\": 218, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 778
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_config_095.json\", \"content\": \"{\\\"value\\\": 218, \\\"enabled\\\": true}\"}",
+    "turns": 2,
+    "tokens": 778
+   }
+  },
+  {
+   "task": "q2_context_141",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_141.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_141.txt\"}",
+    "turns": 3,
+    "tokens": 1748
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_141.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_141.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_141.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   }
+  },
+  {
+   "task": "q2_context_142",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_142.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_142.txt\"}",
+    "turns": 3,
+    "tokens": 1748
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_142.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_142.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_142.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   }
+  },
+  {
+   "task": "q2_context_143",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_143.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_143.txt\"}",
+    "turns": 3,
+    "tokens": 1748
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_143.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_143.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_143.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   }
+  },
+  {
+   "task": "q2_context_144",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_144.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_144.txt\"}",
+    "turns": 3,
+    "tokens": 1748
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_144.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_144.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_144.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   }
+  },
+  {
+   "task": "q2_context_145",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_145.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_145.txt\"}",
+    "turns": 3,
+    "tokens": 1748
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_145.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_145.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_145.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   }
+  },
+  {
+   "task": "q2_context_146",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_146.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_146.txt\"}",
+    "turns": 3,
+    "tokens": 1748
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_146.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_146.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_146.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   }
+  },
+  {
+   "task": "q2_context_147",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_147.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_147.txt\"}",
+    "turns": 3,
+    "tokens": 1748
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_147.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_147.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_147.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   }
+  },
+  {
+   "task": "q2_context_148",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_148.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_148.txt\"}",
+    "turns": 3,
+    "tokens": 1748
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_148.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_148.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_148.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   }
+  },
+  {
+   "task": "q2_context_149",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_149.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_149.txt\"}",
+    "turns": 3,
+    "tokens": 1748
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_149.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_149.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_149.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   }
+  },
+  {
+   "task": "q2_context_150",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_150.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_150.txt\"}",
+    "turns": 3,
+    "tokens": 1748
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_150.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_150.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_150.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   }
+  },
+  {
+   "task": "q2_context_151",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_151.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_151.txt\"}",
+    "turns": 3,
+    "tokens": 1748
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_151.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_151.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_151.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   }
+  },
+  {
+   "task": "q2_context_152",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_152.txt\"}",
+    "turns": 2,
+    "tokens": 1169
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_152.txt\"}",
+    "turns": 3,
+    "tokens": 1748
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_152.txt\"}",
+    "turns": 2,
+    "tokens": 1169
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_152.txt\"}",
+    "turns": 3,
+    "tokens": 1826
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_152.txt\"}",
+    "turns": 3,
+    "tokens": 2056
+   }
+  },
+  {
+   "task": "q2_context_153",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_153.txt\"}",
+    "turns": 2,
+    "tokens": 1168
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_153.txt\"}",
+    "turns": 3,
+    "tokens": 1748
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_153.txt\"}",
+    "turns": 2,
+    "tokens": 1169
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_153.txt\"}",
+    "turns": 3,
+    "tokens": 1826
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_153.txt\"}",
+    "turns": 3,
+    "tokens": 2056
+   }
+  },
+  {
+   "task": "q2_context_154",
+   "direct_native": {
+    "success": false,
+    "kind": "none",
+    "args": null,
+    "turns": 1,
+    "tokens": 419
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_154.txt\"}",
+    "turns": 3,
+    "tokens": 1748
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "none",
+    "args": null,
+    "turns": 1,
+    "tokens": 419
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_154.txt\"}",
+    "turns": 3,
+    "tokens": 1842
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "none",
+    "args": null,
+    "turns": 1,
+    "tokens": 0
+   }
+  },
+  {
+   "task": "q2_context_155",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_155.txt\"}",
+    "turns": 2,
+    "tokens": 1169
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_155.txt\"}",
+    "turns": 3,
+    "tokens": 1748
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_155.txt\"}",
+    "turns": 2,
+    "tokens": 1169
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_155.txt\"}",
+    "turns": 3,
+    "tokens": 1826
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_155.txt\"}",
+    "turns": 3,
+    "tokens": 2049
+   }
+  },
+  {
+   "task": "q2_context_156",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_156.txt\"}",
+    "turns": 2,
+    "tokens": 1169
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_156.txt\"}",
+    "turns": 3,
+    "tokens": 1748
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_156.txt\"}",
+    "turns": 2,
+    "tokens": 1169
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_156.txt\"}",
+    "turns": 3,
+    "tokens": 1826
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_156.txt\"}",
+    "turns": 3,
+    "tokens": 2056
+   }
+  },
+  {
+   "task": "q2_context_157",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_157.txt\"}",
+    "turns": 2,
+    "tokens": 1169
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_157.txt\"}",
+    "turns": 3,
+    "tokens": 1748
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_157.txt\"}",
+    "turns": 2,
+    "tokens": 1169
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_157.txt\"}",
+    "turns": 3,
+    "tokens": 1826
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_157.txt\"}",
+    "turns": 3,
+    "tokens": 2000
+   }
+  },
+  {
+   "task": "q2_context_158",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_158.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_158.txt\"}",
+    "turns": 3,
+    "tokens": 1748
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_158.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_158.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_158.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   }
+  },
+  {
+   "task": "q2_context_159",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_159.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_159.txt\"}",
+    "turns": 3,
+    "tokens": 1748
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_159.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_159.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_159.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   }
+  },
+  {
+   "task": "q2_context_160",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_160.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_160.txt\"}",
+    "turns": 3,
+    "tokens": 1748
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_160.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_160.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_context_160.txt\"}",
+    "turns": 3,
+    "tokens": 1788
+   }
+  },
+  {
+   "task": "q2_create_001",
+   "direct_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_001.py\", \"content\": \"def q2_create_001():\\\\n    return 155\"}",
+    "turns": 2,
+    "tokens": 795
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_001.py\", \"content\": \"def q2_create_001():\\n    return 155\"}",
+    "turns": 2,
+    "tokens": 765
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_001.py\", \"content\": \"def q2_create_001():\\\\n    return 155\"}",
+    "turns": 2,
+    "tokens": 795
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_001.py\", \"content\": \"def q2_create_001():\\\\n    return 155\"}",
+    "turns": 2,
+    "tokens": 795
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_001.py\", \"content\": \"def q2_create_001():\\\\n    return 155\"}",
+    "turns": 2,
+    "tokens": 795
+   }
+  },
+  {
+   "task": "q2_create_002",
+   "direct_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_002.py\", \"content\": \"def q2_create_002():\\\\n    return 934\"}",
+    "turns": 2,
+    "tokens": 795
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_002.py\", \"content\": \"def q2_create_002():\\\\n    return 934\"}",
+    "turns": 2,
+    "tokens": 765
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_002.py\", \"content\": \"def q2_create_002():\\\\n    return 934\"}",
+    "turns": 2,
+    "tokens": 795
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_002.py\", \"content\": \"def q2_create_002():\\\\n    return 934\"}",
+    "turns": 2,
+    "tokens": 795
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_002.py\", \"content\": \"def q2_create_002():\\\\n    return 934\"}",
+    "turns": 2,
+    "tokens": 795
+   }
+  },
+  {
+   "task": "q2_create_003",
+   "direct_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_003.py\", \"content\": \"def q2_create_003():\\\\n    return 265\"}",
+    "turns": 2,
+    "tokens": 795
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_003.py\", \"content\": \"def q2_create_003():\\\\n    return 265\"}",
+    "turns": 2,
+    "tokens": 765
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_003.py\", \"content\": \"def q2_create_003():\\\\n    return 265\"}",
+    "turns": 2,
+    "tokens": 795
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_003.py\", \"content\": \"def q2_create_003():\\\\n    return 265\"}",
+    "turns": 2,
+    "tokens": 795
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_003.py\", \"content\": \"def q2_create_003():\\\\n    return 265\"}",
+    "turns": 2,
+    "tokens": 795
+   }
+  },
+  {
+   "task": "q2_create_004",
+   "direct_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_004.py\", \"content\": \"def q2_create_004():\\\\n    return 162\"}",
+    "turns": 2,
+    "tokens": 795
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_004.py\", \"content\": \"def q2_create_004():\\\\n    return 162\"}",
+    "turns": 2,
+    "tokens": 765
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_004.py\", \"content\": \"def q2_create_004():\\\\n    return 162\"}",
+    "turns": 2,
+    "tokens": 795
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_004.py\", \"content\": \"def q2_create_004():\\\\n    return 162\"}",
+    "turns": 2,
+    "tokens": 795
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_004.py\", \"content\": \"def q2_create_004():\\\\n    return 162\"}",
+    "turns": 2,
+    "tokens": 795
+   }
+  },
+  {
+   "task": "q2_create_005",
+   "direct_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_005.py\", \"content\": \"def q2_create_005():\\\\n    return 249\"}",
+    "turns": 2,
+    "tokens": 795
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_005.py\", \"content\": \"def q2_create_005():\\n    return 249\"}",
+    "turns": 2,
+    "tokens": 765
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_005.py\", \"content\": \"def q2_create_005():\\\\n    return 249\"}",
+    "turns": 2,
+    "tokens": 795
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_005.py\", \"content\": \"def q2_create_005():\\\\n    return 249\"}",
+    "turns": 2,
+    "tokens": 795
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_005.py\", \"content\": \"def q2_create_005():\\\\n    return 249\"}",
+    "turns": 2,
+    "tokens": 795
+   }
+  },
+  {
+   "task": "q2_create_006",
+   "direct_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_006.py\", \"content\": \"def q2_create_006():\\\\n    return 207\"}",
+    "turns": 2,
+    "tokens": 795
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_006.py\", \"content\": \"def q2_create_006():\\n    return 207\"}",
+    "turns": 2,
+    "tokens": 765
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_006.py\", \"content\": \"def q2_create_006():\\\\n    return 207\"}",
+    "turns": 2,
+    "tokens": 795
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_006.py\", \"content\": \"def q2_create_006():\\\\n    return 207\"}",
+    "turns": 2,
+    "tokens": 795
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_006.py\", \"content\": \"def q2_create_006():\\\\n    return 207\"}",
+    "turns": 2,
+    "tokens": 795
+   }
+  },
+  {
+   "task": "q2_create_007",
+   "direct_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_007.py\", \"content\": \"def q2_create_007():\\\\n    return 179\"}",
+    "turns": 2,
+    "tokens": 795
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_007.py\", \"content\": \"def q2_create_007():\\n    return 179\"}",
+    "turns": 2,
+    "tokens": 765
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_007.py\", \"content\": \"def q2_create_007():\\\\n    return 179\"}",
+    "turns": 2,
+    "tokens": 795
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_007.py\", \"content\": \"def q2_create_007():\\\\n    return 179\"}",
+    "turns": 2,
+    "tokens": 795
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_007.py\", \"content\": \"def q2_create_007():\\\\n    return 179\"}",
+    "turns": 2,
+    "tokens": 795
+   }
+  },
+  {
+   "task": "q2_create_008",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_008.py\", \"content\": \"def q2_create_008():\\n    return 79\"}",
+    "turns": 2,
+    "tokens": 790
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_008.py\", \"content\": \"def q2_create_008():\\n    return 79\"}",
+    "turns": 2,
+    "tokens": 762
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_008.py\", \"content\": \"def q2_create_008():\\n    return 79\"}",
+    "turns": 2,
+    "tokens": 790
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_008.py\", \"content\": \"def q2_create_008():\\n    return 79\"}",
+    "turns": 2,
+    "tokens": 790
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_008.py\", \"content\": \"def q2_create_008():\\n    return 79\"}",
+    "turns": 2,
+    "tokens": 790
+   }
+  },
+  {
+   "task": "q2_create_009",
+   "direct_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_009.py\", \"content\": \"def q2_create_009():\\\\n    return 922\"}",
+    "turns": 2,
+    "tokens": 796
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_009.py\", \"content\": \"def q2_create_009():\\\\n    return 922\"}",
+    "turns": 2,
+    "tokens": 766
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_009.py\", \"content\": \"def q2_create_009():\\\\n    return 922\"}",
+    "turns": 2,
+    "tokens": 796
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_009.py\", \"content\": \"def q2_create_009():\\\\n    return 922\"}",
+    "turns": 2,
+    "tokens": 796
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_009.py\", \"content\": \"def q2_create_009():\\\\n    return 922\"}",
+    "turns": 2,
+    "tokens": 796
+   }
+  },
+  {
+   "task": "q2_create_010",
+   "direct_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_010.py\", \"content\": \"def q2_create_010():\\\\n    return 961\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_010.py\", \"content\": \"def q2_create_010():\\n    return 961\"}",
+    "turns": 2,
+    "tokens": 771
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_010.py\", \"content\": \"def q2_create_010():\\\\n    return 961\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_010.py\", \"content\": \"def q2_create_010():\\\\n    return 961\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_010.py\", \"content\": \"def q2_create_010():\\\\n    return 961\"}",
+    "turns": 2,
+    "tokens": 801
+   }
+  },
+  {
+   "task": "q2_create_011",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_011.py\", \"content\": \"def q2_create_011():\\n    return 97\"}",
+    "turns": 2,
+    "tokens": 790
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_011.py\", \"content\": \"def q2_create_011():\\n    return 97\"}",
+    "turns": 2,
+    "tokens": 760
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_011.py\", \"content\": \"def q2_create_011():\\n    return 97\"}",
+    "turns": 2,
+    "tokens": 790
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_011.py\", \"content\": \"def q2_create_011():\\n    return 97\"}",
+    "turns": 2,
+    "tokens": 790
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_011.py\", \"content\": \"def q2_create_011():\\n    return 97\"}",
+    "turns": 2,
+    "tokens": 790
+   }
+  },
+  {
+   "task": "q2_create_012",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_012.py\", \"content\": \"def q2_create_012():\\n    return 245\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_012.py\", \"content\": \"def q2_create_012():\\n    return 245\"}",
+    "turns": 2,
+    "tokens": 771
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_012.py\", \"content\": \"def q2_create_012():\\n    return 245\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_012.py\", \"content\": \"def q2_create_012():\\n    return 245\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_012.py\", \"content\": \"def q2_create_012():\\n    return 245\"}",
+    "turns": 2,
+    "tokens": 801
+   }
+  },
+  {
+   "task": "q2_create_013",
+   "direct_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_013.py\", \"content\": \"def q2_create_013():\\\\n    return 153\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_013.py\", \"content\": \"def q2_create_013():\\n    return 153\"}",
+    "turns": 2,
+    "tokens": 771
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_013.py\", \"content\": \"def q2_create_013():\\\\n    return 153\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_013.py\", \"content\": \"def q2_create_013():\\\\n    return 153\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_013.py\", \"content\": \"def q2_create_013():\\\\n    return 153\"}",
+    "turns": 2,
+    "tokens": 801
+   }
+  },
+  {
+   "task": "q2_create_014",
+   "direct_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_014.py\", \"content\": \"def q2_create_014():\\\\n    return 340\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_014.py\", \"content\": \"def q2_create_014():\\n    return 340\"}",
+    "turns": 2,
+    "tokens": 771
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_014.py\", \"content\": \"def q2_create_014():\\\\n    return 340\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_014.py\", \"content\": \"def q2_create_014():\\\\n    return 340\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_014.py\", \"content\": \"def q2_create_014():\\\\n    return 340\"}",
+    "turns": 2,
+    "tokens": 801
+   }
+  },
+  {
+   "task": "q2_create_015",
+   "direct_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_015.py\", \"content\": \"def q2_create_015():\\\\n    return 988\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_015.py\", \"content\": \"def q2_create_015():\\n    return 988\"}",
+    "turns": 2,
+    "tokens": 771
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_015.py\", \"content\": \"def q2_create_015():\\\\n    return 988\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_015.py\", \"content\": \"def q2_create_015():\\\\n    return 988\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_015.py\", \"content\": \"def q2_create_015():\\\\n    return 988\"}",
+    "turns": 2,
+    "tokens": 801
+   }
+  },
+  {
+   "task": "q2_create_016",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_016.py\", \"content\": \"def q2_create_016():\\n    return 917\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_016.py\", \"content\": \"def q2_create_016():\\n    return 917\"}",
+    "turns": 2,
+    "tokens": 771
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_016.py\", \"content\": \"def q2_create_016():\\n    return 917\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_016.py\", \"content\": \"def q2_create_016():\\n    return 917\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_016.py\", \"content\": \"def q2_create_016():\\n    return 917\"}",
+    "turns": 2,
+    "tokens": 801
+   }
+  },
+  {
+   "task": "q2_create_017",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_017.py\", \"content\": \"def q2_create_017():\\n    return 49\"}",
+    "turns": 2,
+    "tokens": 790
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_017.py\", \"content\": \"def q2_create_017():\\n    return 49\"}",
+    "turns": 2,
+    "tokens": 762
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_017.py\", \"content\": \"def q2_create_017():\\n    return 49\"}",
+    "turns": 2,
+    "tokens": 790
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_017.py\", \"content\": \"def q2_create_017():\\n    return 49\"}",
+    "turns": 2,
+    "tokens": 790
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_017.py\", \"content\": \"def q2_create_017():\\n    return 49\"}",
+    "turns": 2,
+    "tokens": 790
+   }
+  },
+  {
+   "task": "q2_create_018",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_018.py\", \"content\": \"def q2_create_018():\\n    return 857\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_018.py\", \"content\": \"def q2_create_018():\\n    return 857\"}",
+    "turns": 2,
+    "tokens": 771
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_018.py\", \"content\": \"def q2_create_018():\\n    return 857\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_018.py\", \"content\": \"def q2_create_018():\\n    return 857\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_018.py\", \"content\": \"def q2_create_018():\\n    return 857\"}",
+    "turns": 2,
+    "tokens": 801
+   }
+  },
+  {
+   "task": "q2_create_019",
+   "direct_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_019.py\", \"content\": \"def q2_create_019():\\\\n    return 475\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_019.py\", \"content\": \"def q2_create_019():\\n    return 475\"}",
+    "turns": 2,
+    "tokens": 771
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_019.py\", \"content\": \"def q2_create_019():\\\\n    return 475\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_019.py\", \"content\": \"def q2_create_019():\\\\n    return 475\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_019.py\", \"content\": \"def q2_create_019():\\\\n    return 475\"}",
+    "turns": 2,
+    "tokens": 801
+   }
+  },
+  {
+   "task": "q2_create_020",
+   "direct_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_020.py\", \"content\": \"def q2_create_020():\\\\n    return 871\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_020.py\", \"content\": \"def q2_create_020():\\n    return 871\"}",
+    "turns": 2,
+    "tokens": 771
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_020.py\", \"content\": \"def q2_create_020():\\\\n    return 871\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_020.py\", \"content\": \"def q2_create_020():\\\\n    return 871\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_020.py\", \"content\": \"def q2_create_020():\\\\n    return 871\"}",
+    "turns": 2,
+    "tokens": 801
+   }
+  },
+  {
+   "task": "q2_create_021",
+   "direct_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_021.py\", \"content\": \"def q2_create_021():\\\\n    return 189\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_021.py\", \"content\": \"def q2_create_021():\\n    return 189\"}",
+    "turns": 2,
+    "tokens": 771
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_021.py\", \"content\": \"def q2_create_021():\\\\n    return 189\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_021.py\", \"content\": \"def q2_create_021():\\\\n    return 189\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_021.py\", \"content\": \"def q2_create_021():\\\\n    return 189\"}",
+    "turns": 2,
+    "tokens": 801
+   }
+  },
+  {
+   "task": "q2_create_022",
+   "direct_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_022.py\", \"content\": \"def q2_create_022():\\\\n    return 649\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_022.py\", \"content\": \"def q2_create_022():\\n    return 649\"}",
+    "turns": 2,
+    "tokens": 771
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_022.py\", \"content\": \"def q2_create_022():\\\\n    return 649\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_022.py\", \"content\": \"def q2_create_022():\\\\n    return 649\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_022.py\", \"content\": \"def q2_create_022():\\\\n    return 649\"}",
+    "turns": 2,
+    "tokens": 801
+   }
+  },
+  {
+   "task": "q2_create_023",
+   "direct_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_023.py\", \"content\": \"def q2_create_023():\\\\n    return 687\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_023.py\", \"content\": \"def q2_create_023():\\n    return 687\"}",
+    "turns": 2,
+    "tokens": 771
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_023.py\", \"content\": \"def q2_create_023():\\\\n    return 687\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_023.py\", \"content\": \"def q2_create_023():\\\\n    return 687\"}",
+    "turns": 2,
+    "tokens": 801
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_023.py\", \"content\": \"def q2_create_023():\\\\n    return 687\"}",
+    "turns": 2,
+    "tokens": 801
+   }
+  },
+  {
+   "task": "q2_create_024",
+   "direct_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_024.py\", \"content\": \"def q2_create_024():\\\\n    return 109\"}",
+    "turns": 2,
+    "tokens": 795
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_024.py\", \"content\": \"def q2_create_024():\\n    return 109\"}",
+    "turns": 2,
+    "tokens": 798
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_024.py\", \"content\": \"def q2_create_024():\\\\n    return 109\"}",
+    "turns": 2,
+    "tokens": 795
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_024.py\", \"content\": \"def q2_create_024():\\\\n    return 109\"}",
+    "turns": 2,
+    "tokens": 795
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_024.py\", \"content\": \"def q2_create_024():\\\\n    return 109\"}",
+    "turns": 2,
+    "tokens": 795
+   }
+  },
+  {
+   "task": "q2_create_025",
+   "direct_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_025.py\", \"content\": \"def q2_create_025():\\\\n    return 321\"}",
+    "turns": 2,
+    "tokens": 784
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_create_025.py\", \"content\": \"def q2_create_025():\\n    return 321\"}",
+    "turns": 2,
+    "tokens": 754
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_025.py\", \"content\": \"def q2_create_025():\\\\n    return 321\"}",
+    "turns": 2,
+    "tokens": 784
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_025.py\", \"content\": \"def q2_create_025():\\\\n    return 321\"}",
+    "turns": 2,
+    "tokens": 784
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_create_025.py\", \"content\": \"def q2_create_025():\\\\n    return 321\"}",
+    "turns": 2,
+    "tokens": 784
+   }
+  },
+  {
+   "task": "q2_data_096",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_096.json\"}",
+    "turns": 3,
+    "tokens": 1284
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_096.json\"}",
+    "turns": 3,
+    "tokens": 1239
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_096.json\"}",
+    "turns": 3,
+    "tokens": 1284
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_096.json\"}",
+    "turns": 3,
+    "tokens": 1284
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_096.json\"}",
+    "turns": 3,
+    "tokens": 1284
+   }
+  },
+  {
+   "task": "q2_data_097",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_097.json\"}",
+    "turns": 3,
+    "tokens": 1282
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_097.json\"}",
+    "turns": 3,
+    "tokens": 1237
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_097.json\"}",
+    "turns": 3,
+    "tokens": 1282
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_097.json\"}",
+    "turns": 3,
+    "tokens": 1282
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_097.json\"}",
+    "turns": 3,
+    "tokens": 1282
+   }
+  },
+  {
+   "task": "q2_data_098",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_098.json\"}",
+    "turns": 3,
+    "tokens": 1280
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_098.json\"}",
+    "turns": 3,
+    "tokens": 1235
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_098.json\"}",
+    "turns": 3,
+    "tokens": 1280
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_098.json\"}",
+    "turns": 3,
+    "tokens": 1280
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_098.json\"}",
+    "turns": 3,
+    "tokens": 1280
+   }
+  },
+  {
+   "task": "q2_data_099",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_099.json\"}",
+    "turns": 3,
+    "tokens": 1278
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_099.json\"}",
+    "turns": 3,
+    "tokens": 1233
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_099.json\"}",
+    "turns": 3,
+    "tokens": 1278
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_099.json\"}",
+    "turns": 3,
+    "tokens": 1278
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_099.json\"}",
+    "turns": 3,
+    "tokens": 1278
+   }
+  },
+  {
+   "task": "q2_data_100",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_100.json\"}",
+    "turns": 3,
+    "tokens": 1278
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_100.json\"}",
+    "turns": 3,
+    "tokens": 1233
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_100.json\"}",
+    "turns": 3,
+    "tokens": 1278
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_100.json\"}",
+    "turns": 3,
+    "tokens": 1278
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_100.json\"}",
+    "turns": 3,
+    "tokens": 1278
+   }
+  },
+  {
+   "task": "q2_data_101",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_101.json\"}",
+    "turns": 3,
+    "tokens": 1279
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_101.json\"}",
+    "turns": 3,
+    "tokens": 1234
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_101.json\"}",
+    "turns": 3,
+    "tokens": 1279
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_101.json\"}",
+    "turns": 3,
+    "tokens": 1279
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_101.json\"}",
+    "turns": 3,
+    "tokens": 1279
+   }
+  },
+  {
+   "task": "q2_data_102",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_102.json\"}",
+    "turns": 3,
+    "tokens": 1283
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_102.json\"}",
+    "turns": 3,
+    "tokens": 1238
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_102.json\"}",
+    "turns": 3,
+    "tokens": 1283
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_102.json\"}",
+    "turns": 3,
+    "tokens": 1283
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_102.json\"}",
+    "turns": 3,
+    "tokens": 1283
+   }
+  },
+  {
+   "task": "q2_data_103",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_103.json\"}",
+    "turns": 3,
+    "tokens": 1279
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_103.json\"}",
+    "turns": 3,
+    "tokens": 1233
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_103.json\"}",
+    "turns": 3,
+    "tokens": 1279
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_103.json\"}",
+    "turns": 3,
+    "tokens": 1279
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_103.json\"}",
+    "turns": 3,
+    "tokens": 1279
+   }
+  },
+  {
+   "task": "q2_data_104",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_104.json\"}",
+    "turns": 3,
+    "tokens": 1281
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_104.json\"}",
+    "turns": 3,
+    "tokens": 1236
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_104.json\"}",
+    "turns": 3,
+    "tokens": 1281
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_104.json\"}",
+    "turns": 3,
+    "tokens": 1281
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_104.json\"}",
+    "turns": 3,
+    "tokens": 1281
+   }
+  },
+  {
+   "task": "q2_data_105",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_105.json\"}",
+    "turns": 3,
+    "tokens": 1285
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_105.json\"}",
+    "turns": 3,
+    "tokens": 1240
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_105.json\"}",
+    "turns": 3,
+    "tokens": 1285
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_105.json\"}",
+    "turns": 3,
+    "tokens": 1285
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_105.json\"}",
+    "turns": 3,
+    "tokens": 1285
+   }
+  },
+  {
+   "task": "q2_data_106",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_106.json\"}",
+    "turns": 3,
+    "tokens": 1278
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_106.json\"}",
+    "turns": 3,
+    "tokens": 1233
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_106.json\"}",
+    "turns": 3,
+    "tokens": 1278
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_106.json\"}",
+    "turns": 3,
+    "tokens": 1278
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_106.json\"}",
+    "turns": 3,
+    "tokens": 1278
+   }
+  },
+  {
+   "task": "q2_data_107",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_107.json\"}",
+    "turns": 3,
+    "tokens": 1281
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_107.json\"}",
+    "turns": 3,
+    "tokens": 1236
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_107.json\"}",
+    "turns": 3,
+    "tokens": 1281
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_107.json\"}",
+    "turns": 3,
+    "tokens": 1281
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_107.json\"}",
+    "turns": 3,
+    "tokens": 1281
+   }
+  },
+  {
+   "task": "q2_data_108",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_108.json\"}",
+    "turns": 3,
+    "tokens": 1279
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_108.json\"}",
+    "turns": 3,
+    "tokens": 1234
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_108.json\"}",
+    "turns": 3,
+    "tokens": 1279
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_108.json\"}",
+    "turns": 3,
+    "tokens": 1279
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_108.json\"}",
+    "turns": 3,
+    "tokens": 1279
+   }
+  },
+  {
+   "task": "q2_data_109",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_109.json\"}",
+    "turns": 3,
+    "tokens": 1283
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_109.json\"}",
+    "turns": 3,
+    "tokens": 1237
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_109.json\"}",
+    "turns": 3,
+    "tokens": 1283
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_109.json\"}",
+    "turns": 3,
+    "tokens": 1283
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_109.json\"}",
+    "turns": 3,
+    "tokens": 1283
+   }
+  },
+  {
+   "task": "q2_data_110",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_110.json\"}",
+    "turns": 3,
+    "tokens": 1278
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_110.json\"}",
+    "turns": 3,
+    "tokens": 1232
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_110.json\"}",
+    "turns": 3,
+    "tokens": 1278
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_110.json\"}",
+    "turns": 3,
+    "tokens": 1278
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_data_110.json\"}",
+    "turns": 3,
+    "tokens": 1278
+   }
+  },
+  {
+   "task": "q2_fix_051",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_051.py\"}",
+    "turns": 4,
+    "tokens": 2527
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_051.py\", \"content\": \"def q2_fix_051():\\\\n    return 66\"}",
+    "turns": 3,
+    "tokens": 1874
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_051.py\"}",
+    "turns": 4,
+    "tokens": 2527
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_051.py\"}",
+    "turns": 3,
+    "tokens": 1361
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_051.py\"}",
+    "turns": 4,
+    "tokens": 2527
+   }
+  },
+  {
+   "task": "q2_fix_052",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_052.py\"}",
+    "turns": 5,
+    "tokens": 3499
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_052.py\", \"content\": \"def q2_fix_052():\\\\n    num = 5 + 8\\\\n    return num\"}",
+    "turns": 2,
+    "tokens": 1253
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_052.py\"}",
+    "turns": 3,
+    "tokens": 1025
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_052.py\"}",
+    "turns": 3,
+    "tokens": 1361
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_052.py\"}",
+    "turns": 3,
+    "tokens": 1025
+   }
+  },
+  {
+   "task": "q2_fix_053",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_053.py\"}",
+    "turns": 4,
+    "tokens": 2539
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_053.py\"}",
+    "turns": 4,
+    "tokens": 2351
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_053.py\"}",
+    "turns": 4,
+    "tokens": 2539
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_053.py\"}",
+    "turns": 3,
+    "tokens": 1361
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_053.py\"}",
+    "turns": 4,
+    "tokens": 2539
+   }
+  },
+  {
+   "task": "q2_fix_054",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_054.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_054.py\"}",
+    "turns": 3,
+    "tokens": 1230
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_054.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_054.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_054.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   }
+  },
+  {
+   "task": "q2_fix_055",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_055.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_055.py\"}",
+    "turns": 3,
+    "tokens": 1230
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_055.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_055.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_055.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   }
+  },
+  {
+   "task": "q2_fix_056",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_056.py\"}",
+    "turns": 3,
+    "tokens": 1277
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_056.py\"}",
+    "turns": 3,
+    "tokens": 1232
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_056.py\"}",
+    "turns": 3,
+    "tokens": 1277
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_056.py\"}",
+    "turns": 3,
+    "tokens": 1277
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_056.py\"}",
+    "turns": 3,
+    "tokens": 1277
+   }
+  },
+  {
+   "task": "q2_fix_057",
+   "direct_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_057.py\", \"content\": \"def q2_fix_057():\\\\n    return 14\\\\n    print('This should not be printed')\"}",
+    "turns": 4,
+    "tokens": 2923
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_057.py\"}",
+    "turns": 5,
+    "tokens": 3303
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_057.py\", \"content\": \"def q2_fix_057():\\\\n    return 14\\\\n    print('This should not be printed')\"}",
+    "turns": 4,
+    "tokens": 2923
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_057.py\", \"content\": \"def q2_fix_057():\\\\n    return 14\\\\n    print('This should not be printed')\"}",
+    "turns": 2,
+    "tokens": 941
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_057.py\", \"content\": \"def q2_fix_057():\\\\n    return 14\\\\n    print('This should not be printed')\"}",
+    "turns": 4,
+    "tokens": 2923
+   }
+  },
+  {
+   "task": "q2_fix_058",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_058.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_058.py\"}",
+    "turns": 4,
+    "tokens": 2462
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_058.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_058.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_058.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   }
+  },
+  {
+   "task": "q2_fix_059",
+   "direct_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_059.py\", \"content\": \"def q2_fix_059():\\\\n    return 89 + 1\"}",
+    "turns": 3,
+    "tokens": 1844
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_059.py\"}",
+    "turns": 5,
+    "tokens": 3380
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_059.py\", \"content\": \"def q2_fix_059():\\\\n    return 89 + 1\"}",
+    "turns": 3,
+    "tokens": 1844
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_059.py\", \"content\": \"def q2_fix_059():\\\\n    return 89 + 1\"}",
+    "turns": 2,
+    "tokens": 916
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_059.py\", \"content\": \"def q2_fix_059():\\\\n    return 89 + 1\"}",
+    "turns": 3,
+    "tokens": 1844
+   }
+  },
+  {
+   "task": "q2_fix_060",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_060.py\", \"content\": \"def q2_fix_060():\\n    num = 50\\n    num += 3\\n    return num\"}",
+    "turns": 4,
+    "tokens": 3202
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_060.py\", \"content\": \"def q2_fix_060():\\n    return 53\\n\"}",
+    "turns": 5,
+    "tokens": 3451
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_060.py\", \"content\": \"def q2_fix_060():\\n    num = 50\\n    num += 3\\n    return num\"}",
+    "turns": 4,
+    "tokens": 3202
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_060.py\", \"content\": \"def q2_fix_060():\\n    num = 50\\n    num += 3\\n    return num\"}",
+    "turns": 3,
+    "tokens": 1659
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_060.py\", \"content\": \"def q2_fix_060():\\n    num = 50\\n    num += 3\\n    return num\"}",
+    "turns": 4,
+    "tokens": 2208
+   }
+  },
+  {
+   "task": "q2_fix_061",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_061.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_061.py\", \"content\": \"def q2_fix_061():\\\\n    return 32\"}",
+    "turns": 2,
+    "tokens": 1133
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_061.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_061.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_061.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   }
+  },
+  {
+   "task": "q2_fix_062",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_062.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_062.py\"}",
+    "turns": 3,
+    "tokens": 1794
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_062.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_062.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_062.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   }
+  },
+  {
+   "task": "q2_fix_063",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_063.py\"}",
+    "turns": 4,
+    "tokens": 2552
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_063.py\"}",
+    "turns": 3,
+    "tokens": 1794
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_063.py\"}",
+    "turns": 4,
+    "tokens": 2552
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_063.py\"}",
+    "turns": 3,
+    "tokens": 1364
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_063.py\"}",
+    "turns": 4,
+    "tokens": 1727
+   }
+  },
+  {
+   "task": "q2_fix_064",
+   "direct_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_064.py\", \"content\": \"def q2_fix_064():\\\\n    return 15\"}",
+    "turns": 3,
+    "tokens": 1757
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_064.py\"}",
+    "turns": 5,
+    "tokens": 3407
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_064.py\", \"content\": \"def q2_fix_064():\\\\n    return 15\"}",
+    "turns": 3,
+    "tokens": 1757
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_064.py\", \"content\": \"def q2_fix_064():\\\\n    return 15\"}",
+    "turns": 2,
+    "tokens": 936
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_064.py\", \"content\": \"def q2_fix_064():\\\\n    return 15\"}",
+    "turns": 3,
+    "tokens": 1757
+   }
+  },
+  {
+   "task": "q2_fix_065",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_065.py\"}",
+    "turns": 5,
+    "tokens": 3360
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_065.py\"}",
+    "turns": 5,
+    "tokens": 3389
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_065.py\"}",
+    "turns": 5,
+    "tokens": 3360
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_065.py\"}",
+    "turns": 3,
+    "tokens": 1361
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_065.py\"}",
+    "turns": 5,
+    "tokens": 3360
+   }
+  },
+  {
+   "task": "q2_fix_066",
+   "direct_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_066.py\", \"content\": \"def q2_fix_066():\\\\n    return 73\"}",
+    "turns": 3,
+    "tokens": 1720
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_066.py\", \"content\": \"def q2_fix_066():\\n    return 74\"}",
+    "turns": 2,
+    "tokens": 1114
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_066.py\", \"content\": \"def q2_fix_066():\\\\n    return 73\"}",
+    "turns": 3,
+    "tokens": 1720
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_066.py\", \"content\": \"def q2_fix_066():\\\\n    return 73\"}",
+    "turns": 3,
+    "tokens": 1418
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_066.py\", \"content\": \"def q2_fix_066():\\\\n    return 73\"}",
+    "turns": 3,
+    "tokens": 1720
+   }
+  },
+  {
+   "task": "q2_fix_067",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_067.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_067.py\", \"content\": \"def q2_fix_067():\\\\n    num = 29\\\\n    num += 29\\\\n    return num\"}",
+    "turns": 2,
+    "tokens": 1383
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_067.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_067.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_067.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   }
+  },
+  {
+   "task": "q2_fix_068",
+   "direct_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_068.py\", \"content\": \"def q2_fix_068():\\\\n    return 80\\\\n    print('This line should not be executed')\"}",
+    "turns": 5,
+    "tokens": 3668
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_068.py\"}",
+    "turns": 3,
+    "tokens": 1781
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_068.py\", \"content\": \"def q2_fix_068():\\\\n    return 80\\\\n    print('This line should not be executed')\"}",
+    "turns": 5,
+    "tokens": 3668
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_068.py\", \"content\": \"def q2_fix_068():\\\\n    return 80\\\\n    print('This line should not be executed')\"}",
+    "turns": 2,
+    "tokens": 955
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_068.py\", \"content\": \"def q2_fix_068():\\\\n    return 80\\\\n    print('This line should not be executed')\"}",
+    "turns": 5,
+    "tokens": 3668
+   }
+  },
+  {
+   "task": "q2_fix_069",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_069.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_069.py\"}",
+    "turns": 5,
+    "tokens": 3308
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_069.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_069.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_069.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   }
+  },
+  {
+   "task": "q2_fix_070",
+   "direct_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_070_corrected.py\", \"content\": \"def q2_fix_070():\\\\n    num = 16 * 6\\\\n    return num + 80  # Corrected to return 96.\"}",
+    "turns": 2,
+    "tokens": 1685
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_070.py\", \"content\": \"def q2_fix_070():\\n    num = 16 * 6\\n    return num + 64\"}",
+    "turns": 5,
+    "tokens": 3807
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_070_corrected.py\", \"content\": \"def q2_fix_070():\\\\n    num = 16 * 6\\\\n    return num + 80  # Corrected to return 96.\"}",
+    "turns": 2,
+    "tokens": 1685
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_070_corrected.py\", \"content\": \"def q2_fix_070():\\\\n    num = 16 * 6\\\\n    return num + 80  # Corrected to return 96.\"}",
+    "turns": 3,
+    "tokens": 1836
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_070_corrected.py\", \"content\": \"def q2_fix_070():\\\\n    num = 16 * 6\\\\n    return num + 80  # Corrected to return 96.\"}",
+    "turns": 2,
+    "tokens": 1685
+   }
+  },
+  {
+   "task": "q2_fix_071",
+   "direct_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_071.py\", \"content\": \"def q2_fix_071():\\\\n    return 94\\\\n    print(95)\"}",
+    "turns": 4,
+    "tokens": 2586
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_071.py\", \"content\": \"def q2_fix_071():\\n    num = 93\\n    if num == 93:\\n        return 94\"}",
+    "turns": 2,
+    "tokens": 1150
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_071.py\", \"content\": \"def q2_fix_071():\\\\n    return 94\\\\n    print(95)\"}",
+    "turns": 4,
+    "tokens": 2586
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_071.py\", \"content\": \"def q2_fix_071():\\\\n    return 94\\\\n    print(95)\"}",
+    "turns": 2,
+    "tokens": 959
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_071.py\", \"content\": \"def q2_fix_071():\\\\n    return 94\\\\n    print(95)\"}",
+    "turns": 4,
+    "tokens": 2586
+   }
+  },
+  {
+   "task": "q2_fix_072",
+   "direct_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_072.py\", \"content\": \"def q2_fix_072():\\\\n    return 60\\\\n    print(60)\"}",
+    "turns": 4,
+    "tokens": 2690
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_072.py\"}",
+    "turns": 3,
+    "tokens": 1781
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_072.py\", \"content\": \"def q2_fix_072():\\\\n    return 60\\\\n    print(60)\"}",
+    "turns": 4,
+    "tokens": 2690
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_072.py\", \"content\": \"def q2_fix_072():\\\\n    return 60\\\\n    print(60)\"}",
+    "turns": 2,
+    "tokens": 963
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_072.py\", \"content\": \"def q2_fix_072():\\\\n    return 60\\\\n    print(60)\"}",
+    "turns": 4,
+    "tokens": 2690
+   }
+  },
+  {
+   "task": "q2_fix_073",
+   "direct_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_073.py\", \"content\": \"def q2_fix_073():\\\\n    return 33\"}",
+    "turns": 2,
+    "tokens": 807
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_073.py\", \"content\": \"def q2_fix_073():\\\\n    return 33\"}",
+    "turns": 2,
+    "tokens": 1121
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_073.py\", \"content\": \"def q2_fix_073():\\\\n    return 33\"}",
+    "turns": 2,
+    "tokens": 807
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_073.py\", \"content\": \"def q2_fix_073():\\\\n    return 33\"}",
+    "turns": 2,
+    "tokens": 807
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_073.py\", \"content\": \"def q2_fix_073():\\\\n    return 33\"}",
+    "turns": 2,
+    "tokens": 807
+   }
+  },
+  {
+   "task": "q2_fix_074",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_074.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_074.py\", \"content\": \"def q2_fix_074():\\n    return 36\"}",
+    "turns": 2,
+    "tokens": 1090
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_074.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_074.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_074.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   }
+  },
+  {
+   "task": "q2_fix_075",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_075.py\"}",
+    "turns": 3,
+    "tokens": 1424
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_075.py\"}",
+    "turns": 3,
+    "tokens": 1724
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_075.py\"}",
+    "turns": 3,
+    "tokens": 1424
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_075.py\"}",
+    "turns": 3,
+    "tokens": 1327
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_075.py\"}",
+    "turns": 3,
+    "tokens": 1424
+   }
+  },
+  {
+   "task": "q2_fix_076",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_076.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_076.py\"}",
+    "turns": 3,
+    "tokens": 1230
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_076.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_076.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_076.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   }
+  },
+  {
+   "task": "q2_fix_077",
+   "direct_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_077.py\", \"content\": \"def q2_fix_077():\\\\n    return 95\\\\n    print('This should not be printed')\"}",
+    "turns": 5,
+    "tokens": 3548
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_077.py\", \"content\": \"def q2_fix_077():\\n    num = 93\\n    if num == 93:\\n        return 94\"}",
+    "turns": 2,
+    "tokens": 1132
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_077.py\", \"content\": \"def q2_fix_077():\\\\n    return 95\\\\n    print('This should not be printed')\"}",
+    "turns": 5,
+    "tokens": 3548
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_077.py\", \"content\": \"def q2_fix_077():\\\\n    return 95\\\\n    print('This should not be printed')\"}",
+    "turns": 2,
+    "tokens": 958
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_077.py\", \"content\": \"def q2_fix_077():\\\\n    return 95\\\\n    print('This should not be printed')\"}",
+    "turns": 5,
+    "tokens": 3548
+   }
+  },
+  {
+   "task": "q2_fix_078",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_078.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_078.py\", \"content\": \"def q2_fix_078():\\\\n    num = 44\\\\n    return num\"}",
+    "turns": 2,
+    "tokens": 1177
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_078.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_078.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_078.py\"}",
+    "turns": 3,
+    "tokens": 1275
+   }
+  },
+  {
+   "task": "q2_fix_079",
+   "direct_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_079.py\", \"content\": \"def q2_fix_079():\\\\n    return 93 + 1\\\\n\"}",
+    "turns": 4,
+    "tokens": 2858
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_079.py\", \"content\": \"def q2_fix_079():\\\\n    num = 92\\\\n    return num + 1\"}",
+    "turns": 5,
+    "tokens": 3739
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_079.py\", \"content\": \"def q2_fix_079():\\\\n    return 93 + 1\\\\n\"}",
+    "turns": 4,
+    "tokens": 2858
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_079.py\", \"content\": \"def q2_fix_079():\\\\n    return 93 + 1\\\\n\"}",
+    "turns": 5,
+    "tokens": 2670
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_079.py\", \"content\": \"def q2_fix_079():\\\\n    return 93 + 1\\\\n\"}",
+    "turns": 4,
+    "tokens": 2858
+   }
+  },
+  {
+   "task": "q2_fix_080",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_080.py\"}",
+    "turns": 3,
+    "tokens": 2097
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "double_escaped",
+    "args": "{\"path\": \"q2_fix_080.py\", \"content\": \"def q2_fix_080():\\\\n    num = 60\\\\n    print(num)\\\\n    return num + 1\"}",
+    "turns": 2,
+    "tokens": 1226
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_080.py\"}",
+    "turns": 3,
+    "tokens": 2097
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_080.py\"}",
+    "turns": 3,
+    "tokens": 1455
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_fix_080.py\"}",
+    "turns": 3,
+    "tokens": 2097
+   }
+  },
+  {
+   "task": "q2_parallel_111",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_111_a.txt\", \"content\": \"q2_parallel_111\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_111_a.txt\", \"content\": \"q2_parallel_111\"}",
+    "turns": 2,
+    "tokens": 858
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_111_a.txt\", \"content\": \"q2_parallel_111\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_111_a.txt\", \"content\": \"q2_parallel_111\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_111_a.txt\", \"content\": \"q2_parallel_111\"}",
+    "turns": 2,
+    "tokens": 888
+   }
+  },
+  {
+   "task": "q2_parallel_112",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_112_a.txt\", \"content\": \"q2_parallel_112\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_112_a.txt\", \"content\": \"q2_parallel_112\"}",
+    "turns": 2,
+    "tokens": 858
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_112_a.txt\", \"content\": \"q2_parallel_112\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_112_a.txt\", \"content\": \"q2_parallel_112\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_112_a.txt\", \"content\": \"q2_parallel_112\"}",
+    "turns": 2,
+    "tokens": 888
+   }
+  },
+  {
+   "task": "q2_parallel_113",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_113_a.txt\", \"content\": \"q2_parallel_113\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_113_a.txt\", \"content\": \"q2_parallel_113\"}",
+    "turns": 2,
+    "tokens": 858
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_113_a.txt\", \"content\": \"q2_parallel_113\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_113_a.txt\", \"content\": \"q2_parallel_113\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_113_a.txt\", \"content\": \"q2_parallel_113\"}",
+    "turns": 2,
+    "tokens": 888
+   }
+  },
+  {
+   "task": "q2_parallel_114",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_114_a.txt\", \"content\": \"q2_parallel_114\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_114_a.txt\", \"content\": \"q2_parallel_114\"}",
+    "turns": 2,
+    "tokens": 858
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_114_a.txt\", \"content\": \"q2_parallel_114\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_114_a.txt\", \"content\": \"q2_parallel_114\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_114_a.txt\", \"content\": \"q2_parallel_114\"}",
+    "turns": 2,
+    "tokens": 888
+   }
+  },
+  {
+   "task": "q2_parallel_115",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_115_a.txt\", \"content\": \"q2_parallel_115\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_115_a.txt\", \"content\": \"q2_parallel_115\"}",
+    "turns": 2,
+    "tokens": 858
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_115_a.txt\", \"content\": \"q2_parallel_115\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_115_a.txt\", \"content\": \"q2_parallel_115\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_115_a.txt\", \"content\": \"q2_parallel_115\"}",
+    "turns": 2,
+    "tokens": 888
+   }
+  },
+  {
+   "task": "q2_parallel_116",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_116_a.txt\", \"content\": \"q2_parallel_116\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_116_a.txt\", \"content\": \"q2_parallel_116\"}",
+    "turns": 2,
+    "tokens": 858
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_116_a.txt\", \"content\": \"q2_parallel_116\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_116_a.txt\", \"content\": \"q2_parallel_116\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_116_a.txt\", \"content\": \"q2_parallel_116\"}",
+    "turns": 2,
+    "tokens": 888
+   }
+  },
+  {
+   "task": "q2_parallel_117",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_117_a.txt\", \"content\": \"q2_parallel_117\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_117_a.txt\", \"content\": \"q2_parallel_117\"}",
+    "turns": 2,
+    "tokens": 858
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_117_a.txt\", \"content\": \"q2_parallel_117\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_117_a.txt\", \"content\": \"q2_parallel_117\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_117_a.txt\", \"content\": \"q2_parallel_117\"}",
+    "turns": 2,
+    "tokens": 888
+   }
+  },
+  {
+   "task": "q2_parallel_118",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_118_a.txt\", \"content\": \"q2_parallel_118\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_118_a.txt\", \"content\": \"q2_parallel_118\"}",
+    "turns": 2,
+    "tokens": 858
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_118_a.txt\", \"content\": \"q2_parallel_118\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_118_a.txt\", \"content\": \"q2_parallel_118\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_118_a.txt\", \"content\": \"q2_parallel_118\"}",
+    "turns": 2,
+    "tokens": 888
+   }
+  },
+  {
+   "task": "q2_parallel_119",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_119_a.txt\", \"content\": \"q2_parallel_119\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_119_a.txt\", \"content\": \"q2_parallel_119\"}",
+    "turns": 2,
+    "tokens": 858
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_119_a.txt\", \"content\": \"q2_parallel_119\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_119_a.txt\", \"content\": \"q2_parallel_119\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_119_a.txt\", \"content\": \"q2_parallel_119\"}",
+    "turns": 2,
+    "tokens": 888
+   }
+  },
+  {
+   "task": "q2_parallel_120",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_120\"}",
+    "turns": 3,
+    "tokens": 1639
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_120_a.txt\", \"content\": \"q2_parallel_120\"}",
+    "turns": 2,
+    "tokens": 858
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_120\"}",
+    "turns": 3,
+    "tokens": 1639
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_120\"}",
+    "turns": 3,
+    "tokens": 1580
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_120\"}",
+    "turns": 3,
+    "tokens": 1697
+   }
+  },
+  {
+   "task": "q2_parallel_121",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_121_a.txt\", \"content\": \"q2_parallel_121\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_121_a.txt\", \"content\": \"q2_parallel_121\"}",
+    "turns": 2,
+    "tokens": 858
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_121_a.txt\", \"content\": \"q2_parallel_121\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_121_a.txt\", \"content\": \"q2_parallel_121\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_121_a.txt\", \"content\": \"q2_parallel_121\"}",
+    "turns": 2,
+    "tokens": 907
+   }
+  },
+  {
+   "task": "q2_parallel_122",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_122_a.txt\", \"content\": \"q2_parallel_122\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_122_a.txt\", \"content\": \"q2_parallel_122\"}",
+    "turns": 2,
+    "tokens": 858
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_122_a.txt\", \"content\": \"q2_parallel_122\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_122_a.txt\", \"content\": \"q2_parallel_122\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_122_a.txt\", \"content\": \"q2_parallel_122\"}",
+    "turns": 2,
+    "tokens": 928
+   }
+  },
+  {
+   "task": "q2_parallel_123",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_123_a.txt\", \"content\": \"q2_parallel_123\"}",
+    "turns": 2,
+    "tokens": 907
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_123_a.txt\", \"content\": \"q2_parallel_123\"}",
+    "turns": 2,
+    "tokens": 858
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_123_a.txt\", \"content\": \"q2_parallel_123\"}",
+    "turns": 2,
+    "tokens": 907
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_123_a.txt\", \"content\": \"q2_parallel_123\"}",
+    "turns": 2,
+    "tokens": 907
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_123_a.txt\", \"content\": \"q2_parallel_123\"}",
+    "turns": 2,
+    "tokens": 907
+   }
+  },
+  {
+   "task": "q2_parallel_124",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_124_a.txt\", \"content\": \"q2_parallel_124\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_124_a.txt\", \"content\": \"q2_parallel_124\"}",
+    "turns": 2,
+    "tokens": 858
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_124_a.txt\", \"content\": \"q2_parallel_124\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_124_a.txt\", \"content\": \"q2_parallel_124\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_124_a.txt\", \"content\": \"q2_parallel_124\"}",
+    "turns": 2,
+    "tokens": 888
+   }
+  },
+  {
+   "task": "q2_parallel_125",
+   "direct_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_125_a.txt\", \"content\": \"q2_parallel_125\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "litellm_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_125_a.txt\", \"content\": \"q2_parallel_125\"}",
+    "turns": 2,
+    "tokens": 858
+   },
+   "baton_native": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_125_a.txt\", \"content\": \"q2_parallel_125\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "direct_raw": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_125_a.txt\", \"content\": \"q2_parallel_125\"}",
+    "turns": 2,
+    "tokens": 888
+   },
+   "baton_raw_noregen": {
+    "success": true,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_parallel_125_a.txt\", \"content\": \"q2_parallel_125\"}",
+    "turns": 2,
+    "tokens": 888
+   }
+  },
+  {
+   "task": "q2_sequential_126",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_126_src.json\"}",
+    "turns": 6,
+    "tokens": 5099
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_126_src.json\"}",
+    "turns": 3,
+    "tokens": 1567
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_126_src.json\"}",
+    "turns": 6,
+    "tokens": 5099
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_126_src.json\"}",
+    "turns": 4,
+    "tokens": 2130
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_126_src.json\"}",
+    "turns": 6,
+    "tokens": 4563
+   }
+  },
+  {
+   "task": "q2_sequential_127",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_127_src.json\"}",
+    "turns": 6,
+    "tokens": 4878
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_127_src.json\"}",
+    "turns": 2,
+    "tokens": 755
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_127_src.json\"}",
+    "turns": 6,
+    "tokens": 4878
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_127_src.json\"}",
+    "turns": 4,
+    "tokens": 2149
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_127_src.json\"}",
+    "turns": 3,
+    "tokens": 1715
+   }
+  },
+  {
+   "task": "q2_sequential_128",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_128_src.json\"}",
+    "turns": 4,
+    "tokens": 2969
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_128_src.json\"}",
+    "turns": 2,
+    "tokens": 755
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_128_src.json\"}",
+    "turns": 4,
+    "tokens": 2969
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_128_src.json\"}",
+    "turns": 3,
+    "tokens": 1675
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_128_src.json\"}",
+    "turns": 6,
+    "tokens": 4557
+   }
+  },
+  {
+   "task": "q2_sequential_129",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_129_src.json\"}",
+    "turns": 4,
+    "tokens": 3313
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_129_src.json\"}",
+    "turns": 2,
+    "tokens": 755
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_129_src.json\"}",
+    "turns": 4,
+    "tokens": 3313
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_129_src.json\"}",
+    "turns": 4,
+    "tokens": 2415
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_129_src.json\"}",
+    "turns": 6,
+    "tokens": 4578
+   }
+  },
+  {
+   "task": "q2_sequential_130",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_130_src.json\"}",
+    "turns": 2,
+    "tokens": 785
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_130_src.json\"}",
+    "turns": 3,
+    "tokens": 1237
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_130_src.json\"}",
+    "turns": 2,
+    "tokens": 785
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_130_src.json\"}",
+    "turns": 2,
+    "tokens": 785
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_130_src.json\"}",
+    "turns": 3,
+    "tokens": 1282
+   }
+  },
+  {
+   "task": "q2_sequential_131",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_131_src.json\"}",
+    "turns": 2,
+    "tokens": 785
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_131_src.json\"}",
+    "turns": 2,
+    "tokens": 755
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_131_src.json\"}",
+    "turns": 2,
+    "tokens": 785
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_131_src.json\"}",
+    "turns": 2,
+    "tokens": 785
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_131_src.json\"}",
+    "turns": 3,
+    "tokens": 1262
+   }
+  },
+  {
+   "task": "q2_sequential_132",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_132_src.json\"}",
+    "turns": 2,
+    "tokens": 785
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_132_src.json\"}",
+    "turns": 2,
+    "tokens": 755
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_132_src.json\"}",
+    "turns": 2,
+    "tokens": 785
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_132_src.json\"}",
+    "turns": 2,
+    "tokens": 785
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_132_src.json\"}",
+    "turns": 3,
+    "tokens": 1282
+   }
+  },
+  {
+   "task": "q2_sequential_133",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_133_src.json\"}",
+    "turns": 2,
+    "tokens": 785
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_133_src.json\"}",
+    "turns": 2,
+    "tokens": 755
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_133_src.json\"}",
+    "turns": 2,
+    "tokens": 785
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_133_src.json\"}",
+    "turns": 2,
+    "tokens": 785
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_133_src.json\"}",
+    "turns": 3,
+    "tokens": 1262
+   }
+  },
+  {
+   "task": "q2_sequential_134",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_134_src.json\"}",
+    "turns": 4,
+    "tokens": 2588
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_134_src.json\"}",
+    "turns": 4,
+    "tokens": 2340
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_134_src.json\"}",
+    "turns": 4,
+    "tokens": 2588
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_134_src.json\"}",
+    "turns": 4,
+    "tokens": 2230
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_134_src.json\"}",
+    "turns": 4,
+    "tokens": 2847
+   }
+  },
+  {
+   "task": "q2_sequential_135",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_135_src.json\"}",
+    "turns": 4,
+    "tokens": 2620
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_135_src.json\"}",
+    "turns": 4,
+    "tokens": 2515
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_135_src.json\"}",
+    "turns": 4,
+    "tokens": 2620
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_135_src.json\"}",
+    "turns": 3,
+    "tokens": 1599
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_135_src.json\"}",
+    "turns": 4,
+    "tokens": 2578
+   }
+  },
+  {
+   "task": "q2_sequential_136",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_136_src.json\"}",
+    "turns": 6,
+    "tokens": 5087
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_136_src.json\"}",
+    "turns": 4,
+    "tokens": 2612
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_136_src.json\"}",
+    "turns": 6,
+    "tokens": 5087
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_136_src.json\"}",
+    "turns": 4,
+    "tokens": 2169
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_136_src.json\"}",
+    "turns": 4,
+    "tokens": 2251
+   }
+  },
+  {
+   "task": "q2_sequential_137",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_137_src.json\"}",
+    "turns": 5,
+    "tokens": 3465
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_137_src.json\"}",
+    "turns": 4,
+    "tokens": 2379
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_137_src.json\"}",
+    "turns": 5,
+    "tokens": 3465
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_137_src.json\"}",
+    "turns": 4,
+    "tokens": 2148
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_137_src.json\"}",
+    "turns": 5,
+    "tokens": 3128
+   }
+  },
+  {
+   "task": "q2_sequential_138",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_138_src.json\"}",
+    "turns": 6,
+    "tokens": 5130
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_138_src.json\"}",
+    "turns": 4,
+    "tokens": 2526
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_138_src.json\"}",
+    "turns": 6,
+    "tokens": 5130
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_138_src.json\"}",
+    "turns": 4,
+    "tokens": 2140
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_138_src.json\"}",
+    "turns": 5,
+    "tokens": 3389
+   }
+  },
+  {
+   "task": "q2_sequential_139",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_139_src.json\"}",
+    "turns": 4,
+    "tokens": 2566
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_139_src.json\"}",
+    "turns": 4,
+    "tokens": 2583
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_139_src.json\"}",
+    "turns": 4,
+    "tokens": 2566
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_139_src.json\"}",
+    "turns": 4,
+    "tokens": 2289
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_139_src.json\"}",
+    "turns": 5,
+    "tokens": 3197
+   }
+  },
+  {
+   "task": "q2_sequential_140",
+   "direct_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_140_src.json\"}",
+    "turns": 4,
+    "tokens": 2581
+   },
+   "litellm_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_140_src.json\"}",
+    "turns": 4,
+    "tokens": 2319
+   },
+   "baton_native": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_140_src.json\"}",
+    "turns": 4,
+    "tokens": 2581
+   },
+   "direct_raw": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_140_src.json\"}",
+    "turns": 4,
+    "tokens": 2202
+   },
+   "baton_raw_noregen": {
+    "success": false,
+    "kind": "normal",
+    "args": "{\"path\": \"q2_sequential_140_src.json\"}",
+    "turns": 5,
+    "tokens": 3157
+   }
+  }
+ ]
+}

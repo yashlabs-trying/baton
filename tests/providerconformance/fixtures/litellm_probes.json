@@ -1,0 +1,363 @@
+{
+ "meta": {
+  "litellm": "1.83.14",
+  "commit": "3d2b8fed3281f60fcf6908c43df7823d6966897d"
+ },
+ "probes": [
+  {
+   "id": "developer_role_rewritten_for_openai",
+   "claim": "BaseConfig.translate_developer_role_to_system_role is never overridden (docstring says OpenAI/Azure override it), so even provider=openai receives role=system instead of role=developer.",
+   "src": "litellm/llms/base_llm/chat/transformation.py:174, litellm/main.py:1472",
+   "provider": "openai",
+   "model": "openai/gpt-4o-mini",
+   "extra": {},
+   "messages": [
+    {
+     "role": "developer",
+     "content": "Be terse."
+    },
+    {
+     "role": "user",
+     "content": "hi"
+    }
+   ],
+   "outcome": "ok",
+   "http_request": {
+    "method": "POST",
+    "path": "/chat/completions",
+    "query": "",
+    "headers": {
+     "host": "127.0.0.1:44271",
+     "accept-encoding": "gzip, deflate",
+     "connection": "keep-alive",
+     "accept": "application/json",
+     "content-type": "application/json",
+     "user-agent": "OpenAI/Python 2.24.0",
+     "x-stainless-lang": "python",
+     "x-stainless-package-version": "2.24.0",
+     "x-stainless-os": "Linux",
+     "x-stainless-arch": "x64",
+     "x-stainless-runtime": "CPython",
+     "x-stainless-runtime-version": "3.13.18",
+     "authorization": "Bearer sk-SENTINEL-KEY",
+     "x-stainless-async": "false",
+     "x-stainless-raw-response": "true",
+     "x-stainless-retry-count": "0",
+     "x-stainless-read-timeout": "15.0",
+     "content-length": "107"
+    },
+    "body_raw": "{\"messages\":[{\"role\":\"system\",\"content\":\"Be terse.\"},{\"role\":\"user\",\"content\":\"hi\"}],\"model\":\"gpt-4o-mini\"}",
+    "body": {
+     "messages": [
+      {
+       "role": "system",
+       "content": "Be terse."
+      },
+      {
+       "role": "user",
+       "content": "hi"
+      }
+     ],
+     "model": "gpt-4o-mini"
+    },
+    "family": "openai",
+    "stream": false
+   },
+   "observed": [
+    "system",
+    "user"
+   ]
+  },
+  {
+   "id": "json_provider_not_in_enum_param_mapping",
+   "claim": "HYPOTHESIS REFUTED. llamagate is in providers.json but not in LlmProviders, so its JSON config class is never built (utils.py:3984 enum gate). The max_completion_tokens->max_tokens rename still happens because the generic fallback OpenAILikeChatConfig.map_openai_params (utils.py:4714) renames it for every unknown provider. Net: same wire result, but via a different code path, so JSON 'constraints' and 'special_handling' for non-enum providers are silently ignored.",
+   "src": "litellm/utils.py:3984, litellm/utils.py:4714, litellm/llms/openai_like/chat/transformation.py:159-179",
+   "provider": "llamagate",
+   "model": "llamagate/llama-3.1-8b",
+   "extra": {
+    "max_completion_tokens": 77
+   },
+   "messages": [
+    {
+     "role": "user",
+     "content": "hi"
+    }
+   ],
+   "outcome": "ok",
+   "http_request": {
+    "method": "POST",
+    "path": "/chat/completions",
+    "query": "",
+    "headers": {
+     "host": "127.0.0.1:44271",
+     "accept-encoding": "gzip, deflate",
+     "connection": "keep-alive",
+     "accept": "application/json",
+     "content-type": "application/json",
+     "user-agent": "OpenAI/Python 2.24.0",
+     "x-stainless-lang": "python",
+     "x-stainless-package-version": "2.24.0",
+     "x-stainless-os": "Linux",
+     "x-stainless-arch": "x64",
+     "x-stainless-runtime": "CPython",
+     "x-stainless-runtime-version": "3.13.18",
+     "authorization": "Bearer sk-SENTINEL-KEY",
+     "x-stainless-async": "false",
+     "x-stainless-raw-response": "true",
+     "x-stainless-retry-count": "0",
+     "x-stainless-read-timeout": "15.0",
+     "content-length": "84"
+    },
+    "body_raw": "{\"messages\":[{\"role\":\"user\",\"content\":\"hi\"}],\"model\":\"llama-3.1-8b\",\"max_tokens\":77}",
+    "body": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "hi"
+      }
+     ],
+     "model": "llama-3.1-8b",
+     "max_tokens": 77
+    },
+    "family": "openai",
+    "stream": false
+   },
+   "observed": {
+    "max_tokens": 77,
+    "max_completion_tokens": null
+   }
+  },
+  {
+   "id": "json_provider_mapping_applied_when_in_enum",
+   "claim": "Control: synthetic is in the enum and the same mapping IS applied.",
+   "src": "litellm/llms/openai_like/dynamic_config.py:120-133",
+   "provider": "synthetic",
+   "model": "synthetic/hf:meta-llama/Llama-3.3-70B-Instruct",
+   "extra": {
+    "max_completion_tokens": 77
+   },
+   "messages": [
+    {
+     "role": "user",
+     "content": "hi"
+    }
+   ],
+   "outcome": "ok",
+   "http_request": {
+    "method": "POST",
+    "path": "/chat/completions",
+    "query": "",
+    "headers": {
+     "host": "127.0.0.1:44271",
+     "accept-encoding": "gzip, deflate",
+     "connection": "keep-alive",
+     "accept": "application/json",
+     "content-type": "application/json",
+     "user-agent": "OpenAI/Python 2.24.0",
+     "x-stainless-lang": "python",
+     "x-stainless-package-version": "2.24.0",
+     "x-stainless-os": "Linux",
+     "x-stainless-arch": "x64",
+     "x-stainless-runtime": "CPython",
+     "x-stainless-runtime-version": "3.13.18",
+     "authorization": "Bearer sk-SENTINEL-KEY",
+     "x-stainless-async": "false",
+     "x-stainless-raw-response": "true",
+     "x-stainless-retry-count": "0",
+     "x-stainless-read-timeout": "15.0",
+     "content-length": "108"
+    },
+    "body_raw": "{\"messages\":[{\"role\":\"user\",\"content\":\"hi\"}],\"model\":\"hf:meta-llama/Llama-3.3-70B-Instruct\",\"max_tokens\":77}",
+    "body": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "hi"
+      }
+     ],
+     "model": "hf:meta-llama/Llama-3.3-70B-Instruct",
+     "max_tokens": 77
+    },
+    "family": "openai",
+    "stream": false
+   },
+   "observed": {
+    "max_tokens": 77,
+    "max_completion_tokens": null
+   }
+  },
+  {
+   "id": "json_provider_headers_field_ignored",
+   "claim": "providers.json declares sarvam headers {api-subscription-key: {api_key}} but SimpleProviderConfig never reads a 'headers' field; only Authorization: Bearer is sent.",
+   "src": "litellm/llms/openai_like/json_loader.py:12-24",
+   "provider": "sarvam",
+   "model": "sarvam/sarvam-m",
+   "extra": {},
+   "messages": [
+    {
+     "role": "user",
+     "content": "hi"
+    }
+   ],
+   "outcome": "ok",
+   "http_request": {
+    "method": "POST",
+    "path": "/chat/completions",
+    "query": "",
+    "headers": {
+     "host": "127.0.0.1:44271",
+     "accept-encoding": "gzip, deflate",
+     "connection": "keep-alive",
+     "accept": "application/json",
+     "content-type": "application/json",
+     "user-agent": "OpenAI/Python 2.24.0",
+     "x-stainless-lang": "python",
+     "x-stainless-package-version": "2.24.0",
+     "x-stainless-os": "Linux",
+     "x-stainless-arch": "x64",
+     "x-stainless-runtime": "CPython",
+     "x-stainless-runtime-version": "3.13.18",
+     "authorization": "Bearer sk-SENTINEL-KEY",
+     "x-stainless-async": "false",
+     "x-stainless-raw-response": "true",
+     "x-stainless-retry-count": "0",
+     "x-stainless-read-timeout": "15.0",
+     "content-length": "64"
+    },
+    "body_raw": "{\"messages\":[{\"role\":\"user\",\"content\":\"hi\"}],\"model\":\"sarvam-m\"}",
+    "body": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "hi"
+      }
+     ],
+     "model": "sarvam-m"
+    },
+    "family": "openai",
+    "stream": false
+   },
+   "observed": {
+    "authorization": "Bearer sk-SENTINEL-KEY"
+   }
+  },
+  {
+   "id": "ollama_chat_drops_assistant_tool_calls_from_history",
+   "claim": "OllamaChatConfig.transform_request converts tool_calls into m['tool_calls'] but then builds ollama_message from role/content/images only, so prior tool calls (and tool_call ids) vanish from the history sent to the model.",
+   "src": "litellm/llms/ollama/chat/transformation.py:261-300",
+   "provider": "ollama_chat",
+   "model": "ollama_chat/llama3.1",
+   "extra": {},
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a terse assistant."
+    },
+    {
+     "role": "user",
+     "content": "What's the weather in Paris?"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "call_1",
+       "type": "function",
+       "function": {
+        "name": "get_weather",
+        "arguments": "{\"city\":\"Paris\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "call_1",
+     "content": "18C, cloudy"
+    }
+   ],
+   "outcome": "ok",
+   "http_request": {
+    "method": "POST",
+    "path": "/api/chat",
+    "query": "",
+    "headers": {
+     "host": "127.0.0.1:44271",
+     "accept": "*/*",
+     "accept-encoding": "gzip, deflate",
+     "connection": "keep-alive",
+     "user-agent": "litellm/1.83.14",
+     "authorization": "Bearer sk-SENTINEL-KEY",
+     "content-length": "327"
+    },
+    "body_raw": "{\"model\": \"llama3.1\", \"messages\": [{\"role\": \"system\", \"content\": \"You are a terse assistant.\", \"images\": []}, {\"role\": \"user\", \"content\": \"What's the weather in Paris?\", \"images\": []}, {\"role\": \"assistant\", \"content\": \"\", \"images\": []}, {\"role\": \"tool\", \"content\": \"18C, cloudy\", \"images\": []}], \"options\": {}, \"stream\": false}",
+    "body": {
+     "model": "llama3.1",
+     "messages": [
+      {
+       "role": "system",
+       "content": "You are a terse assistant.",
+       "images": []
+      },
+      {
+       "role": "user",
+       "content": "What's the weather in Paris?",
+       "images": []
+      },
+      {
+       "role": "assistant",
+       "content": "",
+       "images": []
+      },
+      {
+       "role": "tool",
+       "content": "18C, cloudy",
+       "images": []
+      }
+     ],
+     "options": {},
+     "stream": false
+    },
+    "family": "ollama",
+    "stream": false
+   },
+   "observed": [
+    {
+     "role": "system",
+     "content": "You are a terse assistant."
+    },
+    {
+     "role": "user",
+     "content": "What's the weather in Paris?"
+    },
+    {
+     "role": "assistant",
+     "content": ""
+    },
+    {
+     "role": "tool",
+     "content": "18C, cloudy"
+    }
+   ]
+  },
+  {
+   "id": "hosted_vllm_without_api_base_goes_to_openai",
+   "claim": "hosted_vllm (self-hosted) with no api_base falls through to OpenAIGPTConfig.get_complete_url's default and dials api.openai.com with the caller's key and prompt instead of failing fast.",
+   "src": "litellm/main.py:2545 (hosted_vllm branch), litellm/llms/openai/chat/gpt_transformation.py get_complete_url",
+   "provider": "hosted_vllm",
+   "model": "hosted_vllm/Qwen/Qwen2.5-7B-Instruct",
+   "extra": {},
+   "no_api_base": true,
+   "messages": [
+    {
+     "role": "user",
+     "content": "hi"
+    }
+   ],
+   "outcome": "exception InternalServerError: litellm.InternalServerError: InternalServerError: Hosted_vllmException - network disabled (resolve api.openai.com)",
+   "http_request": null,
+   "observed": "exception InternalServerError: litellm.InternalServerError: InternalServerError: Hosted_vllmException - network disabled (resolve api.openai.com)"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+﻿server:
+  addr: "127.0.0.1:18003"
+  max_body_bytes: 16777216
+  read_header_timeout: 10s
+  read_timeout: 30s
+  request_timeout: 120s
+  max_header_bytes: 32768
+  profiles_dir: "/mnt/c/Users/yashs/baton-qual8-real-agent-validation/profiles/models"
+auth:
+  required: true
+  tokens:
+    - token: "local"
+      id: q
+      tenant: q
+model:
+  id: "qwen2.5-7b-instruct-awq"
+  execution: native
+backend:
+  name: vllm
+  type: openai
+  base_url: "http://127.0.0.1:18000"
+  model: "qwen2.5-7b-instruct-awq"
+  timeout: 600s
+  capabilities:
+    native_tool_parsing: true
+    structured_output: true
+    raw_completion: true
+    usage: true
+    cancellation: true
+reliability:
+  mode: strict
+  max_buffer_bytes: 16777216
+  max_tool_calls: 64
+  max_json_depth: 64
+  max_tools: 128
+  regeneration: {enabled: false, max_attempts: 0, suppress_ineffective: false}
+  tool_argument_repair: {enabled: false}
+  repair: {escape_control_chars: true, remove_trailing_comma: true, close_containers: true, max_closers: 8}
+  schema_cache_entries: 256
+  schema_cache_bytes: 8388608
+security:
+  max_concurrent: 64
+  max_concurrent_per_tenant: 64
+  rate_limit_rps: 0
+  rate_limit_burst: 0
+  allowed_backend_hosts: ["127.0.0.1", "localhost"]
+  max_tool_schema_bytes: 524288
+sessions: {enabled: false}
+telemetry: {log_level: "error", metrics: false}
+schema_intelligence: {mode: off}

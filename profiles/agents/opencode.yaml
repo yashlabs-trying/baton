@@ -1,0 +1,12 @@
+id: opencode
+protocol: openai.chat_completions
+config: examples/opencode/opencode.json
+base_url: http://127.0.0.1:8080/v1
+auth: bearer
+session_header: X-Baton-Session-Id
+status: live-cpu-verified-single-task
+notes:
+  - "OpenCode 1.19.0 completed a live task through Baton: created and verified hello.py."
+  - "Ran against Qwen2.5-0.5B-Instruct Q4_K_M on CPU with llama.cpp raw completions."
+  - "First attempt with a 4096-token backend context failed at the backend (8242-token prompt); 16384 context succeeded. Baton does not yet enforce context length itself."
+  - "A GPU-backed vLLM profile is required for meaningful multi-step coding tasks."

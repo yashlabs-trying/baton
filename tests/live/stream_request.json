@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5-0.5b-instruct",
+  "messages": [
+    {"role": "system", "content": "You are a coding agent. Use the provided tools to inspect and modify files."},
+    {"role": "user", "content": "Change line 1 of a.go to the text hello. Use the edit tool."}
+  ],
+  "tools": [
+    {"type": "function", "function": {"name": "edit", "description": "Replace one line of a file", "parameters": {"type": "object", "properties": {"path": {"type": "string"}, "line": {"type": "integer"}, "content": {"type": "string"}}, "required": ["path", "line", "content"], "additionalProperties": false}}},
+    {"type": "function", "function": {"name": "read_file", "description": "Read a file", "parameters": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"], "additionalProperties": false}}}
+  ],
+  "tool_choice": "auto",
+  "temperature": 0.2,
+  "max_tokens": 160,
+  "stream": true,
+  "stream_options": {"include_usage": true}
+}

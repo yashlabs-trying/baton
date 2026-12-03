@@ -1,0 +1,51 @@
+services:
+  gateway:
+    build: .
+    image: baton-gateway:dev
+    ports:
+      - "8080:8080"
+    environment:
+      BATON_TOKEN: "${BATON_TOKEN:?set BATON_TOKEN}"
+      VLLM_API_KEY: "${VLLM_API_KEY:-}"
+    volumes:
+      - baton-data:/app/data
+    command:
+      - "-config"
+      - "/app/configs/baton.docker.yaml"
+    depends_on:
+      vllm:
+        condition: service_started
+    restart: unless-stopped
+
+  # GPU inference reference service. This profile is not runnable without a
+  # CUDA host and an authorized model/GPU allocation. It is provided so the
+  # gateway can be exercised against the pinned vLLM version on suitable
+  # hardware without changing configuration.
+  vllm:
+    image:   # verify tool-parser behavior on the exact pinned digest before live comparison
+    profiles: ["gpu"]
+    command:
+      - "--model"
+      - "Qwen/Qwen2.5-0.5B-Instruct"
+      - "--served-model-name"
+      - "qwen2.5-0.5b-instruct"
+      - "--enable-auto-tool-choice"
+      - "--tool-call-parser"
+      - "hermes"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8000"
+    ports:
+      - "8000:8000"
+    ipc: host
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+volumes:
+  baton-data:

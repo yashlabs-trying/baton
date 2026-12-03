@@ -1,0 +1,48 @@
+﻿server:
+  addr: "127.0.0.1:18004"
+  max_body_bytes: 16777216
+  read_header_timeout: 10s
+  read_timeout: 30s
+  request_timeout: 120s
+  max_header_bytes: 32768
+  profiles_dir: "/mnt/c/Users/yashs/baton-qual8-real-agent-validation/profiles/models"
+auth:
+  required: true
+  tokens:
+    - token: "local"
+      id: q
+      tenant: q
+model:
+  id: "qwen2.5-0.5b-instruct"
+  execution: native
+providers:
+  - name: aicredits
+    provider: openai
+    base_url: "https://api.aicredits.in/v1"
+    api_key_env: "AICREDITS_API_KEY"
+    upstream_model: "google/gemini-3.1-flash-lite"
+    capability_policy: allow_unknown
+routes:
+  - {model: "google/gemini-3.1-flash-lite", provider: aicredits, upstream_model: "google/gemini-3.1-flash-lite"}
+  - {model: "mistralai/ministral-3b-2512", provider: aicredits, upstream_model: "mistralai/ministral-3b-2512"}
+  - {model: "qwen/qwen3.5-9b", provider: aicredits, upstream_model: "qwen/qwen3.5-9b"}
+  - {model: "aic/deepseek-flash", provider: aicredits, upstream_model: "deepseek/deepseek-v4-flash"}
+  - {model: "aic/gpt-nano", provider: aicredits, upstream_model: "openai/gpt-5.4-nano"}
+reliability:
+  mode: strict
+  max_buffer_bytes: 8388608
+  max_tool_calls: 32
+  max_json_depth: 64
+  max_tools: 128
+  regeneration: {enabled: false, max_attempts: 0}
+  repair: {escape_control_chars: true, remove_trailing_comma: true, close_containers: true, max_closers: 8}
+  budgets: {enabled: false}
+security:
+  max_concurrent: 64
+  max_concurrent_per_tenant: 64
+  rate_limit_rps: 0
+  rate_limit_burst: 0
+  allowed_backend_hosts: ["api.aicredits.in"]
+  max_tool_schema_bytes: 524288
+sessions: {enabled: false}
+telemetry: {log_level: "error", metrics: false}

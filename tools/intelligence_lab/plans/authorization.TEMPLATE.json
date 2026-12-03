@@ -1,0 +1,20 @@
+{
+ "authorized_by": "<name>",
+ "expires": "<ISO-8601 UTC, e.g. 2026-12-31T00:00:00Z>",
+ "endpoints": {
+  "direct": "http://127.0.0.1:18000/v1",
+  "litellm": "http://127.0.0.1:18001/v1",
+  "baton": "http://127.0.0.1:18002/v1",
+  "baton_masi": "http://127.0.0.1:18003/v1"
+ },
+ "models": [
+  "qwen2.5-7b-instruct-awq",
+  "qwen-local"
+ ],
+ "max_physical_calls": 4000,
+ "max_prompt_tokens": 12000000,
+ "max_completion_tokens": 400000,
+ "max_inr": 0.0,
+ "prices_inr_per_token": {},
+ "confirm": "<type exactly: I authorize this resource use>"
+}

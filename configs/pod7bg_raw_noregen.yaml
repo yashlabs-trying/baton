@@ -1,0 +1,70 @@
+server:
+  addr: ":8093"
+  max_body_bytes: 8388608
+  read_header_timeout: 10s
+  idle_timeout: 120s
+  shutdown_timeout: 15s
+  profiles_dir: "/workspace/baton/profiles/models"
+
+auth:
+  required: true
+  tokens:
+    - token: "gputest"
+      id: gpu
+      tenant: gpu
+      tools: []
+
+model:
+  id: qwen2.5-7b-instruct-awq
+  execution: raw
+
+backend:
+  name: vllm
+  type: openai
+  base_url: "http://127.0.0.1:8000"
+  model: qwen2.5-7b-instruct-awq
+  timeout: 600s
+  capabilities:
+    native_tool_parsing: true
+    structured_output: true
+    raw_completion: true
+    usage: true
+    cancellation: true
+
+reliability:
+  mode: strict
+  max_buffer_bytes: 8388608
+  max_tool_calls: 32
+  max_json_depth: 64
+  max_tools: 128
+  regeneration:
+    enabled: false
+    max_attempts: 0
+  repair:
+    escape_control_chars: true
+    remove_trailing_comma: true
+    close_containers: true
+    max_closers: 8
+
+security:
+  max_concurrent: 64
+  max_concurrent_per_tenant: 16
+  rate_limit_rps: 1000
+  rate_limit_burst: 1000
+  allowed_backend_hosts:
+    - 127.0.0.1
+    - localhost
+  tool_allowlist: []
+  max_tool_schema_bytes: 524288
+  allow_prompt_persistence: false
+
+sessions:
+  enabled: true
+  sqlite_path: "/workspace/baton/pod7bnr.db"
+  infer_sessions: false
+
+telemetry:
+  log_level: "info"
+  metrics: true
+  otlp_endpoint: ""
+  service_name: "baton-gpu-7b"
