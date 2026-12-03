@@ -1,0 +1,115 @@
+package gateway
+
+import (
+	"fmt"
+	"net/http"
+
+	"github.com/yashlabs-opensource/baton/internal/backend"
+	"github.com/yashlabs-opensource/baton/internal/parser"
+	"github.com/yashlabs-opensource/baton/internal/protocol"
+	"github.com/yashlabs-opensource/baton/internal/reliability"
+	"github.com/yashlabs-opensource/baton/internal/schema"
+	"github.com/yashlabs-opensource/baton/internal/telemetry"
+)
+
+// Structured-output contracts: the client's response_format is forwarded to
+// the backend (which applies its native constrained decoding) and the client's
+// original schema stays authoritative for validation here.
+
+const codeResponseFormatViolation = "response_format_violation"
+
+func jsonResponseFormat(ir *protocol.Request) *protocol.ResponseFormat {
+	rf := ir.ResponseFormat
+	if rf == nil || (rf.Mode != protocol.ResponseFormatJSONObject && rf.Mode != protocol.ResponseFormatJSONSchema) {
+		return nil
+	}
+	return rf
+}
+
+func (g *Gateway) responseValidation() string {
+	if v := g.cfg.Generation.Validation; v != "" {
+		return v
+	}
+	return "observe"
+}
+
+// checkStructuredEligibility refuses explicit structured-output requests that
+// the selected backend cannot honor, instead of silently dropping them.
+func (g *Gateway) checkStructuredEligibility(ir *protocol.Request, b backend.Backend) *protocol.StreamError {
+	rf := jsonResponseFormat(ir)
+	if rf == nil {
+		return nil
+	}
+	fwd, ok := b.(rawBodyForwarder)
+	verbatim := ok && fwd.ForwardsRawBody(ir)
+	if !b.Capabilities().StructuredOutput && !verbatim {
+		return &protocol.StreamError{Code: "unsupported_capability",
+			Message: fmt.Sprintf("backend %q does not declare structured_output; response_format %s cannot be enforced and is not dropped silently", b.Name(), rf.Mode)}
+	}
+	toolsActive := len(ir.Tools) > 0 && (ir.ToolChoice == nil || ir.ToolChoice.Mode != protocol.ToolChoiceNone)
+	if g.cfg.Generation.Runtime == "vllm-0.10" && toolsActive {
+		return &protocol.StreamError{Code: "unsupported_capability",
+			Message: "vLLM 0.10 applies one guided-decoding constraint per request: with tools, response_format is overridden by the tool schema (required/named) or makes tool calls unreachable (auto)"}
+	}
+	if rf.Mode == protocol.ResponseFormatJSONSchema && g.responseValidation() != "off" {
+		if _, err := schema.Compile(rf.Schema); err != nil {
+			return &protocol.StreamError{Code: "invalid_schema", Message: "response_format.json_schema.schema: " + err.Error()}
+		}
+	}
+	return nil
+}
+
+// Validation results, reported in X-Baton-Response-Validation.
+const (
+	rfValid      = "valid"
+	rfInvalid    = "invalid"
+	rfUnverified = "unverified" // passed every enforced keyword; some keywords are not enforced
+	rfNotJSON    = "not_json"
+)
+
+// validateResponseFormat checks text against the original contract.
+func validateResponseFormat(rf *protocol.ResponseFormat, text string) (string, string) {
+	v, err := parser.DecodeStrict([]byte(text), 128)
+	if err != nil {
+		return rfNotJSON, "content is not a single strict JSON value: " + err.Error()
+	}
+	if rf.Mode == protocol.ResponseFormatJSONObject {
+		if v.Kind != parser.VObject {
+			return rfInvalid, "json_object requires a JSON object"
+		}
+		return rfValid, ""
+	}
+	s, err := schema.Compile(rf.Schema)
+	if err != nil {
+		return rfInvalid, "schema: " + err.Error()
+	}
+	if vs := s.Validate(v); len(vs) > 0 {
+		return rfInvalid, schema.Summary(vs)
+	}
+	if len(s.Warnings) > 0 {
+		return rfUnverified, ""
+	}
+	return rfValid, ""
+}
+
+// responseFormatOutcome validates final content. In enforce mode a failure
+// becomes a non-regenerable outcome; otherwise ok is always true.
+func (g *Gateway) responseFormatOutcome(ir *protocol.Request, text string) (result string, out reliability.Outcome, ok bool) {
+	rf := jsonResponseFormat(ir)
+	mode := g.responseValidation()
+	if rf == nil || mode == "off" {
+		return "", reliability.Outcome{AllValid: true}, true
+	}
+	result, detail := validateResponseFormat(rf, text)
+	g.metrics.Inc("baton_response_format_validation_total", telemetry.Labels{"result": result, "mode": mode})
+	if mode == "enforce" && (result == rfInvalid || result == rfNotJSON) {
+		return result, reliability.Outcome{AllValid: false, Code: codeResponseFormatViolation, Message: detail}, false
+	}
+	return result, reliability.Outcome{AllValid: true}, true
+}
+
+func setResponseValidationHeader(w http.ResponseWriter, result string) {
+	if result != "" {
+		w.Header().Set("X-Baton-Response-Validation", result)
+	}
+}

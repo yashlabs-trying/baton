@@ -79,8 +79,28 @@ security:
 
 sessions:
   enabled: true
-  journal_path: "baton.jsonl"
+  # Optional append-only JSONL turn journal (hashes and counts, never prompts).
+  # Empty keeps session state in memory only.
+  journal_path: ""
   infer_sessions: false
+
+# Explicit structured-output contracts (client-sent response_format).
+generation:
+  # Declared backend runtime family; Baton cannot observe it on the wire.
+  # "vllm-0.10" refuses response_format combined with active tools, which
+  # vLLM 0.10.x cannot honor together. Leave empty when unsure.
+  runtime: ""
+  # off | observe (header + metric) | enforce (reject non-conforming output;
+  # streams are buffered until validated). Never triggers regeneration.
+  response_format_validation: observe
+
+# Experimental, explicitly authorized large-catalog shortlist (frozen research
+# policy round2_large_catalog_lexical_prune_v1). Off by default.
+tool_catalog:
+  mode: off
+  min_tools: 20
+  k: 8
+  core: [read_file, write_file, list_files, run_python]
 
 telemetry:
   log_level: "info"

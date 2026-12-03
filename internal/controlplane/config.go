@@ -31,6 +31,24 @@ type Config struct {
 
 	SchemaIntelligence SchemaIntelligenceConfig `yaml:"schema_intelligence"`
 	ToolCatalog        ToolCatalogConfig        `yaml:"tool_catalog"`
+	Generation         GenerationConfig         `yaml:"generation"`
+}
+
+// GenerationConfig governs explicit structured-output contracts
+// (response_format json_object / json_schema).
+//
+// Baton never invents a constraint: native guided decoding happens only when
+// the client sends response_format and the backend declares
+// structured_output. Runtime is the operator-declared backend runtime family;
+// Baton cannot observe it on the wire. "vllm-0.10" enables the known vLLM
+// 0.10.x interaction rule (one guided-decoding constraint per request, and a
+// tool-derived schema overrides response_format). Validation checks the final
+// content against the client's original schema: off, observe (header and
+// metric only, the default) or enforce (non-stream and buffered-stream
+// violations become response_format_violation errors; never regenerated).
+type GenerationConfig struct {
+	Runtime    string `yaml:"runtime"`
+	Validation string `yaml:"response_format_validation"`
 }
 
 // ToolCatalogConfig is the explicitly authorized, off-by-default large-catalog
@@ -465,10 +483,11 @@ func Default() *Config {
 			Repair:       RepairConfig{EscapeControlChars: true, RemoveTrailingComma: true, CloseContainers: true, MaxClosers: 8},
 			Budgets:      BudgetsConfig{MaxTrackedSessions: 4096, IdleTTL: time.Hour},
 		},
-		Security:  SecurityConfig{MaxConcurrent: 64, MaxConcurrentPerTenant: 16, RateLimitRPS: 50, RateLimitBurst: 100, MaxToolSchemaBytes: 512 << 10},
-		Sessions:  SessionConfig{Enabled: true, InferSessions: false},
-		Context:   ContextConfig{Mode: "off"},
-		Telemetry: TelemetryConfig{LogLevel: "info", Metrics: true, ServiceName: "baton"},
+		Security:   SecurityConfig{MaxConcurrent: 64, MaxConcurrentPerTenant: 16, RateLimitRPS: 50, RateLimitBurst: 100, MaxToolSchemaBytes: 512 << 10},
+		Sessions:   SessionConfig{Enabled: true, InferSessions: false},
+		Generation: GenerationConfig{Validation: "observe"},
+		Context:    ContextConfig{Mode: "off"},
+		Telemetry:  TelemetryConfig{LogLevel: "info", Metrics: true, ServiceName: "baton"},
 	}
 }
 
@@ -707,6 +726,16 @@ func (c *Config) Validate() error {
 	}
 	if err := c.validateToolCatalog(); err != nil {
 		return err
+	}
+	switch c.Generation.Runtime {
+	case "", "vllm-0.10":
+	default:
+		return fmt.Errorf("generation.runtime must be empty or vllm-0.10")
+	}
+	switch c.Generation.Validation {
+	case "", "off", "observe", "enforce":
+	default:
+		return fmt.Errorf("generation.response_format_validation must be off, observe or enforce")
 	}
 	if r := c.Reliability.ToolArgumentRepair; r.Enabled {
 		if len(r.Tools) == 0 || len(r.Fields) == 0 {

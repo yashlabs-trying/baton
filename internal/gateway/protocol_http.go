@@ -197,6 +197,7 @@ func (g *Gateway) prepare(w http.ResponseWriter, r *http.Request, ad *admission,
 	if len(ir.Tools) > g.cfg.Reliability.MaxTools {
 		return fail(http.StatusBadRequest, protocol.StreamError{Code: "too_many_tools", Message: "tool count exceeds limit"})
 	}
+
 	for _, t := range ir.Tools {
 		if int64(len(t.Parameters)) > int64(g.cfg.Security.MaxToolSchemaBytes) {
 			return fail(http.StatusBadRequest, protocol.StreamError{Code: "tool_schema_too_large", Message: "tool schema exceeds limit", Param: t.Name})
@@ -235,6 +236,15 @@ func (g *Gateway) prepare(w http.ResponseWriter, r *http.Request, ad *admission,
 	}
 	if g.toolIndex != nil {
 		g.applyToolCatalog(w, ir, ad.identity.Tenant)
+	}
+	// After every request transformation: only now is it known whether the
+	// original bytes (and so response_format) reach the backend verbatim.
+	if e := g.checkStructuredEligibility(ir, selected); e != nil {
+		status := http.StatusUnprocessableEntity
+		if e.Code == "invalid_schema" {
+			status = http.StatusBadRequest
+		}
+		return fail(status, *e)
 	}
 	g.observeContext(w, ir)
 	cc := &chatContext{ctx: ad.ctx, span: ad.span, reqID: ad.reqID, identity: ad.identity, ir: ir, backend: selected, start: ad.start, adapter: a, physical: &ad.physical}

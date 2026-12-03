@@ -84,7 +84,15 @@ func NewUniversalBackend(opt UniversalOptions) (*UniversalBackend, error) {
 }
 
 func (b *UniversalBackend) Name() string               { return b.name }
-func (b *UniversalBackend) Capabilities() Capabilities { return b.caps }
+// Capabilities reports StructuredOutput only when response_format is actually
+// forwarded, so the gateway refuses a contract this backend would drop.
+func (b *UniversalBackend) Capabilities() Capabilities {
+	c := b.caps
+	if !b.includeRF {
+		c.StructuredOutput = false
+	}
+	return c
+}
 
 // Health performs no billable call. Provider URL and credential shape are
 // validated at construction; liveness is observed by real requests.

@@ -229,7 +229,12 @@ func (g *Gateway) policy() reliability.Policy {
 }
 
 func (g *Gateway) strictFull(ir *protocol.Request) bool {
-	return g.cfg.Reliability.Mode == "strict_full" && len(ir.Tools) > 0
+	if g.cfg.Reliability.Mode == "strict_full" && len(ir.Tools) > 0 {
+		return true
+	}
+	// Enforcing an explicit JSON contract requires holding content until it
+	// is complete and validated: streamed bytes cannot be retracted.
+	return g.responseValidation() == "enforce" && jsonResponseFormat(ir) != nil
 }
 
 // sink forwards text according to the mode and buffers tool calls.
@@ -567,6 +572,16 @@ func (g *Gateway) handleStreaming(w http.ResponseWriter, cc *chatContext, sessio
 			// No tool call was requested or produced. Plain text is a valid
 			// agent response; absence of a call is not a protocol failure.
 			outcome = reliability.Outcome{AllValid: true}
+			// An explicit JSON contract is checked only while content is
+			// still buffered (enforce mode); observe mode does not hold
+			// streamed bytes back, so it cannot report on streams.
+			if strictFull {
+				result, rfo, ok := g.responseFormatOutcome(ir, asm.text.String())
+				setResponseValidationHeader(w, result)
+				if !ok {
+					outcome = rfo
+				}
+			}
 		}
 		lastOutcome = outcome
 		g.observeOutcome(outcome)
@@ -726,7 +741,8 @@ func (g *Gateway) commitStream(cc *chatContext, s *sink, calls []reliability.Cal
 
 func canRegenerateOutcome(o reliability.Outcome) bool {
 	switch o.Code {
-	case "tool_calls_forbidden", "tool_choice_violation", "parallel_tool_calls_disabled":
+	case "tool_calls_forbidden", "tool_choice_violation", "parallel_tool_calls_disabled",
+		codeResponseFormatViolation: // native decoding owns the constraint; no extra inference
 		return false
 	}
 	return true
