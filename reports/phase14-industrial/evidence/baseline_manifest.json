@@ -1,0 +1,10 @@
+{
+ "commit": "4a109bf",
+ "reported_artifacts": {
+  "bundle": "0773b1f44f9448198c4fa8ceada6cec6e619cbd0f4de7b0b539ee421d5c40a3d",
+  "evidence": "c48ac56a2a9bba8ee3ede1362acdcf246780971b8d2d5d9a49d0f6f8951ef4fc",
+  "reports": "e032acae34e7a0db17fb5040a8ebf64bba41e6ad5418e0ec222c842a60458a95"
+ },
+ "tag": "intelligence-lab-round3.5",
+ "tree": "67afe777b9b66703be4b826b3e4628a318f37a39"
+}

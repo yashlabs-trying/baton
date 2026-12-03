@@ -1,0 +1,19 @@
+{
+ "arms": [
+  "Direct",
+  "LiteLLM",
+  "Baton transparent",
+  "Baton tool_catalog experimental",
+  "Direct equivalent shortlist"
+ ],
+ "phase": "14.5",
+ "requirements": [
+  "frozen candidate e6d8f3d",
+  "exact model/runtime identity",
+  "authorized GPU and hosted budget",
+  "sealed holdout only after freeze",
+  "required-tool recall guard",
+  "cache/compute instrumentation"
+ ],
+ "status": "PREPARED, NOT EXECUTED"
+}

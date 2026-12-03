@@ -1,0 +1,3 @@
+{"allocs_per_op": 504, "benchmark": "BenchmarkP13Handler/10KiB/nostore", "bytes_per_op": 72984, "note": "one iteration; unstable", "ns_per_op": 910538}
+{"allocs_per_op": 13294, "benchmark": "BenchmarkP13Handler/1MiB/nostore", "bytes_per_op": 3646752, "note": "one iteration; unstable", "ns_per_op": 10193864}
+{"allocs_per_op": 580, "benchmark": "BenchmarkGatewayTools", "bytes_per_op": 119496, "note": "one iteration; not a stable comparison", "ns_per_op": 4717413}

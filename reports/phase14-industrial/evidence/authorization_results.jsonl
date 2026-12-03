@@ -1,0 +1,4 @@
+{"check": "tool_catalog disabled by default", "result": "PASS"}
+{"check": "experimental config requires min_tools>=20, k 1..32, nonempty core", "result": "PASS"}
+{"check": "mutually exclusive with MASI", "result": "PASS"}
+{"check": "live authorization", "result": "NOT_TESTED"}

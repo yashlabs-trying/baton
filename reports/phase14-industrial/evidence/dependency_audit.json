@@ -1,0 +1,10 @@
+{
+ "direct": [
+  "gopkg.in/yaml.v3",
+  "modernc.org/sqlite"
+ ],
+ "go_mod_verify": "pass",
+ "modules": 28,
+ "new_dependencies": 0,
+ "notes": "SQLite remains required for optional sessions. No vector DB, embedding service, Redis or auxiliary LLM."
+}

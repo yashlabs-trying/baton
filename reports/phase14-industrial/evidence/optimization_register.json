@@ -1,0 +1,18 @@
+{
+ "changes": [
+  {
+   "change": "Opt-in, deterministic BM25 k=8 model-facing shortlist with core tools and original catalog validation.",
+   "evidence": "Round 2/3.5 research: strong-model token reductions with preserved success on homogeneous catalogs.",
+   "id": "P14-01",
+   "problem": "Large catalogs overwhelm model context and increase tokens on verified lookup workloads.",
+   "risk": "Required-tool recall on diverse multi-step tasks remains unresolved; default off.",
+   "status": "EXPERIMENTAL; NOT LIVE-QUALIFIED"
+  },
+  {
+   "change": "None; documented limitation.",
+   "id": "P14-02",
+   "problem": "Provider rejects tool names beginning with digits.",
+   "status": "UNRESOLVED"
+  }
+ ]
+}

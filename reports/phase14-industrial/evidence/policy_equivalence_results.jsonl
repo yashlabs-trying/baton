@@ -1,0 +1,2 @@
+{"checks": ["deterministic order", "core tools retained", "shortlist bounded", "input not mutated"], "fixture": "toolselect unit fixture", "result": "PASS"}
+{"fixture": "research-to-production full equivalence", "reason": "No frozen cross-language fixture harness in this phase; unit semantics only.", "result": "NOT_EXECUTED"}

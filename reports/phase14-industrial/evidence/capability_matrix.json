@@ -1,0 +1,10 @@
+{
+ "MASI": "EXPERIMENTAL OPT-IN; PRESERVED",
+ "enterprise_tools": "BLOCKED",
+ "guided_generation": "RESEARCH SIGNAL ONLY; NOT INTEGRATED",
+ "normalization": "NARROW LEVEL 3; NOT PRODUCTION",
+ "original_contract_validation": "PRODUCTION SUPPORTED",
+ "sealed_holdout": "UNTOUCHED",
+ "tool_catalog_shortlist": "EXPERIMENTAL OPT-IN; LOCALLY UNIT TESTED; NOT LIVE QUALIFIED",
+ "transport_replay_safety": "PRESERVED/LOCALLY TESTED"
+}

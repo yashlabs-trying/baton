@@ -1,0 +1,28 @@
+{
+ "compiled_dependency_packages": 250,
+ "direct_go_dependencies": 2,
+ "modules": 28,
+ "notes": "One transport and one original-contract path. toolselect is a pure selector; it does not execute tools.",
+ "packages": [
+  "affinity",
+  "agentpayload",
+  "backend",
+  "compat",
+  "controlplane",
+  "gateway",
+  "model",
+  "parser",
+  "protocol",
+  "reliability",
+  "schema",
+  "schemaintel",
+  "security",
+  "storage",
+  "telemetry",
+  "toolselect",
+  "version"
+ ],
+ "production_go_loc": 24568,
+ "request_lifecycle": "ingress -> auth/admission -> decode/ToAgentIR -> prepare/authorization -> original contract -> optional tool_catalog -> backend select -> transport -> validation -> accounting",
+ "test_inclusive_go_loc": 37514
+}

@@ -1,0 +1,20 @@
+{
+ "after": {
+  "commit": "e6d8f3d",
+  "direct_dependencies": 2,
+  "packages": 17,
+  "production_go_loc": 24568
+ },
+ "before": {
+  "commit": "4a109bf",
+  "direct_dependencies": 2,
+  "packages": 16,
+  "production_go_loc": 24255
+ },
+ "delta": {
+  "dependencies": 0,
+  "packages": 1,
+  "production_go_loc": 313
+ },
+ "explanation": "Added one opt-in selector and config/tests; no removal was safe without more evidence. Complexity is concentrated in the selector boundary."
+}
