@@ -226,10 +226,10 @@ func localPointerRef(ref string) bool {
 }
 
 type compiler struct {
-	opt      Options
-	ptrs     map[string]*node // compiled targets of local pointer refs
-	pending  []string         // pointer refs awaiting compilation
-	defs     map[string]*node
+	opt        Options
+	ptrs       map[string]*node // compiled targets of local pointer refs
+	pending    []string         // pointer refs awaiting compilation
+	defs       map[string]*node
 	dialect    dialect
 	warnings   []string
 	unenforced []string

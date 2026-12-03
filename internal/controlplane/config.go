@@ -40,7 +40,8 @@ type Config struct {
 // Baton never invents a constraint: native guided decoding happens only when
 // the client sends response_format and the backend declares
 // structured_output. Runtime is the operator-declared backend runtime family;
-// Baton cannot observe it on the wire. "vllm-0.10" enables the known vLLM
+// Baton cannot observe it on the wire, and it applies only to the primary
+// backend block (backend.name), never to routed providers. "vllm-0.10" enables the known vLLM
 // 0.10.x interaction rule (one guided-decoding constraint per request, and a
 // tool-derived schema overrides response_format). Validation checks the final
 // content against the client's original schema: off, observe (header and

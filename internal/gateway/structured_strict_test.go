@@ -136,3 +136,19 @@ func TestEnforceAcrossPoolFailover(t *testing.T) {
 		t.Fatal("failover replica never served")
 	}
 }
+
+// generation.runtime describes the primary backend only: a request served by
+// a differently named backend is not subject to the vLLM 0.10 rule.
+func TestRuntimeRuleScopedToPrimaryBackend(t *testing.T) {
+	tools := `,"tools":[{"type":"function","function":{"name":"f","parameters":{"type":"object"}}}]`
+	vllm := func(c *controlplane.Config) { c.Generation.Runtime = "vllm-0.10"; c.Backend.Name = "vllm" }
+	_, srv, calls := rfGateway(t, `{"name":"api","port":1,"tags":[]}`, structuredCaps, vllm)
+	if resp, _ := post(t, srv, rfBody(false, rfSchema, tools), nil); resp.StatusCode != 422 || calls.Load() != 0 {
+		t.Fatalf("primary vllm backend: status %d calls %d", resp.StatusCode, calls.Load())
+	}
+	other := func(c *controlplane.Config) { c.Generation.Runtime = "vllm-0.10"; c.Backend.Name = "primary-vllm" }
+	_, srv2, calls2 := rfGateway(t, `{"name":"api","port":1,"tags":[]}`, structuredCaps, other)
+	if resp, body := post(t, srv2, rfBody(false, rfSchema, tools), nil); resp.StatusCode != 200 || calls2.Load() != 1 {
+		t.Fatalf("unrelated backend must not inherit the rule: status %d calls %d %s", resp.StatusCode, calls2.Load(), body)
+	}
+}

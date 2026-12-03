@@ -58,7 +58,9 @@ func (g *Gateway) checkStructuredEligibility(ir *protocol.Request, b backend.Bac
 			Message: fmt.Sprintf("backend %q does not declare structured_output; response_format %s cannot be enforced and is not dropped silently", b.Name(), rf.Mode)}
 	}
 	toolsActive := len(ir.Tools) > 0 && (ir.ToolChoice == nil || ir.ToolChoice.Mode != protocol.ToolChoiceNone)
-	if g.cfg.Generation.Runtime == "vllm-0.10" && toolsActive {
+	// The runtime declaration describes the primary backend block only; a
+	// routed provider or another backend is never subject to it.
+	if g.cfg.Generation.Runtime == "vllm-0.10" && toolsActive && b.Name() == g.cfg.Backend.Name {
 		return &protocol.StreamError{Code: "unsupported_capability",
 			Message: "vLLM 0.10 applies one guided-decoding constraint per request: with tools, response_format is overridden by the tool schema (required/named) or makes tool calls unreachable (auto)"}
 	}
