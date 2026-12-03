@@ -1,0 +1,263 @@
+[
+ {
+  "arm": "B_litellm",
+  "baseline": "A_direct",
+  "paired_units": 28,
+  "intervention_wins": 0,
+  "baseline_wins": 8,
+  "both_success": 0,
+  "both_failure": 20,
+  "diff": -0.2857,
+  "ci95": [
+   -0.4706,
+   -0.106
+  ],
+  "mcnemar_p": 0.0078125,
+  "noninferior_at_margin": false,
+  "margin": -0.05,
+  "tokens_per_success": {
+   "intervention": Infinity,
+   "baseline": 13821.375,
+   "ratio": null,
+   "ratio_ci95": null
+  },
+  "holm_p": 0.078125
+ },
+ {
+  "arm": "C_baton_transparent",
+  "baseline": "A_direct",
+  "paired_units": 28,
+  "intervention_wins": 0,
+  "baseline_wins": 8,
+  "both_success": 0,
+  "both_failure": 20,
+  "diff": -0.2857,
+  "ci95": [
+   -0.4706,
+   -0.106
+  ],
+  "mcnemar_p": 0.0078125,
+  "noninferior_at_margin": false,
+  "margin": -0.05,
+  "tokens_per_success": {
+   "intervention": Infinity,
+   "baseline": 13821.375,
+   "ratio": null,
+   "ratio_ci95": null
+  },
+  "holm_p": 0.078125
+ },
+ {
+  "arm": "D+compact_schemas",
+  "baseline": "A_direct",
+  "paired_units": 4,
+  "intervention_wins": 1,
+  "baseline_wins": 0,
+  "both_success": 2,
+  "both_failure": 1,
+  "diff": 0.25,
+  "ci95": [
+   -0.3196,
+   0.6553
+  ],
+  "mcnemar_p": 1.0,
+  "noninferior_at_margin": false,
+  "margin": -0.05,
+  "tokens_per_success": {
+   "intervention": 29953.0,
+   "baseline": 26172.0,
+   "ratio": 1.144467369708085,
+   "ratio_ci95": [
+    0.8999705217647637,
+    3.0571222691690414
+   ]
+  },
+  "holm_p": 1.0
+ },
+ {
+  "arm": "D+completion_contract",
+  "baseline": "A_direct",
+  "paired_units": 28,
+  "intervention_wins": 0,
+  "baseline_wins": 0,
+  "both_success": 8,
+  "both_failure": 20,
+  "diff": 0.0,
+  "ci95": [
+   -0.0836,
+   0.0836
+  ],
+  "mcnemar_p": 1.0,
+  "noninferior_at_margin": false,
+  "margin": -0.05,
+  "tokens_per_success": {
+   "intervention": 17697.125,
+   "baseline": 13821.375,
+   "ratio": 1.2804171075598485,
+   "ratio_ci95": [
+    1.0603220945564136,
+    1.7375425894378194
+   ]
+  },
+  "holm_p": 1.0
+ },
+ {
+  "arm": "D+json_reminder",
+  "baseline": "A_direct",
+  "paired_units": 24,
+  "intervention_wins": 5,
+  "baseline_wins": 1,
+  "both_success": 6,
+  "both_failure": 12,
+  "diff": 0.1667,
+  "ci95": [
+   -0.0381,
+   0.3506
+  ],
+  "mcnemar_p": 0.21875,
+  "noninferior_at_margin": true,
+  "margin": -0.05,
+  "tokens_per_success": {
+   "intervention": 9076.545454545454,
+   "baseline": 13845.57142857143,
+   "ratio": 0.6555558577969044,
+   "ratio_ci95": [
+    0.30392187233778906,
+    1.0391152700978308
+   ]
+  },
+  "holm_p": 1.0
+ },
+ {
+  "arm": "D+lexical_prune_k8_restore",
+  "baseline": "A_direct",
+  "paired_units": 4,
+  "intervention_wins": 2,
+  "baseline_wins": 0,
+  "both_success": 2,
+  "both_failure": 0,
+  "diff": 0.5,
+  "ci95": [
+   -0.1021,
+   0.85
+  ],
+  "mcnemar_p": 0.5,
+  "noninferior_at_margin": false,
+  "margin": -0.05,
+  "tokens_per_success": {
+   "intervention": 14981.25,
+   "baseline": 26172.0,
+   "ratio": 0.57241517652453,
+   "ratio_ci95": [
+    0.38274005739085065,
+    1.0714601552520389
+   ]
+  },
+  "holm_p": 1.0
+ },
+ {
+  "arm": "D+oracle_subset",
+  "baseline": "A_direct",
+  "paired_units": 4,
+  "intervention_wins": 2,
+  "baseline_wins": 0,
+  "both_success": 2,
+  "both_failure": 0,
+  "diff": 0.5,
+  "ci95": [
+   -0.1021,
+   0.85
+  ],
+  "mcnemar_p": 0.5,
+  "noninferior_at_margin": false,
+  "margin": -0.05,
+  "tokens_per_success": {
+   "intervention": 1633.75,
+   "baseline": 26172.0,
+   "ratio": 0.06242358245453156,
+   "ratio_ci95": [
+    0.03872696658524438,
+    0.1574629065539943
+   ]
+  },
+  "holm_p": 1.0
+ },
+ {
+  "arm": "D+python_literal_json",
+  "baseline": "A_direct",
+  "paired_units": 24,
+  "intervention_wins": 1,
+  "baseline_wins": 0,
+  "both_success": 7,
+  "both_failure": 16,
+  "diff": 0.0417,
+  "ci95": [
+   -0.0759,
+   0.1602
+  ],
+  "mcnemar_p": 1.0,
+  "noninferior_at_margin": false,
+  "margin": -0.05,
+  "tokens_per_success": {
+   "intervention": 12118.875,
+   "baseline": 13845.57142857143,
+   "ratio": 0.8752889010410755,
+   "ratio_ci95": [
+    0.5731912918938228,
+    1.0010265370754614
+   ]
+  },
+  "holm_p": 1.0
+ },
+ {
+  "arm": "D+typed_json_tool",
+  "baseline": "A_direct",
+  "paired_units": 24,
+  "intervention_wins": 7,
+  "baseline_wins": 6,
+  "both_success": 1,
+  "both_failure": 10,
+  "diff": 0.0417,
+  "ci95": [
+   -0.2403,
+   0.3154
+  ],
+  "mcnemar_p": 1.0,
+  "noninferior_at_margin": false,
+  "margin": -0.05,
+  "tokens_per_success": {
+   "intervention": 15391.75,
+   "baseline": 13845.57142857143,
+   "ratio": 1.1116731497436003,
+   "ratio_ci95": [
+    0.3884519685361005,
+    3.1725348088607834
+   ]
+  },
+  "holm_p": 1.0
+ },
+ {
+  "arm": "E_baton_masi_recover",
+  "baseline": "A_direct",
+  "paired_units": 28,
+  "intervention_wins": 0,
+  "baseline_wins": 8,
+  "both_success": 0,
+  "both_failure": 20,
+  "diff": -0.2857,
+  "ci95": [
+   -0.4706,
+   -0.106
+  ],
+  "mcnemar_p": 0.0078125,
+  "noninferior_at_margin": false,
+  "margin": -0.05,
+  "tokens_per_success": {
+   "intervention": Infinity,
+   "baseline": 13821.375,
+   "ratio": null,
+   "ratio_ci95": null
+  },
+  "holm_p": 0.078125
+ }
+]

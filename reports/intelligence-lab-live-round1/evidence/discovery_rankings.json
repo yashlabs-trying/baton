@@ -1,0 +1,104 @@
+{
+ "note": "All labels are screening-only; no Stage C replication and the sealed holdout remains closed.",
+ "rankings": [
+  {
+   "calls_per_success": "6.36 vs 9.57",
+   "diff": "+16.7 pp",
+   "label": "PROMISING SCREENING RESULT",
+   "limitation": "prompt/tool-description change; only 24 paired tasks; CI crosses zero; no replication",
+   "mechanism": "json_reminder",
+   "p": 0.21875,
+   "rank": 1,
+   "success": "11/24 vs 7/24",
+   "tokens_per_success": "9,077 vs 13,846"
+  },
+  {
+   "calls_per_success": "3.0 vs 4.0",
+   "diff": "+50 pp",
+   "label": "PROMISING SCREENING RESULT",
+   "limitation": "only 4 large-catalog tasks; restore path; not a deployable policy yet",
+   "mechanism": "lexical_prune_k8_restore",
+   "p": 0.5,
+   "rank": 2,
+   "success": "4/4 vs 2/4",
+   "tokens_per_success": "14,981 vs 26,172"
+  },
+  {
+   "calls_per_success": "3.0 vs 4.0",
+   "diff": "+50 pp",
+   "label": "DIAGNOSTIC UPPER BOUND ONLY",
+   "limitation": "oracle tool list; not deployable",
+   "mechanism": "oracle_subset",
+   "p": 0.5,
+   "rank": 3,
+   "success": "4/4 vs 2/4",
+   "tokens_per_success": "1,634 vs 26,172"
+  },
+  {
+   "calls_per_success": "3.33 vs 4.0",
+   "diff": "+25 pp",
+   "label": "NO MEASURABLE TOKEN SAVING IN SCREEN",
+   "limitation": "4 tasks; more tokens per success in this cohort",
+   "mechanism": "compact_schemas",
+   "p": 1.0,
+   "rank": 4,
+   "success": "3/4 vs 2/4",
+   "tokens_per_success": "29,953 vs 26,172"
+  },
+  {
+   "calls_per_success": "8.38 vs 9.57",
+   "diff": "+4.2 pp",
+   "label": "PROMISING SCREENING RESULT",
+   "limitation": "one recovery; 4 literal rewrites, 3 still semantically wrong; zero extra inference but tiny effect",
+   "mechanism": "python_literal_json",
+   "p": 1.0,
+   "rank": 5,
+   "success": "8/24 vs 7/24",
+   "tokens_per_success": "12,119 vs 13,846"
+  },
+  {
+   "calls_per_success": "1.0 vs 1.0",
+   "diff": "0 pp",
+   "label": "NO MEASURABLE BENEFIT",
+   "limitation": "8 easy JSON tasks; no constrained-specific gain; structural validity was already saturated",
+   "mechanism": "native guided JSON",
+   "p": null,
+   "rank": 6,
+   "success": "6/8 vs 6/8 semantic",
+   "tokens_per_success": "171 vs 171"
+  },
+  {
+   "calls_per_success": "11.88 vs 10.5",
+   "diff": "0 pp",
+   "label": "NO MEASURABLE BENEFIT",
+   "limitation": "9 triggers; no recovery; extra cost",
+   "mechanism": "completion_contract",
+   "p": 1.0,
+   "rank": 7,
+   "success": "8/28 vs 8/28",
+   "tokens_per_success": "17,697 vs 13,821"
+  },
+  {
+   "calls_per_success": "9.38 vs 9.57",
+   "diff": "+4.2 pp",
+   "label": "NO MEASURABLE BENEFIT",
+   "limitation": "7 wins/6 losses; extra catalog and calls",
+   "mechanism": "typed_json_tool",
+   "p": 1.0,
+   "rank": 8,
+   "success": "8/24 vs 7/24",
+   "tokens_per_success": "15,392 vs 13,846"
+  },
+  {
+   "calls_per_success": "10.5 vs 10.5",
+   "diff": "0 pp",
+   "label": "NO MEASURABLE BENEFIT",
+   "limitation": "fresh partition has no historical escape signature",
+   "mechanism": "failure_conditioned_masi",
+   "p": 1.0,
+   "rank": 9,
+   "success": "8/28 vs 8/28",
+   "tokens_per_success": "13,821 vs 13,821"
+  }
+ ]
+}

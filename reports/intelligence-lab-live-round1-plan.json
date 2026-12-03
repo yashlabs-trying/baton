@@ -1,0 +1,204 @@
+{
+    "description":  "Stage B screening on the screening partition, Qwen2.5-7B-AWQ local. Arm D = Direct + lab-applied intervention.",
+    "arms":  {
+                 "direct":  {
+                                "base_url":  "http://127.0.0.1:18000/v1",
+                                "model":  "qwen2.5-7b-instruct-awq",
+                                "local":  true,
+                                "qwen_tokenizer":  true
+                            },
+                 "litellm":  {
+                                 "base_url":  "http://127.0.0.1:18001/v1",
+                                 "model":  "qwen-local",
+                                 "local":  true,
+                                 "qwen_tokenizer":  true
+                             },
+                 "baton":  {
+                               "base_url":  "http://127.0.0.1:18002/v1",
+                               "model":  "qwen2.5-7b-instruct-awq",
+                               "local":  true,
+                               "qwen_tokenizer":  true
+                           },
+                 "baton_masi":  {
+                                    "base_url":  "http://127.0.0.1:18003/v1",
+                                    "model":  "qwen2.5-7b-instruct-awq",
+                                    "local":  true,
+                                    "qwen_tokenizer":  true
+                                }
+             },
+    "conditions":  [
+                       {
+                           "label":  "A_direct",
+                           "arm":  "direct",
+                           "interventions":  [
+
+                                             ],
+                           "families":  [
+                                            "ja",
+                                            "lr",
+                                            "dp",
+                                            "tc",
+                                            "er",
+                                            "cf",
+                                            "lc"
+                                        ],
+                           "repeats":  1
+                       },
+                       {
+                           "label":  "B_litellm",
+                           "arm":  "litellm",
+                           "interventions":  [
+
+                                             ],
+                           "families":  [
+                                            "ja",
+                                            "lr",
+                                            "dp",
+                                            "tc",
+                                            "er",
+                                            "cf",
+                                            "lc"
+                                        ],
+                           "repeats":  1
+                       },
+                       {
+                           "label":  "C_baton_transparent",
+                           "arm":  "baton",
+                           "interventions":  [
+
+                                             ],
+                           "families":  [
+                                            "ja",
+                                            "lr",
+                                            "dp",
+                                            "tc",
+                                            "er",
+                                            "cf",
+                                            "lc"
+                                        ],
+                           "repeats":  1
+                       },
+                       {
+                           "label":  "E_baton_masi_recover",
+                           "arm":  "baton_masi",
+                           "interventions":  [
+
+                                             ],
+                           "families":  [
+                                            "ja",
+                                            "lr",
+                                            "dp",
+                                            "tc",
+                                            "er",
+                                            "cf",
+                                            "lc"
+                                        ],
+                           "repeats":  1
+                       },
+                       {
+                           "label":  "D+python_literal_json",
+                           "arm":  "direct",
+                           "interventions":  [
+                                                 "python_literal_json"
+                                             ],
+                           "families":  [
+                                            "ja",
+                                            "lr",
+                                            "dp",
+                                            "tc",
+                                            "er",
+                                            "lc"
+                                        ],
+                           "repeats":  1
+                       },
+                       {
+                           "label":  "D+json_reminder",
+                           "arm":  "direct",
+                           "interventions":  [
+                                                 "json_reminder"
+                                             ],
+                           "families":  [
+                                            "ja",
+                                            "lr",
+                                            "dp",
+                                            "tc",
+                                            "er",
+                                            "lc"
+                                        ],
+                           "repeats":  1
+                       },
+                       {
+                           "label":  "D+typed_json_tool",
+                           "arm":  "direct",
+                           "interventions":  [
+                                                 "typed_json_tool"
+                                             ],
+                           "families":  [
+                                            "ja",
+                                            "lr",
+                                            "dp",
+                                            "tc",
+                                            "er",
+                                            "lc"
+                                        ],
+                           "repeats":  1
+                       },
+                       {
+                           "label":  "D+completion_contract",
+                           "arm":  "direct",
+                           "interventions":  [
+                                                 "completion_contract"
+                                             ],
+                           "families":  [
+                                            "ja",
+                                            "lr",
+                                            "dp",
+                                            "tc",
+                                            "er",
+                                            "lc",
+                                            "cf"
+                                        ],
+                           "repeats":  1
+                       },
+                       {
+                           "label":  "D+compact_schemas",
+                           "arm":  "direct",
+                           "interventions":  [
+                                                 "compact_schemas"
+                                             ],
+                           "families":  [
+                                            "lc"
+                                        ],
+                           "repeats":  1
+                       },
+                       {
+                           "label":  "D+lexical_prune_k8_restore",
+                           "arm":  "direct",
+                           "interventions":  [
+                                                 {
+                                                     "name":  "lexical_prune",
+                                                     "k":  8,
+                                                     "restore":  true
+                                                 }
+                                             ],
+                           "families":  [
+                                            "lc"
+                                        ],
+                           "repeats":  1
+                       },
+                       {
+                           "label":  "D+oracle_subset",
+                           "arm":  "direct",
+                           "interventions":  [
+                                                 "oracle_subset"
+                                             ],
+                           "families":  [
+                                            "lc"
+                                        ],
+                           "repeats":  1
+                       }
+                   ],
+    "partition_file":  "reports/intelligence-lab/evidence/development_partition.json",
+    "partition":  "screening",
+    "repeats":  1
+}

@@ -1,0 +1,12 @@
+﻿model_list:
+  - model_name: qwen-local
+    litellm_params:
+      model: openai/qwen2.5-7b-instruct-awq
+      api_base: http://127.0.0.1:18000/v1
+      api_key: local
+      timeout: 120
+general_settings:
+  master_key: local
+  drop_params: true
+
+

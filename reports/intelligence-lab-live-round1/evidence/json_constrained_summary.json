@@ -1,0 +1,16 @@
+{
+ "ordinary": {
+  "n": 8,
+  "valid_json": 8,
+  "semantic_correct": 6,
+  "tokens": 1025,
+  "errors": 0
+ },
+ "guided_json": {
+  "n": 8,
+  "valid_json": 8,
+  "semantic_correct": 6,
+  "tokens": 1025,
+  "errors": 0
+ }
+}

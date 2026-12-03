@@ -1,0 +1,142 @@
+{
+ "schema": "baton.intelligence_lab.task_manifest/1",
+ "partitions": {
+  "historical_regression": {
+   "source": "reports/phase13.6-real-validation/frozen_task_manifest.json",
+   "manifest_sha256": "4b7d2280f21a3d528399532a2c67fa75b16594ac5549e5c8ee1cd20491c59038",
+   "executed_ids": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c05",
+    "c06",
+    "c07",
+    "c08",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "d01",
+    "d02",
+    "d03",
+    "d04",
+    "d05",
+    "d06",
+    "l01",
+    "l02",
+    "l03",
+    "r01",
+    "r02",
+    "r03",
+    "t01",
+    "t02",
+    "t03"
+   ]
+  },
+  "screening": {
+   "count": 28,
+   "ids": [
+    "S_ja00",
+    "S_ja01",
+    "S_ja02",
+    "S_ja03",
+    "S_lr00",
+    "S_lr01",
+    "S_lr02",
+    "S_lr03",
+    "S_dp00",
+    "S_dp01",
+    "S_dp02",
+    "S_dp03",
+    "S_tc00",
+    "S_tc01",
+    "S_tc02",
+    "S_tc03",
+    "S_er00",
+    "S_er01",
+    "S_er02",
+    "S_er03",
+    "S_cf00",
+    "S_cf01",
+    "S_cf02",
+    "S_cf03",
+    "S_lc00",
+    "S_lc01",
+    "S_lc02",
+    "S_lc03"
+   ]
+  },
+  "replication": {
+   "count": 28,
+   "ids": [
+    "R_ja00",
+    "R_ja01",
+    "R_ja02",
+    "R_ja03",
+    "R_lr00",
+    "R_lr01",
+    "R_lr02",
+    "R_lr03",
+    "R_dp00",
+    "R_dp01",
+    "R_dp02",
+    "R_dp03",
+    "R_tc00",
+    "R_tc01",
+    "R_tc02",
+    "R_tc03",
+    "R_er00",
+    "R_er01",
+    "R_er02",
+    "R_er03",
+    "R_cf00",
+    "R_cf01",
+    "R_cf02",
+    "R_cf03",
+    "R_lc00",
+    "R_lc01",
+    "R_lc02",
+    "R_lc03"
+   ]
+  },
+  "sealed_holdout": {
+   "count": 42,
+   "commitment": "2a3d601c3fac5f5dc67bc88918a4265bacb0f5a68eaa859c40c4deb10d1e3ca2"
+  }
+ },
+ "families": {
+  "cf": 4,
+  "dp": 4,
+  "er": 4,
+  "ja": 4,
+  "lc": 4,
+  "lr": 4,
+  "tc": 4
+ },
+ "difficulty_calibration": {
+  "rule": "tier from Direct-arm success over 3 repeats in Stage B: easy >= 0.67, moderate 0.34-0.66, difficult < 0.34",
+  "provisional_basis": "Phase 13.6 Direct success by family prefix (c code, d data, t tool, l long-context, r retrieval)",
+  "historical_direct_success_by_prefix": {
+   "c": 0.667,
+   "d": 0.0,
+   "t": 0.333,
+   "r": 0.333,
+   "l": 0.0
+  }
+ },
+ "validation": {
+  "S": {
+   "tasks": 28,
+   "invalid": 0
+  },
+  "R": {
+   "tasks": 28,
+   "invalid": 0
+  },
+  "H": {
+   "tasks": 42,
+   "invalid": 0
+  }
+ }
+}

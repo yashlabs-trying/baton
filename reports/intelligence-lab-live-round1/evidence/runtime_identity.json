@@ -1,0 +1,20 @@
+{
+ "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+ "context_limit": 16384,
+ "cuda": "13.2",
+ "driver": "595.112.07",
+ "gpu": "NVIDIA RTX 2000 Ada Generation",
+ "gpu_start_utc": "2026-12-03T08:51:00Z",
+ "gpu_stop_utc": "2026-12-03T09:49:49Z",
+ "model": "Qwen2.5-7B-Instruct-AWQ",
+ "model_revision_pinned": false,
+ "observed_minutes": 58.8,
+ "prefix_caching": true,
+ "quantization": "AWQ 4-bit",
+ "served_model": "qwen2.5-7b-instruct-awq",
+ "termination_confirmed": false,
+ "tool_parser": "hermes",
+ "vllm": "0.10.2",
+ "vram_after_stop_mib": 2,
+ "vram_mib": 16380
+}

@@ -1,0 +1,35 @@
+{
+ "note": "Oracle is diagnostic only; lc is 4 tasks.",
+ "points": [
+  {
+   "calls_per_success": 6.36,
+   "mechanism": "json_reminder",
+   "success_rate": 0.4583333333333333,
+   "tokens_per_success": 9076.5
+  },
+  {
+   "calls_per_success": 8.38,
+   "mechanism": "python_literal_json",
+   "success_rate": 0.3333333333333333,
+   "tokens_per_success": 12118.9
+  },
+  {
+   "calls_per_success": 3.0,
+   "mechanism": "lexical_prune_k8_restore",
+   "success_rate": 1.0,
+   "tokens_per_success": 14981.25
+  },
+  {
+   "calls_per_success": 3.0,
+   "mechanism": "oracle_subset",
+   "success_rate": 1.0,
+   "tokens_per_success": 1633.75
+  },
+  {
+   "calls_per_success": 10.5,
+   "mechanism": "direct",
+   "success_rate": 0.2857142857142857,
+   "tokens_per_success": 13821.4
+  }
+ ]
+}

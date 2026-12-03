@@ -1,0 +1,122 @@
+{
+ "B_litellm": {
+  "baseline_calls": 84,
+  "baseline_success": 8,
+  "baseline_tokens": 110571,
+  "baseline_tokens_per_success": 13821.4,
+  "calls": 84,
+  "n": 28,
+  "paired_units": 28,
+  "success": 8,
+  "tokens": 110571,
+  "tokens_per_success": 13821.4
+ },
+ "C_baton_transparent": {
+  "baseline_calls": 84,
+  "baseline_success": 8,
+  "baseline_tokens": 110571,
+  "baseline_tokens_per_success": 13821.4,
+  "calls": 84,
+  "n": 28,
+  "paired_units": 28,
+  "success": 8,
+  "tokens": 110571,
+  "tokens_per_success": 13821.4
+ },
+ "D+compact_schemas": {
+  "baseline_calls": 8,
+  "baseline_success": 2,
+  "baseline_tokens": 52344,
+  "baseline_tokens_per_success": 26172.0,
+  "calls": 10,
+  "n": 4,
+  "paired_units": 4,
+  "success": 3,
+  "tokens": 89859,
+  "tokens_per_success": 29953.0
+ },
+ "D+completion_contract": {
+  "baseline_calls": 84,
+  "baseline_success": 8,
+  "baseline_tokens": 110571,
+  "baseline_tokens_per_success": 13821.4,
+  "calls": 95,
+  "n": 28,
+  "paired_units": 28,
+  "success": 8,
+  "tokens": 141577,
+  "tokens_per_success": 17697.1
+ },
+ "D+json_reminder": {
+  "baseline_calls": 67,
+  "baseline_success": 7,
+  "baseline_tokens": 96919,
+  "baseline_tokens_per_success": 13845.6,
+  "calls": 70,
+  "n": 24,
+  "paired_units": 24,
+  "success": 11,
+  "tokens": 99842,
+  "tokens_per_success": 9076.5
+ },
+ "D+lexical_prune_k8_restore": {
+  "baseline_calls": 8,
+  "baseline_success": 2,
+  "baseline_tokens": 52344,
+  "baseline_tokens_per_success": 26172.0,
+  "calls": 12,
+  "n": 4,
+  "paired_units": 4,
+  "success": 4,
+  "tokens": 59925,
+  "tokens_per_success": 14981.2
+ },
+ "D+oracle_subset": {
+  "baseline_calls": 8,
+  "baseline_success": 2,
+  "baseline_tokens": 52344,
+  "baseline_tokens_per_success": 26172.0,
+  "calls": 12,
+  "n": 4,
+  "paired_units": 4,
+  "success": 4,
+  "tokens": 6535,
+  "tokens_per_success": 1633.8
+ },
+ "D+python_literal_json": {
+  "baseline_calls": 67,
+  "baseline_success": 7,
+  "baseline_tokens": 96919,
+  "baseline_tokens_per_success": 13845.6,
+  "calls": 67,
+  "n": 24,
+  "paired_units": 24,
+  "success": 8,
+  "tokens": 96951,
+  "tokens_per_success": 12118.9
+ },
+ "D+typed_json_tool": {
+  "baseline_calls": 67,
+  "baseline_success": 7,
+  "baseline_tokens": 96919,
+  "baseline_tokens_per_success": 13845.6,
+  "calls": 75,
+  "n": 24,
+  "paired_units": 24,
+  "success": 8,
+  "tokens": 123134,
+  "tokens_per_success": 15391.8
+ },
+ "E_baton_masi_recover": {
+  "baseline_calls": 84,
+  "baseline_success": 8,
+  "baseline_tokens": 110571,
+  "baseline_tokens_per_success": 13821.4,
+  "calls": 84,
+  "n": 28,
+  "paired_units": 28,
+  "success": 8,
+  "tokens": 110571,
+  "tokens_per_success": 13821.4
+ }
+}

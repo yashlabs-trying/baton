@@ -1,0 +1,16 @@
+{
+ "conditions": [
+  "A_direct",
+  "B_litellm",
+  "C_baton_transparent",
+  "E_baton_masi_recover",
+  "D+python_literal_json",
+  "D+json_reminder",
+  "D+typed_json_tool",
+  "D+completion_contract",
+  "D+compact_schemas",
+  "D+lexical_prune_k8_restore",
+  "D+oracle_subset"
+ ],
+ "note": "The corrected gateway rerun used A/B/C/E; D conditions were run in the main screening run."
+}

@@ -1,0 +1,12 @@
+{
+ "aicredits_inr": 0,
+ "composio_inr": 0,
+ "gpu": "NVIDIA RTX 2000 Ada Generation",
+ "gpu_cost_inr": null,
+ "gpu_provider": "RunPod",
+ "gpu_start_utc": "2026-12-03T08:51:00Z",
+ "gpu_stop_utc": "2026-12-03T09:49:49Z",
+ "note": "Services stopped; pod still present; user must terminate.",
+ "observed_minutes": 58.8,
+ "termination_confirmed": false
+}

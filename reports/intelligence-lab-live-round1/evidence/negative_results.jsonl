@@ -1,0 +1,6 @@
+{"detail": "A/B/C/E all 8/28; 0 intervention wins and 0 baseline wins after adapter key fix", "mechanism": "corrected gateway arms", "result": "parity"}
+{"detail": "8/28 baseline and 8/28 intervention; 9 policy activations; +31,006 tokens, +11 physical calls", "mechanism": "completion_contract", "result": "NO MEASURABLE BENEFIT"}
+{"detail": "8/24 vs 7/24 baseline; 7 wins but 6 losses; +26,215 tokens, +8 calls", "mechanism": "typed_json_tool", "result": "NO MEASURABLE BENEFIT"}
+{"detail": "ordinary 8/8 valid JSON, 6/8 semantic; guided_json 8/8 valid, 6/8 semantic; 1,025 tokens each", "mechanism": "native_constrained_generation", "result": "NO MEASURABLE BENEFIT"}
+{"detail": "E_baton_masi_recover 8/28, parity with Direct; historical MASI effect is task-specific", "mechanism": "failure-conditioned MASI on fresh partition", "result": "NO MEASURABLE BENEFIT"}
+{"detail": "B/C/E were 401 because the lab adapter used EMPTY key; 28 invalid calls per arm, excluded and rerun with local key", "mechanism": "initial gateway arm configuration", "result": "HARNESS CONFIGURATION FAILURE"}
