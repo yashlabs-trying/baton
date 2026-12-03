@@ -1,6 +1,6 @@
 {
  "command": "CGO_ENABLED=1 go test -race ./...",
  "environment": "Docker golang:1.24",
- "note": "All packages with tests passed; no data races reported.",
+ "note": "All tested packages pass; no race reported.",
  "result": "PASS"
 }

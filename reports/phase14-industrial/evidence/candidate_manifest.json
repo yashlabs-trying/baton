@@ -11,7 +11,7 @@
  },
  "branch": "feature/phase14-industrial-intelligence",
  "code_candidate": "e6d8f3d",
- "commit": "fdbc602",
+ "commit": "a3c5492",
  "production_source": "Phase 13.7 production source plus Phase 14 opt-in tool_catalog integration",
- "tree": "7028645a4723b11b58adab912e64fe742ea257a8"
+ "tree": "2d2a18f991d997b84a8d8b61b30727580de38291"
 }

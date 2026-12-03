@@ -1,12 +1,13 @@
 {
  "items": [
   "tool selector lacks live qualification and required-tool recall guard",
+  "sticky/restoration behavior is unit-tested but not live-qualified",
   "no provider tool-name translation; Gemini digit-prefixed names rejected",
   "no selective restoration/dependency implementation",
   "guided generation not integrated",
   "cache/compute/latency not measured",
-  "race/fuzz/soak not run in this environment",
+  "fuzz/soak not run",
   "no container image",
-  "full Windows test execution blocked by host policy"
+  "no integrated live qualification harness smoke"
  ]
 }

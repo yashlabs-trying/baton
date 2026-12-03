@@ -1,0 +1,5 @@
+{"detail": "bounded State, TTL, copy-on-read, eviction", "feature": "tool_catalog sticky state", "result": "UNIT TESTED"}
+{"detail": "prior assistant tool name outside sticky shortlist triggers full-catalog mode on next request", "feature": "restoration signal", "result": "UNIT TESTED"}
+{"feature": "native guided generation", "result": "NOT INTEGRATED"}
+{"feature": "provider tool-name translation", "result": "NOT IMPLEMENTED"}
+{"feature": "container", "result": "NOT BUILT"}

@@ -1,18 +1,19 @@
 {
  "build": "PASS",
  "championship": "DO NOT INITIATE",
- "code_candidate": "e6d8f3d",
+ "container": "NOT_BUILT",
  "full_linux_tests": "PASS (Docker golang:1.24)",
  "fuzz": "NOT_RUN",
  "guided_generation": "NOT INTEGRATED",
  "mod_verify": "PASS",
  "original_contract": "PRESERVED via OriginalTools",
- "production_candidate": "fdbc602",
+ "production_candidate": "a3c5492",
  "production_integration": "NO",
  "provider_name_defect": "UNRESOLVED",
  "race_tests": "PASS (Docker CGO_ENABLED=1)",
  "sealed_holdout": "UNTOUCHED",
- "status": "INDUSTRIAL AUDIT; ONE EXPERIMENTAL CAPABILITY ADDED; NO-GO FOR RELEASE",
- "tool_catalog": "OFF BY DEFAULT; unit-tested; NOT LIVE QUALIFIED",
+ "soak": "NOT_RUN",
+ "status": "INDUSTRIAL AUDIT; TOOL CATALOG EXPERIMENTAL; NO-GO FOR RELEASE",
+ "tool_catalog": "OFF BY DEFAULT; sticky state/restoration unit-tested; NOT LIVE QUALIFIED",
  "vet": "PASS"
 }
