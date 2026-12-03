@@ -37,6 +37,7 @@ func (v Violation) String() string {
 type Schema struct {
 	root     *node
 	defs     map[string]*node
+	ptrs     map[string]*node
 	dialect  dialect
 	Warnings []string
 	IDs      []string
@@ -113,7 +114,7 @@ func CompileWith(raw []byte, opt Options) (*Schema, error) {
 		}
 		return nil, fmt.Errorf("schema must be an object or boolean")
 	}
-	c := &compiler{defs: map[string]*node{}, opt: opt}
+	c := &compiler{defs: map[string]*node{}, opt: opt, ptrs: map[string]*node{}}
 	d, err := detectDialect(v)
 	if err != nil {
 		return nil, err
@@ -123,11 +124,82 @@ func CompileWith(raw []byte, opt Options) (*Schema, error) {
 	if err != nil {
 		return nil, err
 	}
-	return &Schema{root: root, defs: c.defs, dialect: c.dialect, Warnings: c.warnings, IDs: c.ids}, nil
+	if err := c.resolvePointers(v); err != nil {
+		return nil, err
+	}
+	return &Schema{root: root, defs: c.defs, ptrs: c.ptrs, dialect: c.dialect, Warnings: c.warnings, IDs: c.ids}, nil
+}
+
+// maxPointerRefs bounds how many distinct local JSON Pointer targets one
+// document may reference (each target is compiled once).
+const maxPointerRefs = 256
+
+// resolvePointers compiles the target of every local JSON Pointer $ref other
+// than #/$defs/name and #/definitions/name (for example #/properties/start,
+// which real tool catalogs use). Targets are compiled once and looked up at
+// validation time, so cyclic references cannot recurse here; compiling a
+// target may reference further pointers, which are resolved in turn.
+func (c *compiler) resolvePointers(root *parser.Value) error {
+	for len(c.pending) > 0 {
+		ref := c.pending[0]
+		c.pending = c.pending[1:]
+		if _, done := c.ptrs[ref]; done {
+			continue
+		}
+		if len(c.ptrs) >= maxPointerRefs {
+			return fmt.Errorf("$ref: more than %d distinct pointer targets", maxPointerRefs)
+		}
+		target := lookupPointer(root, ref)
+		if target == nil {
+			c.ptrs[ref] = nil
+			c.warnings = append(c.warnings, fmt.Sprintf("$ref %q: unresolved local pointer", ref))
+			continue
+		}
+		n, err := c.compile(target, "$ref("+ref+")")
+		if err != nil {
+			return err
+		}
+		c.ptrs[ref] = n
+	}
+	return nil
+}
+
+func lookupPointer(v *parser.Value, ref string) *parser.Value {
+	for _, tok := range strings.Split(strings.TrimPrefix(ref, "#/"), "/") {
+		tok = strings.ReplaceAll(strings.ReplaceAll(tok, "~1", "/"), "~0", "~")
+		switch v.Kind {
+		case parser.VObject:
+			var next *parser.Value
+			for i := range v.Obj {
+				if v.Obj[i].Key == tok {
+					next = v.Obj[i].Value
+				}
+			}
+			if next == nil {
+				return nil
+			}
+			v = next
+		case parser.VArray:
+			i, err := strconv.Atoi(tok)
+			if err != nil || i < 0 || i >= len(v.Arr) || (len(tok) > 1 && tok[0] == '0') {
+				return nil
+			}
+			v = v.Arr[i]
+		default:
+			return nil
+		}
+	}
+	return v
+}
+
+func localPointerRef(ref string) bool {
+	return strings.HasPrefix(ref, "#/") && !strings.Contains(ref, "%")
 }
 
 type compiler struct {
 	opt      Options
+	ptrs     map[string]*node // compiled targets of local pointer refs
+	pending  []string         // pointer refs awaiting compilation
 	defs     map[string]*node
 	dialect  dialect
 	warnings []string
@@ -323,7 +395,11 @@ func (c *compiler) compile(v *parser.Value, path string) (*node, error) {
 				return nil, fmt.Errorf("%s.$ref: must be a string", path)
 			}
 			n.ref = m.Value.Str
-			if !supportedLocalRef(n.ref) {
+			switch {
+			case supportedLocalRef(n.ref):
+			case localPointerRef(n.ref):
+				c.pending = append(c.pending, n.ref)
+			default:
 				c.warnings = append(c.warnings, fmt.Sprintf("%s.$ref: unsupported reference %q", path, n.ref))
 			}
 		case "$defs", "definitions":
@@ -611,7 +687,7 @@ func supportedLocalRef(ref string) bool {
 
 func (s *Schema) resolve(ref string) *node {
 	if !supportedLocalRef(ref) {
-		return nil
+		return s.ptrs[ref]
 	}
 	parts := strings.Split(strings.TrimPrefix(ref, "#/"), "/")
 	return s.defs[parts[1]]
