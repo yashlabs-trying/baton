@@ -70,7 +70,7 @@ security:
 
 sessions:
   enabled: true
-  sqlite_path: "baton-sglang.db"
+  journal_path: "baton-sglang.jsonl"
   infer_sessions: false
 
 telemetry:

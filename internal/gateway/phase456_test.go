@@ -48,7 +48,6 @@ func TestGatewayBudgetRejectsAfterLimit(t *testing.T) {
 		}}
 	g := testGateway(t, mb, func(c *controlplane.Config) {
 		c.Sessions.Enabled = true
-		c.Sessions.SQLitePath = ":memory:"
 		c.Reliability.Budgets = controlplane.BudgetsConfig{Enabled: true, MaxTurns: 1, MaxTrackedSessions: 8, IdleTTL: time.Hour}
 	})
 	srv := httptest.NewServer(g.Routes())

@@ -22,7 +22,7 @@ or the sandboxing of external tool execution.
 | Gateway → backend | Operator-controlled destination; backend output untrusted |
 | Model output → parser/validator | Untrusted bytes |
 | Gateway → tool executor | Outside Baton; Baton only proposes validated calls |
-| Session store | Local SQLite; contains metadata/hashes, not raw prompts |
+| Session store | In-memory counters; optional local JSONL journal (0600) with metadata/hashes, not raw prompts |
 
 ## 3. Threats and mitigations
 
@@ -69,7 +69,7 @@ or the sandboxing of external tool execution.
   cert/key configuration but does not manage certificates.
 - The backend is reachable over a trusted network path; Baton does not add mTLS.
 - The process runs as an unprivileged user (container defaults to distroless nonroot).
-- Local SQLite is on a filesystem not shared with untrusted tenants.
+- The optional JSONL journal is on a filesystem not shared with untrusted tenants.
 
 ## 7. Out of scope / explicit non-claims
 

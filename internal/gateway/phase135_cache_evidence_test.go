@@ -18,7 +18,6 @@ func completionPoolGateway(t *testing.T, reps []*fakeReplica) (*Gateway, *backen
 	cfg.Model.Execution = "native"
 	cfg.Auth.Required = false
 	cfg.Sessions.Enabled = true
-	cfg.Sessions.SQLitePath = ":memory:"
 	cfg.Sessions.AgentHeaders = true
 	cfg.Security.RateLimitRPS = 0
 	cfg.Backend.Model = cfg.Model.ID

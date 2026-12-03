@@ -18,7 +18,7 @@ jobs:
       - name: test
         run: go test ./... -count=1
       - name: race
-        run: go test -race ./internal/gateway ./internal/parser ./internal/reliability ./internal/schema ./internal/backend ./internal/controlplane ./internal/telemetry
+        run: go test -race -count=1 ./...
       - name: build
         run: go build ./...
       - name: batonbench selftest

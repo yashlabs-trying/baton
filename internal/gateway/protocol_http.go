@@ -14,7 +14,6 @@ import (
 	"github.com/yashlabs-opensource/baton/internal/reliability"
 	"github.com/yashlabs-opensource/baton/internal/security"
 	"github.com/yashlabs-opensource/baton/internal/telemetry"
-	"github.com/yashlabs-opensource/baton/internal/toolselect"
 )
 
 type admission struct {
@@ -234,56 +233,8 @@ func (g *Gateway) prepare(w http.ResponseWriter, r *http.Request, ad *admission,
 			return fail(http.StatusTooManyRequests, protocol.StreamError{Code: code, Message: err.Error()})
 		}
 	}
-	if g.cfg.ToolCatalog.Mode == "experimental" {
-		original := ir.Tools
-		catalogHash := toolselect.CatalogHash(original)
-		key := ""
-		var prior []string
-		if sessionID != "" && g.toolState != nil {
-			key = sessionID + "\x00" + catalogHash
-			prior, _ = g.toolState.Get(key)
-		}
-		restore := false
-		if len(prior) > 0 {
-			selected := map[string]bool{}
-			for _, n := range prior {
-				selected[n] = true
-			}
-			originalNames := map[string]bool{}
-			for _, t := range original {
-				originalNames[t.Name] = true
-			}
-			for _, n := range toolselect.ReferencedToolNames(ir.Messages) {
-				if originalNames[n] && !selected[n] {
-					restore = true
-					break
-				}
-			}
-		}
-		if restore {
-			w.Header().Set("X-Baton-Tool-Catalog", toolselect.PolicyVersion)
-			w.Header().Set("X-Baton-Tool-Catalog-Restored", "true")
-			g.metrics.Inc("baton_tool_catalog_restored_total", telemetry.Labels{"tenant": ad.identity.Tenant})
-		} else {
-			d := toolselect.Select(ir, toolselect.Options{
-				MinTools: g.cfg.ToolCatalog.MinTools, K: g.cfg.ToolCatalog.K,
-				Core: g.cfg.ToolCatalog.Core, Prior: prior,
-			})
-			if d.Applied {
-				ir.OriginalTools = original
-				ir.Tools = d.Selected
-				ir.RawBody = nil
-				w.Header().Set("X-Baton-Tool-Catalog", toolselect.PolicyVersion)
-				w.Header().Set("X-Baton-Tool-Catalog-Selected", strconv.Itoa(len(d.Selected)))
-				w.Header().Set("X-Baton-Tool-Catalog-Original", strconv.Itoa(len(original)))
-				if key != "" && g.toolState != nil {
-					g.toolState.Put(key, d.Order)
-				}
-				g.metrics.Inc("baton_tool_catalog_applied_total", telemetry.Labels{"tenant": ad.identity.Tenant})
-			} else {
-				g.metrics.Inc("baton_tool_catalog_abstained_total", telemetry.Labels{"tenant": ad.identity.Tenant, "reason": d.Reason})
-			}
-		}
+	if g.toolIndex != nil {
+		g.applyToolCatalog(w, ir, ad.identity.Tenant)
 	}
 	g.observeContext(w, ir)
 	cc := &chatContext{ctx: ad.ctx, span: ad.span, reqID: ad.reqID, identity: ad.identity, ir: ir, backend: selected, start: ad.start, adapter: a, physical: &ad.physical}

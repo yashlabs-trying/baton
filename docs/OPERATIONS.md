@@ -46,7 +46,7 @@ Validated at startup; unknown fields and unsafe combinations are rejected.
 | | `regeneration` | opt-in bounded model retry; off by default; exclusive with backend retries |
 | | `budgets` | opt-in session limits (turns/duration/tokens/repeats) |
 | `security` | auth, rate limit, concurrency, tool allowlist, host allowlist |
-| `sessions` | SQLite metadata, inferred-session opt-in |
+| `sessions` | in-memory repeat counters, optional `journal_path` JSONL, inferred-session opt-in |
 | `context` | `mode`: `off` or `observe` (pressure headers; no early rejection) |
 | `telemetry` | log level, Prometheus, OTLP/HTTP JSON endpoint |
 
@@ -96,7 +96,7 @@ isolate gateway work.
   this Windows host; the image is syntax-reviewed only.
 - `/readyz` returns 503 while draining; SIGTERM triggers `SetDraining` then
   bounded `http.Server.Shutdown`.
-- SQLite is local state; keep it on a private volume.
+- The optional session journal (`sessions.journal_path`) is local state; keep it on a private volume and rotate it externally.
 
 ## 7. Troubleshooting
 

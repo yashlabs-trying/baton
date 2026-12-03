@@ -14,7 +14,6 @@ func TestAgentSessionHeadersResolveIdentity(t *testing.T) {
 	mb := &mockBackend{name: "mock", caps: backend.Capabilities{NativeToolParsing: true}}
 	g := testGateway(t, mb, func(c *controlplane.Config) {
 		c.Sessions.Enabled = true
-		c.Sessions.SQLitePath = ":memory:"
 		c.Sessions.AgentHeaders = true
 	})
 	id := security.Identity{Tenant: "t1"}
@@ -52,7 +51,6 @@ func TestAgentSessionHeadersOffByDefault(t *testing.T) {
 	mb := &mockBackend{name: "mock", caps: backend.Capabilities{NativeToolParsing: true}}
 	g := testGateway(t, mb, func(c *controlplane.Config) {
 		c.Sessions.Enabled = true
-		c.Sessions.SQLitePath = ":memory:"
 	})
 	r := httptest.NewRequest("POST", "/v1/chat/completions", nil)
 	r.Header.Set("X-Claude-Code-Session-Id", "abc")

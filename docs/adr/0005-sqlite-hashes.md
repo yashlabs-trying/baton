@@ -1,5 +1,9 @@
 # ADR 0005: SQLite and hash-only session persistence
 
+> **Superseded (Operation Apex):** SQLite was removed. Hash-only persistence remains,
+> as an optional append-only JSONL journal (`sessions.journal_path`); runtime state
+> is a bounded in-memory table. See `docs/ARCHITECTURE.md` section 6.
+
 Status: accepted (Phase 1)
 
 ## Context

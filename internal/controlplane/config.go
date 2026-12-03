@@ -368,7 +368,13 @@ type SecurityConfig struct {
 }
 
 type SessionConfig struct {
-	Enabled       bool   `yaml:"enabled"`
+	Enabled bool `yaml:"enabled"`
+	// JournalPath optionally appends one JSONL record per turn (hashes and
+	// counts only). Empty keeps session state in memory only.
+	JournalPath string `yaml:"journal_path"`
+	// SQLitePath is the removed pre-Apex SQLite store. It is still parsed so
+	// that existing configs fail with a migration message instead of an
+	// unknown-field error; any non-empty value is rejected.
 	SQLitePath    string `yaml:"sqlite_path"`
 	InferSessions bool   `yaml:"infer_sessions"`
 	HashKeyEnv    string `yaml:"hash_key_env"`
@@ -460,7 +466,7 @@ func Default() *Config {
 			Budgets:      BudgetsConfig{MaxTrackedSessions: 4096, IdleTTL: time.Hour},
 		},
 		Security:  SecurityConfig{MaxConcurrent: 64, MaxConcurrentPerTenant: 16, RateLimitRPS: 50, RateLimitBurst: 100, MaxToolSchemaBytes: 512 << 10},
-		Sessions:  SessionConfig{Enabled: true, SQLitePath: "baton.db", InferSessions: false},
+		Sessions:  SessionConfig{Enabled: true, InferSessions: false},
 		Context:   ContextConfig{Mode: "off"},
 		Telemetry: TelemetryConfig{LogLevel: "info", Metrics: true, ServiceName: "baton"},
 	}
@@ -735,8 +741,8 @@ func (c *Config) Validate() error {
 			return fmt.Errorf("auth.tokens[%d].tenant is too long", i)
 		}
 	}
-	if c.Sessions.Enabled && c.Sessions.SQLitePath == "" {
-		return fmt.Errorf("sessions.sqlite_path is required when sessions are enabled")
+	if c.Sessions.SQLitePath != "" {
+		return fmt.Errorf("sessions.sqlite_path is no longer supported: session state is in memory; set sessions.journal_path for an optional JSONL turn journal")
 	}
 	if hs := c.Sessions.SessionHeaders(); len(hs) > 8 {
 		return fmt.Errorf("sessions.identity_headers: at most 8 headers")

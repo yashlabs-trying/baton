@@ -86,7 +86,7 @@ agent ──HTTP/SSE──> admission ──> AgentIR ──> path selection
                                                         │
                                    commit ──> atomic tool-call SSE
                                                         │
-                                SQLite session/tool metadata (hashes, counts)
+                         in-memory session counters (+ optional JSONL journal)
 ```
 
 See `docs/ARCHITECTURE.md`, `docs/AGENT_IR_SPEC.md`, `docs/STREAMING_SPEC.md`, and

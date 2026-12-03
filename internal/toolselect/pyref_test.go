@@ -47,7 +47,9 @@ func TestPythonReferenceCorpus(t *testing.T) {
 			Turn2 []string `json:"turn2"`
 		} `json:"ref"`
 	}
-	text := func(s string) []protocol.ContentBlock { return []protocol.ContentBlock{{Type: protocol.ContentText, Text: s}} }
+	text := func(s string) []protocol.ContentBlock {
+		return []protocol.ContentBlock{{Type: protocol.ContentText, Text: s}}
+	}
 	n := 0
 	for sc.Scan() {
 		c.Tools, c.Calls = nil, nil

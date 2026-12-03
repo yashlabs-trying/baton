@@ -47,7 +47,7 @@ These are deliberate, verified limitations, not roadmap promises.
 
 ## Operations
 
-- Single process; SQLite local persistence only.
+- Single process; session state is in memory (optional local JSONL journal).
 - Rate limiting is per-process, not distributed.
 - No RBAC beyond token→tenant mapping and tool allowlists.
 - No HA, leader election, or graceful drain across replicas.
@@ -79,9 +79,9 @@ These are deliberate, verified limitations, not roadmap promises.
 - Admission rejects fast with 503 + Retry-After at the concurrency ceiling; it
   has no bounded wait queue. Measured goodput at 4x offered load remained above
   97% of peak with bounded p99.
-- SQLite session rows are persistence, not resident state; the budget tracker is
-  bounded separately (max_tracked_sessions, TTL). Very large distinct-session
-  workloads still consume disk unless retention is configured.
+- Session repeat counters are in memory (LRU, 65,536 keys) and reset on restart;
+  the budget tracker is bounded separately (max_tracked_sessions, TTL). The optional
+  JSONL journal grows without rotation; rotate it externally.
 - LiteLLM was pinned to version 1.111.1 and its wheel SHA-256 was recorded, but
   the upstream commit 5da7b235 could not be verified because GitHub is
   unreachable from this host.

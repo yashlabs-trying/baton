@@ -1,17 +1,23 @@
-.PHONY: build test race vet bench differential fixtures live-cpu docker clean
+.PHONY: build test race vet verify release bench differential fixtures live-cpu docker clean
 
 GO ?= go
 
 build:
 	$(GO) build ./...
-	$(GO) build -o bin/baton ./cmd/gateway
-	$(GO) build -o bin/batonctl ./cmd/gatewayctl
+	$(GO) build -trimpath -ldflags "-s -w" -o bin/baton ./cmd/gateway
+	$(GO) build -trimpath -ldflags "-s -w" -o bin/batonctl ./cmd/gatewayctl
 
 test:
 	$(GO) test ./...
 
 race:
-	$(GO) test -race ./internal/gateway ./internal/parser ./internal/reliability ./internal/schema ./internal/backend
+	CGO_ENABLED=1 $(GO) test -race ./...
+
+verify:
+	bash scripts/verify.sh
+
+release:
+	bash scripts/build_release.sh
 
 vet:
 	$(GO) vet ./...

@@ -24,7 +24,6 @@ func BenchmarkP11_AgentLong_Pool3(b *testing.B) {
 	cfg.Reliability.Mode = "strict"
 	cfg.Auth.Required = false
 	cfg.Sessions.Enabled = true
-	cfg.Sessions.SQLitePath = ":memory:"
 	cfg.Sessions.AgentHeaders = true
 	cfg.Security.RateLimitRPS = 0
 	cfg.Context.Mode = "observe"

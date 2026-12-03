@@ -24,7 +24,6 @@ func TestNonStreamingTurnRecordsBackendUsage(t *testing.T) {
 		}}
 	g := testGateway(t, mb, func(c *controlplane.Config) {
 		c.Sessions.Enabled = true
-		c.Sessions.SQLitePath = ":memory:"
 		c.Reliability.Budgets = controlplane.BudgetsConfig{Enabled: true, MaxTotalTokens: 1500, MaxTrackedSessions: 8, IdleTTL: time.Hour}
 	})
 	srv := httptest.NewServer(g.Routes())

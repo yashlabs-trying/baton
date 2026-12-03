@@ -99,7 +99,7 @@ func run() error {
 
 	var store *storage.Store
 	if cfg.Sessions.Enabled {
-		store, err = storage.Open(cfg.Sessions.SQLitePath)
+		store, err = storage.Open(cfg.Sessions.JournalPath)
 		if err != nil {
 			return err
 		}

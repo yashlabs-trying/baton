@@ -66,8 +66,9 @@ type Gateway struct {
 	sessions *affinity.Table
 	// seq orders admission and completion updates for the session table.
 	seq atomic.Uint64
-	// toolState is bounded sticky shortlist state; nil when tool_catalog is off.
-	toolState *toolselect.State
+	// toolIndex caches immutable per-(tenant, catalog) BM25 indexes; nil when
+	// tool_catalog is off, so the transparent path does no catalog work.
+	toolIndex *toolselect.Cache
 }
 
 // adapterSet holds stateless protocol adapters. Reusing them avoids per-request
@@ -152,7 +153,7 @@ func New(opt Options) (*Gateway, error) {
 		g.sessions = affinity.NewTable(n, opt.Config.Context.SessionIdleTTL)
 	}
 	if opt.Config.ToolCatalog.Mode == "experimental" {
-		g.toolState = toolselect.NewState(4096, 30*time.Minute)
+		g.toolIndex = toolselect.NewCache(256, 64<<20)
 	}
 	if g.masi, err = loadSchemaProfile(opt.Config, opt.Profile); err != nil {
 		return nil, err

@@ -88,7 +88,6 @@ func poolGateway(t *testing.T, reps []*fakeReplica, mutate func(*controlplane.Co
 	cfg.Model.Execution = "native"
 	cfg.Auth.Required = false
 	cfg.Sessions.Enabled = true
-	cfg.Sessions.SQLitePath = ":memory:"
 	cfg.Sessions.AgentHeaders = true
 	cfg.Security.RateLimitRPS = 0
 	cfg.Backend.Model = "qwen2.5-7b-instruct-awq"

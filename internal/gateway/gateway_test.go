@@ -542,7 +542,6 @@ func TestGatewaySessionSignal(t *testing.T) {
 	defer store.Close()
 	g := testGateway(t, mb, func(c *controlplane.Config) {
 		c.Sessions.Enabled = true
-		c.Sessions.SQLitePath = ":memory:"
 	})
 	g.store = store
 	srv := httptest.NewServer(g.Routes())

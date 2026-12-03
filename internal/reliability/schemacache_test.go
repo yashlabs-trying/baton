@@ -4,7 +4,6 @@ import (
 	"bufio"
 	"encoding/json"
 	"fmt"
-	"os"
 	"sync"
 	"testing"
 
@@ -119,7 +118,7 @@ func TestSchemaCacheConcurrent(t *testing.T) {
 
 // Cached and uncached tool sets must validate identically.
 func TestBuildToolSetCachedMatchesUncached(t *testing.T) {
-	f, err := os.Open("../../reports/phase12-ultimate5h/evidence/composio_schemas.jsonl")
+	f, err := openComposioCorpus()
 	if err != nil {
 		t.Skip("corpus not present")
 	}

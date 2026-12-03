@@ -34,7 +34,6 @@ func soakGateway(t *testing.T, track int) (http.Handler, *backend.Pool, *Gateway
 	// Session identity on, persistence off: no Store is passed to New, so
 	// nothing is written to SQLite; the X-Session-Id header is resolved.
 	cfg.Sessions.Enabled = true
-	cfg.Sessions.SQLitePath = ":memory:"
 	cfg.Sessions.AgentHeaders = true
 	cfg.Security.RateLimitRPS = 0
 	cfg.Security.MaxConcurrent = 1024

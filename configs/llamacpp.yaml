@@ -70,7 +70,7 @@ security:
 
 sessions:
   enabled: true
-  sqlite_path: "baton-cpu.db"
+  journal_path: "baton-cpu.jsonl"
   infer_sessions: true
 
 telemetry:

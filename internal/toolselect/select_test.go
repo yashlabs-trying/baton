@@ -140,12 +140,12 @@ func TestAbstentions(t *testing.T) {
 
 func TestPyWords(t *testing.T) {
 	cases := map[string][]string{
-		"Read_File v2":  {"read", "file", "v2"},
-		"İx":            {"i", "x"},
-		"Kelvin":   {"kelvin"},
-		"café-Ünïcode":  {"caf", "n", "code"},
-		"":              nil,
-		"\xff\xfeabc":   {"abc"},
+		"Read_File v2": {"read", "file", "v2"},
+		"İx":           {"i", "x"},
+		"Kelvin":       {"kelvin"},
+		"café-Ünïcode": {"caf", "n", "code"},
+		"":             nil,
+		"\xff\xfeabc":  {"abc"},
 	}
 	for in, want := range cases {
 		if got := pyWords(in); !reflect.DeepEqual(got, want) {
@@ -156,14 +156,14 @@ func TestPyWords(t *testing.T) {
 
 func TestPyDumps(t *testing.T) {
 	cases := map[string]string{
-		`{"a":1,"b":[true,false,null]}`:  `{"a": 1, "b": [true, false, null]}`,
-		`{"a":1,"a":2,"b":3}`:            `{"a": 2, "b": 3}`,
-		`"é\u00E9😀"`:                     `"\u00e9\u00e9\ud83d\ude00"`,
-		`"\ud800x"`:                      `"\ud800x"`,
-		`[1.0,1e3,1E16,1e-5,0.0001,-0]`:  `[1.0, 1000.0, 1e+16, 1e-05, 0.0001, 0]`,
+		`{"a":1,"b":[true,false,null]}`:   `{"a": 1, "b": [true, false, null]}`,
+		`{"a":1,"a":2,"b":3}`:             `{"a": 2, "b": 3}`,
+		`"é\u00E9😀"`:                      `"\u00e9\u00e9\ud83d\ude00"`,
+		`"\ud800x"`:                       `"\ud800x"`,
+		`[1.0,1e3,1E16,1e-5,0.0001,-0]`:   `[1.0, 1000.0, 1e+16, 1e-05, 0.0001, 0]`,
 		`[-0.0,1e400,123456789012345678]`: `[-0.0, Infinity, 123456789012345678]`,
-		`"\u0041\/\b\f\u007f"`:           `"A/\b\f\u007f"`,
-		`{}`:                             `{}`,
+		`"\u0041\/\b\f\u007f"`:            `"A/\b\f\u007f"`,
+		`{}`:                              `{}`,
 	}
 	for in, want := range cases {
 		got, err := pyDumps([]byte(in))

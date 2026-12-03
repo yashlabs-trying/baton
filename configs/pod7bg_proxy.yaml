@@ -60,7 +60,7 @@ security:
 
 sessions:
   enabled: true
-  sqlite_path: "/workspace/baton/pod7px.db"
+  journal_path: "/workspace/baton/pod7px.jsonl"
   infer_sessions: false
 
 telemetry:

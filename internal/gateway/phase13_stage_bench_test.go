@@ -104,7 +104,6 @@ func p13GatewayG(tb testing.TB, withStore bool, mutate func(*controlplane.Config
 	cfg.Model.Execution = "native"
 	cfg.Auth.Required = false
 	cfg.Sessions.Enabled = withStore
-	cfg.Sessions.SQLitePath = ":memory:"
 	cfg.Security.RateLimitRPS = 0
 	cfg.Server.MaxBodyBytes = 64 << 20
 	if mutate != nil {

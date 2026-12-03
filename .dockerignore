@@ -6,4 +6,12 @@ tmp
 *.db-shm
 *.db-wal
 tests/live/work
-reports/phase0/baton_*.jsonl
+reports
+dist
+bin
+tools
+benchmarks
+tests
+docs
+*.md
+!README.md

@@ -5,7 +5,10 @@
 | Module | Version | Why |
 |---|---|---|
 | `gopkg.in/yaml.v3` | v3.0.1 | strict config/profile parsing |
-| `modernc.org/sqlite` | v1.34.4 | pure-Go SQLite; no cgo |
+
+That is the only module dependency. `modernc.org/sqlite` (and its 11 transitive
+modules) was removed in Apex: session state is a bounded in-memory table with an
+optional JSONL journal (`sessions.journal_path`).
 
 Everything else is the Go standard library (HTTP, TLS, JSON, crypto, regexp, log/slog).
 
@@ -33,7 +36,7 @@ Python 3.14 WSL).
 | File | SHA-256 |
 |---|---|
 | `chat_template.jinja` | `cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f` |
-| `tokenizer.json` | `c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539` |
+| `tokenizer.json` (not shipped; history archive) | `c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539` |
 | `tokenizer_config.json` | `5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583` |
 | `config.json` | `18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45` |
 | GGUF Q4_K_M | `74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db` |

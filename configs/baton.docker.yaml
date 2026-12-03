@@ -71,7 +71,7 @@ security:
 
 sessions:
   enabled: true
-  sqlite_path: "/app/data/baton.db"
+  journal_path: "/app/data/baton.jsonl"
   infer_sessions: false
 
 telemetry:

@@ -36,7 +36,7 @@ internal/backend         capability-aware interface, OpenAI-compatible HTTP/SSE 
 internal/gateway         HTTP surfaces (Chat/Anthropic/Responses), stream encoders,
                          assembly, recovery ladder, sessions
 internal/session         (implemented in storage) session/turn/tool-call persistence
-internal/storage         SQLite store, hashed prompts, observational signals
+internal/storage         in-memory repeat counters, optional JSONL journal, signals
 internal/security        auth, rate limit, concurrency gate, allowlists, redaction
 internal/telemetry       Prometheus text, W3C trace context, OTLP/HTTP JSON spans
 internal/controlplane    YAML config load/startup validation
@@ -148,18 +148,25 @@ The gateway runs independently of the GPU server and requires no shared memory.
 
 ## 6. Sessions and storage
 
-SQLite (pure-Go driver, WAL) stores:
+Session state is in memory. The only value read back at runtime is the count of
+identical tool calls per (scoped session, tool name, argument SHA-256), held in an
+LRU table bounded to 65,536 keys. Optionally, `sessions.journal_path` appends one
+JSONL record per turn (mode 0600):
 
-- sessions (explicit or inferred flag),
-- turns (counts, finish reason, latency, prompt HMAC, recovery class),
+- session id (tenant-scoped HMAC or inferred flag), tenant, request id, model,
+- counts, finish reason, latency, prompt HMAC, recovery class, failure code,
 - tool calls (name + SHA-256 of validated arguments, validity/repair flags),
-- observational signals.
+- signals raised on that turn.
 
 Raw prompts and raw tool arguments are not persisted by default. A configuration
 that asks for prompt persistence is rejected rather than half-implemented.
 
-Repeated identical tool calls produce a signal after the third observation. Signals
-are metric/log outputs only; Baton never suppresses a call because it looks repeated.
+Repeated identical tool calls produce a signal from the third observation. Signals
+are metrics/log outputs and never rewrite a call. If `budgets.max_repeated_calls` is
+configured, the session's highest repeat count is fed to the budget tracker, which
+then rejects later requests in that session with `session_repeat_budget_exhausted`.
+Evicted keys restart their count, so at extreme key cardinality detection
+under-counts (fails open) rather than over-blocking.
 
 ## 7. Observability
 

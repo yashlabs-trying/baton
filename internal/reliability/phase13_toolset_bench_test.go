@@ -3,7 +3,6 @@ package reliability
 import (
 	"bufio"
 	"encoding/json"
-	"os"
 	"testing"
 
 	"github.com/yashlabs-opensource/baton/internal/protocol"
@@ -18,7 +17,7 @@ func BenchmarkP13BuildToolSet(b *testing.B) {
 		agent[i] = protocol.Tool{Name: "tool_" + string(rune('a'+i)), Parameters: json.RawMessage(`{"type":"object","properties":{"path":{"type":"string","description":"Repository-relative path"},"options":{"type":"object","properties":{"recursive":{"type":"boolean"},"depth":{"type":"integer","minimum":0,"maximum":32},"mode":{"type":"string","enum":["fast","full","dry"]}},"additionalProperties":false},"lines":{"type":"array","items":{"type":"integer"}}},"required":["path"],"additionalProperties":false}`)}
 	}
 	sets := map[string][]protocol.Tool{"agent24": agent}
-	if f, err := os.Open("../../reports/phase12-ultimate5h/evidence/composio_schemas.jsonl"); err == nil {
+	if f, err := openComposioCorpus(); err == nil {
 		sc := bufio.NewScanner(f)
 		sc.Buffer(make([]byte, 1<<20), 16<<20)
 		var tools []protocol.Tool
