@@ -159,7 +159,12 @@ func (g *Gateway) pathFor(ir *protocol.Request, b backend.Backend) (string, erro
 }
 
 func (g *Gateway) buildToolSet(cc *chatContext) (*reliability.ToolSet, error) {
-	ts, err := reliability.BuildToolSetWith(cc.ir.Tools, cc.identity.Tenant, g.schemaCache,
+	tools := cc.ir.Tools
+	if len(cc.ir.OriginalTools) > 0 {
+		// A model-facing shortlist must never weaken authoritative validation.
+		tools = cc.ir.OriginalTools
+	}
+	ts, err := reliability.BuildToolSetWith(tools, cc.identity.Tenant, g.schemaCache,
 		schema.Options{OpenAPINullable: g.cfg.Reliability.NullableDialect == "openapi"})
 	if g.schemaCache != nil && len(cc.ir.Tools) > 0 {
 		hits, misses, evictions, entries, bytes := g.schemaCache.Stats()

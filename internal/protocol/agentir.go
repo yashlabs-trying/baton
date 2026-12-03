@@ -186,7 +186,11 @@ type Request struct {
 	Model    string    `json:"model"`
 	Messages []Message `json:"messages,omitempty"`
 
-	Tools             []Tool      `json:"tools,omitempty"`
+	Tools []Tool `json:"tools,omitempty"`
+	// OriginalTools is the immutable authorized tool catalog when a model-facing
+	// shortlist is applied. Validation always uses this set; Tools is the
+	// derived model-facing representation.
+	OriginalTools     []Tool      `json:"-"`
 	ToolChoice        *ToolChoice `json:"tool_choice,omitempty"`
 	ParallelToolCalls *bool       `json:"parallel_tool_calls,omitempty"`
 

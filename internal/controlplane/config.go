@@ -30,6 +30,17 @@ type Config struct {
 	Routes      []RouteConfig     `yaml:"routes"`
 
 	SchemaIntelligence SchemaIntelligenceConfig `yaml:"schema_intelligence"`
+	ToolCatalog        ToolCatalogConfig        `yaml:"tool_catalog"`
+}
+
+// ToolCatalogConfig is the explicitly authorized, off-by-default large-catalog
+// shortlist policy. It changes only the model-facing tool list; validation uses
+// the original catalog.
+type ToolCatalogConfig struct {
+	Mode     string   `yaml:"mode"` // off|experimental
+	MinTools int      `yaml:"min_tools"`
+	K        int      `yaml:"k"`
+	Core     []string `yaml:"core"`
 }
 
 // SchemaIntelligenceConfig controls Model-Aware Schema Intelligence (MASI).
@@ -688,6 +699,9 @@ func (c *Config) Validate() error {
 	if err := c.validateSchemaIntelligence(); err != nil {
 		return err
 	}
+	if err := c.validateToolCatalog(); err != nil {
+		return err
+	}
 	if r := c.Reliability.ToolArgumentRepair; r.Enabled {
 		if len(r.Tools) == 0 || len(r.Fields) == 0 {
 			return fmt.Errorf("reliability.tool_argument_repair requires explicit tools and fields")
@@ -986,6 +1000,37 @@ func (c *Config) validateSchemaIntelligence() error {
 	}
 	if c.Reliability.ToolArgumentRepair.Enabled {
 		return fmt.Errorf("schema_intelligence experimental mode requires reliability.tool_argument_repair.enabled=false")
+	}
+	return nil
+}
+
+func (c *Config) validateToolCatalog() error {
+	tc := c.ToolCatalog
+	switch tc.Mode {
+	case "", "off":
+		return nil
+	case "experimental":
+	default:
+		return fmt.Errorf("tool_catalog.mode must be off or experimental")
+	}
+	if tc.MinTools < 20 {
+		return fmt.Errorf("tool_catalog.min_tools must be at least 20")
+	}
+	if tc.K < 1 || tc.K > 32 {
+		return fmt.Errorf("tool_catalog.k must be between 1 and 32")
+	}
+	if len(tc.Core) == 0 {
+		return fmt.Errorf("tool_catalog.core must list mandatory tools")
+	}
+	seen := map[string]bool{}
+	for _, n := range tc.Core {
+		if strings.TrimSpace(n) == "" || seen[n] {
+			return fmt.Errorf("tool_catalog.core contains an empty or duplicate name")
+		}
+		seen[n] = true
+	}
+	if c.SchemaIntelligence.Mode != "" && c.SchemaIntelligence.Mode != schemaintel.ModeOff {
+		return fmt.Errorf("tool_catalog experimental mode is mutually exclusive with schema_intelligence")
 	}
 	return nil
 }

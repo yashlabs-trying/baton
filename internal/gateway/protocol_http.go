@@ -14,6 +14,7 @@ import (
 	"github.com/yashlabs-opensource/baton/internal/reliability"
 	"github.com/yashlabs-opensource/baton/internal/security"
 	"github.com/yashlabs-opensource/baton/internal/telemetry"
+	"github.com/yashlabs-opensource/baton/internal/toolselect"
 )
 
 type admission struct {
@@ -209,6 +210,26 @@ func (g *Gateway) prepare(w http.ResponseWriter, r *http.Request, ad *admission,
 	if err := security.CheckToolAllowlist(ad.identity, g.cfg.Security.ToolAllowlist, names); err != nil {
 		g.metrics.Inc("baton_tool_allowlist_denied_total", telemetry.Labels{"tenant": ad.identity.Tenant})
 		return fail(http.StatusForbidden, protocol.StreamError{Code: "tool_not_allowed", Message: err.Error()})
+	}
+	if g.cfg.ToolCatalog.Mode == "experimental" {
+		d := toolselect.Select(ir, toolselect.Options{
+			MinTools: g.cfg.ToolCatalog.MinTools,
+			K:        g.cfg.ToolCatalog.K,
+			Core:     g.cfg.ToolCatalog.Core,
+		})
+		if d.Applied {
+			ir.OriginalTools = ir.Tools
+			ir.Tools = d.Selected
+			// RawBody contains the full original catalog; forwarding it would
+			// silently undo the model-facing shortlist.
+			ir.RawBody = nil
+			w.Header().Set("X-Baton-Tool-Catalog", toolselect.PolicyVersion)
+			w.Header().Set("X-Baton-Tool-Catalog-Selected", strconv.Itoa(len(d.Selected)))
+			w.Header().Set("X-Baton-Tool-Catalog-Original", strconv.Itoa(len(ir.OriginalTools)))
+			g.metrics.Inc("baton_tool_catalog_applied_total", telemetry.Labels{"tenant": ad.identity.Tenant})
+		} else {
+			g.metrics.Inc("baton_tool_catalog_abstained_total", telemetry.Labels{"tenant": ad.identity.Tenant, "reason": d.Reason})
+		}
 	}
 	if ir.Sampling.MaxTokens != nil && *ir.Sampling.MaxTokens <= 0 {
 		return fail(http.StatusBadRequest, protocol.StreamError{Code: "invalid_request", Message: "max_tokens must be positive"})
