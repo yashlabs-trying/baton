@@ -366,6 +366,12 @@ func (c *compiler) compile(v *parser.Value, path string) (*node, error) {
 				return nil, fmt.Errorf("%s.maxProperties: must be an integer", path)
 			}
 			n.maxProperties = &i
+		case "propertyNames":
+			child, err := c.compile(m.Value, path+".propertyNames")
+			if err != nil {
+				return nil, err
+			}
+			n.propertyNames = child
 		case "anyOf":
 			children, err := c.compileList(m.Value, path+".anyOf")
 			if err != nil {
@@ -481,6 +487,7 @@ type node struct {
 	uniqueItems      bool
 	minProperties    *int
 	maxProperties    *int
+	propertyNames    *node
 	anyOf            []*node
 	allOf            []*node
 	oneOf            []*node
@@ -601,6 +608,14 @@ func (s *Schema) validate(n *node, v *parser.Value, path string, depth int, out 
 		present := make(map[string]bool, len(v.Obj))
 		for _, m := range v.Obj {
 			present[m.Key] = true
+			if n.propertyNames != nil {
+				var sub []Violation
+				key := &parser.Value{Kind: parser.VString, Str: m.Key}
+				s.validate(n.propertyNames, key, path+"."+m.Key, depth+1, &sub)
+				if len(sub) > 0 {
+					*out = append(*out, Violation{Path: path + "." + m.Key, Code: "schema_property_names"})
+				}
+			}
 			if prop, ok := n.properties[m.Key]; ok {
 				s.validate(prop, m.Value, path+"."+m.Key, depth+1, out)
 				continue
