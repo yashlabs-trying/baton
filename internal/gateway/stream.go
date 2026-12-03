@@ -457,6 +457,7 @@ func (g *Gateway) handleStreaming(w http.ResponseWriter, cc *chatContext, sessio
 	tx.Begin()
 	tx.MarkBuffering()
 
+	guard := newRegenGuard(g.cfg.Reliability.Regeneration.SuppressIneffective)
 	maxAttempts := 1
 	if g.cfg.Reliability.Regeneration.Enabled {
 		maxAttempts += g.cfg.Reliability.Regeneration.MaxAttempts
@@ -587,10 +588,16 @@ func (g *Gateway) handleStreaming(w http.ResponseWriter, cc *chatContext, sessio
 		}
 
 		if attempt < maxAttempts-1 && g.cfg.Reliability.Regeneration.Enabled && tx.MayRegenerate() && !wroteAny && canRegenerateOutcome(outcome) {
+			next := g.regenRequest(ir, outcome, path)
+			if reason := guard.check(ir, outcome, next); reason != "" {
+				g.metrics.Inc("baton_regeneration_suppressed_total", telemetry.Labels{"reason": reason})
+				w.Header().Set("X-Baton-Regeneration-Suppressed", reason)
+				break
+			}
 			if err := tx.Regenerate(); err != nil {
 				break
 			}
-			ir = g.regenRequest(ir, outcome, path)
+			ir = next
 			continue
 		}
 		break

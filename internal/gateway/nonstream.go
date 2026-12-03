@@ -41,6 +41,7 @@ func (g *Gateway) handleNonStreaming(w http.ResponseWriter, cc *chatContext, ses
 	var lastOutcome reliability.Outcome
 	var lastErr error
 	var finalAssembly *assembly
+	guard := newRegenGuard(g.cfg.Reliability.Regeneration.SuppressIneffective)
 
 	for attempt := 0; attempt < maxAttempts; attempt++ {
 		cc.attempts = attempt + 1
@@ -126,10 +127,16 @@ func (g *Gateway) handleNonStreaming(w http.ResponseWriter, cc *chatContext, ses
 			return
 		}
 		if attempt < maxAttempts-1 && g.cfg.Reliability.Regeneration.Enabled && tx.MayRegenerate() && canRegenerateOutcome(outcome) {
+			next := g.regenRequest(ir, outcome, path)
+			if reason := guard.check(ir, outcome, next); reason != "" {
+				g.metrics.Inc("baton_regeneration_suppressed_total", telemetry.Labels{"reason": reason})
+				w.Header().Set("X-Baton-Regeneration-Suppressed", reason)
+				break
+			}
 			if err := tx.Regenerate(); err != nil {
 				break
 			}
-			ir = g.regenRequest(ir, outcome, path)
+			ir = next
 			continue
 		}
 		break
