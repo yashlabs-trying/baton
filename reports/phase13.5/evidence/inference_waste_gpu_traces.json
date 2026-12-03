@@ -1,0 +1,99 @@
+{
+ "A": {
+  "tasks": 16,
+  "successes": 2,
+  "turns": 33,
+  "model_calls": 33,
+  "prompt_tokens": 11883,
+  "completion_tokens": 1392,
+  "failed_trajectory_tokens": 11167,
+  "failed_trajectory_calls": 28,
+  "resent_prompt_tokens_upper_bound": 6137,
+  "single_turn_tasks": 0,
+  "usage_sources": {
+   "unknown": 33
+  },
+  "failure_reasons": {
+   "import/execution failed": 14
+  },
+  "total_tokens": 13275,
+  "tokens_per_verified_success": 6637.5,
+  "calls_per_verified_success": 16.5,
+  "verified_successes_per_million_tokens": 150.7,
+  "verified_successes_per_100_calls": 6.1,
+  "failed_trajectory_token_share": 0.841
+ },
+ "D": {
+  "tasks": 16,
+  "successes": 2,
+  "turns": 33,
+  "model_calls": 33,
+  "prompt_tokens": 11883,
+  "completion_tokens": 1392,
+  "failed_trajectory_tokens": 11167,
+  "failed_trajectory_calls": 28,
+  "resent_prompt_tokens_upper_bound": 6137,
+  "single_turn_tasks": 0,
+  "usage_sources": {
+   "unknown": 33
+  },
+  "failure_reasons": {
+   "import/execution failed": 14
+  },
+  "total_tokens": 13275,
+  "tokens_per_verified_success": 6637.5,
+  "calls_per_verified_success": 16.5,
+  "verified_successes_per_million_tokens": 150.7,
+  "verified_successes_per_100_calls": 6.1,
+  "failed_trajectory_token_share": 0.841
+ },
+ "E": {
+  "tasks": 16,
+  "successes": 15,
+  "turns": 32,
+  "model_calls": 32,
+  "prompt_tokens": 10940,
+  "completion_tokens": 1380,
+  "failed_trajectory_tokens": 769,
+  "failed_trajectory_calls": 2,
+  "resent_prompt_tokens_upper_bound": 5470,
+  "single_turn_tasks": 0,
+  "usage_sources": {
+   "unknown": 32
+  },
+  "failure_reasons": {
+   "import/execution failed": 1
+  },
+  "total_tokens": 12320,
+  "tokens_per_verified_success": 821.3,
+  "calls_per_verified_success": 2.13,
+  "verified_successes_per_million_tokens": 1217.5,
+  "verified_successes_per_100_calls": 46.9,
+  "failed_trajectory_token_share": 0.062
+ },
+ "F": {
+  "tasks": 16,
+  "successes": 15,
+  "turns": 32,
+  "model_calls": 32,
+  "prompt_tokens": 10940,
+  "completion_tokens": 1380,
+  "failed_trajectory_tokens": 769,
+  "failed_trajectory_calls": 2,
+  "resent_prompt_tokens_upper_bound": 5470,
+  "single_turn_tasks": 0,
+  "usage_sources": {
+   "unknown": 32
+  },
+  "failure_reasons": {
+   "import/execution failed": 1
+  },
+  "total_tokens": 12320,
+  "tokens_per_verified_success": 821.3,
+  "calls_per_verified_success": 2.13,
+  "verified_successes_per_million_tokens": 1217.5,
+  "verified_successes_per_100_calls": 46.9,
+  "failed_trajectory_token_share": 0.062
+ },
+ "_note": "Phase 12 conditions (reports/phase12-ultimate5h/26): A Baton with MASI off, F Baton with MASI on, D direct inference with the original schema, E direct inference with the transformed schema. 16 historical (development) tasks each, one model and runtime, greedy decoding. Recorded in Phase 12, not re-run. Fresh tasks: D 7/16, E 8/16 (not significant)."
+}

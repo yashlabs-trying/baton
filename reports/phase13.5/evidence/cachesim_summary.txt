@@ -1,0 +1,117 @@
+
+== S1_agent_sessions_moderate_load (SIMULATED; mean over 3 seeds)
+policy                        hit% prefillM  meanLat   p95Lat  p95TTFT    queue   miss  good/s  imbal
+A_round_robin                52.8%    30.7M    7.93s   15.40s   10.49s    1.96s      0   1.938   1.02
+B2_least_tokens_baton        54.4%    30.0M    7.37s   13.26s    8.11s    1.45s      0   1.938   1.02
+C_session_affinity_baton     93.0%     4.6M    4.77s    7.46s    0.41s    0.02s      0   1.938   1.15
+E_cache_load_baton           93.0%     4.6M    4.75s    7.45s    0.41s    0.01s      0   1.938   1.04
+H0_expected_completion_no_telemetry   93.1%     4.6M    4.71s    7.43s    0.41s    0.01s      0   1.938   1.04
+H_expected_completion_telemetry   93.1%     4.6M    4.72s    7.44s    0.41s    0.01s      0   1.938   1.06
+
+== S2_agent_sessions_high_load (SIMULATED; mean over 3 seeds)
+policy                        hit% prefillM  meanLat   p95Lat  p95TTFT    queue   miss  good/s  imbal
+A_round_robin                33.6%    71.4M   54.93s  244.34s  240.11s   48.37s   1751   2.231   1.20
+B2_least_tokens_baton        26.7%    79.1M   47.97s   94.72s   90.08s   41.20s   2319   1.915   1.00
+C_session_affinity_baton     88.5%    12.5M    6.96s   26.55s   21.47s    2.11s    104   3.146   1.72
+E_cache_load_baton           92.6%     8.0M    4.79s    7.50s    0.52s    0.06s      0   3.204   1.04
+H0_expected_completion_no_telemetry   92.6%     7.9M    4.77s    7.48s    0.53s    0.05s      0   3.204   1.03
+H_expected_completion_telemetry   92.5%     8.0M    4.80s    7.52s    0.53s    0.06s      0   3.204   1.05
+
+== S3_heterogeneous_one_slow_replica (SIMULATED; mean over 3 seeds)
+policy                        hit% prefillM  meanLat   p95Lat  p95TTFT    queue   miss  good/s  imbal
+A_round_robin                42.8%    45.9M  131.58s  809.55s  797.42s  122.64s    966   1.831   2.30
+B2_least_tokens_baton        41.7%    46.7M   21.52s   48.61s   40.69s   14.10s    169   2.273   1.03
+C_session_affinity_baton     87.2%    10.4M   14.96s   85.71s   73.23s    7.99s    284   2.209   2.87
+E_cache_load_baton           92.9%     5.7M    5.74s   13.75s    0.81s    0.04s      0   2.367   1.15
+H0_expected_completion_no_telemetry   92.9%     5.6M    5.69s   13.85s    0.77s    0.03s      0   2.367   1.13
+H_expected_completion_telemetry   92.9%     5.6M    5.69s   13.85s    0.77s    0.03s      0   2.367   1.13
+
+== S4_adversarial_hot_parallel_sessions (SIMULATED; mean over 3 seeds)
+policy                        hit% prefillM  meanLat   p95Lat  p95TTFT    queue   miss  good/s  imbal
+A_round_robin                78.2%    18.1M    5.94s   10.69s    5.68s    0.77s      0   2.494   1.04
+B2_least_tokens_baton        78.3%    17.8M    6.05s   10.85s    5.80s    0.85s      0   2.494   1.03
+C_session_affinity_baton     93.0%     5.8M    6.08s   11.05s    5.93s    1.39s      0   2.494   1.32
+E_cache_load_baton           91.4%     7.1M    5.45s    9.00s    3.79s    0.70s      0   2.494   1.08
+H0_expected_completion_no_telemetry   92.1%     6.4M    5.44s    9.04s    3.69s    0.69s      0   2.494   1.11
+H_expected_completion_telemetry   92.0%     6.5M    5.46s    9.05s    3.65s    0.71s      0   2.494   1.08
+
+== S5_replica_restart_cache_flush (SIMULATED; mean over 3 seeds)
+policy                        hit% prefillM  meanLat   p95Lat  p95TTFT    queue   miss  good/s  imbal
+A_round_robin                43.2%    45.8M   20.82s  119.04s  115.13s   14.55s    453   2.116   1.23
+B2_least_tokens_baton        45.0%    44.1M   12.14s   24.34s   19.63s    5.93s      0   2.367   1.01
+C_session_affinity_baton     92.8%     5.7M    4.77s    7.49s    0.45s    0.05s      0   2.367   1.08
+E_cache_load_baton           93.0%     5.6M    4.73s    7.44s    0.42s    0.02s      0   2.367   1.02
+H0_expected_completion_no_telemetry   92.9%     5.7M    4.74s    7.44s    0.42s    0.02s      0   2.367   1.03
+H_expected_completion_telemetry   92.9%     5.7M    4.76s    7.45s    0.43s    0.02s      0   2.367   1.06
+
+== S6_cache_unfriendly_unique_prompts (SIMULATED; mean over 3 seeds)
+policy                        hit% prefillM  meanLat   p95Lat  p95TTFT    queue   miss  good/s  imbal
+A_round_robin                 0.0%     7.1M    5.07s    7.75s    0.55s    0.00s      0   1.192   1.00
+B2_least_tokens_baton         0.0%     7.1M    5.09s    7.77s    0.83s    0.03s      0   1.192   1.03
+C_session_affinity_baton      0.0%     7.1M    5.12s    7.79s    0.97s    0.05s      0   1.192   1.03
+E_cache_load_baton            0.0%     7.1M    5.09s    7.78s    0.82s    0.03s      0   1.192   1.02
+H0_expected_completion_no_telemetry    0.0%     7.1M    5.09s    7.77s    0.82s    0.03s      0   1.192   1.02
+H_expected_completion_telemetry    0.0%     7.1M    5.09s    7.77s    0.83s    0.03s      0   1.192   1.03
+
+== S7_small_cache_pressure (SIMULATED; mean over 3 seeds)
+policy                        hit% prefillM  meanLat   p95Lat  p95TTFT    queue   miss  good/s  imbal
+A_round_robin                23.7%    60.5M   32.07s  116.75s  112.45s   25.23s    738   1.958   1.09
+B2_least_tokens_baton        19.9%    64.4M   30.24s   57.05s   52.20s   23.24s    209   2.251   1.00
+C_session_affinity_baton     40.9%    47.4M   21.19s   60.54s   55.93s   14.87s    191   2.261   1.28
+E_cache_load_baton           49.1%    40.9M   12.64s   30.94s   26.36s    6.58s      0   2.367   1.06
+H0_expected_completion_no_telemetry   49.8%    40.4M   12.11s   28.66s   23.96s    6.03s      0   2.367   1.03
+H_expected_completion_telemetry   49.2%    40.9M   12.61s   30.60s   25.94s    6.51s      0   2.367   1.06
+
+== S8_two_gateways_high_load (SIMULATED; mean over 3 seeds)
+policy                        hit% prefillM  meanLat   p95Lat  p95TTFT    queue   miss  good/s  imbal
+A_round_robin                37.1%    67.7M   50.15s  275.42s  270.50s   43.71s   1202   2.536   1.25
+B2_least_tokens_baton        29.3%    76.3M   44.68s   92.06s   87.62s   37.98s   2092   2.041   1.00
+C_session_affinity_baton     88.5%    12.5M    6.96s   26.55s   21.47s    2.11s    104   3.146   1.72
+E_cache_load_baton           92.7%     7.9M    4.79s    7.50s    0.50s    0.06s      0   3.204   1.05
+H0_expected_completion_no_telemetry   92.6%     8.0M    4.79s    7.50s    0.52s    0.07s      0   3.204   1.09
+H_expected_completion_telemetry   92.6%     8.0M    4.80s    7.51s    0.50s    0.07s      0   3.204   1.04
+
+== S9_stale_telemetry_after_300s (SIMULATED; mean over 3 seeds)
+policy                        hit% prefillM  meanLat   p95Lat  p95TTFT    queue   miss  good/s  imbal
+A_round_robin                33.6%    71.4M   54.93s  244.34s  240.11s   48.37s   1751   2.231   1.20
+B2_least_tokens_baton        26.7%    79.1M   47.97s   94.72s   90.08s   41.20s   2319   1.915   1.00
+C_session_affinity_baton     88.5%    12.5M    6.96s   26.55s   21.47s    2.11s    104   3.146   1.72
+E_cache_load_baton           92.6%     8.0M    4.79s    7.50s    0.52s    0.06s      0   3.204   1.04
+H0_expected_completion_no_telemetry   92.6%     7.9M    4.77s    7.48s    0.53s    0.05s      0   3.204   1.03
+H_expected_completion_telemetry   92.6%     8.0M    4.78s    7.49s    0.53s    0.06s      0   3.204   1.04
+
+== S10_four_tenants_distinct_prefixes (SIMULATED; mean over 3 seeds)
+policy                        hit% prefillM  meanLat   p95Lat  p95TTFT    queue   miss  good/s  imbal
+A_round_robin                37.6%    60.1M   39.09s  213.05s  208.42s   32.65s    939   2.326   1.26
+B2_least_tokens_baton        31.0%    67.0M   31.65s   70.26s   65.72s   24.99s    788   2.410   1.01
+C_session_affinity_baton     89.9%     9.7M    5.80s   16.41s   11.00s    1.00s      1   2.847   1.52
+E_cache_load_baton           92.6%     7.2M    4.76s    7.47s    0.53s    0.04s      0   2.848   1.07
+H0_expected_completion_no_telemetry   92.6%     7.2M    4.77s    7.48s    0.51s    0.04s      0   2.848   1.05
+H_expected_completion_telemetry   92.7%     7.1M    4.77s    7.46s    0.51s    0.04s      0   2.848   1.04
+
+== S11_two_gateways_one_slow_replica (SIMULATED; mean over 3 seeds)
+policy                        hit% prefillM  meanLat   p95Lat  p95TTFT    queue   miss  good/s  imbal
+A_round_robin                40.3%    48.0M  137.56s  807.08s  796.34s  128.54s    974   1.826   2.28
+B2_least_tokens_baton        49.8%    40.3M   15.75s   38.98s   30.73s    8.64s     72   2.328   1.05
+C_session_affinity_baton     87.2%    10.4M   14.96s   85.71s   73.23s    7.99s    284   2.209   2.87
+E_cache_load_baton           93.0%     5.6M    5.82s   14.60s    0.80s    0.03s      0   2.367   1.23
+H0_expected_completion_no_telemetry   92.9%     5.7M    5.83s   14.32s    0.81s    0.04s      0   2.367   1.19
+H_expected_completion_telemetry   93.0%     5.6M    5.79s   14.30s    0.77s    0.03s      0   2.367   1.17
+
+== S12_shared_fleet_external_load_on_r0 (SIMULATED; mean over 3 seeds)
+policy                        hit% prefillM  meanLat   p95Lat  p95TTFT    queue   miss  good/s  imbal
+A_round_robin                43.6%    37.1M   48.59s  257.83s  253.82s   42.32s    729   1.533   1.74
+B2_least_tokens_baton        49.9%    32.8M   10.11s   24.92s   20.32s    4.04s      0   1.938   1.19
+C_session_affinity_baton     92.6%     4.9M    5.32s    9.25s    4.46s    0.59s      0   1.938   2.63
+E_cache_load_baton           92.8%     4.8M    5.07s    7.81s    2.29s    0.33s      0   1.938   2.59
+H0_expected_completion_no_telemetry   92.9%     4.6M    5.02s    7.83s    2.18s    0.28s      0   1.938   2.58
+H_expected_completion_telemetry   92.8%     4.7M    4.93s    7.62s    1.57s    0.20s      0   1.938   2.51
+
+== S13_shared_fleet_external_load_stale_telemetry (SIMULATED; mean over 3 seeds)
+policy                        hit% prefillM  meanLat   p95Lat  p95TTFT    queue   miss  good/s  imbal
+A_round_robin                43.6%    37.1M   48.59s  257.83s  253.82s   42.32s    729   1.533   1.74
+B2_least_tokens_baton        49.9%    32.8M   10.11s   24.92s   20.32s    4.04s      0   1.938   1.19
+C_session_affinity_baton     92.6%     4.9M    5.32s    9.25s    4.46s    0.59s      0   1.938   2.63
+E_cache_load_baton           92.8%     4.8M    5.07s    7.81s    2.29s    0.33s      0   1.938   2.59
+H0_expected_completion_no_telemetry   92.9%     4.6M    5.02s    7.83s    2.18s    0.28s      0   1.938   2.58
+H_expected_completion_telemetry   93.0%     4.6M    4.97s    7.70s    1.82s    0.24s      0   1.938   2.58

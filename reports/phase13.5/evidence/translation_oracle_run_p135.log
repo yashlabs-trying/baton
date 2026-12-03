@@ -1,0 +1,11 @@
+{
+ "schemas": 681,
+ "agree": 681,
+ "disagree": 0,
+ "instances": 748139,
+ "generation_warnings": 0,
+ "exact_schemas": 327,
+ "relaxed_schemas": 354,
+ "relaxed_widened_schemas": 350,
+ "originals_mixing_openapi_nullable": 151
+}

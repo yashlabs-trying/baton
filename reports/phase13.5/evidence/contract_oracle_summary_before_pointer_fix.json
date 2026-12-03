@@ -1,0 +1,53 @@
+{
+ "by_class": {
+  "json_schema/fully_enforced": {
+   "Agree": 185480,
+   "FalseAccept": 0,
+   "FalseReject": 0,
+   "Checked": 185480
+  },
+  "json_schema/has_unenforced_keywords": {
+   "Agree": 2717,
+   "FalseAccept": 0,
+   "FalseReject": 124,
+   "Checked": 2841
+  },
+  "openapi/fully_enforced": {
+   "Agree": 185480,
+   "FalseAccept": 0,
+   "FalseReject": 0,
+   "Checked": 185480
+  },
+  "openapi/has_unenforced_keywords": {
+   "Agree": 2717,
+   "FalseAccept": 0,
+   "FalseReject": 124,
+   "Checked": 2841
+  }
+ },
+ "compile_errors": 0,
+ "disagreements_by_first_violation": {
+  "json_schema/schema_ref_unresolved": 124,
+  "openapi/schema_ref_unresolved": 124
+ },
+ "oracle": "python-jsonschema Draft 2020-12 (tools/phase13_5/contract_oracle/gen.py)",
+ "schemas_compiled": 1000,
+ "totals": {
+  "json_schema": {
+   "Agree": 188197,
+   "FalseAccept": 0,
+   "FalseReject": 124,
+   "Checked": 188321
+  },
+  "openapi": {
+   "Agree": 188197,
+   "FalseAccept": 0,
+   "FalseReject": 124,
+   "Checked": 188321
+  }
+ },
+ "unenforced_keyword_schema_counts": {
+  "$ref": 8,
+  "propertyNames": 25
+ }
+}

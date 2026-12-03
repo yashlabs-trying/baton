@@ -1,0 +1,16 @@
+{
+ "closed_objects_refused_family:additionalProperties": 8,
+ "closed_objects_refused_family:anyOf": 110,
+ "closed_objects_refused_family:oneOf": 3,
+ "closed_objects_refused_family:type": 7,
+ "former_accepted": 683,
+ "json_schema/closed_objects_accepted": 872,
+ "json_schema/exact_accepted": 695,
+ "json_schema/relax_all_accepted": 1000,
+ "nullable_class:openapi_style": 142,
+ "nullable_schemas": 142,
+ "openapi/closed_objects_accepted": 872,
+ "openapi/exact_accepted": 695,
+ "openapi/relax_all_accepted": 1000,
+ "total": 1000
+}

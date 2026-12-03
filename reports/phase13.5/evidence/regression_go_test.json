@@ -1,0 +1,14 @@
+{
+ "command": "go vet ./... && go test -race -json ./... -count=1",
+ "vet": "clean",
+ "packages": {
+  "skip": 20,
+  "pass": 15
+ },
+ "tests": {
+  "pass": 943,
+  "skip": 10
+ },
+ "failures": [],
+ "summary": "vet clean; 15 packages pass, 0 fail, 20 without tests; 943 tests/subtests pass, 0 fail, 10 skipped"
+}
