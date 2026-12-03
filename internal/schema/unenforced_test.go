@@ -56,3 +56,41 @@ func containsString(xs []string, s string) bool {
 	}
 	return false
 }
+
+// Property: Unenforced is a subset of Warnings, and every warning left out of
+// Unenforced is an annotation-class warning (root $id or a non-standard
+// keyword). Anything else would be a silent strict-enforcement bypass.
+func FuzzUnenforcedSubset(f *testing.F) {
+	for _, s := range []string{`{"type":"object","dependentRequired":{"a":["b"]}}`, `{"$id":"x","x-a":1}`,
+		`{"properties":{"a":{"$ref":"#/$defs/b"}},"$defs":{"b":{"if":true}}}`, `{"$ref":"https://e/x"}`} {
+		f.Add([]byte(s))
+	}
+	f.Fuzz(func(t *testing.T, raw []byte) {
+		s, err := Compile(raw)
+		if err != nil {
+			return
+		}
+		un := map[string]bool{}
+		for _, u := range s.Unenforced {
+			un[u] = true
+		}
+		for u := range un {
+			if !containsString(s.Warnings, u) {
+				t.Fatalf("unenforced %q not in warnings", u)
+			}
+		}
+		for _, w := range s.Warnings {
+			if un[w] {
+				continue
+			}
+			if !(strings.HasPrefix(w, "$: $id") || strings.Contains(w, "(not enforced)")) {
+				t.Fatalf("warning %q neither unenforced nor annotation-class", w)
+			}
+			for k := range unenforcedKeywords {
+				if strings.Contains(w, `"`+k+`"`) {
+					t.Fatalf("standard keyword %q warned but not unenforced: %q", k, w)
+				}
+			}
+		}
+	})
+}
