@@ -72,7 +72,9 @@ func FuzzScanTopLevel(f *testing.F) {
 		stdErr := json.Unmarshal([]byte(s), &std)
 		n := 0
 		err := ScanTopLevel([]byte(s), func(KeySpan) bool { n++; return true })
-		if stdErr == nil && err != nil && !strings.Contains(s, `"`+"\n") {
+		// json.Unmarshal accepts the literal null into a map (leaving it nil);
+		// that is not an object, and ScanTopLevel correctly rejects it.
+		if stdErr == nil && std != nil && err != nil && !strings.Contains(s, `"`+"\n") {
 			// valid JSON objects must always scan (duplicates allowed)
 			t.Fatalf("valid object rejected: %q: %v", s, err)
 		}

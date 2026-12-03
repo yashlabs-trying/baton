@@ -1,0 +1,271 @@
+{
+ "campaign": "Operation Apex focused fuzzing",
+ "cpus": 2,
+ "parallel": 2,
+ "per_target_fuzztime": "90s",
+ "go": "go1.24.7 linux/amd64",
+ "targets": 20,
+ "total_execs": 33619810,
+ "findings": [
+  {
+   "target": "FuzzScanTopLevel",
+   "input": "\"null\"",
+   "classification": "test-oracle defect (json.Unmarshal accepts null into a map); production ScanTopLevel correctly rejects",
+   "fix": "oracle requires a non-nil map",
+   "regression": "internal/compat/testdata/fuzz/FuzzScanTopLevel/5753781e9fb25470"
+  },
+  {
+   "target": "FuzzPlan",
+   "input": "n=1 catalog",
+   "classification": "test-helper defect (catalog(1) indexed tools[1]); no production code involved",
+   "fix": "helper guards n<2",
+   "regression": "internal/toolselect/testdata/fuzz/FuzzPlan/8c773830949f7e91"
+  }
+ ],
+ "production_defects_found": 0,
+ "results": [
+  {
+   "package": "internal/compat",
+   "target": "FuzzDecodeSafety",
+   "build": "real",
+   "fuzztime": "90s",
+   "wall_s": 114,
+   "exit": 0,
+   "execs": 1346511,
+   "new_interesting": 287,
+   "failure": ""
+  },
+  {
+   "package": "internal/compat",
+   "target": "FuzzGeminiToolName",
+   "build": "real",
+   "fuzztime": "90s",
+   "wall_s": 91,
+   "exit": 0,
+   "execs": 1284187,
+   "new_interesting": 42,
+   "failure": ""
+  },
+  {
+   "package": "internal/compat",
+   "target": "FuzzGeminiTranslateNeverPanicsAndExactIsExact",
+   "build": "real",
+   "fuzztime": "90s",
+   "wall_s": 91,
+   "exit": 0,
+   "execs": 506437,
+   "new_interesting": 150,
+   "failure": ""
+  },
+  {
+   "package": "internal/compat",
+   "target": "FuzzPrepareSafety",
+   "build": "real",
+   "fuzztime": "90s",
+   "wall_s": 91,
+   "exit": 0,
+   "execs": 1085913,
+   "new_interesting": 173,
+   "failure": ""
+  },
+  {
+   "package": "internal/compat",
+   "target": "FuzzScanTopLevel",
+   "build": "real",
+   "fuzztime": "90s",
+   "wall_s": 48,
+   "exit": 1,
+   "execs": 601840,
+   "new_interesting": 265,
+   "failure": "    --- FAIL: FuzzScanTopLevel (0.00s)"
+  },
+  {
+   "package": "internal/compat",
+   "target": "FuzzScannerSafety",
+   "build": "real",
+   "fuzztime": "90s",
+   "wall_s": 91,
+   "exit": 0,
+   "execs": 1281307,
+   "new_interesting": 240,
+   "failure": ""
+  },
+  {
+   "package": "internal/gateway",
+   "target": "FuzzPromptHashUnchanged",
+   "build": "yaml-stub(compile-only yaml)",
+   "fuzztime": "90s",
+   "wall_s": 99,
+   "exit": 0,
+   "execs": 92314,
+   "new_interesting": 138,
+   "failure": ""
+  },
+  {
+   "package": "internal/gateway",
+   "target": "FuzzReadBody",
+   "build": "yaml-stub(compile-only yaml)",
+   "fuzztime": "90s",
+   "wall_s": 91,
+   "exit": 0,
+   "execs": 726781,
+   "new_interesting": 20,
+   "failure": ""
+  },
+  {
+   "package": "internal/parser",
+   "target": "FuzzHermesParser",
+   "build": "real",
+   "fuzztime": "90s",
+   "wall_s": 93,
+   "exit": 0,
+   "execs": 3115070,
+   "new_interesting": 300,
+   "failure": ""
+  },
+  {
+   "package": "internal/parser",
+   "target": "FuzzPlainRun",
+   "build": "real",
+   "fuzztime": "90s",
+   "wall_s": 91,
+   "exit": 0,
+   "execs": 4212788,
+   "new_interesting": 12,
+   "failure": ""
+  },
+  {
+   "package": "internal/parser",
+   "target": "FuzzScannerMatchesIndependentOracle",
+   "build": "real",
+   "fuzztime": "90s",
+   "wall_s": 91,
+   "exit": 0,
+   "execs": 164576,
+   "new_interesting": 95,
+   "failure": ""
+  },
+  {
+   "package": "internal/parser",
+   "target": "FuzzUnquoteStringMatchesEncodingJSON",
+   "build": "real",
+   "fuzztime": "90s",
+   "wall_s": 90,
+   "exit": 0,
+   "execs": 2881176,
+   "new_interesting": 262,
+   "failure": ""
+  },
+  {
+   "package": "internal/protocol",
+   "target": "FuzzCompactRejectsExactlyInvalid",
+   "build": "real",
+   "fuzztime": "90s",
+   "wall_s": 92,
+   "exit": 0,
+   "execs": 2180725,
+   "new_interesting": 180,
+   "failure": ""
+  },
+  {
+   "package": "internal/protocol",
+   "target": "FuzzSSEDecoder",
+   "build": "real",
+   "fuzztime": "90s",
+   "wall_s": 91,
+   "exit": 0,
+   "execs": 1718779,
+   "new_interesting": 26,
+   "failure": ""
+  },
+  {
+   "package": "internal/protocol",
+   "target": "FuzzSinglePassDecodeMatchesReference",
+   "build": "real",
+   "fuzztime": "90s",
+   "wall_s": 92,
+   "exit": 0,
+   "execs": 1812832,
+   "new_interesting": 163,
+   "failure": ""
+  },
+  {
+   "package": "internal/protocol",
+   "target": "FuzzSinglePassStructured",
+   "build": "real",
+   "fuzztime": "90s",
+   "wall_s": 92,
+   "exit": 0,
+   "execs": 1120175,
+   "new_interesting": 345,
+   "failure": ""
+  },
+  {
+   "package": "internal/schema",
+   "target": "FuzzPhase106Compile",
+   "build": "real",
+   "fuzztime": "90s",
+   "wall_s": 91,
+   "exit": 0,
+   "execs": 3083878,
+   "new_interesting": 265,
+   "failure": ""
+  },
+  {
+   "package": "internal/schemaintel",
+   "target": "FuzzApply",
+   "build": "real",
+   "fuzztime": "90s",
+   "wall_s": 90,
+   "exit": 0,
+   "execs": 3021142,
+   "new_interesting": 341,
+   "failure": ""
+  },
+  {
+   "package": "internal/toolselect",
+   "target": "FuzzPlan",
+   "build": "real",
+   "fuzztime": "90s",
+   "wall_s": 5,
+   "exit": 1,
+   "execs": 5171,
+   "new_interesting": 36,
+   "failure": "    --- FAIL: FuzzPlan (0.00s)"
+  },
+  {
+   "package": "internal/toolselect",
+   "target": "FuzzPyDumps",
+   "build": "real",
+   "fuzztime": "90s",
+   "wall_s": 91,
+   "exit": 0,
+   "execs": 1945361,
+   "new_interesting": 388,
+   "failure": ""
+  }
+ ],
+ "reruns_after_fix": [
+  {
+   "package": "internal/toolselect",
+   "target": "FuzzPlan",
+   "build": "real",
+   "fuzztime": "90s",
+   "rerun_after_fix": true,
+   "exit": 0,
+   "execs": 279664,
+   "new_interesting": 84
+  },
+  {
+   "package": "internal/compat",
+   "target": "FuzzScanTopLevel",
+   "build": "real",
+   "fuzztime": "90s",
+   "rerun_after_fix": true,
+   "exit": 0,
+   "execs": 1153183,
+   "new_interesting": 77
+  }
+ ],
+ "notes": "internal/gateway targets were built with the compile-only yaml stub (gateway code real, yaml unused by these targets). Execution counts measure effort, not correctness."
+}

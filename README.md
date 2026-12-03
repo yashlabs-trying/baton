@@ -31,6 +31,15 @@ runtime dependency. The supplied 605-case conformance suite has zero mismatches;
 ProviderBench LOCAL passes 796 executable contract cases. Nothing is
 live-verified. See `reports/phase7/`.
 
+**Operation Apex (`0.2.0-apex-rc1`, not yet a release candidate).** One module
+dependency (`yaml.v3`; SQLite removed), a research-equivalent tool-catalog
+shortlist (13,000-case differential vs the frozen Python reference), reversible
+Gemini tool names, and enforceable `response_format` contracts. Historical
+`reports/` paths cited below now live in `baton-history-evidence.zip`
+(byte-identical). Status and open gates: `reports/operation-apex/`. The full test
+suite with real dependencies, binaries and the container are not yet verified for
+this source; run `scripts/verify.sh` first.
+
 ## Why
 
 OpenAI-compatible engines stream tool-call argument fragments as they are generated. If
@@ -177,7 +186,7 @@ profiles/                     pinned model, backend, agent, policy manifests
 tests/fixtures                parser corpus + template equivalence cases
 benchmarks/batonbench/        independent comparative qualification kit
 benchmarks/                   differential, agent, live scripts
-reports/                      raw results and engineering reports
+reports/operation-apex/       current release evidence (history: separate archive)
 docs/                         architecture, specs, threat model, ADRs
 deploy/                       Dockerfile/compose
 ```

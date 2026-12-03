@@ -15,9 +15,13 @@ func catalog(n int) []protocol.Tool {
 		tools[i] = protocol.Tool{Name: fmt.Sprintf("tool_%02d", i), Description: "read a customer record",
 			Parameters: json.RawMessage(`{"type":"object","properties":{"key":{"type":"string"}}}`)}
 	}
-	tools[0].Name = "read_file"
-	tools[1].Name = "write_file"
-	tools[42%n].Description = "current customer lookup"
+	if n > 0 {
+		tools[0].Name = "read_file"
+		tools[42%n].Description = "current customer lookup"
+	}
+	if n > 1 {
+		tools[1].Name = "write_file"
+	}
 	return tools
 }
 

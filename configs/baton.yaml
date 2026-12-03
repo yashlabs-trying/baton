@@ -96,6 +96,8 @@ generation:
 
 # Experimental, explicitly authorized large-catalog shortlist (frozen research
 # policy round2_large_catalog_lexical_prune_v1). Off by default.
+# Catalogs larger than reliability.max_tools (default 128) are rejected with
+# too_many_tools before pruning runs; raise max_tools for larger catalogs.
 tool_catalog:
   mode: off
   min_tools: 20
