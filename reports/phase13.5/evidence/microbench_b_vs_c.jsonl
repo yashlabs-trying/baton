@@ -1,0 +1,3 @@
+{"name": "BenchmarkP13Handler/1KiB/nostore", "old_ns": 46318.5, "new_ns": 49026.5, "old_B": 32035.0, "new_B": 32067.0, "old_allocs": 337.0, "new_allocs": 337.0, "samples": 8, "delta_pct": 5.8}
+{"name": "BenchmarkP13Handler/100KiB/nostore", "old_ns": 833199.5, "new_ns": 836372.0, "old_B": 596974.0, "new_B": 597009.0, "old_allocs": 3694.0, "new_allocs": 3694.0, "samples": 8, "delta_pct": 0.4}
+{"name": "BenchmarkP13Handler/1MiB/nostore", "old_ns": 5448129.0, "new_ns": 5676044.0, "old_B": 3647276.5, "new_B": 3647322.0, "old_allocs": 14158.0, "new_allocs": 14158.0, "samples": 8, "delta_pct": 4.2}
