@@ -161,7 +161,12 @@ def main(inp, outp, per_schema=40):
         # already carry OpenAPI `nullable`, which JSON Schema ignores. Mixing
         # dialects is reported separately and is not a translation error.
         dialect_mixed = '"nullable"' in json.dumps(orig_raw)
-        orig = back_translate(orig_raw)
+        # Phase 13.5 rows carry the authoritative nullable dialect. Under
+        # json_schema the original's "nullable" is an annotation (raw JSON
+        # Schema semantics); under openapi (and for untagged Phase 13 rows)
+        # it admits null.
+        dialect = rec.get("dialect")
+        orig = orig_raw if dialect == "json_schema" else back_translate(orig_raw)
         back = back_translate(trans)
         rng = random.Random(rec["slug"])
         insts, warn1 = collect(orig_raw, per_schema // 2, 3)
@@ -205,7 +210,7 @@ def main(inp, outp, per_schema=40):
         summary["originals_mixing_openapi_nullable"] += dialect_mixed
         if mode == "relaxed" and widened:
             summary["relaxed_widened_schemas"] += 1
-        rows.append({"slug": rec["slug"], "mode": mode, "agree": ok, "widened_instances": widened,
+        rows.append({"slug": rec["slug"], "mode": mode, "dialect": dialect, "policy": rec.get("policy"), "agree": ok, "widened_instances": widened,
                      "original_mixes_openapi_nullable": dialect_mixed, "instances": len(insts), "valid_instances": n_valid,
                      "drafts": sorted(vals), "change_kinds": sorted({c["kind"] for c in rec["changes"]}),
                      "mismatches": mism[:5], "generation_warning": warn1 or warn2,
