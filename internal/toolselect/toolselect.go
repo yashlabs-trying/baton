@@ -18,6 +18,9 @@ type Options struct {
 	MinTools int
 	K        int
 	Core     []string
+	// Prior is a previously selected sticky order for the same session and
+	// catalog. Missing names make the selector fall back to fresh scoring.
+	Prior []string
 }
 
 type Decision struct {
@@ -46,6 +49,21 @@ func toolText(t protocol.Tool) string {
 func Select(ir *protocol.Request, opt Options) Decision {
 	if ir == nil || len(ir.Tools) < opt.MinTools || opt.K <= 0 {
 		return Decision{Reason: "catalog_below_minimum_or_disabled"}
+	}
+	if len(opt.Prior) > 0 {
+		byName := map[string]protocol.Tool{}
+		for _, t := range ir.Tools {
+			byName[t.Name] = t
+		}
+		out := make([]protocol.Tool, 0, len(opt.Prior))
+		for _, n := range opt.Prior {
+			if t, ok := byName[n]; ok {
+				out = append(out, t)
+			}
+		}
+		if len(out) >= opt.MinTools && len(out) < len(ir.Tools) {
+			return Decision{Applied: true, Reason: "sticky", Selected: out, Order: append([]string(nil), opt.Prior...)}
+		}
 	}
 	core := map[string]bool{}
 	for _, n := range opt.Core {

@@ -31,6 +31,7 @@ import (
 	"github.com/yashlabs-opensource/baton/internal/security"
 	"github.com/yashlabs-opensource/baton/internal/storage"
 	"github.com/yashlabs-opensource/baton/internal/telemetry"
+	"github.com/yashlabs-opensource/baton/internal/toolselect"
 )
 
 type Gateway struct {
@@ -65,6 +66,8 @@ type Gateway struct {
 	sessions *affinity.Table
 	// seq orders admission and completion updates for the session table.
 	seq atomic.Uint64
+	// toolState is bounded sticky shortlist state; nil when tool_catalog is off.
+	toolState *toolselect.State
 }
 
 // adapterSet holds stateless protocol adapters. Reusing them avoids per-request
@@ -147,6 +150,9 @@ func New(opt Options) (*Gateway, error) {
 			n = 4096
 		}
 		g.sessions = affinity.NewTable(n, opt.Config.Context.SessionIdleTTL)
+	}
+	if opt.Config.ToolCatalog.Mode == "experimental" {
+		g.toolState = toolselect.NewState(4096, 30*time.Minute)
 	}
 	if g.masi, err = loadSchemaProfile(opt.Config, opt.Profile); err != nil {
 		return nil, err
