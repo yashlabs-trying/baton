@@ -5,7 +5,7 @@
 set -euo pipefail
 
 GO_BIN="${GO_BIN:-go}"
-VERSION="${VERSION:-0.2.0-apex-rc1}"
+VERSION="${VERSION:-0.2.0-apex-final}"
 OUT="${OUT:-dist}"
 if [ -z "${COMMIT:-}" ]; then
   COMMIT="$(git rev-parse HEAD 2>/dev/null || echo unknown)"

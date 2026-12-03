@@ -48,7 +48,10 @@ func TestLargeCatalogsReachSelectorAndStayAuthoritative(t *testing.T) {
 		}
 		// One over the limit: rejected before inference.
 		calls := 0
-		mb.chatFn = func(ctx context.Context, req *protocol.Request) (*protocol.Response, error) { calls++; return nil, fmt.Errorf("unexpected") }
+		mb.chatFn = func(ctx context.Context, req *protocol.Request) (*protocol.Response, error) {
+			calls++
+			return nil, fmt.Errorf("unexpected")
+		}
 		over := fmt.Sprintf(`{"model":"qwen2.5-0.5b-instruct","messages":[{"role":"user","content":"x"}],"tools":%s}`, soakTools(n+1, 2))
 		resp, out = post(t, srv, over, nil)
 		var e struct{ Error struct{ Code string } }

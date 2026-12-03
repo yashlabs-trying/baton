@@ -63,6 +63,18 @@ class Recorder:
                 pass
 
             def do_GET(self):
+                if self.path == "/__requests":
+                    with rec.lock:
+                        b = json.dumps(rec.requests).encode()
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json")
+                    self.end_headers()
+                    self.wfile.write(b)
+                    return
+                if self.path == "/__bad_structured":
+                    rec.bad_structured = True
+                elif self.path == "/__good_structured":
+                    rec.bad_structured = False
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json")
                 self.end_headers()
@@ -138,6 +150,9 @@ def workload():
     rf = {"type": "json_schema", "json_schema": {"name": "cfg", "schema": SCHEMA}}
     yield "structured", {"model": MODEL, "messages": [{"role": "user", "content": "config"}], "response_format": rf}, {"structured": True}
     yield "structured_stream", {"model": MODEL, "stream": True, "messages": [{"role": "user", "content": "config"}], "response_format": rf}, {"structured": True}
+    unenf = dict(SCHEMA, dependentRequired={"name": ["port"]})
+    yield "structured_unenforceable", {"model": MODEL, "messages": [{"role": "user", "content": "config"}],
+                                       "response_format": {"type": "json_schema", "json_schema": {"name": "cfg", "schema": unenf}}}, {"unenforceable": True}
     yield "structured_with_tools", {"model": MODEL, "messages": user, "response_format": rf, "tools": catalog(3)}, {"structured_tools": True}
 
 
@@ -211,6 +226,16 @@ def check(arm, case, exp, status, hdr, data, ups, n_before):
     last = ups[-1] if ups else {}
     fails = []
     baton = arm in "CDEF"
+    if exp.get("unenforceable"):
+        if arm in "EF":
+            if status != 422 or phys != 0 or b"unenforceable_schema" not in data:
+                fails.append("enforce_refuses_unenforceable_before_dispatch")
+            return fails, phys
+        if arm in "CD" and hdr.get("x-baton-response-validation") != "partially_verified":
+            fails.append("observe_reports_partially_verified")
+        if status != 200 or phys != 1:
+            fails.append("observe_forwards_once")
+        return fails, phys
     if exp.get("structured_tools") and arm in "EF":
         if status != 422 or phys != 0:
             fails.append("vllm_rule_refuses_before_dispatch")
@@ -295,8 +320,16 @@ def main():
     ap.add_argument("--direct-only", action="store_true")
     ap.add_argument("--profiles", default=os.path.join(ROOT, "profiles", "models"))
     ap.add_argument("--out", default="qualification_smoke_results.jsonl")
+    ap.add_argument("--mock-only", type=int, metavar="PORT",
+                    help="only serve the recording mock upstream on PORT (for container smoke); "
+                         "GET /__requests returns the recorded upstream requests")
     a = ap.parse_args()
     rec = Recorder()
+    if a.mock_only:
+        srv = http.server.ThreadingHTTPServer(("127.0.0.1", a.mock_only), rec.handler())
+        print("mock upstream on 127.0.0.1:%d" % a.mock_only, flush=True)
+        srv.serve_forever()
+        return
     mock_port = free_port()
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", mock_port), rec.handler())
     threading.Thread(target=srv.serve_forever, daemon=True).start()

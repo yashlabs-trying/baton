@@ -1,0 +1,280 @@
+#!/usr/bin/env bash
+# Operation Apex II — executable verification on a network-enabled Linux/WSL2
+# host. Runs every gate the build sandbox could not: real-dependency suite,
+# matched binaries (baton-apex-rc1 vs HEAD), binary qualification smoke,
+# executable benchmarks, container smoke, release build, optional soak.
+#
+#   scripts/apex_final_verify.sh                 # ~25 min
+#   SOAK=1 scripts/apex_final_verify.sh          # + 2 x 40 min soak
+#   OUT=/tmp/ev QUICK=1 scripts/apex_final_verify.sh   # short benchmarks
+#
+# Every step runs even if an earlier one failed; exit codes are in
+# $OUT/summary.txt and the script exits non-zero if any step failed.
+# No paid service is contacted: all inference goes to local mocks.
+set -uo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+OUT="${OUT:-$ROOT/../apex-final-evidence}"
+mkdir -p "$OUT" && OUT="$(cd "$OUT" && pwd)"
+BIN="$OUT/bin"; mkdir -p "$BIN"
+GO="${GO:-go}"
+DUR="${DUR:-15s}"; [ "${QUICK:-0}" = 1 ] && DUR=4s
+REPEATS="${REPEATS:-3}"; [ "${QUICK:-0}" = 1 ] && REPEATS=1
+TOKEN="apex-verify-$(head -c 12 /dev/urandom | od -An -tx1 | tr -d ' \n')"
+export BATON_VERIFY_TOKEN="$TOKEN"
+status=0
+: > "$OUT/summary.txt"
+note() { echo "$*" | tee -a "$OUT/summary.txt"; }
+step() {
+  local name="$1"; shift
+  local t0=$(date +%s)
+  "$@" > "$OUT/$name.log" 2>&1
+  local rc=$?
+  note "$name exit=$rc seconds=$(( $(date +%s) - t0 ))"
+  [ $rc -eq 0 ] || status=1
+  return $rc
+}
+cleanup() { [ -n "${PIDS:-}" ] && kill $PIDS 2>/dev/null; docker rm -f apex-smoke >/dev/null 2>&1 || true; }
+trap cleanup EXIT
+PIDS=""
+
+note "source_commit=$(git rev-parse HEAD) tree=$(git rev-parse HEAD^{tree}) dirty=$([ -n "$(git status --porcelain)" ] && echo yes || echo no)"
+note "go=$($GO version) cgo=$($GO env CGO_ENABLED) os=$(uname -sr) cpus=$(nproc) mem_kb=$(awk '/MemTotal/{print $2}' /proc/meminfo)"
+note "docker=$(docker version --format '{{.Server.Version}}' 2>/dev/null || echo unavailable)"
+
+# ---------- Stage 0: genuine dependencies, full suite ----------
+step mod_download $GO mod download
+step mod_verify $GO mod verify
+tidy_check() { cp go.mod "$OUT/go.mod.before"; cp go.sum "$OUT/go.sum.before"; $GO mod tidy && diff -u "$OUT/go.mod.before" go.mod && diff -u "$OUT/go.sum.before" go.sum; local rc=$?; cp "$OUT/go.mod.before" go.mod; cp "$OUT/go.sum.before" go.sum; return $rc; }
+step mod_tidy_unchanged tidy_check
+step build_all $GO build ./...
+step vet_all $GO vet ./...
+step test_all $GO test -count=1 ./...
+step race_all env CGO_ENABLED=1 $GO test -race -count=1 ./...
+step list_packages sh -c "$GO list ./... | tee $OUT/packages.txt | wc -l"
+
+# ---------- Research equivalence (Python reference, unmodified) ----------
+seldiff() {
+  $GO build -o "$BIN/seldiff" ./tools/apex/seldiff || return 1
+  local rc=0
+  for s in 1 2 3; do
+    local n=3000; [ $s -gt 1 ] && n=5000
+    local hs=0; [ $s = 2 ] && hs=15838; [ $s = 3 ] && hs=23757
+    PYTHONHASHSEED=$hs python3 -I tools/apex/seldiff/pyref.py --cases $n --seed $s > "$OUT/cases_s$s.jsonl" || rc=1
+    "$BIN/seldiff" < "$OUT/cases_s$s.jsonl" > "$OUT/go_s$s.jsonl" || rc=1
+    python3 -I tools/apex/seldiff/pyref.py --compare "$OUT/cases_s$s.jsonl" "$OUT/go_s$s.jsonl" > /dev/null 2>> "$OUT/seldiff_summary.txt" || rc=1
+  done
+  cat "$OUT/seldiff_summary.txt"; return $rc
+}
+step selector_differential seldiff
+
+# ---------- Focused fuzz (changed code) ----------
+fuzz() {
+  local ft="${FUZZTIME:-60s}" rc=0
+  for t in "internal/schema FuzzPhase106Compile" "internal/compat FuzzGeminiToolName" "internal/compat FuzzPrepareSafety" \
+           "internal/compat FuzzScanTopLevel" "internal/protocol FuzzSSEDecoder" "internal/toolselect FuzzPlan" \
+           "internal/toolselect FuzzPyDumps" "internal/gateway FuzzReadBody"; do
+    set -- $t
+    $GO test -run '^$' -fuzz "^$2\$" -fuzztime "$ft" ./$1 > "$OUT/fuzz_$2.log" 2>&1 || rc=1
+    echo "$2 exit=$? $(grep -o 'execs: [0-9]*' "$OUT/fuzz_$2.log" | tail -1)"
+  done
+  return $rc
+}
+[ "${SKIP_FUZZ:-0}" = 1 ] || step fuzz_focused fuzz
+
+# ---------- Matched binaries: rc1 vs HEAD ----------
+build_pair() {
+  local flags=(-trimpath -ldflags "-s -w")
+  CGO_ENABLED=0 $GO build "${flags[@]}" -o "$BIN/baton-final" ./cmd/gateway || return 1
+  CGO_ENABLED=0 $GO build -trimpath -o "$BIN/baton-final-unstripped" ./cmd/gateway || return 1
+  rm -rf "$OUT/rc1-src" && git worktree add -f --detach "$OUT/rc1-src" baton-apex-rc1 >/dev/null || return 1
+  (cd "$OUT/rc1-src" && CGO_ENABLED=0 $GO build "${flags[@]}" -o "$BIN/baton-rc1" ./cmd/gateway && CGO_ENABLED=0 $GO build -trimpath -o "$BIN/baton-rc1-unstripped" ./cmd/gateway) || return 1
+  git worktree remove --force "$OUT/rc1-src"
+  ls -l "$BIN"/baton-*; $GO version -m "$BIN/baton-final" | head -20
+}
+step build_binaries build_pair
+
+# ---------- Binary qualification smoke (all Baton arms) ----------
+step qualification_smoke python3 -I tools/apex/qualsmoke/qualsmoke.py --baton "$BIN/baton-final" --out "$OUT/qualification_smoke_results.jsonl"
+
+# ---------- Executable performance ----------
+mkbody() { # mkbody <bytes> <stream> <file>
+  python3 -I -c "import json,sys; n=int(sys.argv[1]); print(json.dumps({'model':'qwen2.5-0.5b-instruct','stream':sys.argv[2]=='1','messages':[{'role':'user','content':'x'*n}]}))" "$1" "$2" > "$3"
+}
+mkcatalog() { # 120-tool catalog request
+  python3 -I -c "
+import json
+tools=[{'type':'function','function':{'name':('read_file','write_file')[i] if i<2 else 'svc_%d'%i,'description':'manage invoices customers orders op %d'%i,'parameters':{'type':'object','properties':{'id':{'type':'string'}},'required':['id']}}} for i in range(120)]
+print(json.dumps({'model':'qwen2.5-0.5b-instruct','messages':[{'role':'user','content':'update invoice'}],'tools':tools}))" > "$1"
+}
+perfcfg() { # perfcfg <port> <upstream> <catalog on|off>
+  local cat="mode: off"
+  [ "$3" = on ] && cat=$'mode: experimental\n  min_tools: 20\n  k: 8\n  core: [read_file, write_file]'
+  cat <<EOF
+server:
+  addr: "127.0.0.1:$1"
+  max_body_bytes: 41943040
+  profiles_dir: "$ROOT/profiles/models"
+auth:
+  required: true
+  tokens:
+    - token_env: BATON_VERIFY_TOKEN
+      id: verify
+      tenant: verify
+model:
+  id: qwen2.5-0.5b-instruct
+  execution: native
+backend:
+  name: vllm
+  type: openai
+  base_url: "http://127.0.0.1:$2"
+  model: qwen2.5-0.5b-instruct
+  timeout: 60s
+  max_retries: 0
+security:
+  rate_limit_rps: 0
+  max_concurrent: 4096
+  max_concurrent_per_tenant: 4096
+  allowed_backend_hosts: [127.0.0.1]
+reliability:
+  max_buffer_bytes: 41943040
+sessions:
+  enabled: false
+tool_catalog:
+  $cat
+EOF
+}
+waitport() { for _ in $(seq 100); do curl -s -o /dev/null "http://127.0.0.1:$1/healthz" && return 0; sleep 0.1; done; return 1; }
+rss_kb() { awk '/VmRSS/{print $2}' /proc/$1/status 2>/dev/null; }
+perf() {
+  $GO build -o "$BIN/loadgen" ./tools/apex/loadgen && $GO build -o "$BIN/mockvllm" ./benchmarks/mockvllm || return 1
+  local mp=19300; "$BIN/mockvllm" -addr 127.0.0.1:$mp > "$OUT/mockvllm.log" 2>&1 & local mpid=$!; PIDS="$PIDS $mpid"; sleep 0.5
+  mkbody 64 0 "$OUT/b_small.json"; mkbody 64 1 "$OUT/b_stream.json"; mkcatalog "$OUT/b_catalog.json"
+  for sz in 1024 10240 102400 1048576 4194304 8388608 16777216 33554432; do mkbody $sz 0 "$OUT/b_$sz.json"; done
+  local R="$OUT/performance_samples.jsonl"; : > "$R"
+  run_target() { # run_target <label> <url> <pid-or-0> <auth>
+    local label=$1 url=$2 pid=$3 auth=$4 h=(); [ "$auth" = 1 ] && h=(-H "Authorization: Bearer $TOKEN")
+    for rep in $(seq $REPEATS); do
+      for c in 1 8 32 64 128 256; do
+        "$BIN/loadgen" -url "$url" -body "$OUT/b_small.json" -c $c -d $DUR -warmup 1s -label "$label/small/c$c/r$rep" "${h[@]}" >> "$R"
+      done
+      [ "${QUICK:-0}" = 1 ] || for c in 500 1000; do
+        "$BIN/loadgen" -url "$url" -body "$OUT/b_small.json" -c $c -d $DUR -warmup 1s -label "$label/small/c$c/r$rep" "${h[@]}" >> "$R"
+      done
+      "$BIN/loadgen" -url "$url" -body "$OUT/b_stream.json" -c 32 -d $DUR -warmup 1s -label "$label/stream/c32/r$rep" "${h[@]}" >> "$R"
+      for sz in 1024 10240 102400 1048576 4194304 8388608 16777216 33554432; do
+        "$BIN/loadgen" -url "$url" -body "$OUT/b_$sz.json" -c 4 -d $DUR -warmup 1s -label "$label/body$sz/c4/r$rep" "${h[@]}" >> "$R"
+      done
+      [ "$pid" != 0 ] && echo "{\"label\":\"$label/rss_after_r$rep\",\"rss_kb\":$(rss_kb $pid)}" >> "$R"
+    done
+  }
+  run_target direct "http://127.0.0.1:$mp/v1/chat/completions" 0 0
+  local port=19310
+  for b in rc1 final; do
+    perfcfg $port $mp off > "$OUT/perf_$b.yaml"
+    "$BIN/baton-$b" -config "$OUT/perf_$b.yaml" > "$OUT/perf_$b.log" 2>&1 & local bp=$!; PIDS="$PIDS $bp"
+    waitport $port || { echo "baton-$b did not start"; cat "$OUT/perf_$b.log"; return 1; }
+    echo "{\"label\":\"$b/idle\",\"rss_kb\":$(rss_kb $bp)}" >> "$R"
+    run_target "$b" "http://127.0.0.1:$port/v1/chat/completions" $bp 1
+    kill $bp; wait $bp 2>/dev/null; port=$((port+1))
+  done
+  # Intelligence overhead on the final binary: same 120-tool request, policy off vs on.
+  for cat in off on; do
+    perfcfg $port $mp $cat > "$OUT/perf_catalog_$cat.yaml"
+    "$BIN/baton-final" -config "$OUT/perf_catalog_$cat.yaml" > "$OUT/perf_catalog_$cat.log" 2>&1 & local cp=$!; PIDS="$PIDS $cp"
+    waitport $port || return 1
+    for rep in $(seq $REPEATS); do
+      "$BIN/loadgen" -url "http://127.0.0.1:$port/v1/chat/completions" -body "$OUT/b_catalog.json" -c 8 -d $DUR -warmup 1s -label "final/catalog120_$cat/c8/r$rep" -H "Authorization: Bearer $TOKEN" >> "$R"
+    done
+    kill $cp; wait $cp 2>/dev/null; port=$((port+1))
+  done
+  kill $mpid
+  # Go benchmarks: selector (rc1 numbers are in the Apex evidence) and handler.
+  $GO test -run '^$' -bench 'BenchmarkPlan' -benchtime 1s -count $REPEATS ./internal/toolselect > "$OUT/bench_selector.txt"
+  $GO test -run '^$' -bench 'BenchmarkP13Handler|BenchmarkApexToolCatalog' -benchtime 1s -count $REPEATS ./internal/gateway > "$OUT/bench_gateway.txt"
+  $GO test -run '^$' -bench 'BenchmarkP13Handler' -benchtime 1s -count 1 -cpuprofile "$OUT/cpu.pprof" -memprofile "$OUT/mem.pprof" ./internal/gateway > /dev/null
+  $GO tool pprof -top -nodecount=25 "$OUT/cpu.pprof" > "$OUT/cpu_top.txt" 2>/dev/null
+  $GO tool pprof -top -sample_index=alloc_space -nodecount=25 "$OUT/mem.pprof" > "$OUT/alloc_top.txt" 2>/dev/null
+  wc -l "$R"
+}
+[ "${SKIP_PERF:-0}" = 1 ] || step performance perf
+
+# ---------- Container ----------
+container_smoke() {
+  docker version >/dev/null 2>&1 || { echo "docker unavailable"; return 1; }
+  docker build -t baton:apex-final --build-arg COMMIT="$(git rev-parse HEAD)" . || return 1
+  docker image inspect baton:apex-final --format '{{.Id}} {{.Size}}' | tee "$OUT/container_identity.txt"
+  local mp=19400 port=19410 R="$OUT/container_smoke_results.jsonl"; : > "$R"
+  python3 -I tools/apex/qualsmoke/qualsmoke.py --mock-only $mp > "$OUT/container_mock.log" 2>&1 & local mpid=$!; PIDS="$PIDS $mpid"
+  sed -e "s#$ROOT/profiles/models#/app/profiles/models#" <(perfcfg $port $mp on) > "$OUT/container.yaml"
+  printf 'generation:\n  runtime: vllm-0.10\n  response_format_validation: enforce\n' >> "$OUT/container.yaml"
+  chmod 644 "$OUT/container.yaml"
+  docker run -d --name apex-smoke --network host -e BATON_VERIFY_TOKEN="$TOKEN" \
+    -v "$OUT/container.yaml:/app/configs/smoke.yaml:ro" baton:apex-final -config /app/configs/smoke.yaml > /dev/null || return 1
+  waitport $port || { docker logs apex-smoke; return 1; }
+  local rc=0 A=(-H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json")
+  check() { # check <name> <expected-status> <curl args...>
+    local name=$1 want=$2; shift 2
+    local got; got=$(curl -s -o "$OUT/c_$name.body" -D "$OUT/c_$name.hdr" -w '%{http_code}' "$@")
+    local ok=false; [ "$got" = "$want" ] && ok=true
+    echo "{\"case\":\"$name\",\"want\":\"$want\",\"status\":\"$got\",\"pass\":$ok}" >> "$R"; $ok || rc=1
+  }
+  local U="http://127.0.0.1:$port"
+  docker run --rm baton:apex-final -version > "$OUT/c_version.txt" 2>&1 && grep -q apex "$OUT/c_version.txt" || rc=1
+  check healthz 200 "$U/healthz"
+  check readyz 200 "$U/readyz"
+  check unauthenticated 401 -X POST "$U/v1/chat/completions" -d '{}'
+  check plain 200 "${A[@]}" -X POST "$U/v1/chat/completions" -d '{"model":"qwen2.5-0.5b-instruct","messages":[{"role":"user","content":"hi"}]}'
+  check stream 200 "${A[@]}" -X POST "$U/v1/chat/completions" -d '{"model":"qwen2.5-0.5b-instruct","stream":true,"messages":[{"role":"user","content":"hi"}]}'
+  check catalog_pruned 200 "${A[@]}" -X POST "$U/v1/chat/completions" --data-binary @"$OUT/b_catalog.json"
+  grep -qi 'x-baton-tool-catalog-selected' "$OUT/c_catalog_pruned.hdr" || rc=1
+  local sch='{"type":"object","properties":{"name":{"type":"string"},"port":{"type":"integer","minimum":1},"tags":{"type":"array","items":{"type":"string"}}},"required":["name","port","tags"],"additionalProperties":false}'
+  check structured_valid 200 "${A[@]}" -X POST "$U/v1/chat/completions" -d "{\"model\":\"qwen2.5-0.5b-instruct\",\"messages\":[{\"role\":\"user\",\"content\":\"c\"}],\"response_format\":{\"type\":\"json_schema\",\"json_schema\":{\"name\":\"c\",\"schema\":$sch}}}"
+  curl -s "127.0.0.1:$mp/__bad_structured" > /dev/null
+  check structured_violation 502 "${A[@]}" -X POST "$U/v1/chat/completions" -d "{\"model\":\"qwen2.5-0.5b-instruct\",\"messages\":[{\"role\":\"user\",\"content\":\"c\"}],\"response_format\":{\"type\":\"json_schema\",\"json_schema\":{\"name\":\"c\",\"schema\":$sch}}}"
+  curl -s "127.0.0.1:$mp/__good_structured" > /dev/null
+  local before; before=$(curl -s "127.0.0.1:$mp/__requests" | python3 -I -c 'import json,sys;print(len(json.load(sys.stdin)))')
+  check unenforceable_schema 422 "${A[@]}" -X POST "$U/v1/chat/completions" -d '{"model":"qwen2.5-0.5b-instruct","messages":[{"role":"user","content":"c"}],"response_format":{"type":"json_schema","json_schema":{"name":"c","schema":{"type":"object","dependentRequired":{"a":["b"]}}}}}'
+  local after; after=$(curl -s "127.0.0.1:$mp/__requests" | python3 -I -c 'import json,sys;print(len(json.load(sys.stdin)))')
+  [ "$before" = "$after" ] || { echo "unenforceable schema reached upstream"; rc=1; }
+  check cancel 000 "${A[@]}" -m 0.05 -X POST "$U/v1/chat/completions" --data-binary @"$OUT/b_33554432.json"
+  local t0=$(date +%s); docker stop --time 20 apex-smoke > /dev/null
+  local code; code=$(docker inspect apex-smoke --format '{{.State.ExitCode}}')
+  echo "{\"case\":\"graceful_shutdown\",\"exit_code\":$code,\"seconds\":$(( $(date +%s) - t0 )),\"pass\":$([ "$code" = 0 ] && echo true || echo false)}" >> "$R"
+  [ "$code" = 0 ] || rc=1
+  docker logs apex-smoke > "$OUT/container.log" 2>&1
+  grep -q "$TOKEN" "$OUT/container.log" && { echo "token leaked into container log"; rc=1; }
+  docker save baton:apex-final | gzip -1 > "$OUT/baton-apex-final-image.tar.gz"
+  kill $mpid; return $rc
+}
+[ "${SKIP_DOCKER:-0}" = 1 ] || step container_smoke container_smoke
+
+# ---------- Release ----------
+release() { git diff --quiet && git diff --cached --quiet || { echo "dirty tree"; return 1; }; OUT="$OUT/dist" bash scripts/build_release.sh; }
+step release_build release
+
+# ---------- Soak (optional, ~80 min) ----------
+soak() {
+  BATON_APEX_SOAK=30m BATON_APEX_ADVERSARIAL=10m BATON_APEX_SOAK_OUT="$OUT/soak_inprocess.jsonl" \
+    $GO test -count=1 -run '^TestApexSoak$' -timeout 0 ./internal/gateway || return 1
+  local mp=19500 port=19510 S="$OUT/soak_binary.jsonl"; : > "$S"
+  "$BIN/mockvllm" -addr 127.0.0.1:$mp > /dev/null 2>&1 & local mpid=$!; PIDS="$PIDS $mpid"
+  perfcfg $port $mp on > "$OUT/soak.yaml"
+  "$BIN/baton-final" -config "$OUT/soak.yaml" > "$OUT/soak_baton.log" 2>&1 & local bp=$!; PIDS="$PIDS $bp"
+  waitport $port || return 1
+  sample() { echo "{\"t\":\"$(date -u +%FT%TZ)\",\"phase\":\"$1\",\"rss_kb\":$(rss_kb $bp),\"fds\":$(ls /proc/$bp/fd | wc -l),\"threads\":$(awk '/Threads/{print $2}' /proc/$bp/status)}" >> "$S"; }
+  sample idle_before
+  local lg=""
+  for body in b_small b_stream b_catalog b_1048576; do
+    "$BIN/loadgen" -url "http://127.0.0.1:$port/v1/chat/completions" -body "$OUT/$body.json" -c 16 -d 30m -warmup 0s -label "soak/$body" -H "Authorization: Bearer $TOKEN" >> "$S" &
+    lg="$lg $!"
+  done
+  for _ in $(seq 180); do sleep 10; sample load; done
+  wait $lg
+  sleep 30; sample idle_after
+  kill $bp $mpid
+}
+[ "${SOAK:-0}" = 1 ] && step soak soak
+
+note "overall=$([ $status = 0 ] && echo PASS || echo FAIL)"
+exit $status
