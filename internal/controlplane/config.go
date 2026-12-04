@@ -227,8 +227,9 @@ type BackendConfig struct {
 	RetryBackoff time.Duration `yaml:"retry_backoff"`
 	// IdleConnTimeout closes pooled upstream connections idle this long.
 	// Set it below the upstream's keep-alive timeout (vLLM/SGLang/uvicorn
-	// default 5s) minus the round trip to avoid the keep-alive close race;
-	// 0 keeps the 90s default.
+	// default 5s) minus the round trip to avoid the keep-alive close race.
+	// 0 means 4s for self-hosted runtimes (backend.name vllm, sglang,
+	// llamacpp, tgi, lmdeploy) and 90s otherwise.
 	IdleConnTimeout time.Duration `yaml:"idle_conn_timeout"`
 	// ConnectionReplay governs replay of requests lost to the keep-alive
 	// close race (written on a reused connection that the upstream closed
@@ -520,6 +521,7 @@ func load(path string, resolveEnv bool) (*Config, error) {
 			return nil, fmt.Errorf("config: %w", err)
 		}
 	}
+	cfg.applyTransportDefaults()
 	if resolveEnv {
 		if err := cfg.applyEnv(); err != nil {
 			return nil, err
@@ -529,6 +531,28 @@ func load(path string, resolveEnv bool) (*Config, error) {
 		return nil, err
 	}
 	return cfg, nil
+}
+
+// selfHostedIdleConnTimeout is the pooled-connection idle bound used for
+// self-hosted inference runtimes when none is configured. vLLM, SGLang and
+// other uvicorn/httplib servers close idle keep-alive connections after 5s;
+// a pool that keeps them longer writes requests onto connections the server
+// is closing and returns 502 dispatched_unknown (Operation Ascension
+// repro502 S3: 185/960 bursty requests failed with the previous 90s default,
+// 0/960 with 4s).
+const selfHostedIdleConnTimeout = 4 * time.Second
+
+var selfHostedRuntimes = map[string]bool{
+	"vllm": true, "sglang": true, "llamacpp": true, "llama.cpp": true, "llama-cpp": true,
+	"tgi": true, "lmdeploy": true, "mock": true,
+}
+
+// applyTransportDefaults fills transport settings whose safe value depends
+// on the backend runtime. Explicit configuration always wins.
+func (c *Config) applyTransportDefaults() {
+	if c.Backend.IdleConnTimeout == 0 && selfHostedRuntimes[strings.ToLower(strings.TrimSpace(c.Backend.Name))] {
+		c.Backend.IdleConnTimeout = selfHostedIdleConnTimeout
+	}
 }
 
 func (c *Config) applyEnv() error {
