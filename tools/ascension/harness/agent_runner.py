@@ -48,6 +48,7 @@ def execute_tool(workspace, name, args):
     return "ERROR: unknown tool"
 
 
+EXTRA = {}  # extra request parameters (arm F: parallel_tool_calls=False)
 CLIENT_REPAIR = None  # path to the escapereplay binary when --client-repair is set
 
 
@@ -88,7 +89,7 @@ def run_task(client, model, task, root):
             raw_http = client.chat.completions.with_raw_response.create(
                 model=model, messages=messages, tools=TOOLS if task["tools"] else None,
                 tool_choice="auto", temperature=0, max_tokens=budget["max_tokens"],
-                seed=123, timeout=task["timeout_seconds"])
+                seed=123, timeout=task["timeout_seconds"], **EXTRA)
             resp = raw_http.parse()
         except Exception as exc:  # noqa: BLE001
             errors.append({"type": "gateway_error", "error": type(exc).__name__, "message": str(exc)[:300]})
@@ -169,10 +170,13 @@ def main():
     ap.add_argument("--condition", required=True)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--no-stream", action="store_true", default=True)
+    ap.add_argument("--no-parallel-tool-calls", action="store_true", help="arm F: send parallel_tool_calls=false")
     ap.add_argument("--client-repair", default="", help="escapereplay binary: apply the repair client-side (arm E)")
     a = ap.parse_args()
     global CLIENT_REPAIR
     CLIENT_REPAIR = a.client_repair or None
+    if a.no_parallel_tool_calls:
+        EXTRA["parallel_tool_calls"] = False
     manifest = json.load(open(a.manifest, encoding="utf-8"))
     tasks = manifest["tasks"]
     if a.limit:

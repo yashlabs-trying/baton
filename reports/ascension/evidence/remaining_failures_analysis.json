@@ -1,0 +1,25 @@
+{
+ "source": "championship rtx_realwork_* and realwork_* transcripts (7 arms); identical failure mechanism in every non-MASI arm",
+ "failures": [
+  {"tasks": ["q2_config_081", "q2_config_082", "q2_config_083", "q2_config_084"],
+   "mechanism": "model overwrote the JSON file without reading it first and dropped the existing 'name' key (instruction: 'keep name')",
+   "gateway_observable": "only that the turn has a write_file and no prior read_file of that path; the file's current content is not visible to the gateway",
+   "class": "C (agent/executor-assisted): only the executor knows the existing keys",
+   "candidate_mechanisms": ["executor-side warning when a write drops keys of an existing JSON file (agent change, not gateway)"],
+   "gateway_action": "none; a read-before-write rule would change behaviour without evidence"},
+  {"tasks": ["q2_data_096", "q2_data_098"],
+   "mechanism": "model read the numbers correctly and summed them wrong (87 -> 91, 72 -> 78); no compute tool is offered",
+   "gateway_observable": "no; the gateway cannot check arithmetic without inventing values",
+   "class": "model capability",
+   "candidate_mechanisms": ["explicit model routing to a stronger model (Class B, needs authorization and evidence)"],
+   "gateway_action": "none"},
+  {"tasks": ["q2_sequential_126", "q2_sequential_127"],
+   "mechanism": "turn 1 emits read_file(src) and write_file(copy) in the same response, so the write cannot use the read result; it writes a Python-literal placeholder {'key_copied': 'secret'}; the model then re-reads the same file with identical results until the 5-turn budget ends",
+   "replay_screen": "in all 7 recorded arms, every response that combined read_file and write_file (15 responses, 2 tasks) belonged to a failed task; responses combining write_file+write_file (14, q2_parallel_111/112) belonged to passing tasks",
+   "gateway_observable": "yes: tool names in one response; repeated identical read_file calls with identical results in history",
+   "class": "B (authorized inference transformation)",
+   "candidate_mechanisms": ["H-RW: send parallel_tool_calls=false (vLLM keeps only the first tool call: maybe_filter_parallel_tool_calls), so the read result arrives before the write is generated; cost: parallel tasks take extra turns",
+                            "repeated-identical-read detection -- earlier 'completion nudges' were rejected; not repeated without a new causal hypothesis"],
+   "gateway_action": "none yet; live arm F (Direct + parallel_tool_calls=false) prepared (--no-parallel-tool-calls). The Python literal is not converted: its content is wrong anyway ('secret' vs 2318)."}
+ ]
+}
