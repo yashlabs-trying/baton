@@ -225,6 +225,16 @@ func (g *Gateway) policy() reliability.Policy {
 		}
 		p.DoubleEscape = ds
 	}
+	if sc := g.cfg.Reliability.SchemaCoercion; sc.Enabled {
+		cp := &reliability.CoercePolicy{Tools: map[string]bool{}, Disabled: map[string]bool{}}
+		for _, t := range sc.Tools {
+			cp.Tools[t] = true
+		}
+		for _, k := range sc.DisableKinds {
+			cp.Disabled[k] = true
+		}
+		p.Coerce = cp
+	}
 	return p
 }
 
@@ -837,8 +847,11 @@ func (g *Gateway) observeOutcome(o reliability.Outcome) {
 		}
 		for _, r := range c.Repairs {
 			level := "R1"
-			if r.Level == parser.R2AlternativeParse {
+			switch r.Level {
+			case parser.R2AlternativeParse:
 				level = "R2"
+			case parser.R3SchemaCoercion:
+				level = "R3"
 			}
 			g.metrics.Inc("baton_repairs_total", telemetry.Labels{"level": level, "kind": r.Kind})
 		}

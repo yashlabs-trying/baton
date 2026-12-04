@@ -6,14 +6,16 @@ import (
 	"fmt"
 )
 
-// RepairLevel follows the gateway recovery ladder. Only R1 and R2 are
-// implemented as deterministic local transforms.
+// RepairLevel follows the gateway recovery ladder. R1 and R2 are
+// deterministic local transforms on the argument bytes; R3 is the
+// schema-guided, lossless value coercion in the reliability package.
 type RepairLevel int
 
 const (
 	R0Pass RepairLevel = iota
 	R1Deterministic
 	R2AlternativeParse
+	R3SchemaCoercion
 )
 
 // RepairRecord is evidence for a repair. It never stores argument content,

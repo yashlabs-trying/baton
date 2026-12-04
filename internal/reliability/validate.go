@@ -97,6 +97,9 @@ type Policy struct {
 	// DoubleEscape is nil unless the deployment explicitly enables the
 	// tool/field-scoped double-escaped break correction.
 	DoubleEscape *DoubleEscapePolicy
+	// Coerce is nil unless the deployment enables R3 schema-guided coercion
+	// (lossless type and enum fixes on JSON that parses but fails the schema).
+	Coerce *CoercePolicy
 }
 
 // DefaultPolicy is conservative: structure-only repair.
@@ -106,8 +109,9 @@ func DefaultPolicy() Policy {
 
 // ValidateCalls applies R0 (pass), R1 (deterministic repair), and R2
 // (unambiguous alternative parse) to each candidate, then validates against
-// the client's tool schemas. It never changes the tool name or invents an
-// argument value.
+// the client's tool schemas, and, when enabled, R3 (lossless schema-guided
+// coercion) to calls that parse but fail the schema. It never changes the
+// tool name or invents an argument value.
 func ValidateCalls(cands []Candidate, ts *ToolSet, pol Policy) Outcome {
 	out := Outcome{AllValid: true}
 	if len(cands) == 0 {
@@ -222,6 +226,15 @@ func validateOne(c Candidate, ts *ToolSet, pol Policy) CallResult {
 		r.Code = "invalid_arguments_json"
 		r.Detail = err.Error()
 		return r
+	}
+	if len(violations) > 0 && pol.Coerce != nil {
+		if out, recs, ok := coerceToSchema(c.Name, args, ts.Tools[c.Name].Parameters, sc, violations, pol.Coerce); ok {
+			r.Repairs = append(r.Repairs, recs...)
+			r.Repaired = true
+			r.Arguments = out
+			r.Valid = true
+			return r
+		}
 	}
 	if len(violations) > 0 {
 		sortViolations(violations)

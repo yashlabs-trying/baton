@@ -58,6 +58,19 @@ routes:
 #     tools: ["write_file"]
 #     fields: ["content"]
 #
+# Schema-guided coercion (R3), disabled by default. Fixes tool arguments that
+# parse as JSON but fail the tool schema on type or enum, without a
+# regeneration round trip: "10" -> 10 for integers, "True" -> true,
+# "{\"a\":1}" -> {"a":1} for objects, "x" -> ["x"] for arrays, ["x"] -> "x",
+# 10001 -> "10001" for strings, "Celsius" -> "celsius" for enums. Lossless
+# only, applied only where the validator reported the failure, and delivered
+# only if the result passes the original schema with zero violations.
+# reliability:
+#   schema_coercion:
+#     enabled: true
+#     tools: []              # empty = every tool
+#     disable_kinds: []      # e.g. ["wrap_in_array", "scalar_to_string"]
+#
 # Raw-path history representation is a per-model profile option:
 #   history_tool_arguments: object   # default
 #   history_tool_arguments: encoded  # experimental; Q2 ablation arm

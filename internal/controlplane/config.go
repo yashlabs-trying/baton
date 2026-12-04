@@ -12,6 +12,7 @@ import (
 	"gopkg.in/yaml.v3"
 
 	"github.com/yashlabs-opensource/baton/internal/backend"
+	"github.com/yashlabs-opensource/baton/internal/reliability"
 	"github.com/yashlabs-opensource/baton/internal/schemaintel"
 	"github.com/yashlabs-opensource/baton/internal/security"
 )
@@ -312,6 +313,7 @@ type ReliabilityConfig struct {
 	Repair                RepairConfig             `yaml:"repair"`
 	Budgets               BudgetsConfig            `yaml:"budgets"`
 	ToolArgumentRepair    ToolArgumentRepairConfig `yaml:"tool_argument_repair"`
+	SchemaCoercion        SchemaCoercionConfig     `yaml:"schema_coercion"`
 	// SchemaCacheEntries and SchemaCacheBytes bound the per-tenant cache of
 	// compiled tool schemas (entries, and total raw schema bytes held).
 	// Either set to 0 disables the cache.
@@ -331,6 +333,39 @@ type ToolArgumentRepairConfig struct {
 	Enabled bool     `yaml:"enabled"`
 	Tools   []string `yaml:"tools"`
 	Fields  []string `yaml:"fields"`
+}
+
+// SchemaCoercionConfig enables R3: lossless, schema-guided fixes for tool
+// arguments that parse as JSON but fail the tool schema on type or enum
+// (for example "10" for an integer or "Celsius" for "celsius"). A coerced
+// call is delivered only if it then passes the original schema with zero
+// violations. Tools empty means every tool; DisableKinds switches off
+// individual coercion kinds.
+type SchemaCoercionConfig struct {
+	Enabled      bool     `yaml:"enabled"`
+	Tools        []string `yaml:"tools"`
+	DisableKinds []string `yaml:"disable_kinds"`
+}
+
+func (s SchemaCoercionConfig) validate() error {
+	if !s.Enabled {
+		return nil
+	}
+	for i, t := range s.Tools {
+		if strings.TrimSpace(t) == "" {
+			return fmt.Errorf("reliability.schema_coercion.tools[%d] is empty", i)
+		}
+	}
+	known := map[string]bool{}
+	for _, k := range reliability.CoercionKinds {
+		known[k] = true
+	}
+	for i, k := range s.DisableKinds {
+		if !known[k] {
+			return fmt.Errorf("reliability.schema_coercion.disable_kinds[%d]: unknown kind %q (known: %s)", i, k, strings.Join(reliability.CoercionKinds, ", "))
+		}
+	}
+	return nil
 }
 
 // BudgetsConfig bounds agent-session resource use. It is disabled by default
@@ -538,7 +573,7 @@ func load(path string, resolveEnv bool) (*Config, error) {
 // other uvicorn/httplib servers close idle keep-alive connections after 5s;
 // a pool that keeps them longer writes requests onto connections the server
 // is closing and returns 502 dispatched_unknown (Operation Ascension
-// repro502 S3: 185/960 bursty requests failed with the previous 90s default,
+// repro502 S3: 182/960 bursty requests failed with the previous 90s default,
 // 0/960 with 4s).
 const selfHostedIdleConnTimeout = 4 * time.Second
 
@@ -772,6 +807,9 @@ func (c *Config) Validate() error {
 	case "", "off", "observe", "enforce":
 	default:
 		return fmt.Errorf("generation.response_format_validation must be off, observe or enforce")
+	}
+	if err := c.Reliability.SchemaCoercion.validate(); err != nil {
+		return err
 	}
 	if r := c.Reliability.ToolArgumentRepair; r.Enabled {
 		if len(r.Tools) == 0 || len(r.Fields) == 0 {
