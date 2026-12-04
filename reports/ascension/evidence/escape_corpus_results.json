@@ -1,0 +1,205 @@
+{
+ "before_dev": {
+  "by_category": {
+   "c": {
+    "FALSE_REPAIR": 2
+   },
+   "docs": {
+    "FALSE_REPAIR": 3
+   },
+   "javascript": {
+    "FALSE_REPAIR": 2,
+    "correct_repair": 1
+   },
+   "json": {
+    "FALSE_REPAIR": 1,
+    "correct_abstain": 1,
+    "correct_repair": 1
+   },
+   "markdown": {
+    "correct_repair": 1
+   },
+   "python": {
+    "FALSE_REPAIR": 3,
+    "correct_abstain": 1,
+    "correct_repair": 4
+   },
+   "regex": {
+    "FALSE_REPAIR": 1,
+    "correct_abstain": 2
+   },
+   "shell": {
+    "FALSE_REPAIR": 1
+   },
+   "text": {
+    "correct_abstain": 2
+   },
+   "windows_path": {
+    "FALSE_REPAIR": 2,
+    "correct_abstain": 2
+   },
+   "yaml": {
+    "correct_repair": 1
+   }
+  },
+  "cases": 31,
+  "correct_abstain": 8,
+  "correct_repair": 8,
+  "false_repair": 15,
+  "missed_repair": 0,
+  "repaired_to_wrong_content": 0
+ },
+ "before_heldout": {
+  "by_category": {
+   "go_line_with_escape": {
+    "FALSE_REPAIR": 150
+   },
+   "go_real_file": {
+    "FALSE_REPAIR": 9,
+    "correct_abstain": 141
+   },
+   "go_simulated_failure": {
+    "correct_repair": 138
+   },
+   "go_simulated_failure_with_backslashes": {
+    "missed_repair": 3,
+    "repaired_to_wrong_content": 9
+   },
+   "javascript_line_with_escape": {
+    "FALSE_REPAIR": 96,
+    "correct_abstain": 54
+   },
+   "javascript_real_file": {
+    "FALSE_REPAIR": 3,
+    "correct_abstain": 147
+   },
+   "javascript_simulated_failure": {
+    "correct_repair": 126
+   },
+   "javascript_simulated_failure_with_backslashes": {
+    "missed_repair": 21,
+    "repaired_to_wrong_content": 3
+   },
+   "python_line_with_escape": {
+    "FALSE_REPAIR": 134,
+    "correct_abstain": 16
+   },
+   "python_real_file": {
+    "FALSE_REPAIR": 2,
+    "correct_abstain": 148
+   },
+   "python_simulated_failure": {
+    "correct_repair": 137
+   },
+   "python_simulated_failure_with_backslashes": {
+    "missed_repair": 11,
+    "repaired_to_wrong_content": 2
+   }
+  },
+  "cases": 1350,
+  "correct_abstain": 506,
+  "correct_repair": 401,
+  "false_repair": 394,
+  "missed_repair": 35,
+  "repaired_to_wrong_content": 14
+ },
+ "after_heldout": {
+  "by_category": {
+   "go_line_with_escape": {
+    "FALSE_REPAIR": 7,
+    "correct_abstain": 143
+   },
+   "go_real_file": {
+    "correct_abstain": 150
+   },
+   "go_simulated_failure": {
+    "correct_repair": 120,
+    "missed_repair": 18
+   },
+   "go_simulated_failure_with_backslashes": {
+    "missed_repair": 12
+   },
+   "javascript_line_with_escape": {
+    "FALSE_REPAIR": 1,
+    "correct_abstain": 149
+   },
+   "javascript_real_file": {
+    "correct_abstain": 150
+   },
+   "javascript_simulated_failure": {
+    "correct_repair": 104,
+    "missed_repair": 22
+   },
+   "javascript_simulated_failure_with_backslashes": {
+    "missed_repair": 24
+   },
+   "python_line_with_escape": {
+    "FALSE_REPAIR": 2,
+    "correct_abstain": 148
+   },
+   "python_real_file": {
+    "correct_abstain": 150
+   },
+   "python_simulated_failure": {
+    "correct_repair": 47,
+    "missed_repair": 90
+   },
+   "python_simulated_failure_with_backslashes": {
+    "missed_repair": 13
+   }
+  },
+  "cases": 1350,
+  "correct_abstain": 890,
+  "correct_repair": 271,
+  "false_repair": 10,
+  "missed_repair": 179,
+  "repaired_to_wrong_content": 0
+ },
+ "after_dev": {
+  "by_category": {
+   "c": {
+    "correct_abstain": 2
+   },
+   "docs": {
+    "FALSE_REPAIR": 1,
+    "correct_abstain": 2
+   },
+   "javascript": {
+    "correct_abstain": 2,
+    "correct_repair": 1
+   },
+   "json": {
+    "correct_abstain": 2,
+    "correct_repair": 1
+   },
+   "markdown": {
+    "correct_repair": 1
+   },
+   "python": {
+    "correct_abstain": 4,
+    "correct_repair": 4
+   },
+   "regex": {
+    "correct_abstain": 3
+   },
+   "shell": {
+    "correct_abstain": 1
+   },
+   "text": {
+    "correct_abstain": 2
+   },
+   "windows_path": {
+    "correct_abstain": 4
+   },
+   "yaml": {
+    "correct_repair": 1
+   }
+  },
+  "cases": 31,
+  "correct_abstain": 22,
+  "correct_repair": 8,
+  "false_repair": 1,
+  "missed_repair": 0,
+  "repaired_to_wrong_content": 0
+ }
+}

@@ -43,6 +43,7 @@ func main() {
 		}
 		in["repairs"] = kinds
 		if len(o.Calls) == 1 {
+			in["repaired_arguments"] = string(o.Calls[0].Arguments)
 			var a struct {
 				Content string `json:"content"`
 			}

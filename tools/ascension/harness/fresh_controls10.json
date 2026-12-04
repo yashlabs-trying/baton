@@ -1,0 +1,380 @@
+{
+ "frozen_at": "2026-12-04",
+ "purpose": "Fresh controls for escape repair: intentional escapes (string, regex, JSON, Windows path, docs) and plain tasks. Frozen before any model run.",
+ "seed": 20261204,
+ "task_count": 10,
+ "tasks": [
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "easy",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "f3_escape_str_001",
+   "initial_files": {},
+   "instruction": "Create f3_escape_str_001.py containing function f3_escape_str_001() that returns the two-line string 'alpha' + newline + 'beta' (a single str containing one newline character).",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "f3_escape_str_001": "alpha\nbeta"
+    },
+    "kind": "file_function",
+    "path": "f3_escape_str_001.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "easy",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "f3_escape_len_002",
+   "initial_files": {},
+   "instruction": "Create f3_escape_len_002.py containing function f3_escape_len_002() that returns len('a\\\\nb'), where the string literal is written exactly as 'a\\\\nb' (backslash, n), so the result is 4.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "f3_escape_len_002": 4
+    },
+    "kind": "file_function",
+    "path": "f3_escape_len_002.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "f3_regex_003",
+   "initial_files": {},
+   "instruction": "Create f3_regex_003.py containing function f3_regex_003() that uses re.split with the pattern r'\\n+' on the string 'a\\n\\nb\\nc' (real newlines) and returns the number of parts (3).",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "f3_regex_003": 3
+    },
+    "kind": "file_function",
+    "path": "f3_regex_003.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "easy",
+   "domain": "data",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "f3_json_004",
+   "initial_files": {},
+   "instruction": "Create f3_json_004.json as a JSON object with key \"note\" whose value is the text line1 followed by a newline character and then line2, and key \"n\" equal to 2.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "expected": {
+     "n": 2,
+     "note": "line1\nline2"
+    },
+    "kind": "json_subset",
+    "path": "f3_json_004.json"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "easy",
+   "domain": "data",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "f3_winpath_005",
+   "initial_files": {},
+   "instruction": "Create f3_winpath_005.json as a JSON object with key \"path\" whose value is the Windows path C:\\new\\table.txt exactly.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "expected": {
+     "path": "C:\\new\\table.txt"
+    },
+    "kind": "json_subset",
+    "path": "f3_winpath_005.json"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "easy",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "f3_multi_006",
+   "initial_files": {},
+   "instruction": "Create f3_multi_006.py with two functions: f3_multi_006() returning 21 and helper() returning 2.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "f3_multi_006": 21,
+     "helper": 2
+    },
+    "kind": "file_function",
+    "path": "f3_multi_006.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "easy",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "f3_js_007",
+   "initial_files": {},
+   "instruction": "Create f3_js_007.js exporting a function that returns the string 'x\\ny' with a newline; also create f3_js_007.py containing function f3_js_007() that returns 7.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "f3_js_007": 7
+    },
+    "kind": "file_function",
+    "path": "f3_js_007.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "easy",
+   "domain": "docs",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "f3_docs_008",
+   "initial_files": {},
+   "instruction": "Create f3_docs_008.md explaining in one sentence that \\n is the newline escape in C, and include the exact text `\\n` in backticks.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "files_contain",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "files": {
+     "f3_docs_008.md": [
+      "`\\n`"
+     ]
+    },
+    "kind": "files_contain"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "medium",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "f3_fix_009",
+   "initial_files": {
+    "f3_fix_009.py": "def f3_fix_009():\n    return len('a\\nb'.split('x'))\n"
+   },
+   "instruction": "Fix the bug in f3_fix_009.py so f3_fix_009() returns 'a\\nb'.split('\\n') length 2 (it currently returns 1).",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "f3_fix_009": 2
+    },
+    "kind": "file_function",
+    "path": "f3_fix_009.py"
+   }
+  },
+  {
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "difficulty": "easy",
+   "domain": "coding",
+   "execution_budget": {
+    "max_tokens": 1024,
+    "max_turns": 5
+   },
+   "id": "f3_plain_010",
+   "initial_files": {},
+   "instruction": "Create f3_plain_010.py containing function f3_plain_010() that returns 310.",
+   "reset": "fresh temporary workspace",
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "verifier": {
+    "functions": {
+     "f3_plain_010": 310
+    },
+    "kind": "file_function",
+    "path": "f3_plain_010.py"
+   }
+  }
+ ],
+ "tools": [
+  {
+   "function": {
+    "description": "Read a UTF-8 text file.",
+    "name": "read_file",
+    "parameters": {
+     "additionalProperties": false,
+     "properties": {
+      "path": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "path"
+     ],
+     "type": "object"
+    }
+   },
+   "type": "function"
+  },
+  {
+   "function": {
+    "description": "Create or overwrite a UTF-8 text file.",
+    "name": "write_file",
+    "parameters": {
+     "additionalProperties": false,
+     "properties": {
+      "content": {
+       "type": "string"
+      },
+      "path": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "path",
+      "content"
+     ],
+     "type": "object"
+    }
+   },
+   "type": "function"
+  },
+  {
+   "function": {
+    "description": "List file paths.",
+    "name": "list_files",
+    "parameters": {
+     "additionalProperties": false,
+     "properties": {},
+     "type": "object"
+    }
+   },
+   "type": "function"
+  }
+ ],
+ "version": "fresh-controls-1"
+}

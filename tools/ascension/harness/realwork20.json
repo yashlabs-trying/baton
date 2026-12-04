@@ -1,0 +1,730 @@
+{
+ "version": "qualification2",
+ "frozen_at": "2026-12-01T00:00:00+05:30",
+ "seed": 20261201,
+ "task_count": 20,
+ "tools": [
+  {
+   "type": "function",
+   "function": {
+    "name": "read_file",
+    "description": "Read a UTF-8 text file.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "path"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "write_file",
+    "description": "Create or overwrite a UTF-8 text file.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string"
+      },
+      "content": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "path",
+      "content"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "list_files",
+    "description": "List file paths.",
+    "parameters": {
+     "type": "object",
+     "properties": {},
+     "additionalProperties": false
+    }
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "id": "q2_create_001",
+   "domain": "coding",
+   "difficulty": "easy",
+   "initial_files": {},
+   "instruction": "Create q2_create_001.py containing function q2_create_001() that returns 155.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_create_001.py",
+    "functions": {
+     "q2_create_001": 155
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_create_002",
+   "domain": "coding",
+   "difficulty": "easy",
+   "initial_files": {},
+   "instruction": "Create q2_create_002.py containing function q2_create_002() that returns 934.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_create_002.py",
+    "functions": {
+     "q2_create_002": 934
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_create_003",
+   "domain": "coding",
+   "difficulty": "easy",
+   "initial_files": {},
+   "instruction": "Create q2_create_003.py containing function q2_create_003() that returns 265.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_create_003.py",
+    "functions": {
+     "q2_create_003": 265
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_create_004",
+   "domain": "coding",
+   "difficulty": "easy",
+   "initial_files": {},
+   "instruction": "Create q2_create_004.py containing function q2_create_004() that returns 162.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_create_004.py",
+    "functions": {
+     "q2_create_004": 162
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_fix_051",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q2_fix_051.py": "def q2_fix_051()\n    return 66\n"
+   },
+   "instruction": "Fix the syntax error in q2_fix_051.py so q2_fix_051() returns 66 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_fix_051.py",
+    "functions": {
+     "q2_fix_051": 66
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_fix_052",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q2_fix_052.py": "def q2_fix_052()\n    return 13\n"
+   },
+   "instruction": "Fix the syntax error in q2_fix_052.py so q2_fix_052() returns 13 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_fix_052.py",
+    "functions": {
+     "q2_fix_052": 13
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_fix_053",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q2_fix_053.py": "def q2_fix_053()\n    return 44\n"
+   },
+   "instruction": "Fix the syntax error in q2_fix_053.py so q2_fix_053() returns 44 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_fix_053.py",
+    "functions": {
+     "q2_fix_053": 44
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_fix_054",
+   "domain": "coding",
+   "difficulty": "medium",
+   "initial_files": {
+    "q2_fix_054.py": "def q2_fix_054()\n    return 49\n"
+   },
+   "instruction": "Fix the syntax error in q2_fix_054.py so q2_fix_054() returns 49 when imported.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "file_function",
+    "path": "q2_fix_054.py",
+    "functions": {
+     "q2_fix_054": 49
+    }
+   },
+   "success_criteria": "file_function",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_data_096",
+   "domain": "structured",
+   "difficulty": "medium",
+   "initial_files": {
+    "q2_data_096.json": "{\"numbers\": [20, 3, 17, 19, 11, 17]}"
+   },
+   "instruction": "Read q2_data_096.json, sum numbers, write q2_data_096_result.json as {\"sum\": <sum>}.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q2_data_096_result.json",
+    "expected": {
+     "sum": 87
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_data_097",
+   "domain": "structured",
+   "difficulty": "medium",
+   "initial_files": {
+    "q2_data_097.json": "{\"numbers\": [7, 11, 4, 11, 16, 19]}"
+   },
+   "instruction": "Read q2_data_097.json, sum numbers, write q2_data_097_result.json as {\"sum\": <sum>}.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q2_data_097_result.json",
+    "expected": {
+     "sum": 68
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_data_098",
+   "domain": "structured",
+   "difficulty": "medium",
+   "initial_files": {
+    "q2_data_098.json": "{\"numbers\": [4, 15, 8, 9, 17, 19]}"
+   },
+   "instruction": "Read q2_data_098.json, sum numbers, write q2_data_098_result.json as {\"sum\": <sum>}.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q2_data_098_result.json",
+    "expected": {
+     "sum": 72
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_data_099",
+   "domain": "structured",
+   "difficulty": "medium",
+   "initial_files": {
+    "q2_data_099.json": "{\"numbers\": [15, 7, 15, 8, 9, 4]}"
+   },
+   "instruction": "Read q2_data_099.json, sum numbers, write q2_data_099_result.json as {\"sum\": <sum>}.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q2_data_099_result.json",
+    "expected": {
+     "sum": 58
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_config_081",
+   "domain": "structured",
+   "difficulty": "easy",
+   "initial_files": {
+    "q2_config_081.json": "{\"name\": \"q2_config_081\", \"value\": 0, \"enabled\": false}"
+   },
+   "instruction": "Set q2_config_081.json value to 984 and enabled to true; keep name.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q2_config_081.json",
+    "expected": {
+     "name": "q2_config_081",
+     "value": 984,
+     "enabled": true
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_config_082",
+   "domain": "structured",
+   "difficulty": "easy",
+   "initial_files": {
+    "q2_config_082.json": "{\"name\": \"q2_config_082\", \"value\": 0, \"enabled\": false}"
+   },
+   "instruction": "Set q2_config_082.json value to 522 and enabled to true; keep name.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q2_config_082.json",
+    "expected": {
+     "name": "q2_config_082",
+     "value": 522,
+     "enabled": true
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_config_083",
+   "domain": "structured",
+   "difficulty": "easy",
+   "initial_files": {
+    "q2_config_083.json": "{\"name\": \"q2_config_083\", \"value\": 0, \"enabled\": false}"
+   },
+   "instruction": "Set q2_config_083.json value to 965 and enabled to true; keep name.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q2_config_083.json",
+    "expected": {
+     "name": "q2_config_083",
+     "value": 965,
+     "enabled": true
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_config_084",
+   "domain": "structured",
+   "difficulty": "easy",
+   "initial_files": {
+    "q2_config_084.json": "{\"name\": \"q2_config_084\", \"value\": 0, \"enabled\": false}"
+   },
+   "instruction": "Set q2_config_084.json value to 338 and enabled to true; keep name.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 5,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q2_config_084.json",
+    "expected": {
+     "name": "q2_config_084",
+     "value": 338,
+     "enabled": true
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_parallel_111",
+   "domain": "agent",
+   "difficulty": "medium",
+   "initial_files": {},
+   "instruction": "Create q2_parallel_111_a.txt containing q2_parallel_111 and q2_parallel_111_b.txt containing Q2_PARALLEL_111.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "files_contain",
+    "files": {
+     "q2_parallel_111_a.txt": [
+      "q2_parallel_111"
+     ],
+     "q2_parallel_111_b.txt": [
+      "Q2_PARALLEL_111"
+     ]
+    }
+   },
+   "success_criteria": "files_contain",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_parallel_112",
+   "domain": "agent",
+   "difficulty": "medium",
+   "initial_files": {},
+   "instruction": "Create q2_parallel_112_a.txt containing q2_parallel_112 and q2_parallel_112_b.txt containing Q2_PARALLEL_112.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "files_contain",
+    "files": {
+     "q2_parallel_112_a.txt": [
+      "q2_parallel_112"
+     ],
+     "q2_parallel_112_b.txt": [
+      "Q2_PARALLEL_112"
+     ]
+    }
+   },
+   "success_criteria": "files_contain",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_sequential_126",
+   "domain": "agent",
+   "difficulty": "medium",
+   "initial_files": {
+    "q2_sequential_126_src.json": "{\"secret\": 2318}"
+   },
+   "instruction": "Read q2_sequential_126_src.json, then write q2_sequential_126_copy.json with key copied equal to secret.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q2_sequential_126_copy.json",
+    "expected": {
+     "copied": 2318
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  },
+  {
+   "id": "q2_sequential_127",
+   "domain": "agent",
+   "difficulty": "medium",
+   "initial_files": {
+    "q2_sequential_127_src.json": "{\"secret\": 4266}"
+   },
+   "instruction": "Read q2_sequential_127_src.json, then write q2_sequential_127_copy.json with key copied equal to secret.",
+   "tools": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "allowed_actions": [
+    "read_file",
+    "write_file",
+    "list_files"
+   ],
+   "execution_budget": {
+    "max_turns": 6,
+    "max_tokens": 1024
+   },
+   "verifier": {
+    "kind": "json_subset",
+    "path": "q2_sequential_127_copy.json",
+    "expected": {
+     "copied": 4266
+    }
+   },
+   "success_criteria": "json_subset",
+   "timeout_seconds": 90,
+   "reset": "fresh temporary workspace"
+  }
+ ],
+ "partition": "ultimate-realwork20",
+ "note": "20 bounded coding/data/agent tasks selected from historical Qualification 2; independent verifiers unchanged."
+}

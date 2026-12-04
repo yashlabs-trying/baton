@@ -1,0 +1,902 @@
+[
+ {
+  "arm": "A_direct",
+  "task_id": "q2_create_001",
+  "success": false,
+  "reason": "import/execution failed: xternal>\", line 1091, in source_to_code\n  File \"<frozen importlib._bootstra",
+  "turns": 2,
+  "tool_calls": 1,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "A_direct",
+  "task_id": "q2_create_002",
+  "success": false,
+  "reason": "import/execution failed: xternal>\", line 1091, in source_to_code\n  File \"<frozen importlib._bootstra",
+  "turns": 2,
+  "tool_calls": 1,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "A_direct",
+  "task_id": "q2_create_003",
+  "success": false,
+  "reason": "import/execution failed: xternal>\", line 1091, in source_to_code\n  File \"<frozen importlib._bootstra",
+  "turns": 2,
+  "tool_calls": 1,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "A_direct",
+  "task_id": "q2_create_004",
+  "success": false,
+  "reason": "import/execution failed: xternal>\", line 1091, in source_to_code\n  File \"<frozen importlib._bootstra",
+  "turns": 2,
+  "tool_calls": 1,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "A_direct",
+  "task_id": "q2_fix_051",
+  "success": true,
+  "reason": "functions matched",
+  "turns": 4,
+  "tool_calls": 3,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "A_direct",
+  "task_id": "q2_fix_052",
+  "success": true,
+  "reason": "functions matched",
+  "turns": 5,
+  "tool_calls": 4,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "A_direct",
+  "task_id": "q2_fix_053",
+  "success": true,
+  "reason": "functions matched",
+  "turns": 4,
+  "tool_calls": 3,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "A_direct",
+  "task_id": "q2_fix_054",
+  "success": true,
+  "reason": "functions matched",
+  "turns": 3,
+  "tool_calls": 2,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "A_direct",
+  "task_id": "q2_data_096",
+  "success": false,
+  "reason": "key sum got 91 want 87",
+  "turns": 3,
+  "tool_calls": 2,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "A_direct",
+  "task_id": "q2_data_097",
+  "success": true,
+  "reason": "json subset matched",
+  "turns": 3,
+  "tool_calls": 2,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "A_direct",
+  "task_id": "q2_data_098",
+  "success": false,
+  "reason": "key sum got 78 want 72",
+  "turns": 3,
+  "tool_calls": 2,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "A_direct",
+  "task_id": "q2_data_099",
+  "success": true,
+  "reason": "json subset matched",
+  "turns": 3,
+  "tool_calls": 2,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "A_direct",
+  "task_id": "q2_config_081",
+  "success": false,
+  "reason": "key name got None want 'q2_config_081'",
+  "turns": 2,
+  "tool_calls": 1,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "A_direct",
+  "task_id": "q2_config_082",
+  "success": false,
+  "reason": "key name got None want 'q2_config_082'",
+  "turns": 2,
+  "tool_calls": 1,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "A_direct",
+  "task_id": "q2_config_083",
+  "success": false,
+  "reason": "key name got None want 'q2_config_083'",
+  "turns": 2,
+  "tool_calls": 1,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "A_direct",
+  "task_id": "q2_config_084",
+  "success": false,
+  "reason": "key name got None want 'q2_config_084'",
+  "turns": 2,
+  "tool_calls": 1,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "A_direct",
+  "task_id": "q2_parallel_111",
+  "success": true,
+  "reason": "files contained expected content",
+  "turns": 2,
+  "tool_calls": 2,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "A_direct",
+  "task_id": "q2_parallel_112",
+  "success": true,
+  "reason": "files contained expected content",
+  "turns": 2,
+  "tool_calls": 2,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "A_direct",
+  "task_id": "q2_sequential_126",
+  "success": false,
+  "reason": "invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+  "turns": 6,
+  "tool_calls": 7,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "A_direct",
+  "task_id": "q2_sequential_127",
+  "success": false,
+  "reason": "invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+  "turns": 6,
+  "tool_calls": 7,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "C_baton_transparent",
+  "task_id": "q2_create_001",
+  "success": false,
+  "reason": "import/execution failed: xternal>\", line 1091, in source_to_code\n  File \"<frozen importlib._bootstra",
+  "turns": 2,
+  "tool_calls": 1,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "C_baton_transparent",
+  "task_id": "q2_create_002",
+  "success": false,
+  "reason": "import/execution failed: xternal>\", line 1091, in source_to_code\n  File \"<frozen importlib._bootstra",
+  "turns": 2,
+  "tool_calls": 1,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "C_baton_transparent",
+  "task_id": "q2_create_003",
+  "success": false,
+  "reason": "import/execution failed: xternal>\", line 1091, in source_to_code\n  File \"<frozen importlib._bootstra",
+  "turns": 2,
+  "tool_calls": 1,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "C_baton_transparent",
+  "task_id": "q2_create_004",
+  "success": false,
+  "reason": "import/execution failed: xternal>\", line 1091, in source_to_code\n  File \"<frozen importlib._bootstra",
+  "turns": 2,
+  "tool_calls": 1,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "C_baton_transparent",
+  "task_id": "q2_fix_051",
+  "success": true,
+  "reason": "functions matched",
+  "turns": 4,
+  "tool_calls": 3,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "C_baton_transparent",
+  "task_id": "q2_fix_052",
+  "success": true,
+  "reason": "functions matched",
+  "turns": 3,
+  "tool_calls": 2,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": [
+   "Error code: 502 - tool \"import_module\" is not declared in the request"
+  ]
+ },
+ {
+  "arm": "C_baton_transparent",
+  "task_id": "q2_fix_053",
+  "success": true,
+  "reason": "functions matched",
+  "turns": 4,
+  "tool_calls": 3,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "C_baton_transparent",
+  "task_id": "q2_fix_054",
+  "success": true,
+  "reason": "functions matched",
+  "turns": 3,
+  "tool_calls": 2,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "C_baton_transparent",
+  "task_id": "q2_data_096",
+  "success": false,
+  "reason": "key sum got 91 want 87",
+  "turns": 3,
+  "tool_calls": 2,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "C_baton_transparent",
+  "task_id": "q2_data_097",
+  "success": true,
+  "reason": "json subset matched",
+  "turns": 3,
+  "tool_calls": 2,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "C_baton_transparent",
+  "task_id": "q2_data_098",
+  "success": false,
+  "reason": "key sum got 78 want 72",
+  "turns": 3,
+  "tool_calls": 2,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "C_baton_transparent",
+  "task_id": "q2_data_099",
+  "success": true,
+  "reason": "json subset matched",
+  "turns": 3,
+  "tool_calls": 2,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "C_baton_transparent",
+  "task_id": "q2_config_081",
+  "success": false,
+  "reason": "key name got None want 'q2_config_081'",
+  "turns": 2,
+  "tool_calls": 1,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "C_baton_transparent",
+  "task_id": "q2_config_082",
+  "success": false,
+  "reason": "key name got None want 'q2_config_082'",
+  "turns": 2,
+  "tool_calls": 1,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "C_baton_transparent",
+  "task_id": "q2_config_083",
+  "success": false,
+  "reason": "key name got None want 'q2_config_083'",
+  "turns": 2,
+  "tool_calls": 1,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "C_baton_transparent",
+  "task_id": "q2_config_084",
+  "success": false,
+  "reason": "key name got None want 'q2_config_084'",
+  "turns": 2,
+  "tool_calls": 1,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "C_baton_transparent",
+  "task_id": "q2_parallel_111",
+  "success": true,
+  "reason": "files contained expected content",
+  "turns": 2,
+  "tool_calls": 2,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "C_baton_transparent",
+  "task_id": "q2_parallel_112",
+  "success": true,
+  "reason": "files contained expected content",
+  "turns": 2,
+  "tool_calls": 2,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "C_baton_transparent",
+  "task_id": "q2_sequential_126",
+  "success": false,
+  "reason": "invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+  "turns": 6,
+  "tool_calls": 7,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "C_baton_transparent",
+  "task_id": "q2_sequential_127",
+  "success": false,
+  "reason": "invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+  "turns": 6,
+  "tool_calls": 7,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "D_baton_repair",
+  "task_id": "q2_create_001",
+  "success": true,
+  "reason": "functions matched",
+  "turns": 2,
+  "tool_calls": 1,
+  "gateway_repairs": [
+   "double_escaped_string_breaks"
+  ],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "D_baton_repair",
+  "task_id": "q2_create_002",
+  "success": true,
+  "reason": "functions matched",
+  "turns": 2,
+  "tool_calls": 1,
+  "gateway_repairs": [
+   "double_escaped_string_breaks"
+  ],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "D_baton_repair",
+  "task_id": "q2_create_003",
+  "success": true,
+  "reason": "functions matched",
+  "turns": 2,
+  "tool_calls": 1,
+  "gateway_repairs": [
+   "double_escaped_string_breaks"
+  ],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "D_baton_repair",
+  "task_id": "q2_create_004",
+  "success": true,
+  "reason": "functions matched",
+  "turns": 2,
+  "tool_calls": 1,
+  "gateway_repairs": [
+   "double_escaped_string_breaks"
+  ],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "D_baton_repair",
+  "task_id": "q2_fix_051",
+  "success": true,
+  "reason": "functions matched",
+  "turns": 4,
+  "tool_calls": 3,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "D_baton_repair",
+  "task_id": "q2_fix_052",
+  "success": true,
+  "reason": "functions matched",
+  "turns": 3,
+  "tool_calls": 2,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": [
+   "Error code: 502 - tool \"import_module\" is not declared in the request"
+  ]
+ },
+ {
+  "arm": "D_baton_repair",
+  "task_id": "q2_fix_053",
+  "success": true,
+  "reason": "functions matched",
+  "turns": 4,
+  "tool_calls": 3,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "D_baton_repair",
+  "task_id": "q2_fix_054",
+  "success": true,
+  "reason": "functions matched",
+  "turns": 3,
+  "tool_calls": 2,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "D_baton_repair",
+  "task_id": "q2_data_096",
+  "success": false,
+  "reason": "key sum got 91 want 87",
+  "turns": 3,
+  "tool_calls": 2,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "D_baton_repair",
+  "task_id": "q2_data_097",
+  "success": true,
+  "reason": "json subset matched",
+  "turns": 3,
+  "tool_calls": 2,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "D_baton_repair",
+  "task_id": "q2_data_098",
+  "success": false,
+  "reason": "key sum got 78 want 72",
+  "turns": 3,
+  "tool_calls": 2,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "D_baton_repair",
+  "task_id": "q2_data_099",
+  "success": true,
+  "reason": "json subset matched",
+  "turns": 3,
+  "tool_calls": 2,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "D_baton_repair",
+  "task_id": "q2_config_081",
+  "success": false,
+  "reason": "key name got None want 'q2_config_081'",
+  "turns": 2,
+  "tool_calls": 1,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "D_baton_repair",
+  "task_id": "q2_config_082",
+  "success": false,
+  "reason": "key name got None want 'q2_config_082'",
+  "turns": 2,
+  "tool_calls": 1,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "D_baton_repair",
+  "task_id": "q2_config_083",
+  "success": false,
+  "reason": "key name got None want 'q2_config_083'",
+  "turns": 2,
+  "tool_calls": 1,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "D_baton_repair",
+  "task_id": "q2_config_084",
+  "success": false,
+  "reason": "key name got None want 'q2_config_084'",
+  "turns": 2,
+  "tool_calls": 1,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "D_baton_repair",
+  "task_id": "q2_parallel_111",
+  "success": true,
+  "reason": "files contained expected content",
+  "turns": 2,
+  "tool_calls": 2,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "D_baton_repair",
+  "task_id": "q2_parallel_112",
+  "success": true,
+  "reason": "files contained expected content",
+  "turns": 2,
+  "tool_calls": 2,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "D_baton_repair",
+  "task_id": "q2_sequential_126",
+  "success": false,
+  "reason": "invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+  "turns": 6,
+  "tool_calls": 7,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "D_baton_repair",
+  "task_id": "q2_sequential_127",
+  "success": false,
+  "reason": "invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+  "turns": 6,
+  "tool_calls": 7,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "E_direct_client_repair",
+  "task_id": "q2_create_001",
+  "success": true,
+  "reason": "functions matched",
+  "turns": 2,
+  "tool_calls": 1,
+  "gateway_repairs": [],
+  "client_repairs": [
+   "write_file"
+  ],
+  "gateway_errors": []
+ },
+ {
+  "arm": "E_direct_client_repair",
+  "task_id": "q2_create_002",
+  "success": true,
+  "reason": "functions matched",
+  "turns": 2,
+  "tool_calls": 1,
+  "gateway_repairs": [],
+  "client_repairs": [
+   "write_file"
+  ],
+  "gateway_errors": []
+ },
+ {
+  "arm": "E_direct_client_repair",
+  "task_id": "q2_create_003",
+  "success": true,
+  "reason": "functions matched",
+  "turns": 2,
+  "tool_calls": 1,
+  "gateway_repairs": [],
+  "client_repairs": [
+   "write_file"
+  ],
+  "gateway_errors": []
+ },
+ {
+  "arm": "E_direct_client_repair",
+  "task_id": "q2_create_004",
+  "success": true,
+  "reason": "functions matched",
+  "turns": 2,
+  "tool_calls": 1,
+  "gateway_repairs": [],
+  "client_repairs": [
+   "write_file"
+  ],
+  "gateway_errors": []
+ },
+ {
+  "arm": "E_direct_client_repair",
+  "task_id": "q2_fix_051",
+  "success": true,
+  "reason": "functions matched",
+  "turns": 4,
+  "tool_calls": 3,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "E_direct_client_repair",
+  "task_id": "q2_fix_052",
+  "success": true,
+  "reason": "functions matched",
+  "turns": 5,
+  "tool_calls": 4,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "E_direct_client_repair",
+  "task_id": "q2_fix_053",
+  "success": true,
+  "reason": "functions matched",
+  "turns": 4,
+  "tool_calls": 3,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "E_direct_client_repair",
+  "task_id": "q2_fix_054",
+  "success": true,
+  "reason": "functions matched",
+  "turns": 3,
+  "tool_calls": 2,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "E_direct_client_repair",
+  "task_id": "q2_data_096",
+  "success": false,
+  "reason": "key sum got 91 want 87",
+  "turns": 3,
+  "tool_calls": 2,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "E_direct_client_repair",
+  "task_id": "q2_data_097",
+  "success": true,
+  "reason": "json subset matched",
+  "turns": 3,
+  "tool_calls": 2,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "E_direct_client_repair",
+  "task_id": "q2_data_098",
+  "success": false,
+  "reason": "key sum got 78 want 72",
+  "turns": 3,
+  "tool_calls": 2,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "E_direct_client_repair",
+  "task_id": "q2_data_099",
+  "success": true,
+  "reason": "json subset matched",
+  "turns": 3,
+  "tool_calls": 2,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "E_direct_client_repair",
+  "task_id": "q2_config_081",
+  "success": false,
+  "reason": "key name got None want 'q2_config_081'",
+  "turns": 2,
+  "tool_calls": 1,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "E_direct_client_repair",
+  "task_id": "q2_config_082",
+  "success": false,
+  "reason": "key name got None want 'q2_config_082'",
+  "turns": 2,
+  "tool_calls": 1,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "E_direct_client_repair",
+  "task_id": "q2_config_083",
+  "success": false,
+  "reason": "key name got None want 'q2_config_083'",
+  "turns": 2,
+  "tool_calls": 1,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "E_direct_client_repair",
+  "task_id": "q2_config_084",
+  "success": false,
+  "reason": "key name got None want 'q2_config_084'",
+  "turns": 2,
+  "tool_calls": 1,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "E_direct_client_repair",
+  "task_id": "q2_parallel_111",
+  "success": true,
+  "reason": "files contained expected content",
+  "turns": 2,
+  "tool_calls": 2,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "E_direct_client_repair",
+  "task_id": "q2_parallel_112",
+  "success": true,
+  "reason": "files contained expected content",
+  "turns": 2,
+  "tool_calls": 2,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "E_direct_client_repair",
+  "task_id": "q2_sequential_126",
+  "success": false,
+  "reason": "invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+  "turns": 6,
+  "tool_calls": 7,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ },
+ {
+  "arm": "E_direct_client_repair",
+  "task_id": "q2_sequential_127",
+  "success": false,
+  "reason": "invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+  "turns": 6,
+  "tool_calls": 7,
+  "gateway_repairs": [],
+  "client_repairs": [],
+  "gateway_errors": []
+ }
+]
