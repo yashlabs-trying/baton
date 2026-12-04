@@ -1,0 +1,9 @@
+{
+ "turn1_pruned_to": 9,
+ "turn1_header_selected": "9",
+ "core_finish_always_present": true,
+ "sticky_turn2_identical_subset": true,
+ "restored_when_history_calls_hidden_tool": true,
+ "named_tool_choice_abstains_full_catalog": true,
+ "below_min_tools_abstains": true
+}

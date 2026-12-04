@@ -1,0 +1,91 @@
+{
+ "source": "BFCL v4 (gorilla 6ea5797): multiple, parallel_multiple, live_multiple, live_parallel_multiple; 1,477 queries; catalogs = own candidates + random BFCL distractors; required = BFCL ground truth",
+ "policy": "round2_large_catalog_lexical_prune_v1 via production Baton binary, core=[finish], min_tools=20",
+ "k8_all_sizes": {
+  "size20": {
+   "n": 1474,
+   "all_required_kept_pct": 98.2,
+   "single_tool_pct": 98.3,
+   "multi_tool_pct": 97.6,
+   "tool_token_reduction_pct": 51.8
+  },
+  "size100": {
+   "n": 1474,
+   "all_required_kept_pct": 95.5,
+   "single_tool_pct": 96.1,
+   "multi_tool_pct": 91.8,
+   "tool_token_reduction_pct": 90.3
+  },
+  "size500": {
+   "n": 1474,
+   "all_required_kept_pct": 90.4,
+   "single_tool_pct": 91.8,
+   "multi_tool_pct": 81.6,
+   "tool_token_reduction_pct": 98.1
+  },
+  "size1000": {
+   "n": 1474,
+   "all_required_kept_pct": 86.4,
+   "single_tool_pct": 88.4,
+   "multi_tool_pct": 73.9,
+   "tool_token_reduction_pct": 99.0
+  }
+ },
+ "k_sweep_stride2": {
+  "k4_size20": {
+   "n": 1474,
+   "all_required_kept_pct": 95.8,
+   "single_tool_pct": 96.4,
+   "multi_tool_pct": 92.3,
+   "n_multi": 207,
+   "tool_token_reduction_pct": 74.2,
+   "avg_tools_forwarded": 5.0
+  },
+  "k4_size500": {
+   "n": 1474,
+   "all_required_kept_pct": 84.1,
+   "single_tool_pct": 87.3,
+   "multi_tool_pct": 64.3,
+   "n_multi": 207,
+   "tool_token_reduction_pct": 99.0,
+   "avg_tools_forwarded": 5.0
+  },
+  "k8_size20": {
+   "n": 1474,
+   "all_required_kept_pct": 98.2,
+   "single_tool_pct": 98.3,
+   "multi_tool_pct": 97.6,
+   "n_multi": 207,
+   "tool_token_reduction_pct": 51.8,
+   "avg_tools_forwarded": 9.0
+  },
+  "k8_size500": {
+   "n": 1474,
+   "all_required_kept_pct": 90.4,
+   "single_tool_pct": 91.8,
+   "multi_tool_pct": 81.6,
+   "n_multi": 207,
+   "tool_token_reduction_pct": 98.1,
+   "avg_tools_forwarded": 9.0
+  },
+  "k16_size20": {
+   "n": 1474,
+   "all_required_kept_pct": 99.7,
+   "single_tool_pct": 99.8,
+   "multi_tool_pct": 99.5,
+   "n_multi": 207,
+   "tool_token_reduction_pct": 12.5,
+   "avg_tools_forwarded": 16.9
+  },
+  "k16_size500": {
+   "n": 1474,
+   "all_required_kept_pct": 93.6,
+   "single_tool_pct": 94.4,
+   "multi_tool_pct": 88.9,
+   "n_multi": 207,
+   "tool_token_reduction_pct": 96.2,
+   "avg_tools_forwarded": 17.0
+  }
+ },
+ "excluded": "12 requests (3 queries x 4 sizes) rejected 400: the BFCL query itself defines a tool named finish (duplicate with the core tool) - harness artifact"
+}
