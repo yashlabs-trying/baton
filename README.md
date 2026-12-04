@@ -165,6 +165,11 @@ evidence is in `reports/phase4/`, `reports/phase5/`, and
 
 ## What is not claimed
 
+Operation Ascension withdrew several championship-derived claims (a 7.6%
+prompt-token saving, a broad MASI efficiency gain, a 19.9% Baton-specific
+warm-cache advantage, and an order-affected tool-call throughput advantage).
+See `reports/ascension/01_CORRECTED_BASELINE.md`; do not cite them.
+
 - No broad GPU superiority claim: on a clean native vLLM 7B workload, Baton native
   matched direct success (40/50) with sub-millisecond overhead. The controlled causal
   experiment shows the raw path's 47/50 comes from bounded **R4 recovery** (10 attempts,
