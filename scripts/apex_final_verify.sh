@@ -24,7 +24,7 @@ mkdir -p "$OUT" && OUT="$(cd "$OUT" && pwd)"
 BIN="$OUT/bin"; mkdir -p "$BIN"
 GO="${GO:-go}"
 DUR="${DUR:-15s}"; [ "${QUICK:-0}" = 1 ] && DUR=4s
-REPEATS="${REPEATS:-3}"; [ "${QUICK:-0}" = 1 ] && REPEATS=1
+REPEATS="${REPEATS:-5}"; [ "${QUICK:-0}" = 1 ] && REPEATS=1
 TOKEN="apex-verify-$(head -c 12 /dev/urandom | od -An -tx1 | tr -d ' \n')"
 export BATON_VERIFY_TOKEN="$TOKEN"
 status=0
@@ -224,32 +224,38 @@ perf() {
   mkbody 64 0 "$OUT/b_small.json"; mkbody 64 1 "$OUT/b_stream.json"; mkcatalog "$OUT/b_catalog.json"; mkstructured "$OUT/b_structured.json"
   for sz in 1024 10240 102400 1048576 4194304 8388608 16777216 33554432; do mkbody $sz 0 "$OUT/b_$sz.json"; done
   local R="$OUT/performance_samples.jsonl"; : > "$R"
-  run_target() { # run_target <label> <url> <pid-or-0> <auth>
-    local label=$1 url=$2 pid=$3 auth=$4 h=(); [ "$auth" = 1 ] && h=(-H "Authorization: Bearer $TOKEN")
-    for rep in $(seq $REPEATS); do
-      for c in 1 8 32 64 128 256; do
-        "$BIN/loadgen" -url "$url" -body "$OUT/b_small.json" -c $c -d $DUR -warmup 1s -label "$label/small/c$c/r$rep" "${h[@]}" >> "$R"
-      done
-      [ "${QUICK:-0}" = 1 ] || for c in 500 1000; do
-        "$BIN/loadgen" -url "$url" -body "$OUT/b_small.json" -c $c -d $DUR -warmup 1s -label "$label/small/c$c/r$rep" "${h[@]}" >> "$R"
-      done
-      "$BIN/loadgen" -url "$url" -body "$OUT/b_stream.json" -c 32 -d $DUR -warmup 1s -label "$label/stream/c32/r$rep" "${h[@]}" >> "$R"
-      for sz in 1024 10240 102400 1048576 4194304 8388608 16777216 33554432; do
-        "$BIN/loadgen" -url "$url" -body "$OUT/b_$sz.json" -c 4 -d $DUR -warmup 1s -label "$label/body$sz/c4/r$rep" "${h[@]}" >> "$R"
-      done
-      [ "$pid" != 0 ] && echo "{\"label\":\"$label/rss_after_r$rep\",\"rss_kb\":$(rss_kb $pid)}" >> "$R"
+  run_rep() { # run_rep <label> <url> <pid-or-0> <auth> <rep>
+    local label=$1 url=$2 pid=$3 auth=$4 rep=$5 h=(); [ "$auth" = 1 ] && h=(-H "Authorization: Bearer $TOKEN")
+    for c in 1 8 32 64 128 256; do
+      "$BIN/loadgen" -url "$url" -body "$OUT/b_small.json" -c $c -d $DUR -warmup 1s -label "$label/small/c$c/r$rep" "${h[@]}" >> "$R"
     done
+    [ "${QUICK:-0}" = 1 ] || for c in 500 1000; do
+      "$BIN/loadgen" -url "$url" -body "$OUT/b_small.json" -c $c -d $DUR -warmup 1s -label "$label/small/c$c/r$rep" "${h[@]}" >> "$R"
+    done
+    "$BIN/loadgen" -url "$url" -body "$OUT/b_stream.json" -c 32 -d $DUR -warmup 1s -label "$label/stream/c32/r$rep" "${h[@]}" >> "$R"
+    for sz in 1024 10240 102400 1048576 4194304 8388608 16777216 33554432; do
+      "$BIN/loadgen" -url "$url" -body "$OUT/b_$sz.json" -c 4 -d $DUR -warmup 1s -label "$label/body$sz/c4/r$rep" "${h[@]}" >> "$R"
+    done
+    [ "$pid" != 0 ] && echo "{\"label\":\"$label/rss_after_r$rep\",\"rss_kb\":$(rss_kb $pid)}" >> "$R"
   }
-  run_target direct "http://127.0.0.1:$mp/v1/chat/completions" 0 0
+  for rep in $(seq $REPEATS); do run_rep direct "http://127.0.0.1:$mp/v1/chat/completions" 0 0 $rep; done
+  # rc1 and final alternate rep by rep (ABBA order, fresh process each rep)
+  # so host drift on a shared machine hits both equally. The first run of
+  # this closure measured them in two blocks and saw +-10% drift between
+  # blocks of the same binary.
   local port=19310
-  for b in rc1 final; do
-    perfcfg $port $mp off > "$OUT/perf_$b.yaml"
-    "$BIN/baton-$b" -config "$OUT/perf_$b.yaml" > "$OUT/perf_$b.log" 2>&1 & local bp=$!; PIDS="$PIDS $bp"
-    waitport $port || { echo "baton-$b did not start"; cat "$OUT/perf_$b.log"; return 1; }
-    echo "{\"label\":\"$b/idle\",\"rss_kb\":$(rss_kb $bp)}" >> "$R"
-    run_target "$b" "http://127.0.0.1:$port/v1/chat/completions" $bp 1
-    kill $bp; wait $bp 2>/dev/null; port=$((port+1))
+  for b in rc1 final; do perfcfg $port $mp off > "$OUT/perf_$b.yaml"; done
+  for rep in $(seq $REPEATS); do
+    local order="rc1 final"; [ $((rep % 2)) = 0 ] && order="final rc1"
+    for b in $order; do
+      "$BIN/baton-$b" -config "$OUT/perf_$b.yaml" > "$OUT/perf_$b.log" 2>&1 & local bp=$!; PIDS="$PIDS $bp"
+      waitport $port || { echo "baton-$b did not start"; cat "$OUT/perf_$b.log"; return 1; }
+      [ $rep = 1 ] && echo "{\"label\":\"$b/idle\",\"rss_kb\":$(rss_kb $bp)}" >> "$R"
+      run_rep "$b" "http://127.0.0.1:$port/v1/chat/completions" $bp 1 $rep
+      kill $bp; wait $bp 2>/dev/null
+    done
   done
+  port=$((port+2))
   # Intelligence overhead on the final binary: same 120-tool request, policy off vs on.
   for cat in off on; do
     perfcfg $port $mp $cat > "$OUT/perf_catalog_$cat.yaml"
@@ -376,7 +382,9 @@ soak_network() {
   done
   for p in "${pids[@]}"; do wait $p || { echo "loadgen pid $p exit=$?"; rc=1; }; done
   [ $alive = 1 ] && kill -0 $bp 2>/dev/null || { echo "baton not alive at end of soak"; rc=1; }
-  sleep 30; sample idle_after
+  # Idle upstream connections stay pooled for idle_conn_timeout (90 s
+  # default); sample after it so pooled sockets are not mistaken for leaks.
+  sleep 100; sample idle_after
   python3 -I - "$S" <<'PY' || rc=1
 import json, sys
 rows = [json.loads(l) for l in open(sys.argv[1]) if l.strip()]
