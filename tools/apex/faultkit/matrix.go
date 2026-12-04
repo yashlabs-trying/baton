@@ -161,6 +161,16 @@ func (r *Runner) Close() {
 	r.TLS.Close()
 }
 
+// restart restarts a gateway and drops the client's pooled connections to
+// the old process: a keep-alive connection the old server closed during
+// shutdown would otherwise fail the next request with EOF on the client
+// side (the standard client keep-alive race, not gateway behavior).
+func (r *Runner) restart(name string, p Profile) (string, error) {
+	u, err := r.T.Restart(name, p)
+	r.client.CloseIdleConnections()
+	return u, err
+}
+
 func (r *Runner) newID() string { return fmt.Sprintf("c%d", r.seq.Add(1)) }
 
 // Model is the client-facing model id requests use.
@@ -450,7 +460,7 @@ func backendRestart(r *Runner, c Case) Observed {
 func backendReplacement(r *Runner, c Case) Observed {
 	p := r.profiles["main"]
 	p.BackendURL = r.Up2.URL()
-	u, err := r.T.Restart("main", p)
+	u, err := r.restart("main", p)
 	if err != nil {
 		return Observed{TransportErr: "restart: " + err.Error()}
 	}
@@ -464,7 +474,7 @@ func backendReplacement(r *Runner, c Case) Observed {
 		o.Status = -1
 	}
 	// Restore the original backend for the remaining cases.
-	if u, err = r.T.Restart("main", r.profiles["main"]); err != nil {
+	if u, err = r.restart("main", r.profiles["main"]); err != nil {
 		o.TransportErr = "restore: " + err.Error()
 	}
 	r.base["main"] = u
@@ -478,7 +488,7 @@ func gatewayRestart(r *Runner, c Case) Observed {
 	if !r.Up.WaitSeen(id, 5*time.Second) {
 		return Observed{TransportErr: "in-flight request never reached upstream"}
 	}
-	u, err := r.T.Restart("main", r.profiles["main"])
+	u, err := r.restart("main", r.profiles["main"])
 	if err != nil {
 		return Observed{TransportErr: "restart: " + err.Error()}
 	}
