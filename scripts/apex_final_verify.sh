@@ -154,7 +154,18 @@ step litellm_arm litellm_arm
 
 # ---------- Executable performance ----------
 mkbody() { # mkbody <bytes> <stream> <file>
-  python3 -I -c "import json,sys; n=int(sys.argv[1]); print(json.dumps({'model':'qwen2.5-0.5b-instruct','stream':sys.argv[2]=='1','messages':[{'role':'user','content':'x'*n}]}))" "$1" "$2" > "$3"
+  # Streaming bodies declare the "edit" tool that benchmarks/mockvllm streams
+  # a call to, so the stream benchmark measures a valid agent turn (a
+  # streamed, validated tool call). Without it every Baton stream ended in
+  # an error event for an undeclared tool, which the old load generator
+  # counted as success.
+  python3 -I -c "
+import json,sys
+n=int(sys.argv[1]); st=sys.argv[2]=='1'
+b={'model':'qwen2.5-0.5b-instruct','stream':st,'messages':[{'role':'user','content':'x'*n}]}
+if st:
+    b['tools']=[{'type':'function','function':{'name':'edit','description':'Edit a file','parameters':{'type':'object','properties':{'path':{'type':'string'},'line':{'type':'integer'}},'required':['path','line']}}}]
+print(json.dumps(b))" "$1" "$2" > "$3"
 }
 mkcatalog() { # 120-tool catalog request
   python3 -I -c "
@@ -374,10 +385,13 @@ bad = [r["label"] for r in lg if r.get("failed") or not r.get("ok")]
 smp = [r for r in rows if r.get("phase") in ("idle_before", "load", "idle_after")]
 before = next(r for r in smp if r["phase"] == "idle_before"); after = smp[-1]
 load = [r for r in smp if r["phase"] == "load"]
-half = load[len(load)//2:] if load else []
-growth = (max(r["rss_kb"] for r in half) / max(1, min(r["rss_kb"] for r in half))) if half else 0
+# Leak test: mean RSS of the last quarter vs the second quarter of the load
+# phase (warm-up excluded); GC sawtooth averages out, steady growth does not.
+q = len(load) // 4
+mean = lambda xs: sum(r["rss_kb"] for r in xs) / max(1, len(xs))
+growth = mean(load[3*q:]) / max(1, mean(load[q:2*q])) if q else 0
 summary = {"loadgens": len(lg), "failed_labels": bad, "fds_before": before["fds"], "fds_after": after["fds"],
-           "rss_second_half_max_over_min": round(growth, 3)}
+           "rss_last_quarter_over_second_quarter": round(growth, 3)}
 ok = len(lg) == 4 and not bad and after["fds"] <= before["fds"] + 16 and growth <= 1.25
 summary["pass"] = ok
 print(json.dumps(summary)); sys.exit(0 if ok else 1)
