@@ -1,0 +1,35 @@
+{
+ "direct": {
+  "url": "http://127.0.0.1:19000/v1/chat/completions",
+  "model": "m"
+ },
+ "baton": {
+  "url": "http://127.0.0.1:19300/v1/chat/completions",
+  "model": "qwen2.5-7b-instruct-awq",
+  "pid_match": "baton_p2 --config baton.yaml",
+  "headers": [
+   "Authorization: Bearer sk-bench-baton-token-0123456789"
+  ]
+ },
+ "bifrost": {
+  "url": "http://127.0.0.1:19100/v1/chat/completions",
+  "model": "openai/m",
+  "pid_match": "/tmp/bifrost -app-dir /tmp/bf "
+ },
+ "litellm": {
+  "url": "http://127.0.0.1:19200/v1/chat/completions",
+  "model": "m",
+  "pid_match": "litellm --config litellm.yaml",
+  "headers": [
+   "Authorization: Bearer sk-bench-master-key-0123456789abcdef"
+  ]
+ },
+ "baton_intel": {
+  "url": "http://127.0.0.1:19302/v1/chat/completions",
+  "model": "qwen2.5-7b-instruct-awq",
+  "pid_match": "baton_p2 --config baton_intel.yaml",
+  "headers": [
+   "Authorization: Bearer sk-bench-baton-token-0123456789"
+  ]
+ }
+}

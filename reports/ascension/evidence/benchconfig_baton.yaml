@@ -1,0 +1,20 @@
+server:
+  addr: "127.0.0.1:19300"
+  max_body_bytes: 8388608
+  profiles_dir: "/tmp/wt/profiles/models"
+auth:
+  required: true
+  tokens: [{token: "sk-bench-baton-token-0123456789", id: b, tenant: b}]
+model: {id: "qwen2.5-7b-instruct-awq", execution: native}
+backend:
+  name: vllm
+  type: openai
+  base_url: "http://127.0.0.1:19000"
+  model: "m"
+  timeout: 60s
+  capabilities: {native_tool_parsing: true, structured_output: true, raw_completion: true, usage: true, cancellation: true}
+reliability: {mode: strict, max_tools: 512, regeneration: {enabled: false, max_attempts: 0}}
+security: {max_concurrent: 1024, max_concurrent_per_tenant: 1024, rate_limit_rps: 0, rate_limit_burst: 0, allowed_backend_hosts: ["127.0.0.1"]}
+sessions: {enabled: false}
+telemetry: {log_level: "error", metrics: true}
+tool_catalog: {mode: off}

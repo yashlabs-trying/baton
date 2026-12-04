@@ -1,0 +1,17 @@
+ok  	github.com/yashlabs-opensource/baton/internal/affinity	1.427s
+ok  	github.com/yashlabs-opensource/baton/internal/backend	13.661s
+ok  	github.com/yashlabs-opensource/baton/internal/compat	1.167s
+ok  	github.com/yashlabs-opensource/baton/internal/controlplane	1.055s
+ok  	github.com/yashlabs-opensource/baton/internal/gateway	25.297s
+ok  	github.com/yashlabs-opensource/baton/internal/model	1.041s
+ok  	github.com/yashlabs-opensource/baton/internal/parser	4.303s
+ok  	github.com/yashlabs-opensource/baton/internal/protocol	1.121s
+ok  	github.com/yashlabs-opensource/baton/internal/reliability	5.630s
+ok  	github.com/yashlabs-opensource/baton/internal/schema	1.025s
+ok  	github.com/yashlabs-opensource/baton/internal/schemaintel	1.036s
+ok  	github.com/yashlabs-opensource/baton/internal/security	1.016s
+ok  	github.com/yashlabs-opensource/baton/internal/storage	1.026s
+ok  	github.com/yashlabs-opensource/baton/internal/telemetry	1.013s
+ok  	github.com/yashlabs-opensource/baton/internal/toolselect	1.996s
+ok  	github.com/yashlabs-opensource/baton/tests/providerconformance	2.759s
+ok  	github.com/yashlabs-opensource/baton/tools/apex/loadgen	1.058s

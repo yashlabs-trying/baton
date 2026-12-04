@@ -2,8 +2,8 @@
  "ledger": "ASCENSION_LEDGER",
  "candidate_base": "70501b6733396d60f402ea920bf24a2cf8088dc7",
  "branch": "feature/operation-ascension",
- "updated": "2026-12-04",
- "checkpoint": "P0",
+ "updated": "2026-12-05",
+ "checkpoint": "P1",
  "issues": [
   {
    "id": "ASC-001",
@@ -39,7 +39,7 @@
    "acceptance_test": "internal/gateway/failurelog_test.go (stream + non-stream, no URL/prompt leak, 4xx not logged; fails when the call is removed)",
    "measured_result": "tests pass; race tests pass",
    "remaining_limitation": "one line per failed request; a failure storm produces proportional log volume",
-   "decision": "KEEP"
+   "decision": "QUALIFIED"
   },
   {
    "id": "ASC-003",
@@ -52,11 +52,11 @@
    "root_cause_status": "confirmed by controlled reproduction",
    "proposed_intervention": "default idle_conn_timeout 4s when backend.name is a self-hosted runtime; explicit values and hosted providers unchanged",
    "expected_impact": "removes keep-alive-race 502s for default self-hosted deployments",
-   "implementation_status": "implemented",
+   "implementation_status": "implemented; scoped in P1 to deployments where every upstream is self-hosted",
    "acceptance_test": "internal/controlplane/transportdefaults_test.go; repro502 S3 baton_default arm 0 failures",
-   "measured_result": "S3 bursty traffic: idle 90s 185/960 502 (19.3%); idle 4s 0/960; new default 0/960; 90s+stale_only 0/960; plain Go client 169/960 transport errors",
+   "measured_result": "S3 bursty traffic: idle 90s 185/960 502 (19.3%); idle 4s 0/960; new default 0/960; 90s+stale_only 0/960; plain Go client 169/960 transport errors; P1: mixed hosted/self-hosted keeps 90s; churn confined to 4-5 s pauses (S3 p50 461 vs 464 ms)",
    "remaining_limitation": "a path with >~0.5s one-way delay can still race at 4s; stale_only replay remains opt-in",
-   "decision": "KEEP"
+   "decision": "QUALIFIED"
   },
   {
    "id": "ASC-004",
@@ -79,7 +79,7 @@
    "id": "ASC-005",
    "type": "research_hypothesis",
    "severity": "high",
-   "title": "Enable existing write_file.content double-escape repair: 8/20 -> 12/20",
+   "title": "Escape repair for literal \\n in write_file.content",
    "evidence": [
     "reports/ascension/evidence/escape_repair_counterfactual.json",
     "reports/ascension/evidence/task_matrix.json"
@@ -87,11 +87,11 @@
    "root_cause_status": "4 of 12 failures in every arm are literal \\n written into Python source by the model",
    "proposed_intervention": "reliability.tool_argument_repair {enabled: true, tools: [write_file], fields: [content]} (existing production code, opt-in)",
    "expected_impact": "+4 tasks on this cohort",
-   "implementation_status": "no code change needed",
+   "implementation_status": "rule narrowed; X-Baton-Repairs header; live arms A-F prepared",
    "acceptance_test": "matched live run, interleaved arms, then fresh tasks",
-   "measured_result": "offline counterfactual with production ValidateCalls: 4/4 create tasks pass in all 7 arms; MASI arm 5/5; 0 of 70 write_file calls in successful tasks changed",
-   "remaining_limitation": "prediction from recorded outputs; later turns may differ; the 20 tasks are development evidence",
-   "decision": "EXPERIMENTAL"
+   "measured_result": "P1: shipped rule was unsafe (dev corpus 15/23 false repairs; held-out real code 394 false repairs, 14 real files changed). Narrowed rule: dev 8/8 repairs, 1 false (0 with extension gate); held-out 0/450 real files changed, 10/450 single intentional-escape lines (2.2%), 0 wrong-content; production-path replay A 8/20, C 8/20, D 12/20, E 12/20 with activation exactly on create_001-004",
+   "remaining_limitation": "no live run; one-line unquoted prose mention of \\n can still be rewritten without the extension gate",
+   "decision": "EXPERIMENTAL (live confirmation pending authorization)"
   },
   {
    "id": "ASC-006",
@@ -137,9 +137,9 @@
    ],
    "root_cause_status": "fixed arm order with identical inputs (first arm slow: RTX 7.2s vs 2.8-3.2s median); cache probe n=1 with identical 960 cached tokens in all arms; sequential gateway rounds with unequal round counts; cache-probe queries regex likely wrong",
    "proposed_intervention": "randomized/interleaved arm order, per-arm warm-up, n>=30 cache samples, interleaved gateway rounds",
-   "implementation_status": "not yet",
+   "implementation_status": "fixed in the copied harness (interleaving design, header capture); not yet used live",
    "acceptance_test": "A/A control shows no order effect",
-   "measured_result": "'Baton 9.0 RPS vs Direct 4.2 RPS' and 'warm latency 19.9% lower' are UNQUALIFIED",
+   "measured_result": "'Baton 9.0 RPS vs Direct 4.2 RPS' and 'warm latency 19.9% lower' are UNQUALIFIED; P1: championship runner never captured response headers (read a nonexistent private SDK attribute); fixed in tools/ascension/harness",
    "remaining_limitation": "",
    "decision": "BLOCKED (needs harness change before any new paid run)"
   },
@@ -174,6 +174,168 @@
    "measured_result": "unit + gateway tests; no live evidence; none of the championship failures is a type-coercion case",
    "remaining_limitation": "unproven value",
    "decision": "EXPERIMENTAL"
+  },
+  {
+   "id": "ASC-011",
+   "type": "research_hypothesis",
+   "severity": "medium",
+   "title": "H-RW: parallel_tool_calls=false for read+write-in-one-response failures (sequential_126/127)",
+   "evidence": [
+    "reports/ascension/evidence/remaining_failures_analysis.json"
+   ],
+   "root_cause_status": "15/15 read+write responses in recordings belong to failed tasks; vLLM keeps first call when parallel_tool_calls=false",
+   "proposed_intervention": "live arm F",
+   "implementation_status": "harness flag only",
+   "acceptance_test": "arm F vs A paired on 20 + fresh tasks",
+   "measured_result": "",
+   "remaining_limitation": "parallel tasks pay extra turns",
+   "decision": "EXPERIMENTAL"
+  },
+  {
+   "id": "ASC-012",
+   "type": "qualification_gap",
+   "severity": "high",
+   "title": "Frozen BM25 k8 tool-catalog policy on independent data",
+   "evidence": [
+    "reports/ascension/evidence/tool_catalog_bfcl_summary.json",
+    "reports/ascension/evidence/tool_catalog_mechanics_binary.json"
+   ],
+   "root_cause_status": "measured",
+   "proposed_intervention": "none to production; H-K16 for >=500-tool catalogs",
+   "implementation_status": "qualified mechanics through binary",
+   "acceptance_test": "live task success on large multi-tool catalogs",
+   "measured_result": "all required tools reach the model: 98.2% (20 tools), 95.5% (100), 90.4% (500), 86.4% (1000); multi-tool queries 97.6/91.8/81.6/73.9%; tool-token reduction 51.8-99.0%; k16 at 500 tools 93.6% (multi 88.9%)",
+   "remaining_limitation": "recall is necessary, not sufficient, for task success",
+   "decision": "QUALIFIED (mechanics and recall); EXPERIMENTAL (task benefit)"
+  },
+  {
+   "id": "ASC-013",
+   "type": "qualification_gap",
+   "severity": "high",
+   "title": "Dispatch certainty and no unsafe replay",
+   "evidence": [
+    "internal/gateway/failurelog_test.go TestGatewayUnknownExecutionNotReplayedEndToEnd",
+    "repro502 S2"
+   ],
+   "root_cause_status": "n/a",
+   "proposed_intervention": "n/a",
+   "implementation_status": "tests",
+   "acceptance_test": "upstream reads request then drops: 502 dispatched_unknown, 1 attempt, 1 execution",
+   "measured_result": "pass",
+   "remaining_limitation": "",
+   "decision": "QUALIFIED"
+  },
+  {
+   "id": "ASC-014",
+   "type": "confirmed_defect",
+   "severity": "high",
+   "title": "Upstream error.code forwarded verbatim (credential echo path)",
+   "evidence": [
+    "internal/backend/scrub_test.go TestUpstreamErrorCodeWithFreeTextIsNotForwarded"
+   ],
+   "root_cause_status": "confirmed: message was scrubbed, code was not",
+   "proposed_intervention": "forward only short identifier codes",
+   "implementation_status": "implemented",
+   "acceptance_test": "test above",
+   "measured_result": "pass",
+   "remaining_limitation": "",
+   "decision": "KEEP"
+  },
+  {
+   "id": "ASC-015",
+   "type": "confirmed_defect",
+   "severity": "medium",
+   "title": "Aliased large requests fully re-encoded",
+   "evidence": [
+    "reports/ascension/evidence/alias_splice_ab_runs.jsonl"
+   ],
+   "root_cause_status": "pprof: 79% CPU in encoding/json re-encode",
+   "proposed_intervention": "splice model member into client bytes",
+   "implementation_status": "implemented",
+   "acceptance_test": "internal/backend/aliasbody_test.go + interleaved A/B",
+   "measured_result": "1 MiB c=8: 92 -> 353 req/s, p50 80 -> 21 ms; 1 KiB within noise",
+   "remaining_limitation": "only for backends declaring structured_output",
+   "decision": "KEEP"
+  },
+  {
+   "id": "ASC-016",
+   "type": "product_gap",
+   "severity": "medium",
+   "title": "Large tool catalogs decoded twice (strict scan + encoding/json)",
+   "evidence": [
+    "pprof: 76% of CPU in DecodeOpenAIChatRequest on 200-tool requests"
+   ],
+   "root_cause_status": "profiled",
+   "proposed_intervention": "single-pass strict decode",
+   "implementation_status": "not started (touches strict front door)",
+   "acceptance_test": "A/B on catalog200 with unchanged rejection tests",
+   "measured_result": "",
+   "remaining_limitation": "",
+   "decision": "EXPERIMENTAL"
+  },
+  {
+   "id": "ASC-017",
+   "type": "qualification_gap",
+   "severity": "high",
+   "title": "Local matched benchmark vs Bifrost and LiteLLM",
+   "evidence": [
+    "reports/ascension/evidence/competitive_local_benchmark_summary.json"
+   ],
+   "root_cause_status": "measured",
+   "proposed_intervention": "n/a",
+   "implementation_status": "done (mock-backed, 2 vCPU host)",
+   "acceptance_test": "interleaved rounds, validated successes",
+   "measured_result": "Baton lowest added latency and CPU per request in all 6 scenarios; 1 KiB c=32 req/s Baton 7,340 / Bifrost 1,805 / LiteLLM 61; idle RSS 11 / 321 / 480 MiB",
+   "remaining_limitation": "not an inference result; TensorZero and Agentgateway not built; Bifrost auth off vs Baton/LiteLLM auth on; streaming low-confidence",
+   "decision": "QUALIFIED (scoped to this host and mock)"
+  },
+  {
+   "id": "ASC-018",
+   "type": "qualification_gap",
+   "severity": "medium",
+   "title": "Container verification",
+   "evidence": [
+    "reports/ascension/05_PERFORMANCE_AND_COMPUTATIONAL_EFFICIENCY.md \u00a76"
+   ],
+   "root_cause_status": "runtime stage verified; build stage apk mirror unreachable in sandbox",
+   "proposed_intervention": "verify full Dockerfile on the user's machine or CI",
+   "implementation_status": "runtime smoke passed",
+   "acceptance_test": "full docker build + smoke",
+   "measured_result": "runtime: 9 checks pass, graceful stop 0.08 s",
+   "remaining_limitation": "in-image build stage unverified",
+   "decision": "BLOCKED (build stage)"
+  },
+  {
+   "id": "ASC-019",
+   "type": "qualification_gap",
+   "severity": "medium",
+   "title": "Cache causality",
+   "evidence": [
+    "reports/ascension/08_PRIORITY_ONE_STATUS_AND_AUTHORIZATION.md \u00a74"
+   ],
+   "root_cause_status": "previous claim withdrawn",
+   "proposed_intervention": "n=30 randomized cold/warm pairs with vLLM metrics",
+   "implementation_status": "designed",
+   "acceptance_test": "difference outside A/A interval",
+   "measured_result": "",
+   "remaining_limitation": "",
+   "decision": "BLOCKED (GPU authorization)"
+  },
+  {
+   "id": "ASC-020",
+   "type": "research_hypothesis",
+   "severity": "low",
+   "title": "Streaming throughput differs 20-30% between two Baton configs that differ only in tool_catalog mode",
+   "evidence": [
+    "/tmp bench results_bb/results_swap (summarized in 05 \u00a72)"
+   ],
+   "root_cause_status": "unexplained; host core saturated for streaming",
+   "proposed_intervention": "re-measure on a host with a dedicated load-generator machine",
+   "implementation_status": "none",
+   "acceptance_test": "",
+   "measured_result": "",
+   "remaining_limitation": "",
+   "decision": "ABSTAIN"
   }
  ]
 }

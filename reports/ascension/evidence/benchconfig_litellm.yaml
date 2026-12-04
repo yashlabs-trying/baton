@@ -1,0 +1,12 @@
+model_list:
+  - model_name: m
+    litellm_params:
+      model: openai/m
+      api_base: http://127.0.0.1:19000/v1
+      api_key: sk-local
+      timeout: 60
+litellm_settings:
+  drop_params: true
+  telemetry: false
+general_settings:
+  master_key: sk-bench-master-key-0123456789abcdef

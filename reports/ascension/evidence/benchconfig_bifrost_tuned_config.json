@@ -1,0 +1,36 @@
+{
+ "$schema": "https://www.getbifrost.ai/schema",
+ "config_store": {
+  "enabled": false
+ },
+ "logs_store": {
+  "enabled": false
+ },
+ "providers": {
+  "openai": {
+   "keys": [
+    {
+     "name": "k",
+     "value": "sk-local",
+     "models": [
+      "*"
+     ],
+     "weight": 1.0
+    }
+   ],
+   "network_config": {
+    "base_url": "http://127.0.0.1:19000",
+    "default_request_timeout_in_seconds": 60,
+    "max_retries": 0
+   },
+   "concurrency_and_buffer_size": {
+    "concurrency": 1000,
+    "buffer_size": 15000
+   }
+  }
+ },
+ "client": {
+  "enforce_auth_on_inference": false,
+  "initial_pool_size": 10000
+ }
+}

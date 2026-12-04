@@ -3,6 +3,7 @@ package reliability
 import (
 	"encoding/json"
 	"os"
+	"strings"
 	"testing"
 
 	"github.com/yashlabs-opensource/baton/internal/protocol"
@@ -90,4 +91,31 @@ func TestDoubleEscapeExtensionGate(t *testing.T) {
 	if _, _, changed := repairDoubleEscaped("w", args, p); changed {
 		t.Fatal("missing path field must abstain when the gate is set")
 	}
+}
+
+// FuzzDoubleEscapeSafety: the correction never fires on a value that already
+// has a line break, never fires on a value with any non-n/t/r escape, and
+// always yields arguments that still parse as JSON with the same keys.
+func FuzzDoubleEscapeSafety(f *testing.F) {
+	for _, s := range []string{`def f():\n    return 1`, "a\nb", `C:\new\x`, `print("a\nb")`, `x\n\t\r`, `\\n`} {
+		f.Add(s)
+	}
+	p := &DoubleEscapePolicy{Tools: map[string]bool{"w": true}, Fields: map[string]bool{"content": true}}
+	f.Fuzz(func(t *testing.T, s string) {
+		args, err := json.Marshal(map[string]string{"path": "a.py", "content": s})
+		if err != nil {
+			return
+		}
+		out, _, ok := repairDoubleEscaped("w", args, p)
+		if !ok {
+			return
+		}
+		if strings.ContainsAny(s, "\n\r") || ambiguousEscapes(s) {
+			t.Fatalf("repaired an ineligible value %q", s)
+		}
+		var m map[string]string
+		if err := json.Unmarshal(out, &m); err != nil || m["path"] != "a.py" || len(m) != 2 {
+			t.Fatalf("repaired args invalid: %s (%v)", out, err)
+		}
+	})
 }
