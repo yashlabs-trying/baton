@@ -333,6 +333,11 @@ type ToolArgumentRepairConfig struct {
 	Enabled bool     `yaml:"enabled"`
 	Tools   []string `yaml:"tools"`
 	Fields  []string `yaml:"fields"`
+	// PathField and Extensions optionally restrict the correction to target
+	// files with these extensions (e.g. [".py", ".js"]), read from the
+	// sibling PathField argument (default "path").
+	PathField  string   `yaml:"path_field"`
+	Extensions []string `yaml:"extensions"`
 }
 
 // SchemaCoercionConfig enables R3: lossless, schema-guided fixes for tool
@@ -844,6 +849,11 @@ func (c *Config) Validate() error {
 		for i, f := range r.Fields {
 			if strings.TrimSpace(f) == "" {
 				return fmt.Errorf("reliability.tool_argument_repair.fields[%d] is empty", i)
+			}
+		}
+		for i, e := range r.Extensions {
+			if !strings.HasPrefix(e, ".") || len(e) < 2 || strings.ContainsAny(e, `/\ `) {
+				return fmt.Errorf("reliability.tool_argument_repair.extensions[%d] must look like \".py\"", i)
 			}
 		}
 	}

@@ -223,6 +223,13 @@ func (g *Gateway) policy() reliability.Policy {
 		for _, f := range r.Fields {
 			ds.Fields[f] = true
 		}
+		ds.PathField = r.PathField
+		for _, e := range r.Extensions {
+			if ds.Extensions == nil {
+				ds.Extensions = map[string]bool{}
+			}
+			ds.Extensions[strings.ToLower(e)] = true
+		}
 		p.DoubleEscape = ds
 	}
 	if sc := g.cfg.Reliability.SchemaCoercion; sc.Enabled {

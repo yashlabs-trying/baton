@@ -133,6 +133,7 @@ func (g *Gateway) handleNonStreaming(w http.ResponseWriter, cc *chatContext, ses
 		}
 		lastOutcome = outcome
 		if outcome.AllValid {
+			setRepairHeader(w, outcome)
 			w.Header().Set("X-Baton-Attempts", strconv.Itoa(cc.attempts))
 			cc.setPhysicalAttempts(w)
 			g.nonstreamCommit(w, cc, resp, outcome, tx, sessionID, inferred, path, backendStart, backendEnd)
@@ -258,3 +259,24 @@ func (g *Gateway) nonstreamCommit(w http.ResponseWriter, cc *chatContext, resp *
 var _ = strings.TrimSpace
 var _ = model.ToolSpec{}
 var _ = schema.Schema{}
+
+// setRepairHeader lists the repair kinds applied to the delivered tool calls
+// (e.g. "double_escaped_string_breaks,coerce_string_to_integer"), so a
+// client or harness can see which policy changed the model output. Kinds
+// only; never argument content.
+func setRepairHeader(w http.ResponseWriter, o reliability.Outcome) {
+	if !o.Repaired {
+		return
+	}
+	seen := map[string]bool{}
+	var kinds []string
+	for _, r := range o.Repairs {
+		if !seen[r.Kind] {
+			seen[r.Kind] = true
+			kinds = append(kinds, r.Kind)
+		}
+	}
+	if len(kinds) > 0 {
+		w.Header().Set("X-Baton-Repairs", strings.Join(kinds, ","))
+	}
+}

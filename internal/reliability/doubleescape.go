@@ -2,22 +2,51 @@ package reliability
 
 import (
 	"encoding/json"
+	"path"
+	"regexp"
 	"strings"
 
 	"github.com/yashlabs-opensource/baton/internal/parser"
 )
 
-// DoubleEscapePolicy enables a narrow, opt-in correction for models that emit
-// literal backslash-n sequences inside a JSON string value (for example a file
-// writer's "content" argument). It is disabled by default because a global
-// rewrite would corrupt regexes, raw strings and Windows paths.
+// DoubleEscapePolicy enables a narrow, opt-in correction for one model
+// failure signature: a whole multi-line file emitted on a single line, with
+// literal backslash-n sequences where line breaks belong, inside a JSON
+// string value (for example a file writer's "content" argument). Observed on
+// Qwen2.5-7B-Instruct-AWQ via vLLM's Hermes tool parser (Operation
+// Ascension, 4 of 20 championship tasks, every arm).
 //
-// Tools and Fields must both be explicitly allowlisted; only top-level string
-// fields are considered. The correction abstains when the value contains any
-// other backslash escape, a doubled backslash, or no target sequence.
+// It is disabled by default because a general unescape corrupts intentional
+// escapes. Tools and Fields must both be explicitly allowlisted; only
+// top-level string fields are considered. The correction abstains unless all
+// of the following hold (Operation Ascension adversarial corpus,
+// testdata/escape_corpus.json):
+//
+//   - the value contains no real line break (a value that already has line
+//     breaks is not the failure signature; its \n is likely intentional);
+//   - every backslash is followed by n, t or r (any other escape or a doubled
+//     backslash suggests a regex, raw string, path or nested serialization);
+//   - no escape sits inside a quoted region ('…', "…", `…`), where \n is
+//     normally an intended string escape;
+//   - the value does not look like a Windows path (drive letter, or two
+//     consecutive backslash-separated name segments) or a regular expression
+//     (an escape directly next to / [ ] | ^ * + ?);
+//   - when Extensions is set, the sibling PathField argument ends in one of
+//     them.
+//
+// The rewrite is \n → LF, \t → TAB, \r → CR, applied only to that field.
+// It cannot establish that the result is what the model meant; it makes the
+// value consistent with the signature above. The original schema is
+// validated afterwards as usual.
 type DoubleEscapePolicy struct {
 	Tools  map[string]bool
 	Fields map[string]bool
+	// PathField names the sibling argument holding the target file path
+	// (default "path"). Used only when Extensions is non-empty.
+	PathField string
+	// Extensions, when non-empty, restricts the correction to files whose
+	// path ends in one of these (lower-case, with dot), e.g. ".py".
+	Extensions map[string]bool
 }
 
 func (p *DoubleEscapePolicy) enabled() bool {
@@ -28,14 +57,17 @@ func (p *DoubleEscapePolicy) allows(tool string) bool {
 	return p.enabled() && p.Tools[tool]
 }
 
-// repairDoubleEscaped returns repaired arguments and a record when exactly one
-// or more allowlisted top-level string fields changed.
+// repairDoubleEscaped returns repaired arguments and a record when one or
+// more allowlisted top-level string fields changed.
 func repairDoubleEscaped(tool string, args []byte, p *DoubleEscapePolicy) ([]byte, *parser.RepairRecord, bool) {
 	if !p.allows(tool) {
 		return args, nil, false
 	}
 	var obj map[string]json.RawMessage
 	if err := json.Unmarshal(args, &obj); err != nil {
+		return args, nil, false
+	}
+	if len(p.Extensions) > 0 && !p.extensionAllowed(obj) {
 		return args, nil, false
 	}
 	changed := false
@@ -47,7 +79,7 @@ func repairDoubleEscaped(tool string, args []byte, p *DoubleEscapePolicy) ([]byt
 		if err := json.Unmarshal(raw, &s); err != nil {
 			continue
 		}
-		if !hasDoubleEscapedBreak(s) || ambiguousEscapes(s) {
+		if !eligibleDoubleEscaped(s) {
 			continue
 		}
 		s = strings.ReplaceAll(s, `\n`, "\n")
@@ -74,13 +106,63 @@ func repairDoubleEscaped(tool string, args []byte, p *DoubleEscapePolicy) ([]byt
 	return out, rec, true
 }
 
-func hasDoubleEscapedBreak(s string) bool {
-	return strings.Contains(s, `\n`) || strings.Contains(s, `\t`) || strings.Contains(s, `\r`)
+func (p *DoubleEscapePolicy) extensionAllowed(obj map[string]json.RawMessage) bool {
+	field := p.PathField
+	if field == "" {
+		field = "path"
+	}
+	var target string
+	if raw, ok := obj[field]; !ok || json.Unmarshal(raw, &target) != nil {
+		return false
+	}
+	return p.Extensions[strings.ToLower(path.Ext(strings.ReplaceAll(target, `\`, "/")))]
 }
 
-// ambiguousEscapes is the abstention rule. Any backslash followed by a
-// character other than n/t/r, or a doubled backslash, means the value may
-// contain an intentional raw string, regex or path. Do not touch it.
+// eligibleDoubleEscaped applies every abstention rule documented on
+// DoubleEscapePolicy.
+func eligibleDoubleEscaped(s string) bool {
+	if !strings.Contains(s, `\n`) || strings.ContainsAny(s, "\n\r") {
+		return false
+	}
+	if ambiguousEscapes(s) || windowsPathLike.MatchString(s) || escapeNextToRegexSyntax(s) {
+		return false
+	}
+	return !escapeInsideQuotes(s)
+}
+
+// escapeNextToRegexSyntax reports an escape that looks like part of a
+// regular expression: directly preceded by [ | ^ or a lone /, or directly
+// followed by ] | * + ? or a lone / (/\n/, [^\n]+, \r\n|\n). Comment
+// delimiters (// and /* */) next to a line break are normal in collapsed
+// source and do not count. When regex-shaped, the correction abstains.
+func escapeNextToRegexSyntax(s string) bool {
+	for i := 0; i+1 < len(s); i++ {
+		if s[i] != '\\' {
+			continue
+		}
+		if i > 0 {
+			switch p := s[i-1]; {
+			case p == '[' || p == '|' || p == '^':
+				return true
+			case p == '/' && !(i > 1 && (s[i-2] == '*' || s[i-2] == '/')):
+				return true
+			}
+		}
+		if i+2 < len(s) {
+			switch n := s[i+2]; {
+			case n == ']' || n == '|' || n == '*' || n == '+' || n == '?':
+				return true
+			case n == '/' && !(i+3 < len(s) && (s[i+3] == '/' || s[i+3] == '*')):
+				return true
+			}
+		}
+		i++
+	}
+	return false
+}
+
+// ambiguousEscapes reports a backslash followed by anything other than n, t
+// or r, a doubled backslash, or a trailing backslash.
 func ambiguousEscapes(s string) bool {
 	for i := 0; i < len(s); i++ {
 		if s[i] != '\\' {
@@ -94,6 +176,40 @@ func ambiguousEscapes(s string) bool {
 			i++
 		default:
 			return true
+		}
+	}
+	return false
+}
+
+// windowsPathLike matches a standalone drive prefix followed by a name
+// (C:\new, but not the "x:\n    " of Python or "b:\n" of YAML) or two
+// consecutive backslash-separated name segments of two or more characters
+// (data\new\report.csv). Code emitted on one line has \n followed by
+// whitespace, punctuation or another \n far more often than by a
+// multi-character name and another backslash; when it does, the correction
+// abstains (a missed repair, not a wrong one).
+var windowsPathLike = regexp.MustCompile(`(?:^|[^\w])[A-Za-z]:\\[\w.-]{2,}|[\w.-]\\[\w.-]{2,}\\[\w.-]`)
+
+// escapeInsideQuotes scans the escaped text with a minimal lexer that tracks
+// single, double and backtick quotes, and reports whether any backslash
+// escape occurs inside a quoted region. Unbalanced quotes leave the scanner
+// "inside", which makes the correction abstain.
+func escapeInsideQuotes(s string) bool {
+	var quote byte
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		switch {
+		case c == '\\':
+			if quote != 0 {
+				return true
+			}
+			i++ // the escape letter itself
+		case quote != 0:
+			if c == quote {
+				quote = 0
+			}
+		case c == '"' || c == '\'' || c == '`':
+			quote = c
 		}
 	}
 	return false

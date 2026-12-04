@@ -1,0 +1,281 @@
+[
+ {
+  "id": "py_fail_simple",
+  "category": "python",
+  "path": "a.py",
+  "content": "def q2_create_001():\\n    return 155",
+  "should_repair": true,
+  "intended": "def q2_create_001():\n    return 155",
+  "note": ""
+ },
+ {
+  "id": "py_fail_multi",
+  "category": "python",
+  "path": "a.py",
+  "content": "import os\\n\\ndef f(x):\\n    if x:\\n        return 1\\n    return 2\\n",
+  "should_repair": true,
+  "intended": "import os\n\ndef f(x):\n    if x:\n        return 1\n    return 2\n",
+  "note": ""
+ },
+ {
+  "id": "py_fail_tabs",
+  "category": "python",
+  "path": "a.py",
+  "content": "def f():\\n\\treturn 1",
+  "should_repair": true,
+  "intended": "def f():\n\treturn 1",
+  "note": ""
+ },
+ {
+  "id": "js_fail",
+  "category": "javascript",
+  "path": "a.js",
+  "content": "function f() {\\n  return 1;\\n}\\nmodule.exports = f;",
+  "should_repair": true,
+  "intended": "function f() {\n  return 1;\n}\nmodule.exports = f;",
+  "note": ""
+ },
+ {
+  "id": "json_file_fail",
+  "category": "json",
+  "path": "c.json",
+  "content": "{\\n  \"name\": \"x\",\\n  \"value\": 3\\n}",
+  "should_repair": true,
+  "intended": "{\n  \"name\": \"x\",\n  \"value\": 3\n}",
+  "note": ""
+ },
+ {
+  "id": "md_fail",
+  "category": "markdown",
+  "path": "README.md",
+  "content": "# Title\\n\\nSome text.\\n- item",
+  "should_repair": true,
+  "intended": "# Title\n\nSome text.\n- item",
+  "note": ""
+ },
+ {
+  "id": "yaml_fail",
+  "category": "yaml",
+  "path": "c.yaml",
+  "content": "a: 1\\nb:\\n  - x",
+  "should_repair": true,
+  "intended": "a: 1\nb:\n  - x",
+  "note": ""
+ },
+ {
+  "id": "py_fail_with_string_without_escape",
+  "category": "python",
+  "path": "a.py",
+  "content": "def f():\\n    return \"ok\"",
+  "should_repair": true,
+  "intended": "def f():\n    return \"ok\"",
+  "note": ""
+ },
+ {
+  "id": "py_print_escape_oneline",
+  "category": "python",
+  "path": null,
+  "content": "print(\"a\\nb\")",
+  "should_repair": false,
+  "intended": null,
+  "note": "single-line program whose string literal intends \\n"
+ },
+ {
+  "id": "py_multiline_with_escape",
+  "category": "python",
+  "path": null,
+  "content": "def f():\n    return \"a\\nb\"\n",
+  "should_repair": false,
+  "intended": null,
+  "note": "real newlines present; \\n is inside a string literal"
+ },
+ {
+  "id": "py_multiline_prose_escape",
+  "category": "python",
+  "path": null,
+  "content": "# The \\n sequence ends a line\nx = 1\n",
+  "should_repair": false,
+  "intended": null,
+  "note": "real newlines; \\n mentioned in a comment"
+ },
+ {
+  "id": "js_console_escape",
+  "category": "javascript",
+  "path": null,
+  "content": "console.log('a\\nb');",
+  "should_repair": false,
+  "intended": null,
+  "note": ""
+ },
+ {
+  "id": "js_template_escape",
+  "category": "javascript",
+  "path": null,
+  "content": "const s = `line\\nnext`;",
+  "should_repair": false,
+  "intended": null,
+  "note": ""
+ },
+ {
+  "id": "regex_d",
+  "category": "regex",
+  "path": null,
+  "content": "re.compile(r\"\\d+\\n\")",
+  "should_repair": false,
+  "intended": null,
+  "note": "\\d makes it ambiguous"
+ },
+ {
+  "id": "regex_quoted_n",
+  "category": "regex",
+  "path": null,
+  "content": "pattern = \"^a\\n$\"",
+  "should_repair": false,
+  "intended": null,
+  "note": ""
+ },
+ {
+  "id": "regex_bare",
+  "category": "regex",
+  "path": null,
+  "content": "^\\s*\\n",
+  "should_repair": false,
+  "intended": null,
+  "note": ""
+ },
+ {
+  "id": "json_string_escape_oneline",
+  "category": "json",
+  "path": null,
+  "content": "{\"msg\": \"line1\\nline2\"}",
+  "should_repair": false,
+  "intended": null,
+  "note": "a JSON file whose string value intends the \\n escape"
+ },
+ {
+  "id": "json_nested_serialized",
+  "category": "json",
+  "path": null,
+  "content": "{\"a\": \"{\\\"b\\\": 1}\"}",
+  "should_repair": false,
+  "intended": null,
+  "note": ""
+ },
+ {
+  "id": "win_path_txt",
+  "category": "windows_path",
+  "path": null,
+  "content": "C:\\new\\table.txt",
+  "should_repair": false,
+  "intended": null,
+  "note": "\\n and \\t are path separators here"
+ },
+ {
+  "id": "win_path_in_text",
+  "category": "windows_path",
+  "path": null,
+  "content": "Saved to C:\\Users\\nina\\notes.txt",
+  "should_repair": false,
+  "intended": null,
+  "note": ""
+ },
+ {
+  "id": "win_relative_path",
+  "category": "windows_path",
+  "path": null,
+  "content": "data\\new\\report.csv",
+  "should_repair": false,
+  "intended": null,
+  "note": ""
+ },
+ {
+  "id": "unc_path",
+  "category": "windows_path",
+  "path": null,
+  "content": "\\\\server\\share\\new",
+  "should_repair": false,
+  "intended": null,
+  "note": ""
+ },
+ {
+  "id": "md_doc_backtick",
+  "category": "docs",
+  "path": null,
+  "content": "Use `\\n` to insert a newline.",
+  "should_repair": false,
+  "intended": null,
+  "note": ""
+ },
+ {
+  "id": "md_doc_quoted",
+  "category": "docs",
+  "path": null,
+  "content": "Write \"\\n\" for a line break and \"\\t\" for a tab.",
+  "should_repair": false,
+  "intended": null,
+  "note": ""
+ },
+ {
+  "id": "shell_echo",
+  "category": "shell",
+  "path": null,
+  "content": "echo -e \"a\\nb\" > out.txt",
+  "should_repair": false,
+  "intended": null,
+  "note": ""
+ },
+ {
+  "id": "c_printf_multiline",
+  "category": "c",
+  "path": null,
+  "content": "#include <stdio.h>\nint main(){ printf(\"%d\\n\", 1); }\n",
+  "should_repair": false,
+  "intended": null,
+  "note": ""
+ },
+ {
+  "id": "c_printf_oneline",
+  "category": "c",
+  "path": null,
+  "content": "int main(){ printf(\"%d\\n\", 1); }",
+  "should_repair": false,
+  "intended": null,
+  "note": ""
+ },
+ {
+  "id": "csv_multiline",
+  "category": "text",
+  "path": null,
+  "content": "a,b\n1,2\n",
+  "should_repair": false,
+  "intended": null,
+  "note": "no escapes at all"
+ },
+ {
+  "id": "plain_multiline",
+  "category": "text",
+  "path": null,
+  "content": "line1\nline2",
+  "should_repair": false,
+  "intended": null,
+  "note": ""
+ },
+ {
+  "id": "nested_double_escape",
+  "category": "python",
+  "path": null,
+  "content": "x = \"a\\\\nb\"",
+  "should_repair": false,
+  "intended": null,
+  "note": "doubled backslash"
+ },
+ {
+  "id": "prose_unquoted_escape_oneline",
+  "category": "docs",
+  "path": null,
+  "content": "Newlines are written as \\n in C.",
+  "should_repair": false,
+  "intended": null,
+  "note": "single line, unquoted mention: hard case"
+ }
+]
