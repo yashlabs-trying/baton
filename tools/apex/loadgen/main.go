@@ -48,7 +48,7 @@ func fail(reason string, ttfb time.Duration, n int64) outcome {
 }
 
 // classify consumes resp and decides whether it is a complete success.
-func classify(resp *http.Response, t0 time.Time, stream bool, required []string) outcome {
+func classify(resp *http.Response, t0 time.Time, stream bool, required []string, forbidden ...string) outcome {
 	defer resp.Body.Close()
 	var buf bytes.Buffer
 	var first time.Duration
@@ -83,6 +83,11 @@ func classify(resp *http.Response, t0 time.Time, stream bool, required []string)
 	for _, h := range required {
 		if resp.Header.Get(h) == "" {
 			return fail("missing_header:"+h, first, n)
+		}
+	}
+	for _, h := range forbidden {
+		if resp.Header.Get(h) != "" {
+			return fail("unexpected_header:"+h, first, n)
 		}
 	}
 	var reason string
@@ -194,9 +199,11 @@ func main() {
 	dur := flag.Duration("d", 10*time.Second, "measured duration")
 	warm := flag.Duration("warmup", 2*time.Second, "unmeasured warmup")
 	label := flag.String("label", "", "label echoed in the output")
-	var hdrs, required multi
+	strict := flag.Bool("strict", false, "exit 1 if any measured request failed or none succeeded")
+	var hdrs, required, forbidden multi
 	flag.Var(&hdrs, "H", "request header 'Name: value' (repeatable)")
 	flag.Var(&required, "require-header", "response header that must be present for success (repeatable)")
+	flag.Var(&forbidden, "forbid-header", "response header that must be absent for success (repeatable)")
 	flag.Parse()
 	body, err := os.ReadFile(*bodyPath)
 	if err != nil || *url == "" {
@@ -240,7 +247,7 @@ func main() {
 						o.reason = "transport_eof"
 					}
 				} else {
-					o = classify(resp, t0, stream, required)
+					o = classify(resp, t0, stream, required, forbidden...)
 				}
 				d := time.Since(t0)
 				mu.Lock()
@@ -281,7 +288,10 @@ func main() {
 		"p50_ms": pct(lat, 0.50), "p95_ms": pct(lat, 0.95), "p99_ms": pct(lat, 0.99),
 		"ttfb_p50_ms": pct(ttfb, 0.50), "ttfb_p99_ms": pct(ttfb, 0.99),
 		"mib_per_s": float64(bytesIn) / (1 << 20) / elapsed.Seconds(), "request_bytes": len(body),
-		"required_headers": required}
+		"required_headers": required, "forbidden_headers": forbidden}
 	b, _ := json.Marshal(out)
 	fmt.Println(string(b))
+	if *strict && (nfail > 0 || ok == 0) {
+		os.Exit(1)
+	}
 }

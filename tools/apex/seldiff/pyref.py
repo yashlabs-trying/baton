@@ -5,9 +5,11 @@ frozen Python reference (tools/intelligence_lab/lab/interventions.py,
 LexicalPrune with restore=True). Emits one JSON line per case with the
 reference's model-facing tool names on turn 1 and turn 2.
 
-    python3 -I tools/apex/seldiff/pyref.py --cases 5000 --seed 1 > cases.jsonl
+    PYTHONHASHSEED=0 python3 -P -s tools/apex/seldiff/pyref.py --cases 5000 --seed 1 > cases.jsonl
     go run ./tools/apex/seldiff < cases.jsonl > go.jsonl
-    python3 -I tools/apex/seldiff/pyref.py --compare cases.jsonl go.jsonl
+    PYTHONHASHSEED=0 python3 -P -s tools/apex/seldiff/pyref.py --compare cases.jsonl go.jsonl
+
+Do not use -I to vary hash seeds: it implies -E, which ignores PYTHONHASHSEED.
 
 Scope note: the reference has no minimum-catalog gate (that was applied per
 arm). Cases with fewer than MIN_TOOLS tools record the reference output but are

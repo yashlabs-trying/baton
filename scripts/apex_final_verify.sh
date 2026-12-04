@@ -1,16 +1,21 @@
 #!/usr/bin/env bash
-# Operation Apex II — executable verification on a network-enabled Linux/WSL2
-# host. Runs every gate the build sandbox could not: real-dependency suite,
-# matched binaries (baton-apex-rc1 vs HEAD), binary qualification smoke,
-# executable benchmarks, container smoke, release build, optional soak.
+# Baton final local engineering closure — executable verification on a
+# network-enabled Linux/WSL2 host. Runs every gate the build sandbox could
+# not: real-dependency suite, matched binaries (baton-apex-rc1 vs HEAD),
+# selector differential with verified hash seeds, focused fuzz, binary
+# qualification smoke, binary network fault matrix, executable benchmarks
+# with a preregistered regression gate, container smoke, release build, and
+# (SOAK=1) the in-process soak, a 30-minute representative network soak of
+# the release binary and a separate 10-minute adversarial network soak.
 #
-#   scripts/apex_final_verify.sh                 # ~25 min
-#   SOAK=1 scripts/apex_final_verify.sh          # + 2 x 40 min soak
-#   OUT=/tmp/ev QUICK=1 scripts/apex_final_verify.sh   # short benchmarks
+#   SOAK=1 scripts/apex_final_verify.sh          # full closure (~2.5 h)
+#   scripts/apex_final_verify.sh                 # without soak: INCOMPLETE
+#   OUT=/tmp/ev QUICK=1 scripts/apex_final_verify.sh   # short benchmarks: INCOMPLETE
 #
 # Every step runs even if an earlier one failed; exit codes are in
-# $OUT/summary.txt and the script exits non-zero if any step failed.
-# No paid service is contacted: all inference goes to local mocks.
+# $OUT/summary.txt. overall=PASS only if every mandatory step ran and passed;
+# a skipped mandatory step (SKIP_*, QUICK, no SOAK) gives overall=INCOMPLETE
+# and exit 2. No paid service is contacted: all inference goes to local mocks.
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
@@ -23,7 +28,9 @@ REPEATS="${REPEATS:-3}"; [ "${QUICK:-0}" = 1 ] && REPEATS=1
 TOKEN="apex-verify-$(head -c 12 /dev/urandom | od -An -tx1 | tr -d ' \n')"
 export BATON_VERIFY_TOKEN="$TOKEN"
 status=0
+SKIPPED=""
 : > "$OUT/summary.txt"
+skip() { note "$1 SKIPPED ($2)"; SKIPPED="$SKIPPED $1"; }
 note() { echo "$*" | tee -a "$OUT/summary.txt"; }
 step() {
   local name="$1"; shift
@@ -56,31 +63,47 @@ step list_packages sh -c "$GO list ./... | tee $OUT/packages.txt | wc -l"
 # ---------- Research equivalence (Python reference, unmodified) ----------
 seldiff() {
   $GO build -o "$BIN/seldiff" ./tools/apex/seldiff || return 1
-  local rc=0
-  for s in 1 2 3; do
+  local rc=0 P="$OUT/seldiff_hashseed_proof.txt"; : > "$P"
+  # python -I implies -E, which ignores PYTHONHASHSEED: earlier evidence that
+  # labelled runs with seeds was produced with random per-process seeds.
+  # -P -s keeps the isolation that matters here (no script-dir or user
+  # site-packages on sys.path) while honouring PYTHONHASHSEED.
+  PY() { env -u PYTHONPATH -u PYTHONHOME -u PYTHONSTARTUP PYTHONHASHSEED="$1" python3 -P -s "${@:2}"; }
+  local probe='import sys; print(sys.flags.hash_randomization, hash("baton-seed-probe"))'
+  echo "control: python3 -I with PYTHONHASHSEED=15838 twice -> $(PYTHONHASHSEED=15838 python3 -I -c "$probe") / $(PYTHONHASHSEED=15838 python3 -I -c "$probe") (differ => -I ignored the seed)" >> "$P"
+  for s in 1 2 3 4; do
     local n=3000; [ $s -gt 1 ] && n=5000
-    local hs=0; [ $s = 2 ] && hs=15838; [ $s = 3 ] && hs=23757
-    PYTHONHASHSEED=$hs python3 -I tools/apex/seldiff/pyref.py --cases $n --seed $s > "$OUT/cases_s$s.jsonl" || rc=1
+    local hs; case $s in 1) hs=0;; 2) hs=15838;; 3) hs=23757;; 4) hs=random;; esac
+    local a b; a=$(PY $hs -c "$probe"); b=$(PY $hs -c "$probe")
+    echo "run=$s PYTHONHASHSEED=$hs probe1=[$a] probe2=[$b]" >> "$P"
+    if [ "$hs" != random ]; then
+      [ "$a" = "$b" ] || { echo "hash seed $hs not applied" >> "$P"; rc=1; }
+      [ "$hs" = 0 ] && { [ "${a%% *}" = 0 ] || rc=1; }
+    fi
+    PY $hs tools/apex/seldiff/pyref.py --cases $n --seed $s > "$OUT/cases_s$s.jsonl" || rc=1
     "$BIN/seldiff" < "$OUT/cases_s$s.jsonl" > "$OUT/go_s$s.jsonl" || rc=1
-    python3 -I tools/apex/seldiff/pyref.py --compare "$OUT/cases_s$s.jsonl" "$OUT/go_s$s.jsonl" > /dev/null 2>> "$OUT/seldiff_summary.txt" || rc=1
+    PY $hs tools/apex/seldiff/pyref.py --compare "$OUT/cases_s$s.jsonl" "$OUT/go_s$s.jsonl" > /dev/null 2>> "$OUT/seldiff_summary.txt" || rc=1
   done
-  cat "$OUT/seldiff_summary.txt"; return $rc
+  cat "$P" "$OUT/seldiff_summary.txt"; return $rc
 }
 step selector_differential seldiff
 
 # ---------- Focused fuzz (changed code) ----------
 fuzz() {
-  local ft="${FUZZTIME:-60s}" rc=0
-  for t in "internal/schema FuzzPhase106Compile" "internal/compat FuzzGeminiToolName" "internal/compat FuzzPrepareSafety" \
-           "internal/compat FuzzScanTopLevel" "internal/protocol FuzzSSEDecoder" "internal/toolselect FuzzPlan" \
-           "internal/toolselect FuzzPyDumps" "internal/gateway FuzzReadBody"; do
+  local ft="${FUZZTIME:-60s}" rc=0 t trc
+  for t in "internal/schema FuzzPhase106Compile" "internal/schema FuzzUnenforcedSubset" "internal/compat FuzzGeminiToolName" \
+           "internal/compat FuzzPrepareSafety" "internal/compat FuzzScanTopLevel" "internal/protocol FuzzSSEDecoder" \
+           "internal/toolselect FuzzPlan" "internal/toolselect FuzzPyDumps" "internal/gateway FuzzReadBody"; do
     set -- $t
-    $GO test -run '^$' -fuzz "^$2\$" -fuzztime "$ft" ./$1 > "$OUT/fuzz_$2.log" 2>&1 || rc=1
-    echo "$2 exit=$? $(grep -o 'execs: [0-9]*' "$OUT/fuzz_$2.log" | tail -1)"
+    $GO test -run '^$' -fuzz "^$2\$" -fuzztime "$ft" ./$1 > "$OUT/fuzz_$2.log" 2>&1
+    trc=$?
+    [ $trc -eq 0 ] || rc=1
+    echo "{\"target\":\"$2\",\"package\":\"$1\",\"exit\":$trc,\"fuzztime\":\"$ft\",\"last\":\"$(grep -o 'execs: [0-9]*' "$OUT/fuzz_$2.log" | tail -1)\"}" | tee -a "$OUT/fuzz_results.jsonl"
   done
   return $rc
 }
-[ "${SKIP_FUZZ:-0}" = 1 ] || step fuzz_focused fuzz
+: > "$OUT/fuzz_results.jsonl"
+if [ "${SKIP_FUZZ:-0}" = 1 ]; then skip fuzz_focused SKIP_FUZZ=1; else step fuzz_focused fuzz; fi
 
 # ---------- Matched binaries: rc1 vs HEAD ----------
 build_pair() {
@@ -97,6 +120,38 @@ step build_binaries build_pair
 # ---------- Binary qualification smoke (all Baton arms) ----------
 step qualification_smoke python3 -I tools/apex/qualsmoke/qualsmoke.py --baton "$BIN/baton-final" --out "$OUT/qualification_smoke_results.jsonl"
 
+# ---------- Binary network fault matrix ----------
+fault_matrix() {
+  $GO build -o "$BIN/faultmatrix" ./tools/apex/faultmatrix || return 1
+  # The expectation table must be the committed one (no silent edits).
+  "$BIN/faultmatrix" -prereg > "$OUT/fault_matrix_expectations.jsonl" || return 1
+  diff -u reports/apex-closure/fault_matrix_expectations_final.jsonl "$OUT/fault_matrix_expectations.jsonl" || { echo "expectations differ from the committed table"; return 1; }
+  "$BIN/faultmatrix" -baton "$BIN/baton-final" -profiles "$ROOT/profiles/models" -out "$OUT/fault_matrix_results.jsonl"
+}
+step fault_matrix fault_matrix
+
+# ---------- Pinned LiteLLM smoke arm (optional; never installed by this script) ----------
+litellm_arm() {
+  local want; want=$(cat tools/apex/litellm_pin.txt)
+  local have; have=$(python3 -c 'import importlib.metadata as m; print(m.version("litellm"))' 2>/dev/null || true)
+  if [ -z "$have" ] || [ "$have" != "$want" ]; then
+    echo "{\"arm\":\"B_litellm\",\"classification\":\"UNQUALIFIED\",\"reason\":\"litellm $want not installed (found: ${have:-none})\"}" | tee "$OUT/litellm_arm.jsonl"
+    return 0
+  fi
+  local mp=19600 lp=19610
+  python3 -I tools/apex/qualsmoke/qualsmoke.py --mock-only $mp > "$OUT/litellm_mock.log" 2>&1 & local mpid=$!
+  litellm --model openai/qwen2.5-0.5b-instruct --api_base "http://127.0.0.1:$mp/v1" --port $lp > "$OUT/litellm.log" 2>&1 & local lpid=$!
+  PIDS="$PIDS $mpid $lpid"
+  for _ in $(seq 150); do curl -s -o /dev/null "http://127.0.0.1:$lp/health/liveliness" && break; sleep 0.2; done
+  mkbody 64 0 "$OUT/l_small.json"; mkbody 64 1 "$OUT/l_stream.json"
+  local rc=0
+  for b in l_small l_stream; do
+    "$BIN/loadgen" -strict -url "http://127.0.0.1:$lp/v1/chat/completions" -body "$OUT/$b.json" -c 4 -d 5s -warmup 1s -label "litellm/$b" -H "Authorization: Bearer sk-local" >> "$OUT/litellm_arm.jsonl" || rc=1
+  done
+  kill $lpid $mpid; return $rc
+}
+step litellm_arm litellm_arm
+
 # ---------- Executable performance ----------
 mkbody() { # mkbody <bytes> <stream> <file>
   python3 -I -c "import json,sys; n=int(sys.argv[1]); print(json.dumps({'model':'qwen2.5-0.5b-instruct','stream':sys.argv[2]=='1','messages':[{'role':'user','content':'x'*n}]}))" "$1" "$2" > "$3"
@@ -106,6 +161,12 @@ mkcatalog() { # 120-tool catalog request
 import json
 tools=[{'type':'function','function':{'name':('read_file','write_file')[i] if i<2 else 'svc_%d'%i,'description':'manage invoices customers orders op %d'%i,'parameters':{'type':'object','properties':{'id':{'type':'string'}},'required':['id']}}} for i in range(120)]
 print(json.dumps({'model':'qwen2.5-0.5b-instruct','messages':[{'role':'user','content':'update invoice'}],'tools':tools}))" > "$1"
+}
+mkstructured() {
+  python3 -I -c "
+import json
+s={'type':'object','properties':{'name':{'type':'string'},'port':{'type':'integer','minimum':1}},'required':['name','port'],'additionalProperties':False}
+print(json.dumps({'model':'qwen2.5-0.5b-instruct','messages':[{'role':'user','content':'config'}],'response_format':{'type':'json_schema','json_schema':{'name':'c','schema':s}}}))" > "$1"
 }
 perfcfg() { # perfcfg <port> <upstream> <catalog on|off>
   local cat="mode: off"
@@ -149,7 +210,7 @@ rss_kb() { awk '/VmRSS/{print $2}' /proc/$1/status 2>/dev/null; }
 perf() {
   $GO build -o "$BIN/loadgen" ./tools/apex/loadgen && $GO build -o "$BIN/mockvllm" ./benchmarks/mockvllm || return 1
   local mp=19300; "$BIN/mockvllm" -addr 127.0.0.1:$mp > "$OUT/mockvllm.log" 2>&1 & local mpid=$!; PIDS="$PIDS $mpid"; sleep 0.5
-  mkbody 64 0 "$OUT/b_small.json"; mkbody 64 1 "$OUT/b_stream.json"; mkcatalog "$OUT/b_catalog.json"
+  mkbody 64 0 "$OUT/b_small.json"; mkbody 64 1 "$OUT/b_stream.json"; mkcatalog "$OUT/b_catalog.json"; mkstructured "$OUT/b_structured.json"
   for sz in 1024 10240 102400 1048576 4194304 8388608 16777216 33554432; do mkbody $sz 0 "$OUT/b_$sz.json"; done
   local R="$OUT/performance_samples.jsonl"; : > "$R"
   run_target() { # run_target <label> <url> <pid-or-0> <auth>
@@ -183,9 +244,17 @@ perf() {
     perfcfg $port $mp $cat > "$OUT/perf_catalog_$cat.yaml"
     "$BIN/baton-final" -config "$OUT/perf_catalog_$cat.yaml" > "$OUT/perf_catalog_$cat.log" 2>&1 & local cp=$!; PIDS="$PIDS $cp"
     waitport $port || return 1
+    local act=(-forbid-header X-Baton-Tool-Catalog-Selected); [ $cat = on ] && act=(-require-header X-Baton-Tool-Catalog-Selected)
     for rep in $(seq $REPEATS); do
-      "$BIN/loadgen" -url "http://127.0.0.1:$port/v1/chat/completions" -body "$OUT/b_catalog.json" -c 8 -d $DUR -warmup 1s -label "final/catalog120_$cat/c8/r$rep" -H "Authorization: Bearer $TOKEN" >> "$R"
+      "$BIN/loadgen" -url "http://127.0.0.1:$port/v1/chat/completions" -body "$OUT/b_catalog.json" -c 8 -d $DUR -warmup 1s -label "final/catalog120_$cat/c8/r$rep" "${act[@]}" -H "Authorization: Bearer $TOKEN" >> "$R"
     done
+    if [ $cat = off ]; then
+      # Structured-output validation (observe) on the same process: every
+      # response must carry X-Baton-Response-Validation, proving it ran.
+      for rep in $(seq $REPEATS); do
+        "$BIN/loadgen" -url "http://127.0.0.1:$port/v1/chat/completions" -body "$OUT/b_structured.json" -c 8 -d $DUR -warmup 1s -label "final/structured_observe/c8/r$rep" -require-header X-Baton-Response-Validation -H "Authorization: Bearer $TOKEN" >> "$R"
+      done
+    fi
     kill $cp; wait $cp 2>/dev/null; port=$((port+1))
   done
   kill $mpid
@@ -197,7 +266,13 @@ perf() {
   $GO tool pprof -top -sample_index=alloc_space -nodecount=25 "$OUT/mem.pprof" > "$OUT/alloc_top.txt" 2>/dev/null
   wc -l "$R"
 }
-[ "${SKIP_PERF:-0}" = 1 ] || step performance perf
+if [ "${SKIP_PERF:-0}" = 1 ]; then skip performance SKIP_PERF=1; skip performance_gate SKIP_PERF=1
+else
+  step performance perf
+  step perfgate_selftest python3 -I tools/apex/perfgate_selftest.py
+  step performance_gate sh -c "python3 -I tools/apex/perfgate.py tools/apex/perf_thresholds.json '$OUT/performance_samples.jsonl' > '$OUT/perf_gate.json'; rc=\$?; cat '$OUT/perf_gate.json'; exit \$rc"
+  [ "${QUICK:-0}" = 1 ] && skip performance_full_duration QUICK=1
+fi
 
 # ---------- Container ----------
 container_smoke() {
@@ -249,34 +324,87 @@ container_smoke() {
   docker save baton:apex-final | gzip -1 > "$OUT/baton-apex-final-image.tar.gz"
   kill $mpid; return $rc
 }
-[ "${SKIP_DOCKER:-0}" = 1 ] || step container_smoke container_smoke
+if [ "${SKIP_DOCKER:-0}" = 1 ]; then skip container_smoke SKIP_DOCKER=1; else step container_smoke container_smoke; fi
 
 # ---------- Release ----------
 release() { git diff --quiet && git diff --cached --quiet || { echo "dirty tree"; return 1; }; OUT="$OUT/dist" bash scripts/build_release.sh; }
 step release_build release
 
-# ---------- Soak (optional, ~80 min) ----------
-soak() {
+# ---------- Soak (SOAK=1, mandatory for closure, ~90 min) ----------
+soak_inprocess() {
   BATON_APEX_SOAK=30m BATON_APEX_ADVERSARIAL=10m BATON_APEX_SOAK_OUT="$OUT/soak_inprocess.jsonl" \
-    $GO test -count=1 -run '^TestApexSoak$' -timeout 0 ./internal/gateway || return 1
-  local mp=19500 port=19510 S="$OUT/soak_binary.jsonl"; : > "$S"
-  "$BIN/mockvllm" -addr 127.0.0.1:$mp > /dev/null 2>&1 & local mpid=$!; PIDS="$PIDS $mpid"
+    $GO test -count=1 -run '^TestApexSoak$' -timeout 0 -v ./internal/gateway
+}
+# Representative 30-minute network soak of the release binary: mixed small,
+# streaming, 120-tool catalog and 1 MiB requests over real TCP. Every load
+# generator must exit 0 with failed == 0 and the Baton process must stay
+# alive for the whole run.
+soak_network() {
+  [ -x "$BIN/loadgen" ] && [ -x "$BIN/mockvllm" ] || { $GO build -o "$BIN/loadgen" ./tools/apex/loadgen && $GO build -o "$BIN/mockvllm" ./benchmarks/mockvllm; } || return 1
+  for f in b_small:"mkbody 64 0" b_stream:"mkbody 64 1" b_1048576:"mkbody 1048576 0"; do [ -f "$OUT/${f%%:*}.json" ] || ${f#*:} "$OUT/${f%%:*}.json"; done
+  [ -f "$OUT/b_catalog.json" ] || mkcatalog "$OUT/b_catalog.json"
+  local mp=19500 port=19510 S="$OUT/soak_network.jsonl" D="${SOAK_NET_DURATION:-30m}"; : > "$S"
+  "$BIN/mockvllm" -addr 127.0.0.1:$mp > "$OUT/soak_mock.log" 2>&1 & local mpid=$!; PIDS="$PIDS $mpid"
   perfcfg $port $mp on > "$OUT/soak.yaml"
   "$BIN/baton-final" -config "$OUT/soak.yaml" > "$OUT/soak_baton.log" 2>&1 & local bp=$!; PIDS="$PIDS $bp"
   waitport $port || return 1
   sample() { echo "{\"t\":\"$(date -u +%FT%TZ)\",\"phase\":\"$1\",\"rss_kb\":$(rss_kb $bp),\"fds\":$(ls /proc/$bp/fd | wc -l),\"threads\":$(awk '/Threads/{print $2}' /proc/$bp/status)}" >> "$S"; }
   sample idle_before
-  local lg=""
+  local pids=() rc=0
   for body in b_small b_stream b_catalog b_1048576; do
-    "$BIN/loadgen" -url "http://127.0.0.1:$port/v1/chat/completions" -body "$OUT/$body.json" -c 16 -d 30m -warmup 0s -label "soak/$body" -H "Authorization: Bearer $TOKEN" >> "$S" &
-    lg="$lg $!"
+    local act=(); [ $body = b_catalog ] && act=(-require-header X-Baton-Tool-Catalog-Selected)
+    "$BIN/loadgen" -strict -url "http://127.0.0.1:$port/v1/chat/completions" -body "$OUT/$body.json" -c 16 -d "$D" -warmup 0s -label "soak_network/$body" "${act[@]}" -H "Authorization: Bearer $TOKEN" >> "$S" &
+    pids+=($!)
   done
-  for _ in $(seq 180); do sleep 10; sample load; done
-  wait $lg
+  local alive=1
+  while :; do
+    local running=0; for p in "${pids[@]}"; do kill -0 $p 2>/dev/null && running=1; done
+    [ $running = 1 ] || break
+    kill -0 $bp 2>/dev/null || { alive=0; echo "baton exited during the soak"; break; }
+    sample load; sleep 10
+  done
+  for p in "${pids[@]}"; do wait $p || { echo "loadgen pid $p exit=$?"; rc=1; }; done
+  [ $alive = 1 ] && kill -0 $bp 2>/dev/null || { echo "baton not alive at end of soak"; rc=1; }
   sleep 30; sample idle_after
-  kill $bp $mpid
+  python3 -I - "$S" <<'PY' || rc=1
+import json, sys
+rows = [json.loads(l) for l in open(sys.argv[1]) if l.strip()]
+lg = [r for r in rows if "rps" in r]
+bad = [r["label"] for r in lg if r.get("failed") or not r.get("ok")]
+smp = [r for r in rows if r.get("phase") in ("idle_before", "load", "idle_after")]
+before = next(r for r in smp if r["phase"] == "idle_before"); after = smp[-1]
+load = [r for r in smp if r["phase"] == "load"]
+half = load[len(load)//2:] if load else []
+growth = (max(r["rss_kb"] for r in half) / max(1, min(r["rss_kb"] for r in half))) if half else 0
+summary = {"loadgens": len(lg), "failed_labels": bad, "fds_before": before["fds"], "fds_after": after["fds"],
+           "rss_second_half_max_over_min": round(growth, 3)}
+ok = len(lg) == 4 and not bad and after["fds"] <= before["fds"] + 16 and growth <= 1.25
+summary["pass"] = ok
+print(json.dumps(summary)); sys.exit(0 if ok else 1)
+PY
+  kill $bp $mpid; wait $bp 2>/dev/null; return $rc
 }
-[ "${SOAK:-0}" = 1 ] && step soak soak
+# Separate 10-minute adversarial network soak after the representative one:
+# every upstream fault interleaved with healthy traffic against the release
+# binary, then recovery checks (faultkit.Runner.Soak).
+soak_adversarial() {
+  [ -x "$BIN/faultmatrix" ] || $GO build -o "$BIN/faultmatrix" ./tools/apex/faultmatrix || return 1
+  "$BIN/faultmatrix" -baton "$BIN/baton-final" -profiles "$ROOT/profiles/models" -soak "${SOAK_ADV_DURATION:-10m}" -workers 16 -out "$OUT/soak_adversarial.jsonl"
+}
+if [ "${SOAK:-0}" = 1 ]; then
+  step soak_inprocess soak_inprocess
+  step soak_network soak_network
+  step soak_adversarial soak_adversarial
+else
+  skip soak_inprocess "SOAK!=1"; skip soak_network "SOAK!=1"; skip soak_adversarial "SOAK!=1"
+fi
 
-note "overall=$([ $status = 0 ] && echo PASS || echo FAIL)"
-exit $status
+if [ $status != 0 ]; then
+  note "overall=FAIL"
+  exit 1
+elif [ -n "$SKIPPED" ]; then
+  note "overall=INCOMPLETE skipped:$SKIPPED"
+  exit 2
+fi
+note "overall=PASS"
+exit 0

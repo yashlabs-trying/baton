@@ -215,6 +215,9 @@ func main() {
 	out := flag.String("out", "", "JSONL results (default stdout)")
 	only := flag.String("only", "", "comma-separated case names")
 	prereg := flag.Bool("prereg", false, "print the preregistered expectation table and exit")
+	soak := flag.Duration("soak", 0, "run the adversarial network soak for this long instead of the matrix")
+	workers := flag.Int("workers", 16, "soak concurrency")
+	interval := flag.Duration("sample", 10*time.Second, "soak resource sampling interval")
 	flag.Parse()
 	if *prereg {
 		os.Stdout.Write(faultkit.Preregistration())
@@ -250,6 +253,20 @@ func main() {
 		if n != "" {
 			sel[n] = true
 		}
+	}
+	if *soak > 0 {
+		ok := r.Soak(*soak, *workers, *interval, func(m map[string]any) {
+			b, _ := json.Marshal(m)
+			fmt.Fprintln(w, string(b))
+			if m["phase"] == "summary" {
+				fmt.Fprintln(os.Stderr, string(b))
+			}
+		})
+		r.Close()
+		if !ok {
+			os.Exit(1)
+		}
+		return
 	}
 	failed := 0
 	pass := r.Run(sel, func(res faultkit.Result) {

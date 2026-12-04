@@ -1,0 +1,15 @@
+{
+  "_doc": "Preregistered before any executable run of this closure (committed with the gate). Medians over REPEATS of final vs the matched rc1 binary on the same host in the same run. A group fails if any condition fails. Samples with failed>0 fail the gate outright.",
+  "baseline": "rc1",
+  "candidate": "final",
+  "groups": {
+    "small":  {"match": "^{b}/small/c(\\d+)/r\\d+$",  "rps_min_ratio": 0.95, "p50_max_ratio": 1.05, "p50_slack_ms": 0.2, "p99_max_ratio": 1.15, "p99_slack_ms": 1.0},
+    "stream": {"match": "^{b}/stream/c(\\d+)/r\\d+$", "rps_min_ratio": 0.95, "p50_max_ratio": 1.05, "p50_slack_ms": 0.2, "p99_max_ratio": 1.15, "p99_slack_ms": 1.0},
+    "body":   {"match": "^{b}/body(\\d+)/c\\d+/r\\d+$", "rps_min_ratio": 0.95, "p50_max_ratio": 1.05, "p50_slack_ms": 0.5, "p99_max_ratio": 1.20, "p99_slack_ms": 2.0}
+  },
+  "rss_idle_max_ratio": 1.10,
+  "rss_after_load_max_ratio": 1.15,
+  "catalog": {"off": "final/catalog120_off/c8/r\\d+", "on": "final/catalog120_on/c8/r\\d+", "on_p50_max_extra_ms": 1.0, "on_rps_min_ratio": 0.80},
+  "structured": {"label": "final/structured_observe/c8/r\\d+", "plain": "final/small/c8/r\\d+", "p50_max_extra_ms": 0.5},
+  "required_labels_min": 40
+}

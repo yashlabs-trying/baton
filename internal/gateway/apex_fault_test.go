@@ -133,3 +133,25 @@ func TestApexFaultMatrix(t *testing.T) {
 		}
 	})
 }
+
+// TestApexAdversarialNetworkSoak runs the adversarial network soak in
+// process. Opt-in: BATON_APEX_NETSOAK=<duration> (e.g. 20s, 10m).
+func TestApexAdversarialNetworkSoak(t *testing.T) {
+	d, err := time.ParseDuration(os.Getenv("BATON_APEX_NETSOAK"))
+	if err != nil || d <= 0 {
+		t.Skip("set BATON_APEX_NETSOAK")
+	}
+	it := &inprocTarget{t: t, srv: map[string]*http.Server{}, adr: map[string]string{}}
+	r, err := faultkit.NewRunner(it)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer r.Close()
+	ok := r.Soak(d, 16, 5*time.Second, func(m map[string]any) {
+		b, _ := json.Marshal(m)
+		t.Log(string(b))
+	})
+	if !ok {
+		t.Fatal("adversarial soak failed")
+	}
+}

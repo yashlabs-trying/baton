@@ -46,10 +46,18 @@ spellings, k ∈ {1,2,4,6,8,12,30}, and histories with kept, pruned and unknown 
 
 | Seed | Cases | Eligible | Restores | Mismatches |
 |---|---|---|---|---|
-| 1 (hashseed 0) | 3,000 | 2,384 | 1,273 | **0** |
-| 2 (hashseed 15838) | 5,000 | 3,988 | 2,099 | **0** |
-| 3 (hashseed 23757) | 5,000 | 4,065 | 2,212 | **0** |
+| 1 (hashseed 0†) | 3,000 | 2,384 | 1,273 | **0** |
+| 2 (hashseed 15838†) | 5,000 | 3,988 | 2,099 | **0** |
+| 3 (hashseed 23757†) | 5,000 | 4,065 | 2,212 | **0** |
 | Baseline selector, seed 1 | 3,000 | 2,387 | 1,294 | 2,205 (1,466 different sets) |
+
+† Correction (final closure, 2026-12-04): these runs used `python3 -I`, which
+implies `-E` and ignores `PYTHONHASHSEED`, so each ran with a random hash seed,
+not the labelled one. The case counts above are unaffected (cases come from
+`random.Random(seed)`). The differential was rerun with the seeds actually
+applied (`python3 -P -s`, probe proof recorded) for 0, 15838, 23757 and random:
+18,000 cases, 0 mismatches, identical counts. See
+`reports/apex-closure/evidence/seldiff_hashseed_proof.txt`.
 
 Harness sensitivity: 4/4 injected mutations detected (doc length 1,465 mismatches;
 Kelvin sign 413; raw parameter bytes 1,363; kept-order output 2,147). The first

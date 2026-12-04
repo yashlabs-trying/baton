@@ -39,13 +39,17 @@ func serve(t *testing.T, status int, header map[string]string, body string, cut 
 }
 
 func run(t *testing.T, srv *httptest.Server, stream bool, required ...string) outcome {
+	return runF(t, srv, stream, required, nil)
+}
+
+func runF(t *testing.T, srv *httptest.Server, stream bool, required, forbidden []string) outcome {
 	t.Helper()
 	t0 := time.Now()
 	resp, err := http.Post(srv.URL, "application/json", strings.NewReader("{}"))
 	if err != nil {
 		return fail("transport_error", 0, 0)
 	}
-	return classify(resp, t0, stream, required)
+	return classify(resp, t0, stream, required, forbidden...)
 }
 
 func TestClassify(t *testing.T) {
@@ -87,6 +91,16 @@ func TestClassify(t *testing.T) {
 		if c.want != "" && (o.ok || o.reason != c.want) {
 			t.Errorf("%s: want %q, got ok=%v reason=%q", c.name, c.want, o.ok, o.reason)
 		}
+	}
+}
+
+func TestForbiddenHeader(t *testing.T) {
+	h := "X-Baton-Tool-Catalog-Selected"
+	if o := runF(t, serve(t, 200, map[string]string{h: "8"}, okJSON, false), false, nil, []string{h}); o.ok || o.reason != "unexpected_header:"+h {
+		t.Fatalf("forbidden header present: %+v", o)
+	}
+	if o := runF(t, serve(t, 200, nil, okJSON, false), false, nil, []string{h}); !o.ok {
+		t.Fatalf("forbidden header absent: %+v", o)
 	}
 }
 
