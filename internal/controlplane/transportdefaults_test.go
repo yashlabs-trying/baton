@@ -28,3 +28,20 @@ func TestIdleConnTimeoutDefaultsBySelfHostedRuntime(t *testing.T) {
 		}
 	}
 }
+
+func TestIdleConnTimeoutDefaultSkippedForMixedHostedProviders(t *testing.T) {
+	cfg := Default()
+	cfg.Backend.Name = "vllm"
+	cfg.Providers = []ProviderConfig{{Name: "oai", Provider: "openai"}}
+	cfg.applyTransportDefaults()
+	if cfg.Backend.IdleConnTimeout != 0 {
+		t.Fatalf("hosted provider shares the pool; want transport default, got %v", cfg.Backend.IdleConnTimeout)
+	}
+	cfg = Default()
+	cfg.Backend.Name = "vllm"
+	cfg.Providers = []ProviderConfig{{Name: "local-sglang", Provider: "sglang"}}
+	cfg.applyTransportDefaults()
+	if cfg.Backend.IdleConnTimeout != 4*time.Second {
+		t.Fatalf("all self-hosted: want 4s, got %v", cfg.Backend.IdleConnTimeout)
+	}
+}

@@ -324,7 +324,7 @@ func (t *Transport) postOnce(ctx context.Context, rawURL string, header http.Hea
 		}
 		if json.Unmarshal(raw, &env) == nil && env.Error.Message != "" {
 			msg = env.Error.Message
-			if env.Error.Code != "" {
+			if env.Error.Code != "" && safeUpstreamCode(env.Error.Code) {
 				code = env.Error.Code
 			}
 		}
@@ -335,6 +335,23 @@ func (t *Transport) postOnce(ctx context.Context, rawURL string, header http.Hea
 		}
 	}
 	return resp, nil
+}
+
+// safeUpstreamCode accepts an upstream error.code only when it is a short
+// identifier. A code is forwarded to clients and logs verbatim, unlike the
+// message (which is scrubbed), so free text there could carry an echoed
+// credential or upstream detail.
+func safeUpstreamCode(code string) bool {
+	if len(code) > 64 {
+		return false
+	}
+	for i := 0; i < len(code); i++ {
+		c := code[i]
+		if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '_' || c == '-' || c == '.') {
+			return false
+		}
+	}
+	return true
 }
 
 // ErrorClass names a transport error without its text (which may contain

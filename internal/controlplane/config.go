@@ -229,8 +229,8 @@ type BackendConfig struct {
 	// IdleConnTimeout closes pooled upstream connections idle this long.
 	// Set it below the upstream's keep-alive timeout (vLLM/SGLang/uvicorn
 	// default 5s) minus the round trip to avoid the keep-alive close race.
-	// 0 means 4s for self-hosted runtimes (backend.name vllm, sglang,
-	// llamacpp, tgi, lmdeploy) and 90s otherwise.
+	// 0 means 4s when every upstream is a self-hosted runtime (vllm,
+	// sglang, llamacpp, tgi, lmdeploy) and 90s otherwise.
 	IdleConnTimeout time.Duration `yaml:"idle_conn_timeout"`
 	// ConnectionReplay governs replay of requests lost to the keep-alive
 	// close race (written on a reused connection that the upstream closed
@@ -584,10 +584,31 @@ var selfHostedRuntimes = map[string]bool{
 
 // applyTransportDefaults fills transport settings whose safe value depends
 // on the backend runtime. Explicit configuration always wins.
+//
+// All upstreams share one connection pool, so the idle bound is global. The
+// 4s default applies only when every configured upstream is a self-hosted
+// runtime: a hosted provider (TLS, keep-alive of a minute or more) would pay
+// a new handshake after every 4s pause for no benefit. Mixed deployments
+// keep the 90s transport default; set idle_conn_timeout explicitly, or
+// enable connection_replay stale_only, there.
 func (c *Config) applyTransportDefaults() {
-	if c.Backend.IdleConnTimeout == 0 && selfHostedRuntimes[strings.ToLower(strings.TrimSpace(c.Backend.Name))] {
-		c.Backend.IdleConnTimeout = selfHostedIdleConnTimeout
+	if c.Backend.IdleConnTimeout != 0 || !isSelfHosted(c.Backend.Name) {
+		return
 	}
+	for _, p := range c.Providers {
+		name := p.Provider
+		if name == "" {
+			name = p.Name
+		}
+		if !isSelfHosted(name) {
+			return
+		}
+	}
+	c.Backend.IdleConnTimeout = selfHostedIdleConnTimeout
+}
+
+func isSelfHosted(name string) bool {
+	return selfHostedRuntimes[strings.ToLower(strings.TrimSpace(name))]
 }
 
 func (c *Config) applyEnv() error {

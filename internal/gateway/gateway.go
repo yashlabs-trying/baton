@@ -325,7 +325,7 @@ func (cc *chatContext) logFailure(status int, e protocol.StreamError) {
 		return
 	}
 	attrs := []any{
-		"request_id", cc.reqID, "status", status, "code", e.Code, "retryable", e.Retryable,
+		"request_id", cc.reqID, "status", status, "code", safeCode(e.Code), "retryable", e.Retryable,
 		"physical_attempts", cc.physical.Load(), "gateway_attempts", cc.attempts,
 		"elapsed_ms", float64(time.Since(cc.start).Microseconds()) / 1000,
 	}
@@ -340,6 +340,25 @@ func (cc *chatContext) logFailure(status int, e protocol.StreamError) {
 		attrs = append(attrs, "transport_class", backend.ErrorClass(cc.upstreamErr))
 	}
 	cc.log.Error("request_failed", attrs...)
+}
+
+// safeCode bounds an error code for logging. Codes can originate upstream
+// (an OpenAI-style error.code), so anything outside a short identifier
+// alphabet is replaced rather than logged.
+func safeCode(code string) string {
+	if len(code) == 0 || len(code) > 64 {
+		if code == "" {
+			return ""
+		}
+		return "upstream_code_redacted"
+	}
+	for i := 0; i < len(code); i++ {
+		c := code[i]
+		if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '_' || c == '-' || c == '.') {
+			return "upstream_code_redacted"
+		}
+	}
+	return code
 }
 
 // gatewayTransportRetry reports whether the gateway's attempt loop may retry
