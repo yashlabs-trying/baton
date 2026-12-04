@@ -186,6 +186,24 @@ def run_ref(case):
             "restored": bool(ctx["episode"].get("full_catalog_restored"))}
 
 
+HASH_SEEDS = range(32)
+MAX_REPLAYS = 20
+
+
+def ref_hash_variants(case):
+    """Run the reference on one case under fixed hash seeds 0..31."""
+    import subprocess
+    env = {k: v for k, v in os.environ.items() if not k.startswith("PYTHON")}
+    inp = json.dumps({k: v for k, v in case.items() if k != "ref"})
+    out = []
+    for hs in HASH_SEEDS:
+        env["PYTHONHASHSEED"] = str(hs)
+        p = subprocess.run([sys.executable, "-P", "-s", os.path.abspath(__file__), "--replay"],
+                           input=inp, capture_output=True, text=True, env=env, check=True)
+        out.append(json.loads(p.stdout))
+    return out
+
+
 def generate(nc, seed):
     r = random.Random(seed)
     i = 0
@@ -207,6 +225,7 @@ def compare(cases_path, go_path):
     stats = {"cases": 0, "eligible": 0, "below_min": 0, "match": 0, "mismatch": 0,
              "go_abstain_ambiguous": 0, "restored": 0, "applied_turn1": 0}
     mismatches = []
+    replays = 0  # bounded: a real defect mismatches thousands of cases
     with open(go_path, encoding="utf-8") as f:
         for line in f:
             g = json.loads(line)
@@ -224,6 +243,19 @@ def compare(cases_path, go_path):
                       and (g["kept"] == ref_["kept"] or not g["applied1"]))
                 stats["restored"] += ref_["restored"]
                 stats["applied_turn1"] += g["applied1"]
+            if not ok and n >= c["min_tools"] and replays < MAX_REPLAYS:
+                replays += 1
+                alt = ref_hash_variants(c)
+                if any(g["turn1"] == v["turn1"] and g["turn2"] == v["turn2"]
+                       and (g["kept"] == v["kept"] or not g["applied1"]) for v in alt):
+                    # The frozen reference is not a function of its input
+                    # here: _bm25 sums over set(q), so float rounding (and
+                    # near-tie order) follows the hash seed. Go matches one of
+                    # the reference's own outputs for this case.
+                    stats["ref_hash_order_dependent"] = stats.get("ref_hash_order_dependent", 0) + 1
+                    sys.stderr.write(json.dumps({"ref_hash_order_dependent": c["id"],
+                                                 "distinct_ref_outputs": len({json.dumps(v, sort_keys=True) for v in alt})}) + "\n")
+                    ok = True
             if ok:
                 stats["match"] += 1
             else:
@@ -243,7 +275,11 @@ if __name__ == "__main__":
     ap.add_argument("--cases", type=int, default=2000)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--compare", nargs=2)
+    ap.add_argument("--replay", action="store_true", help="run the reference on one case from stdin")
     a = ap.parse_args()
+    if a.replay:
+        sys.stdout.write(json.dumps(run_ref(json.loads(sys.stdin.read()))))
+        sys.exit(0)
     if a.compare:
         sys.exit(compare(*a.compare))
     generate(a.cases, a.seed)
