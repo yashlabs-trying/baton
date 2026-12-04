@@ -1,0 +1,55 @@
+{
+ "A40/direct": {
+  "literal_backslash_n_in_written_source": 4,
+  "success": 8,
+  "arithmetic_error_in_output": 2,
+  "config_overwrite_dropped_existing_key": 4,
+  "sequential_step_not_completed": 1,
+  "invalid_json_file_content": 1
+ },
+ "A40/litellm": {
+  "literal_backslash_n_in_written_source": 4,
+  "success": 8,
+  "arithmetic_error_in_output": 2,
+  "config_overwrite_dropped_existing_key": 4,
+  "sequential_step_not_completed": 1,
+  "invalid_json_file_content": 1
+ },
+ "A40/baton_transparent": {
+  "literal_backslash_n_in_written_source": 4,
+  "success": 8,
+  "arithmetic_error_in_output": 2,
+  "config_overwrite_dropped_existing_key": 4,
+  "sequential_step_not_completed": 1,
+  "invalid_json_file_content": 1
+ },
+ "A40/baton_masi": {
+  "success": 7,
+  "literal_backslash_n_in_written_source": 5,
+  "arithmetic_error_in_output": 2,
+  "config_overwrite_dropped_existing_key": 1,
+  "config_wrong_value": 3,
+  "sequential_step_not_completed": 2
+ },
+ "RTX/direct": {
+  "literal_backslash_n_in_written_source": 4,
+  "success": 8,
+  "arithmetic_error_in_output": 2,
+  "config_overwrite_dropped_existing_key": 4,
+  "invalid_json_file_content": 2
+ },
+ "RTX/litellm": {
+  "literal_backslash_n_in_written_source": 4,
+  "success": 8,
+  "arithmetic_error_in_output": 2,
+  "config_overwrite_dropped_existing_key": 4,
+  "invalid_json_file_content": 2
+ },
+ "RTX/baton_transparent": {
+  "literal_backslash_n_in_written_source": 4,
+  "success": 8,
+  "arithmetic_error_in_output": 2,
+  "config_overwrite_dropped_existing_key": 4,
+  "invalid_json_file_content": 2
+ }
+}

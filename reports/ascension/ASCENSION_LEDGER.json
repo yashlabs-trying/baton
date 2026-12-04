@@ -1,0 +1,179 @@
+{
+ "ledger": "ASCENSION_LEDGER",
+ "candidate_base": "70501b6733396d60f402ea920bf24a2cf8088dc7",
+ "branch": "feature/operation-ascension",
+ "updated": "2026-12-04",
+ "checkpoint": "P0",
+ "issues": [
+  {
+   "id": "ASC-001",
+   "type": "qualification_gap",
+   "severity": "high",
+   "title": "12 x HTTP 502 and 7.4 RPS in Baton gateway round r3 (RTX 2000 Ada)",
+   "evidence": [
+    "championship/results/rtx_gateway_1k_3rounds.jsonl",
+    "reports/ascension/evidence/repro502_summary.jsonl"
+   ],
+   "root_cause_status": "not attributable from records: only per-round aggregates exist; no Baton log/metrics/trace, tunnel log or vLLM metrics; no control arm in the window. Successful requests were 3.4-4.9x slower in r3 and 2x slower in r4 with 0 failures, which places the slowdown beyond Baton (no gateway queueing at c=32, max_concurrent 64). Most probable class: upstream transport failures on the shared SSH -L tunnel surfaced as 502 backend_unreachable, not replayed by design.",
+   "proposed_intervention": "D1 failure records (ASC-002); re-run with transport_trace, tunnel -v log, vLLM metrics and interleaved control arms",
+   "expected_impact": "next incident is attributable from records",
+   "implementation_status": "diagnostics shipped; re-run not done (needs GPU authorization)",
+   "acceptance_test": "incident class identified from per-request records in a matched re-run",
+   "measured_result": "controlled repro S2: Baton returns exactly one 502 per transport failure a direct client sees as EOF/reset; equal successes and upstream work (no amplification)",
+   "remaining_limitation": "original interval cannot be reconstructed",
+   "decision": "ABSTAIN"
+  },
+  {
+   "id": "ASC-002",
+   "type": "confirmed_defect",
+   "severity": "high",
+   "title": "Gateway-returned 5xx produced no log record at any level",
+   "evidence": [
+    "internal/gateway (70501b6): no logging on backend-failure path",
+    "championship config log_level=error"
+   ],
+   "root_cause_status": "confirmed",
+   "proposed_intervention": "one content-free request_failed record per 5xx (request id, status, code, attempts, elapsed, backend, upstream status, dispatch, stale flag, transport class)",
+   "expected_impact": "every gateway 5xx attributable",
+   "implementation_status": "implemented",
+   "acceptance_test": "internal/gateway/failurelog_test.go (stream + non-stream, no URL/prompt leak, 4xx not logged; fails when the call is removed)",
+   "measured_result": "tests pass; race tests pass",
+   "remaining_limitation": "one line per failed request; a failure storm produces proportional log volume",
+   "decision": "KEEP"
+  },
+  {
+   "id": "ASC-003",
+   "type": "confirmed_defect",
+   "severity": "high",
+   "title": "Default upstream pool idle (90s) exceeds vLLM/SGLang keep-alive (5s): keep-alive close race returns 502",
+   "evidence": [
+    "reports/ascension/evidence/repro502_summary.jsonl S3"
+   ],
+   "root_cause_status": "confirmed by controlled reproduction",
+   "proposed_intervention": "default idle_conn_timeout 4s when backend.name is a self-hosted runtime; explicit values and hosted providers unchanged",
+   "expected_impact": "removes keep-alive-race 502s for default self-hosted deployments",
+   "implementation_status": "implemented",
+   "acceptance_test": "internal/controlplane/transportdefaults_test.go; repro502 S3 baton_default arm 0 failures",
+   "measured_result": "S3 bursty traffic: idle 90s 185/960 502 (19.3%); idle 4s 0/960; new default 0/960; 90s+stale_only 0/960; plain Go client 169/960 transport errors",
+   "remaining_limitation": "a path with >~0.5s one-way delay can still race at 4s; stale_only replay remains opt-in",
+   "decision": "KEEP"
+  },
+  {
+   "id": "ASC-004",
+   "type": "qualification_gap",
+   "severity": "medium",
+   "title": "c=128 overload: timeouts and 503s",
+   "evidence": [
+    "championship/evidence/live_tool_calls_overload_*.jsonl",
+    "reports/ascension/evidence/overload_c128_analysis.json"
+   ],
+   "root_cause_status": "classified: backend saturation (~1-2 req/s for this forced-tool workload; Direct 77/200 within 90s). Baton admission rejected 136/200 fast as configured.",
+   "proposed_intervention": "see ASC-009",
+   "implementation_status": "none",
+   "acceptance_test": "n/a",
+   "measured_result": "Direct 77, LiteLLM 41, Baton 1 (+136 x 503), Baton+MASI 64 (+136 x 503)",
+   "remaining_limitation": "1 vs 64 between Baton arms not attributable (both at the deadline edge)",
+   "decision": "ABSTAIN"
+  },
+  {
+   "id": "ASC-005",
+   "type": "research_hypothesis",
+   "severity": "high",
+   "title": "Enable existing write_file.content double-escape repair: 8/20 -> 12/20",
+   "evidence": [
+    "reports/ascension/evidence/escape_repair_counterfactual.json",
+    "reports/ascension/evidence/task_matrix.json"
+   ],
+   "root_cause_status": "4 of 12 failures in every arm are literal \\n written into Python source by the model",
+   "proposed_intervention": "reliability.tool_argument_repair {enabled: true, tools: [write_file], fields: [content]} (existing production code, opt-in)",
+   "expected_impact": "+4 tasks on this cohort",
+   "implementation_status": "no code change needed",
+   "acceptance_test": "matched live run, interleaved arms, then fresh tasks",
+   "measured_result": "offline counterfactual with production ValidateCalls: 4/4 create tasks pass in all 7 arms; MASI arm 5/5; 0 of 70 write_file calls in successful tasks changed",
+   "remaining_limitation": "prediction from recorded outputs; later turns may differ; the 20 tasks are development evidence",
+   "decision": "EXPERIMENTAL"
+  },
+  {
+   "id": "ASC-006",
+   "type": "qualification_gap",
+   "severity": "medium",
+   "title": "'Baton used 7.6% fewer prompt tokens' (RTX real-work)",
+   "evidence": [
+    "rtx_realwork_*.jsonl task q2_fix_052"
+   ],
+   "root_cause_status": "confirmed: the whole 2,169-token difference is one task where Baton returned 502 unknown_tool for a hallucinated import_module call and the harness ended the already-successful task",
+   "proposed_intervention": "report it as an error-path effect, not an optimization",
+   "implementation_status": "reclassified",
+   "acceptance_test": "n/a",
+   "measured_result": "28,673 - 26,504 = 2,169 = 2,966 - 797 (fix_052)",
+   "remaining_limitation": "none",
+   "decision": "REJECT (as an efficiency claim)"
+  },
+  {
+   "id": "ASC-007",
+   "type": "research_hypothesis",
+   "severity": "medium",
+   "title": "MASI 7/20 regression is the literal \\n defect redistributed",
+   "evidence": [
+    "reports/ascension/evidence/task_matrix.json"
+   ],
+   "root_cause_status": "MASI gained create_001, lost fix_051/fix_052 (both literal \\n); savings partly from early failures",
+   "proposed_intervention": "re-test MASI with ASC-005 enabled",
+   "implementation_status": "none",
+   "acceptance_test": "matched repeated runs",
+   "measured_result": "counterfactual: MASI arm 12/20 with repair",
+   "remaining_limitation": "single run per task",
+   "decision": "EXPERIMENTAL"
+  },
+  {
+   "id": "ASC-008",
+   "type": "qualification_gap",
+   "severity": "high",
+   "title": "Championship harness method defects",
+   "evidence": [
+    "championship/agents/live_tool_calls.py",
+    "championship/agents/cache_probe.py",
+    "rtx_gateway_1k_3rounds.jsonl"
+   ],
+   "root_cause_status": "fixed arm order with identical inputs (first arm slow: RTX 7.2s vs 2.8-3.2s median); cache probe n=1 with identical 960 cached tokens in all arms; sequential gateway rounds with unequal round counts; cache-probe queries regex likely wrong",
+   "proposed_intervention": "randomized/interleaved arm order, per-arm warm-up, n>=30 cache samples, interleaved gateway rounds",
+   "implementation_status": "not yet",
+   "acceptance_test": "A/A control shows no order effect",
+   "measured_result": "'Baton 9.0 RPS vs Direct 4.2 RPS' and 'warm latency 19.9% lower' are UNQUALIFIED",
+   "remaining_limitation": "",
+   "decision": "BLOCKED (needs harness change before any new paid run)"
+  },
+  {
+   "id": "ASC-009",
+   "type": "research_hypothesis",
+   "severity": "medium",
+   "title": "Deadline/backend-aware admission",
+   "evidence": [
+    "ASC-004"
+   ],
+   "root_cause_status": "hypothesis: admitting work the backend cannot finish inside the client deadline wastes GPU and produces timeouts",
+   "proposed_intervention": "smallest extension of existing admission: optional client-deadline header + observed completion rate",
+   "implementation_status": "not started",
+   "acceptance_test": "overload run: accepted work completes; rejected work fails fast",
+   "measured_result": "",
+   "remaining_limitation": "",
+   "decision": "EXPERIMENTAL"
+  },
+  {
+   "id": "ASC-010",
+   "type": "product_gap",
+   "severity": "low",
+   "title": "R3 schema-guided coercion (ported)",
+   "evidence": [
+    "internal/reliability/coerce_test.go"
+   ],
+   "root_cause_status": "n/a",
+   "proposed_intervention": "opt-in lossless type/enum coercion",
+   "implementation_status": "implemented, default off",
+   "acceptance_test": "live tool-call cohort with type failures",
+   "measured_result": "unit + gateway tests; no live evidence; none of the championship failures is a type-coercion case",
+   "remaining_limitation": "unproven value",
+   "decision": "EXPERIMENTAL"
+  }
+ ]
+}

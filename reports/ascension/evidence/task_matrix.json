@@ -1,0 +1,1206 @@
+[
+ {
+  "task_id": "q2_config_081",
+  "difficulty": "easy",
+  "A40/direct": {
+   "outcome": "config_overwrite_dropped_existing_key",
+   "prompt_tokens": 703,
+   "completion_tokens": 79,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "A40/litellm": {
+   "outcome": "config_overwrite_dropped_existing_key",
+   "prompt_tokens": 703,
+   "completion_tokens": 79,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "A40/baton_transparent": {
+   "outcome": "config_overwrite_dropped_existing_key",
+   "prompt_tokens": 703,
+   "completion_tokens": 79,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "A40/baton_masi": {
+   "outcome": "config_overwrite_dropped_existing_key",
+   "prompt_tokens": 673,
+   "completion_tokens": 75,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "RTX/direct": {
+   "outcome": "config_overwrite_dropped_existing_key",
+   "prompt_tokens": 703,
+   "completion_tokens": 79,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "RTX/litellm": {
+   "outcome": "config_overwrite_dropped_existing_key",
+   "prompt_tokens": 703,
+   "completion_tokens": 79,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "RTX/baton_transparent": {
+   "outcome": "config_overwrite_dropped_existing_key",
+   "prompt_tokens": 703,
+   "completion_tokens": 79,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  }
+ },
+ {
+  "task_id": "q2_config_082",
+  "difficulty": "easy",
+  "A40/direct": {
+   "outcome": "config_overwrite_dropped_existing_key",
+   "prompt_tokens": 703,
+   "completion_tokens": 76,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "A40/litellm": {
+   "outcome": "config_overwrite_dropped_existing_key",
+   "prompt_tokens": 703,
+   "completion_tokens": 76,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "A40/baton_transparent": {
+   "outcome": "config_overwrite_dropped_existing_key",
+   "prompt_tokens": 703,
+   "completion_tokens": 76,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "A40/baton_masi": {
+   "outcome": "config_wrong_value",
+   "prompt_tokens": 305,
+   "completion_tokens": 44,
+   "turns": 1,
+   "tool_calls": 0,
+   "gateway_errors": []
+  },
+  "RTX/direct": {
+   "outcome": "config_overwrite_dropped_existing_key",
+   "prompt_tokens": 703,
+   "completion_tokens": 76,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "RTX/litellm": {
+   "outcome": "config_overwrite_dropped_existing_key",
+   "prompt_tokens": 703,
+   "completion_tokens": 76,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "RTX/baton_transparent": {
+   "outcome": "config_overwrite_dropped_existing_key",
+   "prompt_tokens": 703,
+   "completion_tokens": 76,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  }
+ },
+ {
+  "task_id": "q2_config_083",
+  "difficulty": "easy",
+  "A40/direct": {
+   "outcome": "config_overwrite_dropped_existing_key",
+   "prompt_tokens": 703,
+   "completion_tokens": 76,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "A40/litellm": {
+   "outcome": "config_overwrite_dropped_existing_key",
+   "prompt_tokens": 703,
+   "completion_tokens": 76,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "A40/baton_transparent": {
+   "outcome": "config_overwrite_dropped_existing_key",
+   "prompt_tokens": 703,
+   "completion_tokens": 76,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "A40/baton_masi": {
+   "outcome": "config_wrong_value",
+   "prompt_tokens": 797,
+   "completion_tokens": 276,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "RTX/direct": {
+   "outcome": "config_overwrite_dropped_existing_key",
+   "prompt_tokens": 703,
+   "completion_tokens": 76,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "RTX/litellm": {
+   "outcome": "config_overwrite_dropped_existing_key",
+   "prompt_tokens": 703,
+   "completion_tokens": 76,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "RTX/baton_transparent": {
+   "outcome": "config_overwrite_dropped_existing_key",
+   "prompt_tokens": 703,
+   "completion_tokens": 76,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  }
+ },
+ {
+  "task_id": "q2_config_084",
+  "difficulty": "easy",
+  "A40/direct": {
+   "outcome": "config_overwrite_dropped_existing_key",
+   "prompt_tokens": 703,
+   "completion_tokens": 75,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "A40/litellm": {
+   "outcome": "config_overwrite_dropped_existing_key",
+   "prompt_tokens": 703,
+   "completion_tokens": 75,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "A40/baton_transparent": {
+   "outcome": "config_overwrite_dropped_existing_key",
+   "prompt_tokens": 703,
+   "completion_tokens": 75,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "A40/baton_masi": {
+   "outcome": "config_wrong_value",
+   "prompt_tokens": 305,
+   "completion_tokens": 44,
+   "turns": 1,
+   "tool_calls": 0,
+   "gateway_errors": []
+  },
+  "RTX/direct": {
+   "outcome": "config_overwrite_dropped_existing_key",
+   "prompt_tokens": 703,
+   "completion_tokens": 75,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "RTX/litellm": {
+   "outcome": "config_overwrite_dropped_existing_key",
+   "prompt_tokens": 703,
+   "completion_tokens": 75,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "RTX/baton_transparent": {
+   "outcome": "config_overwrite_dropped_existing_key",
+   "prompt_tokens": 703,
+   "completion_tokens": 75,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  }
+ },
+ {
+  "task_id": "q2_create_001",
+  "difficulty": "easy",
+  "A40/direct": {
+   "outcome": "literal_backslash_n_in_written_source",
+   "prompt_tokens": 714,
+   "completion_tokens": 81,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "A40/litellm": {
+   "outcome": "literal_backslash_n_in_written_source",
+   "prompt_tokens": 714,
+   "completion_tokens": 81,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "A40/baton_transparent": {
+   "outcome": "literal_backslash_n_in_written_source",
+   "prompt_tokens": 714,
+   "completion_tokens": 81,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "A40/baton_masi": {
+   "outcome": "success",
+   "prompt_tokens": 684,
+   "completion_tokens": 81,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "RTX/direct": {
+   "outcome": "literal_backslash_n_in_written_source",
+   "prompt_tokens": 714,
+   "completion_tokens": 81,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "RTX/litellm": {
+   "outcome": "literal_backslash_n_in_written_source",
+   "prompt_tokens": 714,
+   "completion_tokens": 81,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "RTX/baton_transparent": {
+   "outcome": "literal_backslash_n_in_written_source",
+   "prompt_tokens": 714,
+   "completion_tokens": 81,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  }
+ },
+ {
+  "task_id": "q2_create_002",
+  "difficulty": "easy",
+  "A40/direct": {
+   "outcome": "literal_backslash_n_in_written_source",
+   "prompt_tokens": 714,
+   "completion_tokens": 81,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "A40/litellm": {
+   "outcome": "literal_backslash_n_in_written_source",
+   "prompt_tokens": 714,
+   "completion_tokens": 81,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "A40/baton_transparent": {
+   "outcome": "literal_backslash_n_in_written_source",
+   "prompt_tokens": 714,
+   "completion_tokens": 81,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "A40/baton_masi": {
+   "outcome": "literal_backslash_n_in_written_source",
+   "prompt_tokens": 684,
+   "completion_tokens": 81,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "RTX/direct": {
+   "outcome": "literal_backslash_n_in_written_source",
+   "prompt_tokens": 714,
+   "completion_tokens": 81,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "RTX/litellm": {
+   "outcome": "literal_backslash_n_in_written_source",
+   "prompt_tokens": 714,
+   "completion_tokens": 81,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "RTX/baton_transparent": {
+   "outcome": "literal_backslash_n_in_written_source",
+   "prompt_tokens": 714,
+   "completion_tokens": 81,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  }
+ },
+ {
+  "task_id": "q2_create_003",
+  "difficulty": "easy",
+  "A40/direct": {
+   "outcome": "literal_backslash_n_in_written_source",
+   "prompt_tokens": 714,
+   "completion_tokens": 81,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "A40/litellm": {
+   "outcome": "literal_backslash_n_in_written_source",
+   "prompt_tokens": 714,
+   "completion_tokens": 81,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "A40/baton_transparent": {
+   "outcome": "literal_backslash_n_in_written_source",
+   "prompt_tokens": 714,
+   "completion_tokens": 81,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "A40/baton_masi": {
+   "outcome": "literal_backslash_n_in_written_source",
+   "prompt_tokens": 684,
+   "completion_tokens": 81,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "RTX/direct": {
+   "outcome": "literal_backslash_n_in_written_source",
+   "prompt_tokens": 714,
+   "completion_tokens": 81,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "RTX/litellm": {
+   "outcome": "literal_backslash_n_in_written_source",
+   "prompt_tokens": 714,
+   "completion_tokens": 81,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "RTX/baton_transparent": {
+   "outcome": "literal_backslash_n_in_written_source",
+   "prompt_tokens": 714,
+   "completion_tokens": 81,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  }
+ },
+ {
+  "task_id": "q2_create_004",
+  "difficulty": "easy",
+  "A40/direct": {
+   "outcome": "literal_backslash_n_in_written_source",
+   "prompt_tokens": 714,
+   "completion_tokens": 81,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "A40/litellm": {
+   "outcome": "literal_backslash_n_in_written_source",
+   "prompt_tokens": 714,
+   "completion_tokens": 81,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "A40/baton_transparent": {
+   "outcome": "literal_backslash_n_in_written_source",
+   "prompt_tokens": 714,
+   "completion_tokens": 81,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "A40/baton_masi": {
+   "outcome": "literal_backslash_n_in_written_source",
+   "prompt_tokens": 684,
+   "completion_tokens": 81,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "RTX/direct": {
+   "outcome": "literal_backslash_n_in_written_source",
+   "prompt_tokens": 714,
+   "completion_tokens": 81,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "RTX/litellm": {
+   "outcome": "literal_backslash_n_in_written_source",
+   "prompt_tokens": 714,
+   "completion_tokens": 81,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "RTX/baton_transparent": {
+   "outcome": "literal_backslash_n_in_written_source",
+   "prompt_tokens": 714,
+   "completion_tokens": 81,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  }
+ },
+ {
+  "task_id": "q2_data_096",
+  "difficulty": "medium",
+  "A40/direct": {
+   "outcome": "arithmetic_error_in_output",
+   "prompt_tokens": 1182,
+   "completion_tokens": 102,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "A40/litellm": {
+   "outcome": "arithmetic_error_in_output",
+   "prompt_tokens": 1182,
+   "completion_tokens": 102,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "A40/baton_transparent": {
+   "outcome": "arithmetic_error_in_output",
+   "prompt_tokens": 1182,
+   "completion_tokens": 102,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "A40/baton_masi": {
+   "outcome": "arithmetic_error_in_output",
+   "prompt_tokens": 1137,
+   "completion_tokens": 102,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "RTX/direct": {
+   "outcome": "arithmetic_error_in_output",
+   "prompt_tokens": 1182,
+   "completion_tokens": 102,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "RTX/litellm": {
+   "outcome": "arithmetic_error_in_output",
+   "prompt_tokens": 1182,
+   "completion_tokens": 102,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "RTX/baton_transparent": {
+   "outcome": "arithmetic_error_in_output",
+   "prompt_tokens": 1182,
+   "completion_tokens": 102,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  }
+ },
+ {
+  "task_id": "q2_data_097",
+  "difficulty": "medium",
+  "A40/direct": {
+   "outcome": "success",
+   "prompt_tokens": 1180,
+   "completion_tokens": 102,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "A40/litellm": {
+   "outcome": "success",
+   "prompt_tokens": 1180,
+   "completion_tokens": 102,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "A40/baton_transparent": {
+   "outcome": "success",
+   "prompt_tokens": 1180,
+   "completion_tokens": 102,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "A40/baton_masi": {
+   "outcome": "success",
+   "prompt_tokens": 1135,
+   "completion_tokens": 102,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "RTX/direct": {
+   "outcome": "success",
+   "prompt_tokens": 1180,
+   "completion_tokens": 102,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "RTX/litellm": {
+   "outcome": "success",
+   "prompt_tokens": 1180,
+   "completion_tokens": 102,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "RTX/baton_transparent": {
+   "outcome": "success",
+   "prompt_tokens": 1180,
+   "completion_tokens": 102,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  }
+ },
+ {
+  "task_id": "q2_data_098",
+  "difficulty": "medium",
+  "A40/direct": {
+   "outcome": "arithmetic_error_in_output",
+   "prompt_tokens": 1178,
+   "completion_tokens": 102,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "A40/litellm": {
+   "outcome": "arithmetic_error_in_output",
+   "prompt_tokens": 1178,
+   "completion_tokens": 102,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "A40/baton_transparent": {
+   "outcome": "arithmetic_error_in_output",
+   "prompt_tokens": 1178,
+   "completion_tokens": 102,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "A40/baton_masi": {
+   "outcome": "arithmetic_error_in_output",
+   "prompt_tokens": 1133,
+   "completion_tokens": 102,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "RTX/direct": {
+   "outcome": "arithmetic_error_in_output",
+   "prompt_tokens": 1178,
+   "completion_tokens": 102,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "RTX/litellm": {
+   "outcome": "arithmetic_error_in_output",
+   "prompt_tokens": 1178,
+   "completion_tokens": 102,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "RTX/baton_transparent": {
+   "outcome": "arithmetic_error_in_output",
+   "prompt_tokens": 1178,
+   "completion_tokens": 102,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  }
+ },
+ {
+  "task_id": "q2_data_099",
+  "difficulty": "medium",
+  "A40/direct": {
+   "outcome": "success",
+   "prompt_tokens": 1176,
+   "completion_tokens": 102,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "A40/litellm": {
+   "outcome": "success",
+   "prompt_tokens": 1176,
+   "completion_tokens": 102,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "A40/baton_transparent": {
+   "outcome": "success",
+   "prompt_tokens": 1176,
+   "completion_tokens": 102,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "A40/baton_masi": {
+   "outcome": "success",
+   "prompt_tokens": 1131,
+   "completion_tokens": 102,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "RTX/direct": {
+   "outcome": "success",
+   "prompt_tokens": 1176,
+   "completion_tokens": 102,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "RTX/litellm": {
+   "outcome": "success",
+   "prompt_tokens": 1176,
+   "completion_tokens": 102,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "RTX/baton_transparent": {
+   "outcome": "success",
+   "prompt_tokens": 1176,
+   "completion_tokens": 102,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  }
+ },
+ {
+  "task_id": "q2_fix_051",
+  "difficulty": "medium",
+  "A40/direct": {
+   "outcome": "success",
+   "prompt_tokens": 2092,
+   "completion_tokens": 445,
+   "turns": 4,
+   "tool_calls": 3,
+   "gateway_errors": []
+  },
+  "A40/litellm": {
+   "outcome": "success",
+   "prompt_tokens": 2092,
+   "completion_tokens": 445,
+   "turns": 4,
+   "tool_calls": 3,
+   "gateway_errors": []
+  },
+  "A40/baton_transparent": {
+   "outcome": "success",
+   "prompt_tokens": 2092,
+   "completion_tokens": 445,
+   "turns": 4,
+   "tool_calls": 3,
+   "gateway_errors": []
+  },
+  "A40/baton_masi": {
+   "outcome": "literal_backslash_n_in_written_source",
+   "prompt_tokens": 1536,
+   "completion_tokens": 338,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "RTX/direct": {
+   "outcome": "success",
+   "prompt_tokens": 2091,
+   "completion_tokens": 436,
+   "turns": 4,
+   "tool_calls": 3,
+   "gateway_errors": []
+  },
+  "RTX/litellm": {
+   "outcome": "success",
+   "prompt_tokens": 2091,
+   "completion_tokens": 436,
+   "turns": 4,
+   "tool_calls": 3,
+   "gateway_errors": []
+  },
+  "RTX/baton_transparent": {
+   "outcome": "success",
+   "prompt_tokens": 2091,
+   "completion_tokens": 436,
+   "turns": 4,
+   "tool_calls": 3,
+   "gateway_errors": []
+  }
+ },
+ {
+  "task_id": "q2_fix_052",
+  "difficulty": "medium",
+  "A40/direct": {
+   "outcome": "success",
+   "prompt_tokens": 2875,
+   "completion_tokens": 465,
+   "turns": 5,
+   "tool_calls": 4,
+   "gateway_errors": []
+  },
+  "A40/litellm": {
+   "outcome": "success",
+   "prompt_tokens": 2875,
+   "completion_tokens": 465,
+   "turns": 5,
+   "tool_calls": 4,
+   "gateway_errors": []
+  },
+  "A40/baton_transparent": {
+   "outcome": "success",
+   "prompt_tokens": 797,
+   "completion_tokens": 228,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": [
+    "Error code: 502 - {'error': {'message': 'tool \"import_module\" is not declared in the request', 'type': 'gateway_error', 'code': 'unknown_tool', 'details': {'cal"
+   ]
+  },
+  "A40/baton_masi": {
+   "outcome": "literal_backslash_n_in_written_source",
+   "prompt_tokens": 922,
+   "completion_tokens": 331,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "RTX/direct": {
+   "outcome": "success",
+   "prompt_tokens": 2966,
+   "completion_tokens": 533,
+   "turns": 5,
+   "tool_calls": 4,
+   "gateway_errors": []
+  },
+  "RTX/litellm": {
+   "outcome": "success",
+   "prompt_tokens": 2966,
+   "completion_tokens": 533,
+   "turns": 5,
+   "tool_calls": 4,
+   "gateway_errors": []
+  },
+  "RTX/baton_transparent": {
+   "outcome": "success",
+   "prompt_tokens": 797,
+   "completion_tokens": 228,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": [
+    "Error code: 502 - {'error': {'message': 'tool \"import_module\" is not declared in the request', 'type': 'gateway_error', 'code': 'unknown_tool', 'details': {'cal"
+   ]
+  }
+ },
+ {
+  "task_id": "q2_fix_053",
+  "difficulty": "medium",
+  "A40/direct": {
+   "outcome": "success",
+   "prompt_tokens": 2109,
+   "completion_tokens": 430,
+   "turns": 4,
+   "tool_calls": 3,
+   "gateway_errors": []
+  },
+  "A40/litellm": {
+   "outcome": "success",
+   "prompt_tokens": 2109,
+   "completion_tokens": 430,
+   "turns": 4,
+   "tool_calls": 3,
+   "gateway_errors": []
+  },
+  "A40/baton_transparent": {
+   "outcome": "success",
+   "prompt_tokens": 2109,
+   "completion_tokens": 430,
+   "turns": 4,
+   "tool_calls": 3,
+   "gateway_errors": []
+  },
+  "A40/baton_masi": {
+   "outcome": "success",
+   "prompt_tokens": 2021,
+   "completion_tokens": 330,
+   "turns": 4,
+   "tool_calls": 3,
+   "gateway_errors": []
+  },
+  "RTX/direct": {
+   "outcome": "success",
+   "prompt_tokens": 2109,
+   "completion_tokens": 430,
+   "turns": 4,
+   "tool_calls": 3,
+   "gateway_errors": []
+  },
+  "RTX/litellm": {
+   "outcome": "success",
+   "prompt_tokens": 2109,
+   "completion_tokens": 430,
+   "turns": 4,
+   "tool_calls": 3,
+   "gateway_errors": []
+  },
+  "RTX/baton_transparent": {
+   "outcome": "success",
+   "prompt_tokens": 2109,
+   "completion_tokens": 430,
+   "turns": 4,
+   "tool_calls": 3,
+   "gateway_errors": []
+  }
+ },
+ {
+  "task_id": "q2_fix_054",
+  "difficulty": "medium",
+  "A40/direct": {
+   "outcome": "success",
+   "prompt_tokens": 1163,
+   "completion_tokens": 112,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "A40/litellm": {
+   "outcome": "success",
+   "prompt_tokens": 1163,
+   "completion_tokens": 112,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "A40/baton_transparent": {
+   "outcome": "success",
+   "prompt_tokens": 1163,
+   "completion_tokens": 112,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "A40/baton_masi": {
+   "outcome": "success",
+   "prompt_tokens": 1118,
+   "completion_tokens": 112,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "RTX/direct": {
+   "outcome": "success",
+   "prompt_tokens": 1163,
+   "completion_tokens": 112,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "RTX/litellm": {
+   "outcome": "success",
+   "prompt_tokens": 1163,
+   "completion_tokens": 112,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "RTX/baton_transparent": {
+   "outcome": "success",
+   "prompt_tokens": 1163,
+   "completion_tokens": 112,
+   "turns": 3,
+   "tool_calls": 2,
+   "gateway_errors": []
+  }
+ },
+ {
+  "task_id": "q2_parallel_111",
+  "difficulty": "medium",
+  "A40/direct": {
+   "outcome": "success",
+   "prompt_tokens": 780,
+   "completion_tokens": 108,
+   "turns": 2,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "A40/litellm": {
+   "outcome": "success",
+   "prompt_tokens": 780,
+   "completion_tokens": 108,
+   "turns": 2,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "A40/baton_transparent": {
+   "outcome": "success",
+   "prompt_tokens": 780,
+   "completion_tokens": 108,
+   "turns": 2,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "A40/baton_masi": {
+   "outcome": "success",
+   "prompt_tokens": 750,
+   "completion_tokens": 108,
+   "turns": 2,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "RTX/direct": {
+   "outcome": "success",
+   "prompt_tokens": 780,
+   "completion_tokens": 108,
+   "turns": 2,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "RTX/litellm": {
+   "outcome": "success",
+   "prompt_tokens": 780,
+   "completion_tokens": 108,
+   "turns": 2,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "RTX/baton_transparent": {
+   "outcome": "success",
+   "prompt_tokens": 780,
+   "completion_tokens": 108,
+   "turns": 2,
+   "tool_calls": 2,
+   "gateway_errors": []
+  }
+ },
+ {
+  "task_id": "q2_parallel_112",
+  "difficulty": "medium",
+  "A40/direct": {
+   "outcome": "success",
+   "prompt_tokens": 780,
+   "completion_tokens": 108,
+   "turns": 2,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "A40/litellm": {
+   "outcome": "success",
+   "prompt_tokens": 780,
+   "completion_tokens": 108,
+   "turns": 2,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "A40/baton_transparent": {
+   "outcome": "success",
+   "prompt_tokens": 780,
+   "completion_tokens": 108,
+   "turns": 2,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "A40/baton_masi": {
+   "outcome": "success",
+   "prompt_tokens": 750,
+   "completion_tokens": 108,
+   "turns": 2,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "RTX/direct": {
+   "outcome": "success",
+   "prompt_tokens": 780,
+   "completion_tokens": 108,
+   "turns": 2,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "RTX/litellm": {
+   "outcome": "success",
+   "prompt_tokens": 780,
+   "completion_tokens": 108,
+   "turns": 2,
+   "tool_calls": 2,
+   "gateway_errors": []
+  },
+  "RTX/baton_transparent": {
+   "outcome": "success",
+   "prompt_tokens": 780,
+   "completion_tokens": 108,
+   "turns": 2,
+   "tool_calls": 2,
+   "gateway_errors": []
+  }
+ },
+ {
+  "task_id": "q2_sequential_126",
+  "difficulty": "medium",
+  "A40/direct": {
+   "outcome": "sequential_step_not_completed",
+   "prompt_tokens": 3300,
+   "completion_tokens": 911,
+   "turns": 5,
+   "tool_calls": 6,
+   "gateway_errors": []
+  },
+  "A40/litellm": {
+   "outcome": "sequential_step_not_completed",
+   "prompt_tokens": 4384,
+   "completion_tokens": 864,
+   "turns": 6,
+   "tool_calls": 8,
+   "gateway_errors": []
+  },
+  "A40/baton_transparent": {
+   "outcome": "sequential_step_not_completed",
+   "prompt_tokens": 4384,
+   "completion_tokens": 864,
+   "turns": 6,
+   "tool_calls": 8,
+   "gateway_errors": []
+  },
+  "A40/baton_masi": {
+   "outcome": "sequential_step_not_completed",
+   "prompt_tokens": 681,
+   "completion_tokens": 74,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "RTX/direct": {
+   "outcome": "invalid_json_file_content",
+   "prompt_tokens": 4292,
+   "completion_tokens": 807,
+   "turns": 6,
+   "tool_calls": 7,
+   "gateway_errors": []
+  },
+  "RTX/litellm": {
+   "outcome": "invalid_json_file_content",
+   "prompt_tokens": 4292,
+   "completion_tokens": 807,
+   "turns": 6,
+   "tool_calls": 7,
+   "gateway_errors": []
+  },
+  "RTX/baton_transparent": {
+   "outcome": "invalid_json_file_content",
+   "prompt_tokens": 4292,
+   "completion_tokens": 807,
+   "turns": 6,
+   "tool_calls": 7,
+   "gateway_errors": []
+  }
+ },
+ {
+  "task_id": "q2_sequential_127",
+  "difficulty": "medium",
+  "A40/direct": {
+   "outcome": "invalid_json_file_content",
+   "prompt_tokens": 4108,
+   "completion_tokens": 770,
+   "turns": 6,
+   "tool_calls": 7,
+   "gateway_errors": []
+  },
+  "A40/litellm": {
+   "outcome": "invalid_json_file_content",
+   "prompt_tokens": 4108,
+   "completion_tokens": 770,
+   "turns": 6,
+   "tool_calls": 7,
+   "gateway_errors": []
+  },
+  "A40/baton_transparent": {
+   "outcome": "invalid_json_file_content",
+   "prompt_tokens": 4108,
+   "completion_tokens": 770,
+   "turns": 6,
+   "tool_calls": 7,
+   "gateway_errors": []
+  },
+  "A40/baton_masi": {
+   "outcome": "sequential_step_not_completed",
+   "prompt_tokens": 681,
+   "completion_tokens": 74,
+   "turns": 2,
+   "tool_calls": 1,
+   "gateway_errors": []
+  },
+  "RTX/direct": {
+   "outcome": "invalid_json_file_content",
+   "prompt_tokens": 4108,
+   "completion_tokens": 770,
+   "turns": 6,
+   "tool_calls": 7,
+   "gateway_errors": []
+  },
+  "RTX/litellm": {
+   "outcome": "invalid_json_file_content",
+   "prompt_tokens": 4108,
+   "completion_tokens": 770,
+   "turns": 6,
+   "tool_calls": 7,
+   "gateway_errors": []
+  },
+  "RTX/baton_transparent": {
+   "outcome": "invalid_json_file_content",
+   "prompt_tokens": 4108,
+   "completion_tokens": 770,
+   "turns": 6,
+   "tool_calls": 7,
+   "gateway_errors": []
+  }
+ }
+]

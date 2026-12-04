@@ -1,0 +1,35 @@
+{
+ "baton": {
+  "attempted": 200,
+  "outcomes": {
+   "ReadTimeout": 63,
+   "success": 1,
+   "status_503": 136
+  },
+  "success_latency_median_ms": 20360.9
+ },
+ "baton_intel": {
+  "attempted": 200,
+  "outcomes": {
+   "success": 64,
+   "status_503": 136
+  },
+  "success_latency_median_ms": 79316.8
+ },
+ "direct": {
+  "attempted": 200,
+  "outcomes": {
+   "success": 77,
+   "ReadTimeout": 123
+  },
+  "success_latency_median_ms": 63262.6
+ },
+ "litellm": {
+  "attempted": 200,
+  "outcomes": {
+   "ReadTimeout": 159,
+   "success": 41
+  },
+  "success_latency_median_ms": 48162.1
+ }
+}
