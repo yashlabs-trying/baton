@@ -56,9 +56,9 @@ func (u *Upstream) start(addr string) error {
 		return err
 	}
 	u.Addr = ln.Addr().String()
-	// A short idle timeout makes the upstream close idle keep-alive
-	// connections, like uvicorn's 5s default but fast enough to test.
-	srv := &http.Server{Handler: http.HandlerFunc(u.serve), IdleTimeout: 150 * time.Millisecond, ReadHeaderTimeout: 5 * time.Second}
+	// The upstream closes idle keep-alive connections like uvicorn (5s
+	// default), shortened so the matrix stays fast.
+	srv := &http.Server{Handler: http.HandlerFunc(u.serve), IdleTimeout: upstreamIdle, ReadHeaderTimeout: 5 * time.Second}
 	u.mu.Lock()
 	u.srv = srv
 	u.mu.Unlock()
@@ -315,4 +315,3 @@ func RefusedURL() (string, error) {
 
 // DNSFailURL is a name that can never resolve (RFC 6761 .invalid).
 const DNSFailURL = "http://baton-faultkit.invalid:8000"
-

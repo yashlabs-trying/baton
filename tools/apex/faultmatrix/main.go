@@ -74,6 +74,7 @@ backend:
   api_key_env: BATON_FAULT_UPSTREAM_KEY
   model: m
   timeout: %s
+  idle_conn_timeout: %s
   max_retries: 0
 security:
   rate_limit_rps: 0
@@ -85,7 +86,7 @@ reliability:
     enabled: false
 sessions:
   enabled: false
-`, addr, b.profiles, rt, modelID, p.BackendURL, p.BackendTimeout, p.MaxConcurrent, p.MaxConcurrent)
+`, addr, b.profiles, rt, modelID, p.BackendURL, p.BackendTimeout, p.IdleConnTimeout, p.MaxConcurrent, p.MaxConcurrent)
 }
 
 func (b *binTarget) launch(p faultkit.Profile, addr string) (string, error) {

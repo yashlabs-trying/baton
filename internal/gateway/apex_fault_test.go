@@ -39,6 +39,7 @@ func (it *inprocTarget) serve(p faultkit.Profile, addr string) (string, error) {
 	cfg.Server.RequestTimeout = p.RequestTimeout
 	cfg.Backend.BaseURL, cfg.Backend.APIKey, cfg.Backend.Model = p.BackendURL, faultkit.Secret, "m"
 	cfg.Backend.Timeout, cfg.Backend.MaxRetries = p.BackendTimeout, 0
+	cfg.Backend.IdleConnTimeout = p.IdleConnTimeout
 	cfg.Reliability.Regeneration = controlplane.RegenerationConfig{}
 	prof := &model.Profile{ID: "m", Family: "qwen2.5", BackendModel: "m", ContextLimit: 32768}
 	tr := backend.NewTransport(backend.TransportOptions{Timeout: cfg.Backend.Timeout, Retries: 0,

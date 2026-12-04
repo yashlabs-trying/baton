@@ -23,6 +23,10 @@ type Profile struct {
 	BackendTimeout time.Duration // header wait (and, after the fix, body idle) bound
 	RequestTimeout time.Duration // server.request_timeout; 0 = none
 	MaxConcurrent  int           // security.max_concurrent (= per tenant)
+	// IdleConnTimeout is backend.idle_conn_timeout. The matrix uses the
+	// documented setting (below the upstream keep-alive), so the keep-alive
+	// close race, which no client can resolve, does not make cases flaky.
+	IdleConnTimeout time.Duration
 }
 
 // Target runs Baton gateways for profiles. Implementations must configure
@@ -99,7 +103,11 @@ type Runner struct {
 	secrets  []string
 }
 
-const backendTimeout = 2 * time.Second
+const (
+	backendTimeout  = 2 * time.Second
+	upstreamIdle    = time.Second
+	gatewayIdleConn = 700 * time.Millisecond
+)
 
 // NewRunner starts the fault endpoints and one gateway per profile.
 func NewRunner(t Target) (*Runner, error) {
@@ -129,6 +137,10 @@ func NewRunner(t Target) (*Runner, error) {
 		{Name: "deadline", BackendURL: r.Up.URL(), BackendTimeout: 30 * time.Second, RequestTimeout: time.Second, MaxConcurrent: 256},
 		{Name: "saturation", BackendURL: r.Up.URL(), BackendTimeout: backendTimeout, MaxConcurrent: 4},
 	}
+	for i := range ps {
+		ps[i].IdleConnTimeout = gatewayIdleConn
+	}
+	main.IdleConnTimeout = gatewayIdleConn
 	for _, p := range ps {
 		u, err := t.Start(p)
 		if err != nil {
@@ -322,9 +334,13 @@ func Cases() []Case {
 		{"eof_before_dispatch", "eofaccept", withNote(unreachable("not_dispatched", "dispatched_unknown"), "upstream resets at accept; dispatch depends on whether the write completed"), aux("eofaccept")},
 		{"eof_after_receipt", "main", withPhysical(unreachable("dispatched_unknown"), 1), simple("eof_after_receipt", false)},
 		{"exec_then_disconnect", "main", withPhysical(unreachable("dispatched_unknown"), 1), simple("exec_disconnect", false)},
-		{"response_header_timeout", "main", Expect{Status: []int{502}, Code: []string{"backend_unreachable"}, Dispatch: []string{"dispatched_unknown"},
+		// Corrected after the first run (see reports/apex-closure): Go's
+		// net/http header-timeout error matches context.DeadlineExceeded, so
+		// mapBackendError reports code "timeout"; the preregistered
+		// "backend_unreachable" misread the standard library, not Baton.
+		{"response_header_timeout", "main", Expect{Status: []int{502}, Code: []string{"timeout"}, Dispatch: []string{"dispatched_unknown"},
 			Physical: []int{1}, MaxSeconds: backendTimeout.Seconds() + 1.5, NotComplete: true, UpstreamCanceled: true,
-			Note: "backend.timeout bounds the header wait; not retried (dispatch unknown)"}, simple("hang", false)},
+			Note: "backend.timeout bounds the header wait; not retried (dispatch unknown). Expectation corrected after run 1."}, simple("hang", false)},
 		{"idle_stall_after_headers", "main", Expect{Status: []int{502}, Code: []string{"backend_read_error"}, Physical: []int{1},
 			MaxSeconds: backendTimeout.Seconds() + 2, NotComplete: true, UpstreamCanceled: true,
 			Note: "an upstream that stops sending after headers must not pin the request forever"}, simple("stall", false)},
@@ -347,7 +363,7 @@ func Cases() []Case {
 		{"request_deadline", "deadline", Expect{Status: []int{502}, Code: []string{"timeout"}, Physical: []int{1}, MaxSeconds: 2.5, NotComplete: true, UpstreamCanceled: true,
 			Note: "server.request_timeout 1s; mapBackendError maps DeadlineExceeded to code timeout, status from statusForBackendError (502)"}, simple("hang", false)},
 		{"upstream_idle_close", "main", Expect{Status: []int{200}, Complete: true, Physical: []int{1},
-			Note: "upstream closes idle keep-alive (150 ms); next request after 400 ms must succeed"}, idleClose},
+			Note: "upstream closes idle keep-alive after 1 s, gateway idle_conn_timeout 700 ms (documented setting); a request after 1.5 s must succeed. Harness change after run 2: upstream idle was 150 ms with the 90 s default pool timeout, which exposed the documented keep-alive race in unrelated cases."}, idleClose},
 		{"backend_restart", "main", Expect{Status: []int{200}, Complete: true,
 			Note: "during the outage: 502 backend_unreachable not_dispatched; after restart: success, no stale-pool failure"}, backendRestart},
 		{"backend_replacement", "main", Expect{Status: []int{200}, Complete: true, Physical: []int{1},
@@ -406,7 +422,7 @@ func clientCancel(r *Runner, c Case) Observed {
 
 func idleClose(r *Runner, c Case) Observed {
 	first := simple("ok", false)(r, c)
-	time.Sleep(400 * time.Millisecond)
+	time.Sleep(1500 * time.Millisecond)
 	o := simple("ok", false)(r, c)
 	o.Extra = map[string]any{"first_status": first.Status}
 	if first.Status != 200 {

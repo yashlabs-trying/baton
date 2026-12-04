@@ -10,6 +10,7 @@ import (
 	"net/http"
 	"net/http/httptrace"
 	"strings"
+	"sync/atomic"
 	"syscall"
 	"time"
 
@@ -94,6 +95,8 @@ type Transport struct {
 	retryUnknown     bool
 	onAttempt        func(AttemptRecord)
 	onReplay         func()
+	// idle bounds each wait for upstream body bytes once headers arrived.
+	idle time.Duration
 }
 
 func NewTransport(opt TransportOptions) *Transport {
@@ -153,6 +156,7 @@ func NewTransport(opt TransportOptions) *Transport {
 		retryUnknown:     opt.RetryUnknownDispatch,
 		onAttempt:        opt.OnAttempt,
 		onReplay:         opt.OnReplay,
+		idle:             opt.Timeout,
 	}
 }
 
@@ -282,8 +286,12 @@ func connClosed(err error) bool {
 func (t *Transport) postOnce(ctx context.Context, rawURL string, header http.Header, body []byte, attempt int, replay bool) (*http.Response, error) {
 	at := &attemptTrace{start: time.Now()}
 	ct := &httptrace.ClientTrace{GotConn: at.gotConn, WroteRequest: at.wroteRequest, GotFirstResponseByte: at.gotFirstByte}
-	req, err := http.NewRequestWithContext(httptrace.WithClientTrace(ctx, ct), http.MethodPost, rawURL, bytes.NewReader(body))
+	// Each attempt has its own cancel so a stalled body can be aborted
+	// without canceling the client's request context.
+	actx, cancel := context.WithCancel(ctx)
+	req, err := http.NewRequestWithContext(httptrace.WithClientTrace(actx, ct), http.MethodPost, rawURL, bytes.NewReader(body))
 	if err != nil {
+		cancel()
 		return nil, err
 	}
 	if a := attemptsFrom(ctx); a != nil {
@@ -295,6 +303,7 @@ func (t *Transport) postOnce(ctx context.Context, rawURL string, header http.Hea
 	}
 	resp, err := t.client.Do(req)
 	if err != nil {
+		cancel()
 		if ctx.Err() != nil {
 			t.record(at, attempt, replay, 0, "", false, "canceled")
 			return nil, &Error{Code: "canceled", Message: ctx.Err().Error(), Cause: ctx.Err()}
@@ -306,6 +315,7 @@ func (t *Transport) postOnce(ctx context.Context, rawURL string, header http.Hea
 		return nil, &Error{Code: "backend_unreachable", Message: err.Error(), Cause: err, Retryable: retryable, Dispatch: d, Stale: stale}
 	}
 	t.record(at, attempt, replay, resp.StatusCode, "", false, "")
+	resp.Body = newIdleBody(resp.Body, cancel, t.idle)
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
 		defer resp.Body.Close()
 		raw, _ := io.ReadAll(io.LimitReader(resp.Body, 1<<20))
@@ -324,7 +334,7 @@ func (t *Transport) postOnce(ctx context.Context, rawURL string, header http.Hea
 			}
 		}
 		return nil, &Error{
-			Status: resp.StatusCode, Code: code, Message: msg,
+			Status: resp.StatusCode, Code: code, Message: scrub(msg, credentialValues(header)),
 			Retryable:  resp.StatusCode == 429 || resp.StatusCode >= 500,
 			RetryAfter: protocol.ParseRetryAfter(resp.Header, 0),
 		}
@@ -377,4 +387,53 @@ func retryablePreHeader(err error) bool {
 		return false
 	}
 	return be.Retryable
+}
+
+// ErrUpstreamIdle reports that the upstream sent response headers and then
+// no body bytes for longer than the backend timeout.
+var ErrUpstreamIdle error = upstreamIdle{}
+
+type upstreamIdle struct{}
+
+func (upstreamIdle) Error() string {
+	return "upstream sent no response data for longer than the backend timeout"
+}
+func (upstreamIdle) Timeout() bool   { return true }
+func (upstreamIdle) Temporary() bool { return false }
+
+// idleBody bounds the time each Read waits for upstream bytes. The clock runs
+// only inside Read, so a slow downstream consumer (backpressure from a slow
+// client) never counts against the upstream. Close releases the attempt.
+type idleBody struct {
+	rc     io.ReadCloser
+	cancel context.CancelFunc
+	d      time.Duration
+	timer  *time.Timer
+	fired  atomic.Bool
+}
+
+func newIdleBody(rc io.ReadCloser, cancel context.CancelFunc, d time.Duration) io.ReadCloser {
+	b := &idleBody{rc: rc, cancel: cancel, d: d}
+	b.timer = time.AfterFunc(time.Hour, func() { b.fired.Store(true); cancel() })
+	b.timer.Stop()
+	return b
+}
+
+func (b *idleBody) Read(p []byte) (int, error) {
+	if b.d > 0 {
+		b.timer.Reset(b.d)
+	}
+	n, err := b.rc.Read(p)
+	b.timer.Stop()
+	if err != nil && err != io.EOF && b.fired.Load() {
+		err = ErrUpstreamIdle
+	}
+	return n, err
+}
+
+func (b *idleBody) Close() error {
+	b.timer.Stop()
+	err := b.rc.Close()
+	b.cancel()
+	return err
 }

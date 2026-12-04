@@ -272,7 +272,7 @@ func (b *OpenAIBackend) ChatStream(ctx context.Context, req *protocol.Request, e
 			break
 		}
 		if se := protocol.ParseJSONError(payload); se != nil {
-			return nil, "", &Error{Code: se.Code, Message: se.Message, Retryable: false}
+			return nil, "", &Error{Code: se.Code, Message: scrub(se.Message, []string{b.apiKey}), Retryable: false}
 		}
 		var chunk protocol.OpenAIChatChunk
 		if err := json.Unmarshal(payload, &chunk); err != nil {
@@ -390,7 +390,7 @@ func (b *OpenAIBackend) RawCompletionStream(ctx context.Context, prompt string, 
 			break
 		}
 		if se := protocol.ParseJSONError(payload); se != nil {
-			return nil, "", &Error{Code: se.Code, Message: se.Message}
+			return nil, "", &Error{Code: se.Code, Message: scrub(se.Message, []string{b.apiKey})}
 		}
 		var chunk struct {
 			Choices []struct {

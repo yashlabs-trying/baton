@@ -186,6 +186,7 @@ func mapCompatPrepareError(err error) error {
 
 func (b *UniversalBackend) send(ctx context.Context, out *compat.Outbound) (*http.Response, error) {
 	// Body must outlive every pre-header retry; release only after this returns.
+	secrets := credentialValues(out.Header)
 	resp, err := b.tr.Post(ctx, out.URL, out.Header, out.Body)
 	out.Release()
 	if err != nil {
@@ -196,7 +197,7 @@ func (b *UniversalBackend) send(ctx context.Context, out *compat.Outbound) (*htt
 		raw, _ := io.ReadAll(io.LimitReader(resp.Body, 1<<20))
 		ue := compat.NormalizeError(out.Provider, resp.StatusCode, resp.Header, raw)
 		return nil, &Error{
-			Status: ue.Status, Code: "provider_" + ue.Kind.String(), Message: ue.Message,
+			Status: ue.Status, Code: "provider_" + ue.Kind.String(), Message: scrub(ue.Message, secrets),
 			Retryable: ue.Retryable, RetryAfter: ue.RetryAfter,
 		}
 	}
@@ -247,6 +248,7 @@ func (b *UniversalBackend) ChatStream(ctx context.Context, req *protocol.Request
 	if err != nil {
 		return nil, "", err
 	}
+	secrets := credentialValues(out.Header)
 	resp, err := b.send(ctx, out)
 	if err != nil {
 		return nil, "", err
@@ -304,7 +306,7 @@ func (b *UniversalBackend) ChatStream(ctx context.Context, req *protocol.Request
 	}
 	res, err := compat.DecodeStream(dec, resp.Body, chunkEmit)
 	if err != nil {
-		return nil, "", mapCompatStreamError(err)
+		return nil, "", scrubErr(mapCompatStreamError(err), secrets)
 	}
 	if res.FinishReason != "" {
 		finish = protocol.FinishReason(res.FinishReason)
