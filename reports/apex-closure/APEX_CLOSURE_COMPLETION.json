@@ -1,0 +1,188 @@
+{
+ "operation": "baton-final-local-engineering-closure",
+ "date": "2026-12-04",
+ "base": {
+  "commit": "bf97175674c050ec415548533a97f6f193d2a278",
+  "tree": "1dbeff3fb544a6741da0f213643915bf8453e134"
+ },
+ "verdict": "NOT COMPLETE \u2014 MANDATORY LOCAL GATES NOT EXECUTED (environment-blocked)",
+ "verdict_rule": "ENGINEERING COMPLETE only if SOAK=1 scripts/apex_final_verify.sh reports overall=PASS on a network-enabled host with Docker",
+ "constraints": {
+  "sealed_holdout_opened": false,
+  "paid_inference": false,
+  "gpus": false,
+  "yaml_stub_in_deliverables": false,
+  "checksum_verification_disabled": false,
+  "pushed_or_deployed": false
+ },
+ "gates": [
+  {
+   "gate": "bundle_hash_verified",
+   "status": "EXECUTED_PASS",
+   "detail": "Apex II SHA256SUMS verified; clone at bf97175 tree 1dbeff3"
+  },
+  {
+   "gate": "mod_download",
+   "status": "BLOCKED_ENVIRONMENT",
+   "detail": "proxy.golang.org 403 for gopkg.in/yaml.v3; no insecure workaround used"
+  },
+  {
+   "gate": "mod_verify",
+   "status": "BLOCKED_ENVIRONMENT",
+   "detail": "needs downloaded module"
+  },
+  {
+   "gate": "mod_tidy_unchanged",
+   "status": "BLOCKED_ENVIRONMENT",
+   "detail": "needs downloaded module"
+  },
+  {
+   "gate": "build_vet_test_race_realdeps_35pkgs",
+   "status": "EXECUTED_PASS",
+   "detail": "35/41 packages vet + test -race with genuine go.sum"
+  },
+  {
+   "gate": "build_vet_test_race_all",
+   "status": "BLOCKED_ENVIRONMENT",
+   "detail": "6 packages import yaml.v3"
+  },
+  {
+   "gate": "gateway_race_with_stub",
+   "status": "PASS_PARTIAL_DIAGNOSTIC",
+   "detail": "internal/gateway passes -race under compile-only stub (diagnostic only)"
+  },
+  {
+   "gate": "loadgen_regression_tests",
+   "status": "EXECUTED_PASS",
+   "detail": "20 classification cases incl. premature close, truncated JSON, missing terminal events, malformed streams, activation headers"
+  },
+  {
+   "gate": "selector_differential_verified_hashseeds",
+   "status": "EXECUTED_PASS",
+   "detail": "18000 cases, 0 mismatches, seeds 0/15838/23757/random with probe proof"
+  },
+  {
+   "gate": "fuzz_focused_9_targets_60s",
+   "status": "EXECUTED_PASS",
+   "detail": "all exit 0, per-target exit codes recorded"
+  },
+  {
+   "gate": "fault_matrix_inprocess",
+   "status": "PASS_PARTIAL_DIAGNOSTIC",
+   "detail": "26/26 x3 -race runs over real TCP (stub for config package only)"
+  },
+  {
+   "gate": "fault_matrix_binary",
+   "status": "BLOCKED_ENVIRONMENT",
+   "detail": "release binary cannot be built genuinely"
+  },
+  {
+   "gate": "adversarial_network_soak_inprocess_10m",
+   "status": "PASS_PARTIAL_DIAGNOSTIC",
+   "detail": "76048 requests, 0 unexpected, recovery pass"
+  },
+  {
+   "gate": "adversarial_network_soak_binary_10m",
+   "status": "BLOCKED_ENVIRONMENT",
+   "detail": "needs release binary"
+  },
+  {
+   "gate": "representative_network_soak_binary_30m",
+   "status": "BLOCKED_ENVIRONMENT",
+   "detail": "needs release binary"
+  },
+  {
+   "gate": "soak_inprocess_30m",
+   "status": "BLOCKED_ENVIRONMENT",
+   "detail": "TestApexSoak is in internal/gateway, which needs genuine yaml.v3 to build"
+  },
+  {
+   "gate": "build_binaries_rc1_final",
+   "status": "BLOCKED_ENVIRONMENT",
+   "detail": "needs yaml.v3"
+  },
+  {
+   "gate": "qualification_smoke_binary",
+   "status": "BLOCKED_ENVIRONMENT",
+   "detail": "needs binary"
+  },
+  {
+   "gate": "performance_and_gate",
+   "status": "BLOCKED_ENVIRONMENT",
+   "detail": "needs binaries; perfgate self-test passes"
+  },
+  {
+   "gate": "perfgate_selftest",
+   "status": "EXECUTED_PASS",
+   "detail": "clean pass; regression, failed sample and missing activation detected"
+  },
+  {
+   "gate": "container_smoke",
+   "status": "BLOCKED_ENVIRONMENT",
+   "detail": "no Docker"
+  },
+  {
+   "gate": "release_build",
+   "status": "BLOCKED_ENVIRONMENT",
+   "detail": "needs yaml.v3"
+  },
+  {
+   "gate": "litellm_arm",
+   "status": "BLOCKED_ENVIRONMENT",
+   "detail": "litellm 1.112.0 not installed -> UNQUALIFIED"
+  },
+  {
+   "gate": "live_qualification",
+   "status": "DEFERRED",
+   "detail": "by assignment"
+  }
+ ],
+ "defects": [
+  {
+   "id": "C1",
+   "severity": "high",
+   "title": "upstream stall after headers unbounded",
+   "found_by": "fault_matrix run 1 (idle_stall_after_headers, idle_stall_mid_stream)",
+   "fix": "backend.timeout bounds each body read wait (transport idleBody)",
+   "commit": "4f5199b",
+   "status": "fixed_verified_inprocess"
+  },
+  {
+   "id": "C2",
+   "severity": "high",
+   "title": "bare upstream API key echoed in upstream error reached client",
+   "found_by": "fault_matrix run 1 (upstream_503_echoing_credentials)",
+   "fix": "literal scrub of request credential values from upstream error bodies and stream error events",
+   "commit": "4f5199b",
+   "status": "fixed_verified_inprocess"
+  },
+  {
+   "id": "V1",
+   "severity": "medium",
+   "title": "verification script fuzz loop always reported exit=0",
+   "fix": "per-target exit capture",
+   "commit": "06dd990",
+   "status": "fixed"
+  },
+  {
+   "id": "V2",
+   "severity": "medium",
+   "title": "python -I ignored PYTHONHASHSEED; earlier seed labels inaccurate",
+   "fix": "python -P -s with probe proof; report corrected",
+   "commit": "06dd990",
+   "status": "fixed_verified"
+  },
+  {
+   "id": "V3",
+   "severity": "high",
+   "title": "loadgen counted any 2xx as success",
+   "fix": "protocol-complete classification",
+   "commit": "4d0e13e",
+   "status": "fixed_verified"
+  }
+ ],
+ "fault_matrix_expectation_changes_after_preregistration": [
+  "response_header_timeout code backend_unreachable->timeout (Go stdlib timeoutError matches DeadlineExceeded)",
+  "upstream_idle_close harness: documented idle_conn_timeout below upstream keep-alive"
+ ]
+}
