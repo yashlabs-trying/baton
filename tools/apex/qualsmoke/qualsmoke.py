@@ -259,7 +259,13 @@ def check(arm, case, exp, status, hdr, data, ups, n_before):
     if exp.get("structured"):
         if not last.get("response_format"):
             fails.append("response_format_forwarded")
-        if baton and hdr.get("x-baton-response-validation") not in ("valid",):
+        if baton and case.endswith("_stream") and arm in "CD":
+            # Observe mode does not hold streamed bytes back, so it cannot
+            # report a result in headers (stream.go); claiming one would be
+            # false. Corrected after the first executable run.
+            if "x-baton-response-validation" in hdr:
+                fails.append("observe_stream_reports_no_result")
+        elif baton and hdr.get("x-baton-response-validation") not in ("valid",):
             fails.append("validated_valid")
     if not exp and baton and "x-baton-response-validation" in hdr:
         fails.append("no_validation_on_plain")

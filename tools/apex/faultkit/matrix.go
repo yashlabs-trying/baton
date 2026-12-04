@@ -375,7 +375,7 @@ func Cases() []Case {
 		{"upstream_idle_close", "main", Expect{Status: []int{200}, Complete: true, Physical: []int{1},
 			Note: "upstream closes idle keep-alive after 1 s, gateway idle_conn_timeout 700 ms (documented setting); a request after 1.5 s must succeed. Harness change after run 2: upstream idle was 150 ms with the 90 s default pool timeout, which exposed the documented keep-alive race in unrelated cases."}, idleClose},
 		{"backend_restart", "main", Expect{Status: []int{200}, Complete: true,
-			Note: "during the outage: 502 backend_unreachable not_dispatched; after restart: success, no stale-pool failure"}, backendRestart},
+			Note: "during the outage: 502 backend_unreachable, dispatch not_dispatched or dispatched_unknown (pooled connection closed under it; corrected after the first genuine-deps run); after restart: success, no stale-pool failure"}, backendRestart},
 		{"backend_replacement", "main", Expect{Status: []int{200}, Complete: true, Physical: []int{1},
 			Note: "gateway restarted with a new backend URL; old upstream gets no traffic"}, backendReplacement},
 		{"gateway_restart_as_reload", "main", Expect{Status: []int{200}, Complete: true,
@@ -450,7 +450,12 @@ func backendRestart(r *Runner, c Case) Observed {
 	}
 	o := simple("ok", false)(r, c)
 	o.Extra = map[string]any{"outage_status": down.Status, "outage_code": down.Code, "outage_dispatch": down.Dispatch}
-	if down.Status != 502 || down.Code != "backend_unreachable" || down.Dispatch != "not_dispatched" || down.Leak != "" {
+	// The outage request may land on a pooled connection the stopped
+	// upstream closed before the gateway noticed: the full request is then
+	// written and EOF follows, which the transport correctly reports as
+	// dispatched_unknown (it cannot know the request was not processed).
+	if down.Status != 502 || down.Code != "backend_unreachable" ||
+		(down.Dispatch != "not_dispatched" && down.Dispatch != "dispatched_unknown") || down.Leak != "" {
 		o.Extra["outage_unexpected"] = true
 		o.Status = -1
 	}
