@@ -282,6 +282,11 @@ type chatContext struct {
 	// physical counts upstream HTTP dispatches (transport retries, gateway
 	// attempts and replicas included).
 	physical *backend.AttemptCounter
+	// log receives one content-free record for every 5xx this request
+	// returns, so gateway-returned failures are attributable after the fact.
+	log *slog.Logger
+	// upstreamErr is the backend failure behind the response, when there is one.
+	upstreamErr error
 }
 
 // setPhysicalAttempts reports physical dispatches while headers are open.
@@ -306,7 +311,35 @@ func (cc *chatContext) adapterOr() *protocolAdapter {
 
 func (cc *chatContext) writeErr(w http.ResponseWriter, status int, e protocol.StreamError) {
 	cc.setPhysicalAttempts(w)
+	cc.logFailure(status, e)
 	cc.adapterOr().writeError(w, status, e)
+}
+
+// logFailure records a gateway-returned 5xx: request id, status, error code,
+// physical attempts, elapsed time and, for upstream failures, the transport
+// class (eof, reset, timeout, refused), dispatch certainty, keep-alive race
+// flag and upstream HTTP status. It never records prompt content, argument
+// values, upstream addresses or credentials.
+func (cc *chatContext) logFailure(status int, e protocol.StreamError) {
+	if cc.log == nil || status < 500 {
+		return
+	}
+	attrs := []any{
+		"request_id", cc.reqID, "status", status, "code", e.Code, "retryable", e.Retryable,
+		"physical_attempts", cc.physical.Load(), "gateway_attempts", cc.attempts,
+		"elapsed_ms", float64(time.Since(cc.start).Microseconds()) / 1000,
+	}
+	if cc.backend != nil {
+		attrs = append(attrs, "backend", cc.backend.Name())
+	}
+	var be *backend.Error
+	if errors.As(cc.upstreamErr, &be) {
+		attrs = append(attrs, "upstream_status", be.Status, "dispatch", be.Dispatch, "stale_conn", be.Stale,
+			"transport_class", backend.ErrorClass(be.Cause))
+	} else if cc.upstreamErr != nil {
+		attrs = append(attrs, "transport_class", backend.ErrorClass(cc.upstreamErr))
+	}
+	cc.log.Error("request_failed", attrs...)
 }
 
 // gatewayTransportRetry reports whether the gateway's attempt loop may retry

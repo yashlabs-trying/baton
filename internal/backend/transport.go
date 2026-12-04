@@ -337,6 +337,19 @@ func (t *Transport) postOnce(ctx context.Context, rawURL string, header http.Hea
 	return resp, nil
 }
 
+// ErrorClass names a transport error without its text (which may contain
+// the upstream URL): eof, unexpected_eof, reset, broken_pipe, refused,
+// timeout, upstream_idle or other. Empty for nil.
+func ErrorClass(err error) string {
+	if err == nil {
+		return ""
+	}
+	if errors.Is(err, ErrUpstreamIdle) {
+		return "upstream_idle"
+	}
+	return errClass(err)
+}
+
 // errClass names an error without its text, which may contain the upstream
 // URL; the trace never records request content or addresses.
 func errClass(err error) string {

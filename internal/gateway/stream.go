@@ -530,6 +530,7 @@ func (g *Gateway) handleStreaming(w http.ResponseWriter, cc *chatContext, sessio
 				w.Header().Set("Retry-After", retryAfter)
 			}
 			setDispatchHeader(w, err)
+			cc.upstreamErr = err
 			cc.writeErr(w, status, *se)
 			g.finishTurn(cc, sessionID, inferred, tx, asm, lastOutcome, path, err)
 			return
