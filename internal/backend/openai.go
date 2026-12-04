@@ -9,6 +9,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/yashlabs-opensource/baton/internal/compat"
 	"github.com/yashlabs-opensource/baton/internal/protocol"
 )
 
@@ -153,6 +154,21 @@ func (b *OpenAIBackend) buildChatBody(req *protocol.Request, stream bool) ([]byt
 	// bytes, and no model rewrite is needed. This avoids a large re-encode.
 	if b.ForwardsRawBody(req) && req.Stream == stream {
 		return req.RawBody, nil
+	}
+	// Alias path: the client's bytes are otherwise forwardable and only the
+	// model name differs. Rewrite that one top-level member and copy every
+	// other byte, instead of decoding and re-encoding the whole request
+	// (Operation Ascension profile: 79% of CPU on 1 MiB aliased requests was
+	// encoding/json re-encoding message content). Limited to backends that
+	// declare structured_output, where the rebuilt body would carry
+	// response_format too, so the alias path forwards the same fields as the
+	// same-name fast path above.
+	if len(req.RawBody) > 0 && req.Stream == stream && b.caps.StructuredOutput {
+		if name, err := json.Marshal(b.modelName(req)); err == nil {
+			if out, err := compat.PatchTopLevel(req.RawBody, []compat.PatchOp{{Key: "model", Value: name}}, nil); err == nil {
+				return out, nil
+			}
+		}
 	}
 	return protocol.BuildOpenAIChatBody(req, stream, b.modelName(req), b.caps.StructuredOutput)
 }

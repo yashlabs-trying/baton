@@ -55,6 +55,7 @@ func run() error {
 		cfg.Telemetry.LogLevel = *logLevel
 	}
 	log := newLogger(cfg.Telemetry.LogLevel)
+	startPprof(log)
 
 	reg, err := model.LoadRegistry(cfg.Server.ProfilesDir)
 	if err != nil {
