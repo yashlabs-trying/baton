@@ -1,0 +1,33 @@
+File: gateway.test
+Build ID: 198e6c4002e1300e8a26cd93406d45661eed8470
+Type: alloc_space
+Time: 2026-12-04 15:49:38 IST
+Showing nodes accounting for 10.65GB, 93.91% of 11.34GB total
+Dropped 107 nodes (cum <= 0.06GB)
+Showing top 25 nodes out of 65
+      flat  flat%   sum%        cum   cum%
+    2.48GB 21.84% 21.84%     2.48GB 21.84%  github.com/yashlabs-opensource/baton/internal/gateway.readBody.func1 (inline)
+    2.27GB 19.98% 41.82%     2.27GB 19.98%  strings.(*Builder).grow
+    1.97GB 17.38% 59.20%     2.09GB 18.41%  github.com/yashlabs-opensource/baton/internal/parser.(*Scanner).finishString
+    0.67GB  5.88% 65.07%     0.67GB  5.88%  encoding/json.(*Decoder).refill
+    0.63GB  5.56% 70.63%     3.11GB 27.40%  github.com/yashlabs-opensource/baton/internal/gateway.readBody
+    0.49GB  4.34% 74.97%     0.49GB  4.34%  reflect.growslice
+    0.42GB  3.71% 78.67%     2.85GB 25.15%  github.com/yashlabs-opensource/baton/internal/protocol.(*OpenAIChatRequest).ToAgentIR
+    0.39GB  3.41% 82.08%     0.39GB  3.41%  bufio.NewReaderSize
+    0.24GB  2.15% 84.23%     0.24GB  2.15%  github.com/yashlabs-opensource/baton/internal/protocol.skeleton
+    0.13GB  1.13% 85.36%     0.13GB  1.13%  strings.(*Builder).Write
+    0.12GB  1.04% 86.40%     0.12GB  1.04%  github.com/yashlabs-opensource/baton/internal/reliability.buildToolSet
+    0.12GB  1.03% 87.43%     0.12GB  1.03%  github.com/yashlabs-opensource/baton/internal/parser.unquoteJSONString
+    0.11GB  1.01% 88.44%     2.36GB 20.78%  github.com/yashlabs-opensource/baton/internal/protocol.decodeOpenAIContent
+    0.09GB  0.84% 89.28%     0.09GB  0.84%  github.com/yashlabs-opensource/baton/internal/protocol.scanChatRequest.func1
+    0.08GB  0.74% 90.02%     0.08GB  0.74%  encoding/json.(*RawMessage).UnmarshalJSON
+    0.08GB  0.71% 90.73%     0.08GB  0.71%  github.com/yashlabs-opensource/baton/internal/parser.(*Scanner).beginValue (inline)
+    0.06GB  0.56% 91.30%     0.07GB  0.59%  net/textproto.MIMEHeader.Set (inline)
+    0.06GB  0.55% 91.85%     0.14GB  1.23%  github.com/yashlabs-opensource/baton/internal/parser.(*Scanner).pushContainer
+    0.05GB  0.43% 92.28%     0.06GB  0.52%  encoding/json.(*decodeState).literalStore
+    0.04GB  0.33% 92.61%     2.28GB 20.11%  github.com/yashlabs-opensource/baton/internal/parser.UnquoteString
+    0.04GB  0.32% 92.93%     0.10GB  0.86%  github.com/yashlabs-opensource/baton/internal/gateway.(*Gateway).prepare
+    0.03GB  0.26% 93.19%     2.43GB 21.45%  github.com/yashlabs-opensource/baton/internal/protocol.(*OpenAIChatMessage).toAgentIR
+    0.03GB  0.25% 93.44%     1.40GB 12.38%  github.com/yashlabs-opensource/baton/internal/protocol.decodeChatTyped
+    0.03GB  0.25% 93.68%     3.22GB 28.42%  github.com/yashlabs-opensource/baton/internal/gateway.(*Gateway).admit
+    0.03GB  0.23% 93.91%     0.22GB  1.97%  github.com/yashlabs-opensource/baton/internal/agentpayload.Generate

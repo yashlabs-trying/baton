@@ -1,0 +1,123 @@
+version=0.2.0-apex-final
+commit=70501b6733396d60f402ea920bf24a2cf8088dc7
+go version go1.24.7 linux/amd64
+/home/claude/closure-ev/dist/baton-darwin-arm64: go1.24.7
+	path	github.com/yashlabs-opensource/baton/cmd/gateway
+	mod	github.com/yashlabs-opensource/baton	v0.0.0-20261204085015-70501b673339	
+	dep	gopkg.in/yaml.v3	v3.0.1	h1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=arm64
+	build	GOOS=darwin
+	build	GOARM64=v8.0
+	build	vcs=git
+	build	vcs.revision=70501b6733396d60f402ea920bf24a2cf8088dc7
+	build	vcs.time=2026-12-04T08:50:15Z
+	build	vcs.modified=false
+/home/claude/closure-ev/dist/baton-linux-amd64: go1.24.7
+	path	github.com/yashlabs-opensource/baton/cmd/gateway
+	mod	github.com/yashlabs-opensource/baton	v0.0.0-20261204085015-70501b673339	
+	dep	gopkg.in/yaml.v3	v3.0.1	h1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+	build	vcs=git
+	build	vcs.revision=70501b6733396d60f402ea920bf24a2cf8088dc7
+	build	vcs.time=2026-12-04T08:50:15Z
+	build	vcs.modified=false
+/home/claude/closure-ev/dist/baton-linux-arm64: go1.24.7
+	path	github.com/yashlabs-opensource/baton/cmd/gateway
+	mod	github.com/yashlabs-opensource/baton	v0.0.0-20261204085015-70501b673339	
+	dep	gopkg.in/yaml.v3	v3.0.1	h1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=arm64
+	build	GOOS=linux
+	build	GOARM64=v8.0
+	build	vcs=git
+	build	vcs.revision=70501b6733396d60f402ea920bf24a2cf8088dc7
+	build	vcs.time=2026-12-04T08:50:15Z
+	build	vcs.modified=false
+/home/claude/closure-ev/dist/baton-windows-amd64.exe: go1.24.7
+	path	github.com/yashlabs-opensource/baton/cmd/gateway
+	mod	github.com/yashlabs-opensource/baton	v0.0.0-20261204085015-70501b673339	
+	dep	gopkg.in/yaml.v3	v3.0.1	h1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=windows
+	build	GOAMD64=v1
+	build	vcs=git
+	build	vcs.revision=70501b6733396d60f402ea920bf24a2cf8088dc7
+	build	vcs.time=2026-12-04T08:50:15Z
+	build	vcs.modified=false
+/home/claude/closure-ev/dist/batonctl-darwin-arm64: go1.24.7
+	path	github.com/yashlabs-opensource/baton/cmd/gatewayctl
+	mod	github.com/yashlabs-opensource/baton	v0.0.0-20261204085015-70501b673339	
+	dep	gopkg.in/yaml.v3	v3.0.1	h1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=arm64
+	build	GOOS=darwin
+	build	GOARM64=v8.0
+	build	vcs=git
+	build	vcs.revision=70501b6733396d60f402ea920bf24a2cf8088dc7
+	build	vcs.time=2026-12-04T08:50:15Z
+	build	vcs.modified=false
+/home/claude/closure-ev/dist/batonctl-linux-amd64: go1.24.7
+	path	github.com/yashlabs-opensource/baton/cmd/gatewayctl
+	mod	github.com/yashlabs-opensource/baton	v0.0.0-20261204085015-70501b673339	
+	dep	gopkg.in/yaml.v3	v3.0.1	h1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+	build	vcs=git
+	build	vcs.revision=70501b6733396d60f402ea920bf24a2cf8088dc7
+	build	vcs.time=2026-12-04T08:50:15Z
+	build	vcs.modified=false
+/home/claude/closure-ev/dist/batonctl-linux-arm64: go1.24.7
+	path	github.com/yashlabs-opensource/baton/cmd/gatewayctl
+	mod	github.com/yashlabs-opensource/baton	v0.0.0-20261204085015-70501b673339	
+	dep	gopkg.in/yaml.v3	v3.0.1	h1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=arm64
+	build	GOOS=linux
+	build	GOARM64=v8.0
+	build	vcs=git
+	build	vcs.revision=70501b6733396d60f402ea920bf24a2cf8088dc7
+	build	vcs.time=2026-12-04T08:50:15Z
+	build	vcs.modified=false
+/home/claude/closure-ev/dist/batonctl-windows-amd64.exe: go1.24.7
+	path	github.com/yashlabs-opensource/baton/cmd/gatewayctl
+	mod	github.com/yashlabs-opensource/baton	v0.0.0-20261204085015-70501b673339	
+	dep	gopkg.in/yaml.v3	v3.0.1	h1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=windows
+	build	GOAMD64=v1
+	build	vcs=git
+	build	vcs.revision=70501b6733396d60f402ea920bf24a2cf8088dc7
+	build	vcs.time=2026-12-04T08:50:15Z
+	build	vcs.modified=false

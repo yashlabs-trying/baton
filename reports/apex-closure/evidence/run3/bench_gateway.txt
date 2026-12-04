@@ -1,0 +1,96 @@
+goos: linux
+goarch: amd64
+pkg: github.com/yashlabs-opensource/baton/internal/gateway
+cpu: Intel(R) Xeon(R) Processor @ 2.30GHz
+BenchmarkApexToolCatalog/tools=60/off-2         	    3090	    384320 ns/op	  242484 B/op	    2573 allocs/op
+BenchmarkApexToolCatalog/tools=60/off-2         	    3208	    375702 ns/op	  242483 B/op	    2573 allocs/op
+BenchmarkApexToolCatalog/tools=60/off-2         	    2724	    390484 ns/op	  242481 B/op	    2573 allocs/op
+BenchmarkApexToolCatalog/tools=60/off-2         	    2649	    428187 ns/op	  242479 B/op	    2573 allocs/op
+BenchmarkApexToolCatalog/tools=60/off-2         	    2556	    411592 ns/op	  242484 B/op	    2573 allocs/op
+BenchmarkApexToolCatalog/tools=60/warm-2        	    3182	    412613 ns/op	  244678 B/op	    2593 allocs/op
+BenchmarkApexToolCatalog/tools=60/warm-2        	    3868	    409716 ns/op	  244663 B/op	    2592 allocs/op
+BenchmarkApexToolCatalog/tools=60/warm-2        	    3121	    395079 ns/op	  244680 B/op	    2593 allocs/op
+BenchmarkApexToolCatalog/tools=60/warm-2        	    3158	    394321 ns/op	  244673 B/op	    2593 allocs/op
+BenchmarkApexToolCatalog/tools=60/warm-2        	    2768	    428160 ns/op	  244688 B/op	    2593 allocs/op
+BenchmarkApexToolCatalog/tools=60/cold-2        	    1923	    742993 ns/op	  470965 B/op	    6489 allocs/op
+BenchmarkApexToolCatalog/tools=60/cold-2        	    1765	    588203 ns/op	  470968 B/op	    6489 allocs/op
+BenchmarkApexToolCatalog/tools=60/cold-2        	    2173	    568776 ns/op	  470964 B/op	    6489 allocs/op
+BenchmarkApexToolCatalog/tools=60/cold-2        	    1952	    665262 ns/op	  470965 B/op	    6489 allocs/op
+BenchmarkApexToolCatalog/tools=60/cold-2        	    2043	    618029 ns/op	  470964 B/op	    6489 allocs/op
+BenchmarkApexToolCatalog/tools=120/off-2        	    1456	    790087 ns/op	  473994 B/op	    4981 allocs/op
+BenchmarkApexToolCatalog/tools=120/off-2        	    1882	    652169 ns/op	  473989 B/op	    4981 allocs/op
+BenchmarkApexToolCatalog/tools=120/off-2        	    1969	    667144 ns/op	  473988 B/op	    4981 allocs/op
+BenchmarkApexToolCatalog/tools=120/off-2        	    1833	    718018 ns/op	  473988 B/op	    4981 allocs/op
+BenchmarkApexToolCatalog/tools=120/off-2        	    1309	    906727 ns/op	  473994 B/op	    4981 allocs/op
+BenchmarkApexToolCatalog/tools=120/warm-2       	    1285	    787826 ns/op	  477018 B/op	    5006 allocs/op
+BenchmarkApexToolCatalog/tools=120/warm-2       	    1652	    739577 ns/op	  476934 B/op	    5005 allocs/op
+BenchmarkApexToolCatalog/tools=120/warm-2       	    1934	    725533 ns/op	  476899 B/op	    5004 allocs/op
+BenchmarkApexToolCatalog/tools=120/warm-2       	    1892	    665181 ns/op	  476898 B/op	    5004 allocs/op
+BenchmarkApexToolCatalog/tools=120/warm-2       	    1923	    730663 ns/op	  476888 B/op	    5004 allocs/op
+BenchmarkApexToolCatalog/tools=120/cold-2       	     798	   1604688 ns/op	  928165 B/op	   12693 allocs/op
+BenchmarkApexToolCatalog/tools=120/cold-2       	     650	   1564652 ns/op	  928169 B/op	   12693 allocs/op
+BenchmarkApexToolCatalog/tools=120/cold-2       	    1016	   1275450 ns/op	  928162 B/op	   12693 allocs/op
+BenchmarkApexToolCatalog/tools=120/cold-2       	     806	   1411953 ns/op	  928165 B/op	   12693 allocs/op
+BenchmarkApexToolCatalog/tools=120/cold-2       	    1030	   1217015 ns/op	  928162 B/op	   12693 allocs/op
+BenchmarkP13Handler/1KiB/nostore-2              	   25470	     42853 ns/op	  28.14 MB/s	   32098 B/op	     337 allocs/op
+BenchmarkP13Handler/1KiB/nostore-2              	   25634	     43607 ns/op	  27.66 MB/s	   32098 B/op	     337 allocs/op
+BenchmarkP13Handler/1KiB/nostore-2              	   21508	     51744 ns/op	  23.31 MB/s	   32098 B/op	     337 allocs/op
+BenchmarkP13Handler/1KiB/nostore-2              	   24079	     47593 ns/op	  25.34 MB/s	   32099 B/op	     337 allocs/op
+BenchmarkP13Handler/1KiB/nostore-2              	   22159	     47940 ns/op	  25.16 MB/s	   32099 B/op	     337 allocs/op
+BenchmarkP13Handler/10KiB/nostore-2             	   10000	    103920 ns/op	  98.74 MB/s	   66034 B/op	     501 allocs/op
+BenchmarkP13Handler/10KiB/nostore-2             	   10000	    100120 ns/op	 102.49 MB/s	   66034 B/op	     501 allocs/op
+BenchmarkP13Handler/10KiB/nostore-2             	   10000	    109356 ns/op	  93.83 MB/s	   66033 B/op	     501 allocs/op
+BenchmarkP13Handler/10KiB/nostore-2             	   10000	    117585 ns/op	  87.26 MB/s	   66035 B/op	     501 allocs/op
+BenchmarkP13Handler/10KiB/nostore-2             	   10000	    110617 ns/op	  92.76 MB/s	   66034 B/op	     501 allocs/op
+BenchmarkP13Handler/100KiB/nostore-2            	    1320	    953299 ns/op	 107.28 MB/s	  597044 B/op	    3694 allocs/op
+BenchmarkP13Handler/100KiB/nostore-2            	    1634	    860068 ns/op	 118.91 MB/s	  597036 B/op	    3694 allocs/op
+BenchmarkP13Handler/100KiB/nostore-2            	    1436	    858277 ns/op	 119.16 MB/s	  597041 B/op	    3694 allocs/op
+BenchmarkP13Handler/100KiB/nostore-2            	    1393	    771775 ns/op	 132.52 MB/s	  597041 B/op	    3694 allocs/op
+BenchmarkP13Handler/100KiB/nostore-2            	    1596	    855075 ns/op	 119.61 MB/s	  597033 B/op	    3694 allocs/op
+BenchmarkP13Handler/1MiB/nostore-2              	     192	   5533032 ns/op	 189.53 MB/s	 3647391 B/op	   14159 allocs/op
+BenchmarkP13Handler/1MiB/nostore-2              	     230	   6790163 ns/op	 154.44 MB/s	 3647332 B/op	   14158 allocs/op
+BenchmarkP13Handler/1MiB/nostore-2              	     212	   5738012 ns/op	 182.76 MB/s	 3647365 B/op	   14158 allocs/op
+BenchmarkP13Handler/1MiB/nostore-2              	     210	   5515383 ns/op	 190.13 MB/s	 3647356 B/op	   14159 allocs/op
+BenchmarkP13Handler/1MiB/nostore-2              	     207	   5397678 ns/op	 194.28 MB/s	 3647381 B/op	   14159 allocs/op
+BenchmarkP13Handler/4MiB/nostore-2              	      64	  20036503 ns/op	 209.33 MB/s	14358206 B/op	   48728 allocs/op
+BenchmarkP13Handler/4MiB/nostore-2              	      57	  20706073 ns/op	 202.56 MB/s	14358299 B/op	   48729 allocs/op
+BenchmarkP13Handler/4MiB/nostore-2              	      64	  20645749 ns/op	 203.15 MB/s	14358206 B/op	   48728 allocs/op
+BenchmarkP13Handler/4MiB/nostore-2              	      68	  20448442 ns/op	 205.11 MB/s	14358267 B/op	   48729 allocs/op
+BenchmarkP13Handler/4MiB/nostore-2              	      72	  21002917 ns/op	 199.70 MB/s	14358329 B/op	   48730 allocs/op
+BenchmarkP13Handler/8MiB/nostore-2              	      36	  40954957 ns/op	 204.82 MB/s	27397451 B/op	   94843 allocs/op
+BenchmarkP13Handler/8MiB/nostore-2              	      30	  33941013 ns/op	 247.15 MB/s	27397504 B/op	   94844 allocs/op
+BenchmarkP13Handler/8MiB/nostore-2              	      37	  38980437 ns/op	 215.20 MB/s	27397476 B/op	   94844 allocs/op
+BenchmarkP13Handler/8MiB/nostore-2              	      24	  41901710 ns/op	 200.19 MB/s	27397348 B/op	   94842 allocs/op
+BenchmarkP13Handler/8MiB/nostore-2              	      27	  37925428 ns/op	 221.18 MB/s	27397399 B/op	   94843 allocs/op
+BenchmarkP13Handler/1KiB/store-2                	   20858	     59059 ns/op	  20.42 MB/s	   33055 B/op	     355 allocs/op
+BenchmarkP13Handler/1KiB/store-2                	   21832	     46609 ns/op	  25.87 MB/s	   33054 B/op	     355 allocs/op
+BenchmarkP13Handler/1KiB/store-2                	   25579	     49957 ns/op	  24.14 MB/s	   33054 B/op	     355 allocs/op
+BenchmarkP13Handler/1KiB/store-2                	   26335	     47902 ns/op	  25.18 MB/s	   33054 B/op	     355 allocs/op
+BenchmarkP13Handler/1KiB/store-2                	   22908	     52891 ns/op	  22.80 MB/s	   33054 B/op	     355 allocs/op
+BenchmarkP13Handler/10KiB/store-2               	   11600	     99207 ns/op	 103.43 MB/s	   66992 B/op	     519 allocs/op
+BenchmarkP13Handler/10KiB/store-2               	   10000	    115064 ns/op	  89.18 MB/s	   66994 B/op	     519 allocs/op
+BenchmarkP13Handler/10KiB/store-2               	   10000	    102630 ns/op	  99.98 MB/s	   66994 B/op	     519 allocs/op
+BenchmarkP13Handler/10KiB/store-2               	   13093	     95997 ns/op	 106.89 MB/s	   66992 B/op	     519 allocs/op
+BenchmarkP13Handler/10KiB/store-2               	    9242	    124917 ns/op	  82.14 MB/s	   66993 B/op	     519 allocs/op
+BenchmarkP13Handler/100KiB/store-2              	    1176	    868013 ns/op	 117.83 MB/s	  598067 B/op	    3712 allocs/op
+BenchmarkP13Handler/100KiB/store-2              	    1490	    866571 ns/op	 118.02 MB/s	  598068 B/op	    3712 allocs/op
+BenchmarkP13Handler/100KiB/store-2              	    1365	    979175 ns/op	 104.45 MB/s	  598073 B/op	    3712 allocs/op
+BenchmarkP13Handler/100KiB/store-2              	    1176	    919473 ns/op	 111.23 MB/s	  598062 B/op	    3712 allocs/op
+BenchmarkP13Handler/100KiB/store-2              	    1510	    867590 ns/op	 117.88 MB/s	  598077 B/op	    3712 allocs/op
+BenchmarkP13Handler/1MiB/store-2                	     204	   5768224 ns/op	 181.80 MB/s	 3648676 B/op	   14179 allocs/op
+BenchmarkP13Handler/1MiB/store-2                	     252	   4814461 ns/op	 217.81 MB/s	 3648640 B/op	   14178 allocs/op
+BenchmarkP13Handler/1MiB/store-2                	     198	   6594386 ns/op	 159.02 MB/s	 3648663 B/op	   14179 allocs/op
+BenchmarkP13Handler/1MiB/store-2                	     169	   6991675 ns/op	 149.99 MB/s	 3648642 B/op	   14178 allocs/op
+BenchmarkP13Handler/1MiB/store-2                	     170	   6311777 ns/op	 166.14 MB/s	 3648646 B/op	   14178 allocs/op
+BenchmarkP13Handler/4MiB/store-2                	      50	  23556216 ns/op	 178.05 MB/s	14359494 B/op	   48748 allocs/op
+BenchmarkP13Handler/4MiB/store-2                	      62	  21216686 ns/op	 197.68 MB/s	14359619 B/op	   48749 allocs/op
+BenchmarkP13Handler/4MiB/store-2                	      49	  23010776 ns/op	 182.27 MB/s	14359512 B/op	   48748 allocs/op
+BenchmarkP13Handler/4MiB/store-2                	      62	  21134837 ns/op	 198.45 MB/s	14359620 B/op	   48750 allocs/op
+BenchmarkP13Handler/4MiB/store-2                	      66	  18103815 ns/op	 231.67 MB/s	14359572 B/op	   48749 allocs/op
+BenchmarkP13Handler/8MiB/store-2                	      36	  34888062 ns/op	 240.44 MB/s	27398700 B/op	   94863 allocs/op
+BenchmarkP13Handler/8MiB/store-2                	      37	  38016049 ns/op	 220.65 MB/s	27398578 B/op	   94862 allocs/op
+BenchmarkP13Handler/8MiB/store-2                	      36	  36504375 ns/op	 229.79 MB/s	27398721 B/op	   94863 allocs/op
+BenchmarkP13Handler/8MiB/store-2                	      37	  37199106 ns/op	 225.50 MB/s	27398705 B/op	   94863 allocs/op
+BenchmarkP13Handler/8MiB/store-2                	      33	  42460950 ns/op	 197.56 MB/s	27398750 B/op	   94863 allocs/op
+PASS
+ok  	github.com/yashlabs-opensource/baton/internal/gateway	147.859s
