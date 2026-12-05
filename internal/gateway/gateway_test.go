@@ -273,12 +273,15 @@ func TestGatewayStrictFullNoPartialCalls(t *testing.T) {
 		emit(protocol.StreamEvent{Type: protocol.EventToolCallArgs, ToolCall: &protocol.ToolCallStream{Index: 0, ArgumentsDelta: `{"path":"a.go"}`}})
 		return &protocol.Usage{}, protocol.FinishToolCalls, nil
 	}}
-	g := testGateway(t, mb, func(c *controlplane.Config) { c.Reliability.Mode = "strict_full" })
+	g := testGateway(t, mb, func(c *controlplane.Config) {
+		c.Reliability.Mode = "strict_full"
+		c.Reliability.InvalidOutput = "reject"
+	})
 	srv := httptest.NewServer(g.Routes())
 	defer srv.Close()
 
 	resp, body := post(t, srv, chatBody(true, editTools), nil)
-	if resp.StatusCode != http.StatusBadGateway {
+	if resp.StatusCode != http.StatusUnprocessableEntity {
 		t.Fatalf("status %d body=%s", resp.StatusCode, body)
 	}
 	if strings.Contains(string(body), "candidate") || strings.Contains(string(body), `"tool_calls"`) {
@@ -300,7 +303,7 @@ func TestGatewayStrictStreamsTextThenError(t *testing.T) {
 		emit(protocol.StreamEvent{Type: protocol.EventToolCallArgs, ToolCall: &protocol.ToolCallStream{Index: 0, ArgumentsDelta: `{"cmd":"rm -rf /"}`}})
 		return &protocol.Usage{}, protocol.FinishToolCalls, nil
 	}}
-	g := testGateway(t, mb, nil)
+	g := testGateway(t, mb, func(c *controlplane.Config) { c.Reliability.InvalidOutput = "reject" })
 	srv := httptest.NewServer(g.Routes())
 	defer srv.Close()
 
@@ -444,11 +447,14 @@ func TestGatewayRawTruncated(t *testing.T) {
 	mb := &mockBackend{name: "raw", caps: backend.Capabilities{RawCompletion: true}, rawFn: func(ctx context.Context, prompt string, s protocol.Sampling, emit func(string) error) (*protocol.Usage, protocol.FinishReason, error) {
 		return &protocol.Usage{}, protocol.FinishLength, emit(`<tool_call>{"name":"edit","arguments":{"path":"a.go"`)
 	}}
-	g := testGateway(t, mb, func(c *controlplane.Config) { c.Reliability.Mode = "strict_full" })
+	g := testGateway(t, mb, func(c *controlplane.Config) {
+		c.Reliability.Mode = "strict_full"
+		c.Reliability.InvalidOutput = "reject"
+	})
 	srv := httptest.NewServer(g.Routes())
 	defer srv.Close()
 	resp, body := post(t, srv, chatBody(true, editTools), nil)
-	if resp.StatusCode != http.StatusBadGateway {
+	if resp.StatusCode != http.StatusUnprocessableEntity {
 		t.Fatalf("status %d body=%s", resp.StatusCode, body)
 	}
 	if strings.Contains(string(body), "tool_calls") {
@@ -633,11 +639,11 @@ func TestGatewayNonStreamingInvalid(t *testing.T) {
 			ToolCalls: []protocol.ToolCall{{ID: "c1", Name: "edit", Arguments: []byte(`{"path":"a.go"}`)}},
 		}, Finish: protocol.FinishToolCalls}, nil
 	}}
-	g := testGateway(t, mb, nil)
+	g := testGateway(t, mb, func(c *controlplane.Config) { c.Reliability.InvalidOutput = "reject" })
 	srv := httptest.NewServer(g.Routes())
 	defer srv.Close()
 	resp, body := post(t, srv, chatBody(false, editTools), nil)
-	if resp.StatusCode != 502 {
+	if resp.StatusCode != http.StatusUnprocessableEntity {
 		t.Fatalf("status %d body=%s", resp.StatusCode, body)
 	}
 	if !strings.Contains(string(body), "schema_invalid") {
@@ -714,7 +720,7 @@ func TestGatewayBufferLimit(t *testing.T) {
 	srv := httptest.NewServer(g.Routes())
 	defer srv.Close()
 	resp, body := post(t, srv, chatBody(true, editTools), nil)
-	if resp.StatusCode != http.StatusBadGateway {
+	if resp.StatusCode != http.StatusUnprocessableEntity {
 		t.Fatalf("status %d body=%s", resp.StatusCode, body)
 	}
 	if !strings.Contains(string(body), "buffer_limit_exceeded") {
@@ -730,13 +736,13 @@ func TestGatewayToolChoiceInvariants(t *testing.T) {
 
 	body := strings.Replace(chatBody(true, editTools), `"tool_choice":"auto"`, `"tool_choice":"none"`, 1)
 	resp, b := post(t, srv, body, nil)
-	if resp.StatusCode != 502 || !strings.Contains(string(b), "tool_calls_forbidden") {
+	if resp.StatusCode != http.StatusUnprocessableEntity || !strings.Contains(string(b), "tool_calls_forbidden") {
 		t.Fatalf("none: status=%d body=%s", resp.StatusCode, b)
 	}
 
 	body = strings.Replace(chatBody(true, editTools), `"tool_choice":"auto"`, `"tool_choice":{"type":"function","function":{"name":"read"}}`, 1)
 	resp, b = post(t, srv, body, nil)
-	if resp.StatusCode != 502 || !strings.Contains(string(b), "tool_choice_violation") {
+	if resp.StatusCode != http.StatusUnprocessableEntity || !strings.Contains(string(b), "tool_choice_violation") {
 		t.Fatalf("named: status=%d body=%s", resp.StatusCode, b)
 	}
 
@@ -753,7 +759,7 @@ func TestGatewayToolChoiceInvariants(t *testing.T) {
 	defer srv2.Close()
 	body = strings.Replace(chatBody(true, editTools), `"tool_choice":"auto"`, `"tool_choice":"auto","parallel_tool_calls":false`, 1)
 	resp, b = post(t, srv2, body, nil)
-	if resp.StatusCode != 502 || !strings.Contains(string(b), "parallel_tool_calls_disabled") {
+	if resp.StatusCode != http.StatusUnprocessableEntity || !strings.Contains(string(b), "parallel_tool_calls_disabled") {
 		t.Fatalf("parallel: status=%d body=%s", resp.StatusCode, b)
 	}
 }

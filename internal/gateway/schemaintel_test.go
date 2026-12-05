@@ -101,6 +101,8 @@ func masiGateway(t *testing.T, enabled bool, reply func([]byte) []fakeCall, muta
 			Runtime: controlplane.SchemaIntelligenceRuntime{Backend: "vllm", BackendVersion: "0.10.2", ToolParser: "hermes"},
 		}
 	}
+	// MASI tests exercise rejection by the original contract.
+	cfg.Reliability.InvalidOutput = "reject"
 	if mutate != nil {
 		mutate(cfg)
 	}
@@ -227,7 +229,7 @@ func TestMASIExtraPropertyRejectedByOriginalContract(t *testing.T) {
 				}
 				return
 			}
-			if resp.StatusCode != http.StatusBadGateway || !strings.Contains(string(out), "schema_invalid") || strings.Contains(string(out), `"tool_calls"`) {
+			if resp.StatusCode != http.StatusUnprocessableEntity || !strings.Contains(string(out), "schema_invalid") || strings.Contains(string(out), `"tool_calls"`) {
 				t.Fatalf("status %d body %s", resp.StatusCode, out)
 			}
 			if resp.Header.Get("X-Baton-Schema-Outcome") != "applied" {
@@ -255,7 +257,7 @@ func TestMASIParallelBatchOneInvalidDeliversNothing(t *testing.T) {
 				}
 				return
 			}
-			if resp.StatusCode != http.StatusBadGateway || strings.Contains(string(out), `"tool_calls"`) {
+			if resp.StatusCode != http.StatusUnprocessableEntity || strings.Contains(string(out), `"tool_calls"`) {
 				t.Fatalf("status %d body %s", resp.StatusCode, out)
 			}
 		})

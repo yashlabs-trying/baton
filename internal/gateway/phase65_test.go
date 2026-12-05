@@ -63,11 +63,12 @@ func TestRawPythonLiteralRepairAbstains(t *testing.T) {
 	g := testGateway(t, mb, func(c *controlplane.Config) {
 		c.Model.Execution = "raw"
 		c.Reliability.Regeneration.Enabled = false
+		c.Reliability.InvalidOutput = "reject"
 	})
 	srv := httptest.NewServer(g.Routes())
 	defer srv.Close()
 	resp, body := post(t, srv, chatBody(true, writeFileTools), nil)
-	if resp.StatusCode != http.StatusBadGateway {
+	if resp.StatusCode != http.StatusUnprocessableEntity {
 		t.Fatalf("status %d body=%s", resp.StatusCode, body)
 	}
 }

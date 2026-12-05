@@ -348,9 +348,9 @@ func Cases() []Case {
 		// net/http header-timeout error matches context.DeadlineExceeded, so
 		// mapBackendError reports code "timeout"; the preregistered
 		// "backend_unreachable" misread the standard library, not Baton.
-		{"response_header_timeout", "main", Expect{Status: []int{502}, Code: []string{"timeout"}, Dispatch: []string{"dispatched_unknown"},
+		{"response_header_timeout", "main", Expect{Status: []int{504}, Code: []string{"timeout"}, Dispatch: []string{"dispatched_unknown"},
 			Physical: []int{1}, MaxSeconds: backendTimeout.Seconds() + 1.5, NotComplete: true, UpstreamCanceled: true,
-			Note: "backend.timeout bounds the header wait; not retried (dispatch unknown). Expectation corrected after run 1."}, simple("hang", false)},
+			Note: "backend.timeout bounds the header wait; not retried (dispatch unknown). Expectation corrected after run 1; status 504 since the release candidate (was 502)."}, simple("hang", false)},
 		{"idle_stall_after_headers", "main", Expect{Status: []int{502}, Code: []string{"backend_read_error"}, Physical: []int{1},
 			MaxSeconds: backendTimeout.Seconds() + 2, NotComplete: true, UpstreamCanceled: true,
 			Note: "an upstream that stops sending after headers must not pin the request forever"}, simple("stall", false)},
@@ -370,8 +370,8 @@ func Cases() []Case {
 		{"slow_client", "main", withNote(ok, "256 KiB stream read at 4 KiB per 2 ms; must complete intact"), slowClient},
 		{"client_cancel", "main", Expect{Physical: []int{1}, UpstreamCanceled: true, MaxSeconds: 3,
 			Note: "client cancels mid-generation; upstream request must be closed and not retried"}, clientCancel},
-		{"request_deadline", "deadline", Expect{Status: []int{502}, Code: []string{"timeout"}, Physical: []int{1}, MaxSeconds: 2.5, NotComplete: true, UpstreamCanceled: true,
-			Note: "server.request_timeout 1s; mapBackendError maps DeadlineExceeded to code timeout, status from statusForBackendError (502)"}, simple("hang", false)},
+		{"request_deadline", "deadline", Expect{Status: []int{504}, Code: []string{"timeout"}, Physical: []int{1}, MaxSeconds: 2.5, NotComplete: true, UpstreamCanceled: true,
+			Note: "server.request_timeout 1s; mapBackendError maps DeadlineExceeded to code timeout, status 504 since the release candidate (was 502)"}, simple("hang", false)},
 		{"upstream_idle_close", "main", Expect{Status: []int{200}, Complete: true, Physical: []int{1},
 			Note: "upstream closes idle keep-alive after 1 s, gateway idle_conn_timeout 700 ms (documented setting); a request after 1.5 s must succeed. Harness change after run 2: upstream idle was 150 ms with the 90 s default pool timeout, which exposed the documented keep-alive race in unrelated cases."}, idleClose},
 		{"backend_restart", "main", Expect{Status: []int{200}, Complete: true,

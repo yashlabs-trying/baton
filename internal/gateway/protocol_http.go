@@ -100,6 +100,10 @@ func (g *Gateway) admit(w http.ResponseWriter, r *http.Request, a *protocolAdapt
 			w.Header().Set("Retry-After", "1")
 			span.Finish(nil)
 			release()
+			if errors.Is(merr, errTenantMemoryQueue) {
+				a.writeError(w, http.StatusTooManyRequests, protocol.StreamError{Code: "concurrency_limit_exceeded", Message: "too many large requests queued for this credential", Retryable: true})
+				return nil, false
+			}
 			a.writeError(w, http.StatusServiceUnavailable, protocol.StreamError{Code: "overloaded", Message: "request memory budget exhausted", Retryable: true})
 			return nil, false
 		}
@@ -114,10 +118,16 @@ func (g *Gateway) admit(w http.ResponseWriter, r *http.Request, a *protocolAdapt
 		if cancel != nil {
 			cancel()
 		}
-		g.metrics.Inc("baton_overload_total", telemetry.Labels{"tenant": identity.Tenant})
 		w.Header().Set("Retry-After", "1")
 		span.Finish(err)
 		release()
+		if errors.Is(err, security.ErrTenantBusy) {
+			// The gateway has capacity; this tenant is at its own limit.
+			g.metrics.Inc("baton_tenant_limited_total", telemetry.Labels{"tenant": identity.Tenant})
+			a.writeError(w, http.StatusTooManyRequests, protocol.StreamError{Code: "concurrency_limit_exceeded", Message: "too many concurrent requests for this credential", Retryable: true})
+			return nil, false
+		}
+		g.metrics.Inc("baton_overload_total", telemetry.Labels{"tenant": identity.Tenant})
 		a.writeError(w, http.StatusServiceUnavailable, protocol.StreamError{Code: "overloaded", Message: "too many concurrent requests", Retryable: true})
 		return nil, false
 	}
@@ -153,6 +163,9 @@ func (g *Gateway) admit(w http.ResponseWriter, r *http.Request, a *protocolAdapt
 		var maxErr *http.MaxBytesError
 		if errors.As(err, &maxErr) || errors.Is(err, errBodyTooLarge) {
 			fail(http.StatusRequestEntityTooLarge, protocol.StreamError{Code: "request_too_large", Message: "request body exceeds limit"})
+		} else if errors.Is(err, errTenantMemoryQueue) {
+			w.Header().Set("Retry-After", "1")
+			fail(http.StatusTooManyRequests, protocol.StreamError{Code: "concurrency_limit_exceeded", Message: "too many large requests queued for this credential", Retryable: true})
 		} else if errors.Is(err, errBodyBudget) || errors.Is(err, errMemoryBudget) {
 			g.metrics.Inc("baton_body_budget_rejected_total", telemetry.Labels{"tenant": identity.Tenant})
 			w.Header().Set("Retry-After", "1")

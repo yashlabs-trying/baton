@@ -98,14 +98,14 @@ func (g *Gateway) handleNonStreaming(w http.ResponseWriter, cc *chatContext, ses
 		}
 		if len(cands) > g.cfg.Reliability.MaxToolCalls {
 			err = &protocol.StreamError{Code: "too_many_tool_calls", Message: "model produced more tool calls than allowed"}
-			cc.writeErr(w, http.StatusBadGateway, *mapBackendError(err))
+			cc.writeErr(w, statusInvalidModelOutput, *mapBackendError(err))
 			g.finishTurn(cc, sessionID, inferred, tx, asm, lastOutcome, path, err)
 			return
 		}
 		for _, c := range cands {
 			if len(c.Arguments) > int(g.cfg.Reliability.MaxBufferBytes) {
 				err = &protocol.StreamError{Code: "tool_call_too_large", Message: "tool call arguments exceed limit"}
-				cc.writeErr(w, http.StatusBadGateway, *mapBackendError(err))
+				cc.writeErr(w, statusInvalidModelOutput, *mapBackendError(err))
 				g.finishTurn(cc, sessionID, inferred, tx, asm, lastOutcome, path, err)
 				return
 			}
@@ -132,6 +132,16 @@ func (g *Gateway) handleNonStreaming(w http.ResponseWriter, cc *chatContext, ses
 			}
 		}
 		lastOutcome = outcome
+		if calls, ok := g.deliverableInvalid(cc, cands, outcome); ok {
+			g.noteInvalidOutput(w, cc, outcome, "delivered", true)
+			delivered := outcome
+			delivered.Calls = calls
+			setRepairHeader(w, outcome)
+			w.Header().Set("X-Baton-Attempts", strconv.Itoa(cc.attempts))
+			cc.setPhysicalAttempts(w)
+			g.nonstreamCommit(w, cc, resp, delivered, tx, sessionID, inferred, path, backendStart, backendEnd)
+			return
+		}
 		if outcome.AllValid {
 			setRepairHeader(w, outcome)
 			w.Header().Set("X-Baton-Attempts", strconv.Itoa(cc.attempts))
@@ -156,7 +166,8 @@ func (g *Gateway) handleNonStreaming(w http.ResponseWriter, cc *chatContext, ses
 	}
 	g.metrics.Inc("baton_recovery_total", telemetry.Labels{"level": "R5", "outcome": "failed"})
 	setToolOutcomeHeaders(w, lastOutcome)
-	cc.writeErr(w, http.StatusBadGateway, outcomeError(lastOutcome, lastErr))
+	g.noteInvalidOutput(w, cc, lastOutcome, "rejected", true)
+	cc.writeErr(w, statusInvalidModelOutput, outcomeError(lastOutcome, lastErr))
 	g.finishTurn(cc, sessionID, inferred, tx, finalAssembly, lastOutcome, path, lastErr)
 }
 

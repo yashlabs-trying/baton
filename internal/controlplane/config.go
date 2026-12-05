@@ -303,12 +303,23 @@ type BackendCapabilitiesConfig struct {
 }
 
 type ReliabilityConfig struct {
-	Mode                  string                   `yaml:"mode"` // strict|strict_full
-	MaxBufferBytes        int64                    `yaml:"max_buffer_bytes"`
-	MaxToolCalls          int                      `yaml:"max_tool_calls"`
-	MaxJSONDepth          int                      `yaml:"max_json_depth"`
-	MaxTools              int                      `yaml:"max_tools"`
-	Regeneration          RegenerationConfig       `yaml:"regeneration"`
+	Mode           string             `yaml:"mode"` // strict|strict_full
+	MaxBufferBytes int64              `yaml:"max_buffer_bytes"`
+	MaxToolCalls   int                `yaml:"max_tool_calls"`
+	MaxJSONDepth   int                `yaml:"max_json_depth"`
+	MaxTools       int                `yaml:"max_tools"`
+	Regeneration   RegenerationConfig `yaml:"regeneration"`
+	// InvalidOutput decides what happens when the model's tool calls fail
+	// validation (undeclared tool, schema violation, unparseable arguments):
+	// deliver (default: return the model's calls unchanged, flagged in
+	// X-Baton-Invalid-Output and the log, so the agent can recover as it
+	// would against the backend directly), reject (HTTP 422
+	// invalid_model_output) or regenerate (bounded regeneration, then
+	// reject; requires regeneration.enabled). Empty means regenerate when
+	// regeneration.enabled is true and deliver otherwise. Calls that break a
+	// client contract (tool_choice, parallel_tool_calls, size limits) or name
+	// a tool the credential may not use are never delivered.
+	InvalidOutput         string                   `yaml:"invalid_output"`
 	NativeContentRecovery bool                     `yaml:"native_content_recovery"`
 	Repair                RepairConfig             `yaml:"repair"`
 	Budgets               BudgetsConfig            `yaml:"budgets"`
@@ -384,6 +395,17 @@ type BudgetsConfig struct {
 	MaxRepeatedCalls   int           `yaml:"max_repeated_calls"`
 	MaxTrackedSessions int           `yaml:"max_tracked_sessions"`
 	IdleTTL            time.Duration `yaml:"idle_ttl"`
+}
+
+// EffectiveInvalidOutput resolves the invalid-output policy.
+func (r ReliabilityConfig) EffectiveInvalidOutput() string {
+	if r.InvalidOutput != "" {
+		return r.InvalidOutput
+	}
+	if r.Regeneration.Enabled {
+		return "regenerate"
+	}
+	return "deliver"
 }
 
 type RegenerationConfig struct {
@@ -800,6 +822,19 @@ func (c *Config) Validate() error {
 	}
 	if c.Reliability.MaxToolCalls > 1024 || c.Reliability.MaxTools > maxTools {
 		return fmt.Errorf("reliability.max_tool_calls must not exceed 1024 and reliability.max_tools must not exceed %d (8192 requires tool_catalog.mode=experimental)", maxTools)
+	}
+	switch c.Reliability.InvalidOutput {
+	case "":
+	case "deliver", "reject":
+		if c.Reliability.Regeneration.Enabled {
+			return fmt.Errorf("reliability.invalid_output: %s conflicts with reliability.regeneration.enabled; use invalid_output: regenerate", c.Reliability.InvalidOutput)
+		}
+	case "regenerate":
+		if !c.Reliability.Regeneration.Enabled {
+			return fmt.Errorf("reliability.invalid_output: regenerate requires reliability.regeneration.enabled")
+		}
+	default:
+		return fmt.Errorf("reliability.invalid_output must be deliver, reject or regenerate")
 	}
 	if c.Reliability.Regeneration.MaxAttempts < 0 {
 		return fmt.Errorf("reliability.regeneration.max_attempts must not be negative")

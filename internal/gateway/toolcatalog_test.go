@@ -15,6 +15,15 @@ import (
 
 // catalogBody builds an OpenAI chat request with n tools; tool_07 is the only
 // lexical match for "invoice".
+func catalogNames(n int) []string {
+	out := make([]string, n)
+	for i := range out {
+		out[i] = fmt.Sprintf("tool_%02d", i)
+	}
+	out[0], out[1] = "read_file", "write_file"
+	return out
+}
+
 func catalogBody(n int, extra string) string {
 	tools := make([]string, n)
 	for i := range tools {
@@ -34,6 +43,11 @@ func catalogBody(n int, extra string) string {
 
 func catalogGateway(t *testing.T, call string) (*mockBackend, *httptest.Server) {
 	t.Helper()
+	return catalogGatewayWith(t, call, nil)
+}
+
+func catalogGatewayWith(t *testing.T, call string, mutate func(*controlplane.Config)) (*mockBackend, *httptest.Server) {
+	t.Helper()
 	mb := &mockBackend{name: "mock", caps: backend.Capabilities{NativeToolParsing: true}}
 	mb.chatFn = func(ctx context.Context, req *protocol.Request) (*protocol.Response, error) {
 		return &protocol.Response{ID: req.ID, Model: req.Model, Message: protocol.Message{
@@ -42,6 +56,9 @@ func catalogGateway(t *testing.T, call string) (*mockBackend, *httptest.Server) 
 	}
 	g := testGateway(t, mb, func(c *controlplane.Config) {
 		c.ToolCatalog = controlplane.ToolCatalogConfig{Mode: "experimental", MinTools: 20, K: 3, Core: []string{"read_file", "write_file"}}
+		if mutate != nil {
+			mutate(c)
+		}
 	})
 	srv := httptest.NewServer(g.Routes())
 	t.Cleanup(srv.Close)
@@ -107,10 +124,28 @@ func TestToolCatalogPrunedCallAcceptedThenRestored(t *testing.T) {
 }
 
 func TestToolCatalogRejectsUnauthorizedName(t *testing.T) {
+	_, srv := catalogGatewayWith(t, "drop_database", func(c *controlplane.Config) { c.Reliability.InvalidOutput = "reject" })
+	resp, body := post(t, srv, catalogBody(30, ""), nil)
+	if resp.StatusCode != 422 {
+		t.Fatalf("undeclared tool not rejected: %d %s", resp.StatusCode, body)
+	}
+}
+
+// Under the default deliver policy an undeclared name is returned to the
+// agent unchanged and flagged; it is never delivered when a tool allowlist
+// does not permit it.
+func TestToolCatalogDeliverUndeclaredNameRespectsAllowlist(t *testing.T) {
 	_, srv := catalogGateway(t, "drop_database")
 	resp, body := post(t, srv, catalogBody(30, ""), nil)
-	if resp.StatusCode == 200 {
-		t.Fatalf("unauthorized tool accepted: %s", body)
+	if resp.StatusCode != 200 || resp.Header.Get("X-Baton-Invalid-Output") != "delivered" || resp.Header.Get("X-Baton-Error-Code") != "unknown_tool" {
+		t.Fatalf("deliver: %d %v %s", resp.StatusCode, resp.Header, body)
+	}
+	_, srv = catalogGatewayWith(t, "drop_database", func(c *controlplane.Config) {
+		c.Security.ToolAllowlist = catalogNames(30)
+	})
+	resp, body = post(t, srv, catalogBody(30, ""), nil)
+	if resp.StatusCode == 200 || strings.Contains(string(body), `"tool_calls"`) {
+		t.Fatalf("call outside the allowlist delivered: %d %s", resp.StatusCode, body)
 	}
 }
 

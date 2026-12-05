@@ -19,7 +19,7 @@ const (
 // upstream protocol boundary.
 func ClassifyCode(code string) FailureClass {
 	switch code {
-	case "rate_limit_exceeded", "overloaded", "request_too_large", "invalid_request",
+	case "rate_limit_exceeded", "concurrency_limit_exceeded", "overloaded", "request_too_large", "invalid_request",
 		"unsupported_media_type", "invalid_api_key", "tool_not_allowed",
 		"session_turn_budget_exhausted", "session_duration_budget_exhausted",
 		"session_token_budget_exhausted", "session_repeat_budget_exhausted":

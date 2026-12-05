@@ -105,7 +105,7 @@ func TestResponseFormatObserveUnenforcedIsPartiallyVerified(t *testing.T) {
 func TestResponseFormatEnforceNonStreamNoRegeneration(t *testing.T) {
 	_, srv, calls := rfGateway(t, `{"name":"api","port":0,"tags":[]}`, structuredCaps, func(c *controlplane.Config) { c.Generation.Validation = "enforce" })
 	resp, body := post(t, srv, rfBody(false, rfSchema, ""), nil)
-	if resp.StatusCode != 502 || errCode(t, body) != "response_format_violation" {
+	if resp.StatusCode != 422 || errCode(t, body) != "response_format_violation" {
 		t.Fatalf("status %d body %s", resp.StatusCode, body)
 	}
 	if n := calls.Load(); n != 1 {

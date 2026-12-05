@@ -606,6 +606,11 @@ func (g *Gateway) handleStreaming(w http.ResponseWriter, cc *chatContext, sessio
 		lastOutcome = outcome
 		g.observeOutcome(outcome)
 
+		if calls, ok := g.deliverableInvalid(cc, cands, outcome); ok {
+			g.noteInvalidOutput(w, cc, outcome, "delivered", s.writer == nil)
+			outcome.Calls = calls
+			outcome.AllValid = true // deliver unchanged; validity is reported in headers and logs
+		}
 		if outcome.AllValid {
 			finish := asm.finish
 			if finish == "" {
@@ -650,9 +655,11 @@ func (g *Gateway) handleStreaming(w http.ResponseWriter, cc *chatContext, sessio
 		tx.MarkUncertain()
 		_ = activeWriter.Emit(cc.ctx, protocol.StreamEvent{Type: protocol.EventError, Error: &se})
 		_ = activeWriter.Finish(cc.ctx)
+		g.noteInvalidOutput(w, cc, lastOutcome, "rejected", false)
 	} else {
 		setToolOutcomeHeaders(w, lastOutcome)
-		cc.writeErr(w, http.StatusBadGateway, se)
+		g.noteInvalidOutput(w, cc, lastOutcome, "rejected", true)
+		cc.writeErr(w, statusInvalidModelOutput, se)
 	}
 	var asmCopy *assembly
 	if lastSink != nil {
@@ -877,6 +884,17 @@ func (g *Gateway) recordOverhead(cc *chatContext, backendStart, backendEnd time.
 // happen before any byte reached the client. Auth and client errors are not
 // forwarded (they would describe the gateway's upstream, not the caller).
 func statusForBackendError(err error) (int, string) {
+	// Model output that broke a limit while streaming (too many calls, call
+	// or buffer too large) is not an upstream failure.
+	var se *protocol.StreamError
+	if errors.As(err, &se) && reliability.ClassifyCode(se.Code) == reliability.ClassModelOutput {
+		return statusInvalidModelOutput, ""
+	}
+	// A deadline (request or backend timeout) is a gateway timeout, whether
+	// or not the request had been dispatched.
+	if errors.Is(err, context.DeadlineExceeded) || backend.ErrorClass(err) == "timeout" {
+		return http.StatusGatewayTimeout, ""
+	}
 	var be *backend.Error
 	if errors.As(err, &be) {
 		switch be.Status {
@@ -940,9 +958,8 @@ func setToolOutcomeHeaders(w http.ResponseWriter, o reliability.Outcome) {
 	w.Header().Set("X-Baton-Tool-Call-Executed", "false")
 	w.Header().Set("X-Baton-Corrective-Inference", "allowed")
 	// A model-generated invalid call is deterministic for the same request.
-	// Keep the actionable 502 contract, but tell SDKs that honor this
-	// non-standard header not to retry it. Clients without support may still
-	// retry; this is not a universal retry-prevention mechanism.
+	// The rejection is a 422 (invalid_model_output, not an upstream failure);
+	// SDKs that honor this non-standard header are also told not to retry.
 	w.Header().Set("X-Should-Retry", "false")
 	if o.Code != "" {
 		w.Header().Set("X-Baton-Error-Code", o.Code)

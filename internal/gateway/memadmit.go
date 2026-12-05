@@ -55,6 +55,10 @@ type memWaiter struct {
 
 var errMemoryBudget = errors.New("in-flight request memory budget exhausted")
 
+// errTenantMemoryQueue: this tenant already holds its share of the admission
+// queue; other tenants may still be admitted.
+var errTenantMemoryQueue = errors.New("tenant admission queue share exhausted")
+
 func newMemAdmission(limit, factor int64, maxWait time.Duration, maxWaiters int, maxBypass ...int) *memAdmission {
 	if limit <= 0 {
 		return nil
@@ -121,10 +125,15 @@ func (m *memAdmission) acquire(ctx context.Context, need int64, tenant ...string
 		m.mu.Unlock()
 		return 0, nil
 	}
-	if m.maxWait == 0 || len(m.waiters) >= m.maxWaiters || (m.maxTenantWaiters > 0 && m.byTenant[t] >= m.maxTenantWaiters) {
+	if m.maxWait == 0 || len(m.waiters) >= m.maxWaiters {
 		m.rejected++
 		m.mu.Unlock()
 		return 0, errMemoryBudget
+	}
+	if m.maxTenantWaiters > 0 && m.byTenant[t] >= m.maxTenantWaiters {
+		m.rejected++
+		m.mu.Unlock()
+		return 0, errTenantMemoryQueue
 	}
 	w := &memWaiter{need: need, tenant: t, since: time.Now(), ready: make(chan struct{})}
 	m.waiters = append(m.waiters, w)

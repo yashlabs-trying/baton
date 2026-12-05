@@ -25,6 +25,9 @@ var (
 	ErrForbidden       = errors.New("forbidden")
 	ErrRateLimited     = errors.New("rate limited")
 	ErrBusy            = errors.New("too many concurrent requests")
+	// ErrTenantBusy means the global capacity had room but this tenant is at
+	// its own concurrency limit.
+	ErrTenantBusy = errors.New("too many concurrent requests for tenant")
 )
 
 type StaticToken struct {
@@ -215,7 +218,7 @@ func (g *Gate) Acquire(ctx context.Context, tenant string) (func(), error) {
 		return nil, ctx.Err()
 	default:
 		<-g.global
-		return nil, ErrBusy
+		return nil, ErrTenantBusy
 	}
 	var once sync.Once
 	return func() {

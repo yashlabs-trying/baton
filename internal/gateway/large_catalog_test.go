@@ -28,6 +28,7 @@ func TestLargeCatalogsReachSelectorAndStayAuthoritative(t *testing.T) {
 		}
 		g := testGateway(t, mb, func(c *controlplane.Config) {
 			c.Reliability.MaxTools = n
+			c.Reliability.InvalidOutput = "reject"
 			c.Reliability.SchemaCacheEntries = n
 			c.Server.MaxBodyBytes = 16 << 20
 			c.ToolCatalog = controlplane.ToolCatalogConfig{Mode: "experimental", MinTools: 20, K: 8, Core: []string{"read_file", "write_file"}}

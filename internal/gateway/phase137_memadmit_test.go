@@ -89,7 +89,7 @@ func TestP137TenantWaiterCap(t *testing.T) {
 	m.acquire(ctx, 100, "a")
 	go m.acquire(ctx, 10, "a")
 	waitQueued(t, m, 1)
-	if _, err := m.acquire(ctx, 10, "a"); !errors.Is(err, errMemoryBudget) {
+	if _, err := m.acquire(ctx, 10, "a"); !errors.Is(err, errTenantMemoryQueue) {
 		t.Fatalf("tenant a exceeded its waiter cap: %v", err)
 	}
 	go m.acquire(ctx, 10, "b")

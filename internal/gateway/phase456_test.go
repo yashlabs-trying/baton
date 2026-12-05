@@ -121,10 +121,11 @@ func TestGatewayFailureClassMetric(t *testing.T) {
 		}}
 	g := testGateway(t, mb, func(c *controlplane.Config) {
 		c.Reliability.Regeneration.Enabled = false
+		c.Reliability.InvalidOutput = "reject"
 	})
 	srv := httptest.NewServer(g.Routes())
 	defer srv.Close()
-	if code, raw := doJSON(t, srv.URL+"/v1/chat/completions", chatBody(true, editTools), nil); code != http.StatusBadGateway {
+	if code, raw := doJSON(t, srv.URL+"/v1/chat/completions", chatBody(true, editTools), nil); code != http.StatusUnprocessableEntity {
 		t.Fatalf("%d %s", code, raw)
 	}
 	if v := g.metrics.Value("baton_failures_total", telemetry.Labels{"class": "model_output"}); v != 1 {
@@ -148,7 +149,7 @@ func TestGatewayRequestTimeout(t *testing.T) {
 	if time.Since(start) > 2*time.Second {
 		t.Fatalf("request timeout not enforced: %v", time.Since(start))
 	}
-	if code != http.StatusBadGateway {
+	if code != http.StatusGatewayTimeout {
 		t.Fatalf("%d %s", code, raw)
 	}
 	var env errEnvelope

@@ -39,6 +39,7 @@ func TestGeminiNamesAuthorizedAgainstOriginalCatalog(t *testing.T) {
 		t.Fatal(err)
 	}
 	cfg := controlplane.Default()
+	cfg.Reliability.InvalidOutput = "reject"
 	cfg.Model.ID, cfg.Model.Execution, cfg.Auth.Required, cfg.Sessions.Enabled = "gemini-x", "native", false, false
 	g, err := New(Options{Config: cfg, Profile: &model.Profile{ID: "gemini-x", Family: "gemini", BackendModel: "gemini-x", ContextLimit: 1 << 20}, Backend: ub, Metrics: telemetry.NewMetrics()})
 	if err != nil {
