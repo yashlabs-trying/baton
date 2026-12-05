@@ -11,7 +11,10 @@ RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags "-s -w \
       -X github.com/yashlabs-opensource/baton/internal/version.Version=${VERSION} \
       -X github.com/yashlabs-opensource/baton/internal/version.Commit=${COMMIT}" \
       -o /out/baton ./cmd/gateway && \
-    CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags "-s -w" -o /out/batonctl ./cmd/gatewayctl
+    CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags "-s -w \
+      -X github.com/yashlabs-opensource/baton/internal/version.Version=${VERSION} \
+      -X github.com/yashlabs-opensource/baton/internal/version.Commit=${COMMIT}" \
+      -o /out/batonctl ./cmd/gatewayctl
 
 FROM gcr.io/distroless/static-debian12:nonroot
 WORKDIR /app

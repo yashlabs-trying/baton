@@ -67,7 +67,8 @@ sum by (tenant) (rate(baton_rate_limited_total[5m]) + rate(baton_tenant_limited_
 
 ## Logs
 
-Logs complement metrics: JSON lines on stderr, at `telemetry.log_level`.
+Logs complement metrics: JSON lines on standard output, at `telemetry.log_level`
+(startup failures are printed to standard error as `fatal: …`).
 
 | Record | Level | When | Fields (no content) |
 |---|---|---|---|

@@ -51,7 +51,7 @@ applies most of it.
 - [ ] Metrics scraped and alerting on `baton_overload_total`,
       `baton_errors_total{code=~"backend_.*|timeout"}`, `baton_panics_total`
       and the invalid-tool-call ratio ([metrics](../reference/metrics.md)).
-- [ ] Logs (JSON on stderr) collected; an access log, if you need one, comes
+- [ ] Logs (JSON lines on standard output) collected; an access log, if you need one, comes
       from your proxy.
 - [ ] `batonctl configcheck` runs in your deploy pipeline.
 - [ ] If `sessions.journal_path` is set: the file is on a private volume and
