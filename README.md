@@ -6,7 +6,7 @@
   <a href="https://github.com/yashlabs-trying/baton/releases"><img alt="Release" src="https://img.shields.io/github/v/release/yashlabs-trying/baton?include_prereleases&sort=semver&label=release"></a>
   <a href="https://github.com/yashlabs-trying/baton/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/yashlabs-trying/baton/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue"></a>
-  <a href="go.mod"><img alt="Go 1.24" src="https://img.shields.io/badge/go-1.24-00ADD8"></a>
+  <a href="go.mod"><img alt="Built with Go 1.26" src="https://img.shields.io/badge/go-1.26-00ADD8"></a>
   <a href="docs/getting-started/installation.md"><img alt="Platforms: Linux, macOS, Windows" src="https://img.shields.io/badge/platforms-linux%20%7C%20macOS%20%7C%20windows-555"></a>
   <a href="docs/deployment/docker.md"><img alt="Container: ghcr.io" src="https://img.shields.io/badge/container-ghcr.io-555"></a>
 </p>
@@ -267,7 +267,7 @@ docker pull ghcr.io/yashlabs-trying/baton:0.3.0-rc.1
 docker build -t baton:local .
 ```
 
-**From source** — Go 1.24 or newer, no CGO:
+**From source** — Go 1.24 or newer (the `go` command fetches the pinned go1.26.11 toolchain automatically), no CGO:
 
 ```bash
 git clone https://github.com/yashlabs-trying/baton && cd baton && make build   # → bin/baton, bin/batonctl
@@ -355,7 +355,8 @@ experiments, is in [`reports/`](reports/README.md).
 
 Planned, without dates: a live re-qualification of the release build;
 forwarding `X-Request-ID` upstream; better tool-selection recall; live
-qualification of SGLang and a second model family; a Go toolchain update.
+qualification of SGLang and a second model family; a module path that
+matches the repository so `go install` works.
 [Roadmap](docs/roadmap.md) · [known limitations](docs/known-limitations.md).
 
 ## Community

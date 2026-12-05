@@ -14,8 +14,7 @@ or from the [known limitations](known-limitations.md).
    inference-server logs (RC-1).
 3. **Authenticate before the content-type check**, so unauthenticated
    requests always get 401 (RC-2).
-4. **Go toolchain update** to a currently supported Go release.
-5. **Fix the module path** so it matches the repository and `go install` works.
+4. **Fix the module path** so it matches the repository and `go install` works.
 
 ## Later
 

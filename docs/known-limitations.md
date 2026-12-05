@@ -71,4 +71,7 @@ current release, not roadmap promises; what is planned is in the
 - OTLP export is best-effort JSON over HTTP with a bounded queue.
 - No package-manager distributions, Helm chart or Kubernetes manifests.
 - `go install` does not work (module path differs from the repository path).
-- The Go toolchain (1.24) is an older release line.
+- The live qualification and the release-candidate regression runs used a
+  go1.24.7 build; the release is built with go1.26.11 and was re-verified
+  with the test suite, race detector, fuzzing, fault matrix and a gateway-only
+  performance comparison, not live.

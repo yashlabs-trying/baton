@@ -12,10 +12,13 @@ optional JSONL journal (`sessions.journal_path`).
 
 Everything else is the Go standard library (HTTP, TLS, JSON, crypto, regexp, log/slog).
 
-`go.mod` declares `go 1.24` and pins `toolchain go1.24.13`, the toolchain used for
-the release archives. Development and the qualification runs also used newer Go
-releases; Go 1.24 is an older release line and a toolchain update is on the
-[roadmap](../roadmap.md).
+`go.mod` declares the language version `go 1.24` and pins `toolchain go1.26.11`,
+the toolchain used for release archives and the container image. Keeping the
+`go 1.24` line keeps Go's 1.24 compatibility defaults (GODEBUG settings); the
+newer toolchain brings standard-library security fixes that Go 1.24, no longer
+supported upstream, does not receive. The live qualification and the
+release-candidate regression runs used go1.24.7; the toolchain update was
+re-verified for the release (see `reports/launch/`).
 
 BatonBench, the benchmark chart generator and the example mock upstream use only the
 Python standard library.

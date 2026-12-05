@@ -9,7 +9,7 @@ archives and the container image include.
 |---|---|---|
 | [Release archive](#release-archives) | linux/amd64, linux/arm64, darwin/amd64, darwin/arm64, windows/amd64 | recommended |
 | [Container image](#docker) | linux/amd64, linux/arm64 | `ghcr.io/yashlabs-trying/baton` |
-| [From source](#from-source) | anything Go 1.24 supports | `make build` |
+| [From source](#from-source) | anything Go supports | `make build` |
 
 There are no Homebrew, apt, Scoop or other package-manager distributions.
 `go install` is not supported (the Go module path differs from the repository
@@ -109,7 +109,8 @@ docker build -t baton:local .
 
 ## From source
 
-Requirements: Go 1.24 or newer (the module pins `toolchain go1.24.13`), `make`,
+Requirements: Go 1.24 or newer (the module pins `toolchain go1.26.11`, which
+the `go` command downloads automatically unless `GOTOOLCHAIN=local`), `make`,
 git. CGO is not required.
 
 ```bash

@@ -21,7 +21,8 @@ Security issues: do **not** open a public issue; see [SECURITY.md](SECURITY.md).
 
 ## Development setup
 
-Requirements: Go 1.24+ (the module pins `toolchain go1.24.13`), Python 3
+Requirements: Go 1.24+ (the `go` command fetches the pinned `toolchain go1.26.11`
+automatically), Python 3
 (standard library only, for the mock upstream, BatonBench and chart tools),
 `make`, and optionally Docker.
 

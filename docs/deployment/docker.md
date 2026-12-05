@@ -13,7 +13,7 @@
 | Contents | `/usr/local/bin/baton`, `/usr/local/bin/batonctl`, `/app/configs`, `/app/profiles`, `/app/examples`, `/app/data` (writable, for an optional session journal) |
 
 Build it from a checkout (the [Dockerfile](../../Dockerfile) is a two-stage
-build: `golang:1.24-alpine`, then distroless):
+build: `golang:1.26.11-alpine`, then distroless):
 
 ```bash
 docker build -t baton:local \

@@ -66,9 +66,10 @@ It is a public beta. The default path has live GPU and stress evidence on one
 model and GPU type; see [known limitations](known-limitations.md) and the
 [production checklist](deployment/production-checklist.md) before you rely on it.
 
-**Why Go 1.24?**
-It is the toolchain the release was built and verified with. Moving to a
-current Go release is on the [roadmap](roadmap.md).
+**Which Go version?**
+Release binaries and the image are built with Go 1.26.11. The module's
+language line is `go 1.24`, so any Go 1.24+ can build it; the `go` command
+fetches the pinned toolchain automatically.
 
 **Why can't I `go install` it?**
 The Go module path (`github.com/yashlabs-opensource/baton`) differs from the

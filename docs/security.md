@@ -77,6 +77,7 @@ error bodies.
 - `govulncheck` reported no vulnerabilities in the release build
   ([artifact verification](../reports/launch/ARTIFACT_VERIFICATION.md)).
 - Release archives are reproducible and published with `SHA256SUMS`.
-- The Go toolchain is pinned in `go.mod` (`toolchain go1.24.13`). Go 1.24 is
-  an older release line; moving to a current toolchain is on the
-  [roadmap](roadmap.md).
+- The Go toolchain is pinned in `go.mod` (`toolchain go1.26.11`, a supported
+  Go release with current standard-library security fixes). The `go 1.24`
+  language line is kept, so Go's compatibility settings (GODEBUG defaults)
+  are those Baton was qualified with. `govulncheck` runs in CI.

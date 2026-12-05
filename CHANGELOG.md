@@ -88,7 +88,12 @@ belong to the qualification build.
   `reports/` unchanged). `configs/phase14-tool-catalog.example.yaml` is now
   `configs/tool-catalog.example.yaml`; `scripts/apex_final_verify.sh` is now
   `scripts/release_gate.sh` (default baseline `4433b7e`).
-- `go.mod` pins `toolchain go1.24.13`; formatting-only `gofmt` fixes.
+- Built with Go 1.26.11 (`toolchain go1.26.11` in `go.mod`; language line
+  `go 1.24` unchanged). Go 1.24 no longer receives security fixes, and
+  `govulncheck` found 25 reachable standard-library vulnerabilities in a
+  go1.24.13 build (HTTP/1 and HTTP/2 server, TLS, X.509, URL parsing); the
+  go1.26.11 build has none. The container build stage is `golang:1.26.11-alpine`.
+- Formatting-only `gofmt` fixes.
 - `deploy/docker-compose.yaml` pins `vllm/vllm-openai:v0.34.0`, binds vLLM's
   port to loopback and builds the gateway image locally.
 
