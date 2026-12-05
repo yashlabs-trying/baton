@@ -1,0 +1,86 @@
+{
+ "k8_p1_evidence": {
+  "20": {
+   "n": 1472,
+   "all_required_kept": 0.9816576086956522,
+   "multi_n": 207,
+   "multi_kept": 0.9758454106280193,
+   "required_tool_recall": 0.9843400447427293,
+   "tool_tokens_full_mean": 3185.2214673913045,
+   "tool_tokens_fwd_mean": 1538.0991847826087,
+   "non200": 3
+  },
+  "100": {
+   "n": 1474,
+   "all_required_kept": 0.9545454545454546,
+   "multi_n": 207,
+   "multi_kept": 0.9178743961352657,
+   "required_tool_recall": 0.9608938547486033,
+   "tool_tokens_full_mean": 15564.364993215739,
+   "tool_tokens_fwd_mean": 1516.11736770692,
+   "non200": 3
+  },
+  "500": {
+   "n": 1474,
+   "all_required_kept": 0.903663500678426,
+   "multi_n": 207,
+   "multi_kept": 0.8164251207729468,
+   "required_tool_recall": 0.917877094972067,
+   "tool_tokens_full_mean": 77451.64518317503,
+   "tool_tokens_fwd_mean": 1495.7313432835822,
+   "non200": 3
+  },
+  "1000": {
+   "n": 1474,
+   "all_required_kept": 0.8636363636363636,
+   "multi_n": 207,
+   "multi_kept": 0.7391304347826086,
+   "required_tool_recall": 0.8798882681564246,
+   "tool_tokens_full_mean": 154857.67299864316,
+   "tool_tokens_fwd_mean": 1493.3459972862959,
+   "non200": 3
+  }
+ },
+ "k16_final_qualification": {
+  "20": {
+   "n": 1472,
+   "all_required_kept": 0.9972826086956522,
+   "multi_n": 207,
+   "multi_kept": 0.9951690821256038,
+   "required_tool_recall": 0.9972035794183445,
+   "tool_tokens_full_mean": 3185.2214673913045,
+   "tool_tokens_fwd_mean": 2753.912364130435,
+   "non200": 3
+  },
+  "100": {
+   "n": 1474,
+   "all_required_kept": 0.9742198100407056,
+   "multi_n": 207,
+   "multi_kept": 0.9710144927536232,
+   "required_tool_recall": 0.9782122905027933,
+   "tool_tokens_full_mean": 15564.364993215739,
+   "tool_tokens_fwd_mean": 2895.8127544097692,
+   "non200": 3
+  },
+  "500": {
+   "n": 1474,
+   "all_required_kept": 0.9362279511533242,
+   "multi_n": 207,
+   "multi_kept": 0.8888888888888888,
+   "required_tool_recall": 0.9452513966480447,
+   "tool_tokens_full_mean": 77451.64518317503,
+   "tool_tokens_fwd_mean": 2868.486431478969,
+   "non200": 3
+  },
+  "1000": {
+   "n": 1474,
+   "all_required_kept": 0.9111261872455902,
+   "multi_n": 207,
+   "multi_kept": 0.8309178743961353,
+   "required_tool_recall": 0.9229050279329609,
+   "tool_tokens_full_mean": 154857.67299864316,
+   "tool_tokens_fwd_mean": 2857.455223880597,
+   "non200": 3
+  }
+ }
+}

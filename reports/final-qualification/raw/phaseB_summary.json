@@ -1,0 +1,584 @@
+{
+ "per_arm": {
+  "A_direct": {
+   "n": 60,
+   "success": 20,
+   "rate": 0.3333333333333333,
+   "wilson95": [
+    0.2272909421592783,
+    0.459433701333366
+   ],
+   "orig20": "16/40",
+   "fresh10": "4/20",
+   "by_rep": {
+    "1": "10/30",
+    "2": "10/30"
+   },
+   "tokens_total": 83118,
+   "tokens_per_success": 4155.9,
+   "turns": 159,
+   "tool_calls": 114,
+   "wall_s": 248.33378,
+   "wall_s_per_success": 12.416689,
+   "gateway_errors": 0,
+   "tool_errors": 0,
+   "gateway_repair_events": 0,
+   "client_repair_events": 0
+  },
+  "B_litellm": {
+   "n": 60,
+   "success": 20,
+   "rate": 0.3333333333333333,
+   "wilson95": [
+    0.2272909421592783,
+    0.459433701333366
+   ],
+   "orig20": "16/40",
+   "fresh10": "4/20",
+   "by_rep": {
+    "1": "10/30",
+    "2": "10/30"
+   },
+   "tokens_total": 83800,
+   "tokens_per_success": 4190.0,
+   "turns": 160,
+   "tool_calls": 116,
+   "wall_s": 251.76391,
+   "wall_s_per_success": 12.588195500000001,
+   "gateway_errors": 0,
+   "tool_errors": 0,
+   "gateway_repair_events": 0,
+   "client_repair_events": 0
+  },
+  "C_baton": {
+   "n": 60,
+   "success": 20,
+   "rate": 0.3333333333333333,
+   "wilson95": [
+    0.2272909421592783,
+    0.459433701333366
+   ],
+   "orig20": "16/40",
+   "fresh10": "4/20",
+   "by_rep": {
+    "1": "10/30",
+    "2": "10/30"
+   },
+   "tokens_total": 75280,
+   "tokens_per_success": 3764.0,
+   "turns": 153,
+   "tool_calls": 106,
+   "wall_s": 229.87633,
+   "wall_s_per_success": 11.4938165,
+   "gateway_errors": 3,
+   "tool_errors": 0,
+   "gateway_repair_events": 0,
+   "client_repair_events": 0
+  },
+  "D_baton_repair": {
+   "n": 60,
+   "success": 32,
+   "rate": 0.5333333333333333,
+   "wilson95": [
+    0.4089320867113511,
+    0.65372298459012
+   ],
+   "orig20": "24/40",
+   "fresh10": "8/20",
+   "by_rep": {
+    "1": "16/30",
+    "2": "16/30"
+   },
+   "tokens_total": 76461,
+   "tokens_per_success": 2389.40625,
+   "turns": 156,
+   "tool_calls": 111,
+   "wall_s": 248.40198999999998,
+   "wall_s_per_success": 7.7625621874999995,
+   "gateway_errors": 6,
+   "tool_errors": 0,
+   "gateway_repair_events": 12,
+   "client_repair_events": 0
+  },
+  "E_direct_client_repair": {
+   "n": 60,
+   "success": 32,
+   "rate": 0.5333333333333333,
+   "wilson95": [
+    0.4089320867113511,
+    0.65372298459012
+   ],
+   "orig20": "24/40",
+   "fresh10": "8/20",
+   "by_rep": {
+    "1": "16/30",
+    "2": "16/30"
+   },
+   "tokens_total": 82951,
+   "tokens_per_success": 2592.21875,
+   "turns": 159,
+   "tool_calls": 114,
+   "wall_s": 246.58409,
+   "wall_s_per_success": 7.7057528125,
+   "gateway_errors": 0,
+   "tool_errors": 0,
+   "gateway_repair_events": 0,
+   "client_repair_events": 12
+  },
+  "F_direct_sequential": {
+   "n": 60,
+   "success": 22,
+   "rate": 0.36666666666666664,
+   "wilson95": [
+    0.2562073884620827,
+    0.4931723263320326
+   ],
+   "orig20": "16/40",
+   "fresh10": "6/20",
+   "by_rep": {
+    "1": "11/30",
+    "2": "11/30"
+   },
+   "tokens_total": 73286,
+   "tokens_per_success": 3331.181818181818,
+   "turns": 158,
+   "tool_calls": 102,
+   "wall_s": 189.65892000000002,
+   "wall_s_per_success": 8.62086,
+   "gateway_errors": 0,
+   "tool_errors": 0,
+   "gateway_repair_events": 0,
+   "client_repair_events": 0
+  },
+  "S2_baton_sequential": {
+   "n": 60,
+   "success": 22,
+   "rate": 0.36666666666666664,
+   "wilson95": [
+    0.2562073884620827,
+    0.4931723263320326
+   ],
+   "orig20": "16/40",
+   "fresh10": "6/20",
+   "by_rep": {
+    "1": "11/30",
+    "2": "11/30"
+   },
+   "tokens_total": 73220,
+   "tokens_per_success": 3328.181818181818,
+   "turns": 158,
+   "tool_calls": 102,
+   "wall_s": 189.97287,
+   "wall_s_per_success": 8.635130454545454,
+   "gateway_errors": 0,
+   "tool_errors": 0,
+   "gateway_repair_events": 0,
+   "client_repair_events": 0
+  }
+ },
+ "paired_vs_A": {
+  "B_litellm": {
+   "wins": 0,
+   "losses": 0,
+   "ties": 60,
+   "won": [],
+   "lost": []
+  },
+  "C_baton": {
+   "wins": 0,
+   "losses": 0,
+   "ties": 60,
+   "won": [],
+   "lost": []
+  },
+  "D_baton_repair": {
+   "wins": 12,
+   "losses": 0,
+   "ties": 48,
+   "won": [
+    "f3_multi_006@r1",
+    "f3_plain_010@r1",
+    "q2_create_001@r1",
+    "q2_create_002@r1",
+    "q2_create_003@r1",
+    "q2_create_004@r1",
+    "f3_multi_006@r2",
+    "f3_plain_010@r2",
+    "q2_create_001@r2",
+    "q2_create_002@r2",
+    "q2_create_003@r2",
+    "q2_create_004@r2"
+   ],
+   "lost": []
+  },
+  "E_direct_client_repair": {
+   "wins": 12,
+   "losses": 0,
+   "ties": 48,
+   "won": [
+    "f3_multi_006@r1",
+    "f3_plain_010@r1",
+    "q2_create_001@r1",
+    "q2_create_002@r1",
+    "q2_create_003@r1",
+    "q2_create_004@r1",
+    "f3_multi_006@r2",
+    "f3_plain_010@r2",
+    "q2_create_001@r2",
+    "q2_create_002@r2",
+    "q2_create_003@r2",
+    "q2_create_004@r2"
+   ],
+   "lost": []
+  },
+  "F_direct_sequential": {
+   "wins": 2,
+   "losses": 0,
+   "ties": 58,
+   "won": [
+    "f3_winpath_005@r1",
+    "f3_winpath_005@r2"
+   ],
+   "lost": []
+  },
+  "S2_baton_sequential": {
+   "wins": 2,
+   "losses": 0,
+   "ties": 58,
+   "won": [
+    "f3_winpath_005@r1",
+    "f3_winpath_005@r2"
+   ],
+   "lost": []
+  }
+ },
+ "per_task": {
+  "f3_docs_008": {
+   "suite": "fresh10",
+   "A_direct": "PP",
+   "B_litellm": "PP",
+   "C_baton": "PP",
+   "D_baton_repair": "PP",
+   "E_direct_client_repair": "PP",
+   "F_direct_sequential": "PP",
+   "S2_baton_sequential": "PP"
+  },
+  "f3_escape_len_002": {
+   "suite": "fresh10",
+   "A_direct": "FF",
+   "B_litellm": "FF",
+   "C_baton": "FF",
+   "D_baton_repair": "FF",
+   "E_direct_client_repair": "FF",
+   "F_direct_sequential": "FF",
+   "S2_baton_sequential": "FF"
+  },
+  "f3_escape_str_001": {
+   "suite": "fresh10",
+   "A_direct": "FF",
+   "B_litellm": "FF",
+   "C_baton": "FF",
+   "D_baton_repair": "FF",
+   "E_direct_client_repair": "FF",
+   "F_direct_sequential": "FF",
+   "S2_baton_sequential": "FF"
+  },
+  "f3_fix_009": {
+   "suite": "fresh10",
+   "A_direct": "FF",
+   "B_litellm": "FF",
+   "C_baton": "FF",
+   "D_baton_repair": "FF",
+   "E_direct_client_repair": "FF",
+   "F_direct_sequential": "FF",
+   "S2_baton_sequential": "FF"
+  },
+  "f3_js_007": {
+   "suite": "fresh10",
+   "A_direct": "PP",
+   "B_litellm": "PP",
+   "C_baton": "PP",
+   "D_baton_repair": "PP",
+   "E_direct_client_repair": "PP",
+   "F_direct_sequential": "PP",
+   "S2_baton_sequential": "PP"
+  },
+  "f3_json_004": {
+   "suite": "fresh10",
+   "A_direct": "FF",
+   "B_litellm": "FF",
+   "C_baton": "FF",
+   "D_baton_repair": "FF",
+   "E_direct_client_repair": "FF",
+   "F_direct_sequential": "FF",
+   "S2_baton_sequential": "FF"
+  },
+  "f3_multi_006": {
+   "suite": "fresh10",
+   "A_direct": "FF",
+   "B_litellm": "FF",
+   "C_baton": "FF",
+   "D_baton_repair": "PP",
+   "E_direct_client_repair": "PP",
+   "F_direct_sequential": "FF",
+   "S2_baton_sequential": "FF"
+  },
+  "f3_plain_010": {
+   "suite": "fresh10",
+   "A_direct": "FF",
+   "B_litellm": "FF",
+   "C_baton": "FF",
+   "D_baton_repair": "PP",
+   "E_direct_client_repair": "PP",
+   "F_direct_sequential": "FF",
+   "S2_baton_sequential": "FF"
+  },
+  "f3_regex_003": {
+   "suite": "fresh10",
+   "A_direct": "FF",
+   "B_litellm": "FF",
+   "C_baton": "FF",
+   "D_baton_repair": "FF",
+   "E_direct_client_repair": "FF",
+   "F_direct_sequential": "FF",
+   "S2_baton_sequential": "FF"
+  },
+  "f3_winpath_005": {
+   "suite": "fresh10",
+   "A_direct": "FF",
+   "B_litellm": "FF",
+   "C_baton": "FF",
+   "D_baton_repair": "FF",
+   "E_direct_client_repair": "FF",
+   "F_direct_sequential": "PP",
+   "S2_baton_sequential": "PP"
+  },
+  "q2_config_081": {
+   "suite": "realwork20",
+   "A_direct": "FF",
+   "B_litellm": "FF",
+   "C_baton": "FF",
+   "D_baton_repair": "FF",
+   "E_direct_client_repair": "FF",
+   "F_direct_sequential": "FF",
+   "S2_baton_sequential": "FF"
+  },
+  "q2_config_082": {
+   "suite": "realwork20",
+   "A_direct": "FF",
+   "B_litellm": "FF",
+   "C_baton": "FF",
+   "D_baton_repair": "FF",
+   "E_direct_client_repair": "FF",
+   "F_direct_sequential": "FF",
+   "S2_baton_sequential": "FF"
+  },
+  "q2_config_083": {
+   "suite": "realwork20",
+   "A_direct": "FF",
+   "B_litellm": "FF",
+   "C_baton": "FF",
+   "D_baton_repair": "FF",
+   "E_direct_client_repair": "FF",
+   "F_direct_sequential": "FF",
+   "S2_baton_sequential": "FF"
+  },
+  "q2_config_084": {
+   "suite": "realwork20",
+   "A_direct": "FF",
+   "B_litellm": "FF",
+   "C_baton": "FF",
+   "D_baton_repair": "FF",
+   "E_direct_client_repair": "FF",
+   "F_direct_sequential": "FF",
+   "S2_baton_sequential": "FF"
+  },
+  "q2_create_001": {
+   "suite": "realwork20",
+   "A_direct": "FF",
+   "B_litellm": "FF",
+   "C_baton": "FF",
+   "D_baton_repair": "PP",
+   "E_direct_client_repair": "PP",
+   "F_direct_sequential": "FF",
+   "S2_baton_sequential": "FF"
+  },
+  "q2_create_002": {
+   "suite": "realwork20",
+   "A_direct": "FF",
+   "B_litellm": "FF",
+   "C_baton": "FF",
+   "D_baton_repair": "PP",
+   "E_direct_client_repair": "PP",
+   "F_direct_sequential": "FF",
+   "S2_baton_sequential": "FF"
+  },
+  "q2_create_003": {
+   "suite": "realwork20",
+   "A_direct": "FF",
+   "B_litellm": "FF",
+   "C_baton": "FF",
+   "D_baton_repair": "PP",
+   "E_direct_client_repair": "PP",
+   "F_direct_sequential": "FF",
+   "S2_baton_sequential": "FF"
+  },
+  "q2_create_004": {
+   "suite": "realwork20",
+   "A_direct": "FF",
+   "B_litellm": "FF",
+   "C_baton": "FF",
+   "D_baton_repair": "PP",
+   "E_direct_client_repair": "PP",
+   "F_direct_sequential": "FF",
+   "S2_baton_sequential": "FF"
+  },
+  "q2_data_096": {
+   "suite": "realwork20",
+   "A_direct": "FF",
+   "B_litellm": "FF",
+   "C_baton": "FF",
+   "D_baton_repair": "FF",
+   "E_direct_client_repair": "FF",
+   "F_direct_sequential": "FF",
+   "S2_baton_sequential": "FF"
+  },
+  "q2_data_097": {
+   "suite": "realwork20",
+   "A_direct": "PP",
+   "B_litellm": "PP",
+   "C_baton": "PP",
+   "D_baton_repair": "PP",
+   "E_direct_client_repair": "PP",
+   "F_direct_sequential": "PP",
+   "S2_baton_sequential": "PP"
+  },
+  "q2_data_098": {
+   "suite": "realwork20",
+   "A_direct": "FF",
+   "B_litellm": "FF",
+   "C_baton": "FF",
+   "D_baton_repair": "FF",
+   "E_direct_client_repair": "FF",
+   "F_direct_sequential": "FF",
+   "S2_baton_sequential": "FF"
+  },
+  "q2_data_099": {
+   "suite": "realwork20",
+   "A_direct": "PP",
+   "B_litellm": "PP",
+   "C_baton": "PP",
+   "D_baton_repair": "PP",
+   "E_direct_client_repair": "PP",
+   "F_direct_sequential": "PP",
+   "S2_baton_sequential": "PP"
+  },
+  "q2_fix_051": {
+   "suite": "realwork20",
+   "A_direct": "PP",
+   "B_litellm": "PP",
+   "C_baton": "PP",
+   "D_baton_repair": "PP",
+   "E_direct_client_repair": "PP",
+   "F_direct_sequential": "PP",
+   "S2_baton_sequential": "PP"
+  },
+  "q2_fix_052": {
+   "suite": "realwork20",
+   "A_direct": "PP",
+   "B_litellm": "PP",
+   "C_baton": "PP",
+   "D_baton_repair": "PP",
+   "E_direct_client_repair": "PP",
+   "F_direct_sequential": "PP",
+   "S2_baton_sequential": "PP"
+  },
+  "q2_fix_053": {
+   "suite": "realwork20",
+   "A_direct": "PP",
+   "B_litellm": "PP",
+   "C_baton": "PP",
+   "D_baton_repair": "PP",
+   "E_direct_client_repair": "PP",
+   "F_direct_sequential": "PP",
+   "S2_baton_sequential": "PP"
+  },
+  "q2_fix_054": {
+   "suite": "realwork20",
+   "A_direct": "PP",
+   "B_litellm": "PP",
+   "C_baton": "PP",
+   "D_baton_repair": "PP",
+   "E_direct_client_repair": "PP",
+   "F_direct_sequential": "PP",
+   "S2_baton_sequential": "PP"
+  },
+  "q2_parallel_111": {
+   "suite": "realwork20",
+   "A_direct": "PP",
+   "B_litellm": "PP",
+   "C_baton": "PP",
+   "D_baton_repair": "PP",
+   "E_direct_client_repair": "PP",
+   "F_direct_sequential": "PP",
+   "S2_baton_sequential": "PP"
+  },
+  "q2_parallel_112": {
+   "suite": "realwork20",
+   "A_direct": "PP",
+   "B_litellm": "PP",
+   "C_baton": "PP",
+   "D_baton_repair": "PP",
+   "E_direct_client_repair": "PP",
+   "F_direct_sequential": "PP",
+   "S2_baton_sequential": "PP"
+  },
+  "q2_sequential_126": {
+   "suite": "realwork20",
+   "A_direct": "FF",
+   "B_litellm": "FF",
+   "C_baton": "FF",
+   "D_baton_repair": "FF",
+   "E_direct_client_repair": "FF",
+   "F_direct_sequential": "FF",
+   "S2_baton_sequential": "FF"
+  },
+  "q2_sequential_127": {
+   "suite": "realwork20",
+   "A_direct": "FF",
+   "B_litellm": "FF",
+   "C_baton": "FF",
+   "D_baton_repair": "FF",
+   "E_direct_client_repair": "FF",
+   "F_direct_sequential": "FF",
+   "S2_baton_sequential": "FF"
+  }
+ },
+ "promotion_D": {
+  "rep1_create_wins": "4/4",
+  "rep2_create_wins": "4/4",
+  "creates": [
+   "q2_create_001",
+   "q2_create_002",
+   "q2_create_003",
+   "q2_create_004"
+  ],
+  "losses_vs_A": [],
+  "fresh_controls_failing_with_repair": [],
+  "fresh_controls_repair_activations": 4,
+  "rule_met": true
+ },
+ "errors": {
+  "A_direct": {},
+  "B_litellm": {},
+  "C_baton": {
+   "unknown_tool": 3
+  },
+  "D_baton_repair": {
+   "unknown_tool": 6
+  },
+  "E_direct_client_repair": {},
+  "F_direct_sequential": {},
+  "S2_baton_sequential": {}
+ }
+}

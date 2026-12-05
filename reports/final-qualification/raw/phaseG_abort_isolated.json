@@ -1,0 +1,23 @@
+[
+ {
+  "test": "G3_upstream_timeout",
+  "status": 502,
+  "dispatch": "dispatched_unknown",
+  "body": "{\"error\":{\"message\":\"request deadline exceeded\",\"type\":\"gateway_error\",\"code\":\"timeout\"}}\n",
+  "vllm_running_after_1_5s": 0.0
+ },
+ {
+  "test": "G4_client_disconnect",
+  "via": "baton",
+  "running_during": 1.0,
+  "running_after": 0.0,
+  "abort_latency_s": 0.22
+ },
+ {
+  "test": "G4_client_disconnect",
+  "via": "direct",
+  "running_during": 1.0,
+  "running_after": 0.0,
+  "abort_latency_s": 0.22
+ }
+]

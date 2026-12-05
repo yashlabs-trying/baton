@@ -1,0 +1,32 @@
+canary hits in logs:
+none
+Authorization/Bearer values in baton logs:
+logs/baton_dead.log:0
+logs/baton_idle90.log:0
+logs/baton_k16.log:0
+logs/baton_k8.log:0
+logs/baton_limits.log:0
+logs/baton_repair.log:0
+logs/baton_salt.log:0
+logs/baton_transparent.log:0
+transport_trace sample:
+{"time":"2026-12-05T03:26:04.427420621Z","level":"INFO","msg":"transport_attempt","attempt":0,"replay":false,"reused":false,"idle_ms":0,"conn_ms":0.573,"wrote_ms":0.753,"first_byte_ms":198.985,"status":200,"dispatch":"","stale":false,"error":""}
+{"time":"2026-12-05T03:26:20.764601775Z","level":"INFO","msg":"transport_attempt","attempt":0,"replay":false,"reused":false,"idle_ms":0,"conn_ms":0.335,"wrote_ms":0.415,"first_byte_ms":1752.387,"status":200,"dispatch":"","stale":false,"error":""}
+request_failed sample:
+{"time":"2026-12-05T03:51:42.115398835Z","level":"ERROR","msg":"request_failed","request_id":"req_f0fbe8df0329f89e4593ba17","status":502,"code":"backend_unreachable","retryable":true,"physical_attempts":1,"gateway_attempts":1,"elapsed_ms":0.72,"backend":"vllm","upstream_status":0,"dispatch":"not_dispatched","stale_conn":false,"transport_class":"refused"}
+{"time":"2026-12-05T03:51:42.132055126Z","level":"ERROR","msg":"request_failed","request_id":"req_21c2c915210fc8c962e662d0","status":502,"code":"backend_unreachable","retryable":true,"physical_attempts":1,"gateway_attempts":1,"elapsed_ms":0.693,"backend":"vllm","upstream_status":0,"dispatch":"not_dispatched","stale_conn":false,"transport_class":"refused"}
+{"time":"2026-12-05T03:51:42.146776066Z","level":"ERROR","msg":"request_failed","request_id":"req_a24245805b00da315bc3507d","status":502,"code":"backend_unreachable","retryable":true,"physical_attempts":1,"gateway_attempts":1,"elapsed_ms":0.719,"backend":"vllm","upstream_status":0,"dispatch":"not_dispatched","stale_conn":false,"transport_class":"refused"}
+{"time":"2026-12-05T03:51:04.356866138Z","level":"ERROR","msg":"request_failed","request_id":"req_85f42c56b8f2af2cb4842aa7","status":502,"code":"schema_invalid","retryable":false,"physical_attempts":1,"gateway_attempts":1,"elapsed_ms":4662.414,"backend":"vllm"}
+{"time":"2026-12-05T03:51:06.250902469Z","level":"ERROR","msg":"request_failed","request_id":"req_540e3a1da140146f4cea8021","status":502,"code":"schema_invalid","retryable":false,"physical_attempts":1,"gateway_attempts":1,"elapsed_ms":4644.908,"backend":"vllm"}
+{"time":"2026-12-05T03:55:59.386964738Z","level":"ERROR","msg":"request_failed","request_id":"req_48e3d4cfbf009f28bd970b3a","status":502,"code":"schema_invalid","retryable":false,"physical_attempts":1,"gateway_attempts":1,"elapsed_ms":4512.213,"backend":"vllm"}
+{"time":"2026-12-05T03:51:04.207188079Z","level":"ERROR","msg":"request_failed","request_id":"req_252cfc8cdbeb002dbdb3b255","status":502,"code":"schema_invalid","retryable":false,"physical_attempts":1,"gateway_attempts":1,"elapsed_ms":5223.007,"backend":"vllm"}
+{"time":"2026-12-05T03:51:04.38099561Z","level":"ERROR","msg":"request_failed","request_id":"req_0c0b1bc33558acaa024c5ed3","status":502,"code":"schema_invalid","retryable":false,"physical_attempts":1,"gateway_attempts":1,"elapsed_ms":4471.109,"backend":"vllm"}
+{"time":"2026-12-05T03:51:15.009125751Z","level":"ERROR","msg":"request_failed","request_id":"req_09341d1115e046f9a55e1850","status":502,"code":"schema_invalid","retryable":false,"physical_attempts":1,"gateway_attempts":1,"elapsed_ms":10643.351,"backend":"vllm"}
+{"time":"2026-12-05T03:51:45.191891364Z","level":"ERROR","msg":"request_failed","request_id":"req_1a15f1e02adcde6e09464aef","status":502,"code":"timeout","retryable":true,"physical_attempts":1,"gateway_attempts":1,"elapsed_ms":3003.315,"backend":"vllm","upstream_status":0,"dispatch":"dispatched_unknown","stale_conn":false,"transport_class":"timeout"}
+{"time":"2026-12-05T04:01:18.313032874Z","level":"ERROR","msg":"request_failed","request_id":"req_1365d205f05e3610e8810764","status":502,"code":"timeout","retryable":true,"physical_attempts":1,"gateway_attempts":1,"elapsed_ms":3003.064,"backend":"vllm","upstream_status":0,"dispatch":"dispatched_unknown","stale_conn":false,"transport_class":"timeout"}
+{"time":"2026-12-05T03:26:55.026489683Z","level":"ERROR","msg":"request_failed","request_id":"req_124bd3450c447c5744e78e0b","status":502,"code":"unknown_tool","retryable":false,"physical_attempts":1,"gateway_attempts":1,"elapsed_ms":1930.143,"backend":"vllm"}
+{"time":"2026-12-05T03:27:00.546187329Z","level":"ERROR","msg":"request_failed","request_id":"req_6f42ec6023200692858e044e","status":502,"code":"unknown_tool","retryable":false,"physical_attempts":1,"gateway_attempts":1,"elapsed_ms":1910.836,"backend":"vllm"}
+{"time":"2026-12-05T03:27:25.698622519Z","level":"ERROR","msg":"request_failed","request_id":"req_f7a8efea41d2c2f1cb96bcde","status":502,"code":"unknown_tool","retryable":false,"physical_attempts":1,"gateway_attempts":1,"elapsed_ms":2222.431,"backend":"vllm"}
+{"time":"2026-12-05T03:28:31.196911635Z","level":"ERROR","msg":"request_failed","request_id":"req_46beb70cf9cb440eef462f53","status":502,"code":"unknown_tool","retryable":false,"physical_attempts":1,"gateway_attempts":1,"elapsed_ms":2240.246,"backend":"vllm"}
+{"time":"2026-12-05T03:28:47.561244798Z","level":"ERROR","msg":"request_failed","request_id":"req_eed25a72c5578417fdf4bf7c","status":502,"code":"unknown_tool","retryable":false,"physical_attempts":1,"gateway_attempts":1,"elapsed_ms":1334,"backend":"vllm"}
+{"time":"2026-12-05T03:29:31.164813786Z","level":"ERROR","msg":"request_failed","request_id":"req_9546a1ac79538435d1e59ee5","status":502,"code":"unknown_tool","retryable":false,"physical_attempts":1,"gateway_attempts":1,"elapsed_ms":1335.148,"backend":"vllm"}

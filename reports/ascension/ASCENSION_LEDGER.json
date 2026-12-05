@@ -3,7 +3,7 @@
  "candidate_base": "70501b6733396d60f402ea920bf24a2cf8088dc7",
  "branch": "feature/operation-ascension",
  "updated": "2026-12-05",
- "checkpoint": "P1",
+ "checkpoint": "FINAL_QUALIFICATION",
  "issues": [
   {
    "id": "ASC-001",
@@ -21,7 +21,12 @@
    "acceptance_test": "incident class identified from per-request records in a matched re-run",
    "measured_result": "controlled repro S2: Baton returns exactly one 502 per transport failure a direct client sees as EOF/reset; equal successes and upstream work (no amplification)",
    "remaining_limitation": "original interval cannot be reconstructed",
-   "decision": "ABSTAIN"
+   "decision": "ABSTAIN",
+   "final_qualification": {
+    "status": "unresolved",
+    "result": "Not reproduced on a tunnel-free live path: 6,776 Baton upstream attempts, 0 transport failures outside 7 injected. Not attributed; not fixed.",
+    "next": "R-4 re-run SSH-tunnel topology with transport_trace"
+   }
   },
   {
    "id": "ASC-002",
@@ -39,7 +44,11 @@
    "acceptance_test": "internal/gateway/failurelog_test.go (stream + non-stream, no URL/prompt leak, 4xx not logged; fails when the call is removed)",
    "measured_result": "tests pass; race tests pass",
    "remaining_limitation": "one line per failed request; a failure storm produces proportional log volume",
-   "decision": "QUALIFIED"
+   "decision": "QUALIFIED",
+   "final_qualification": {
+    "status": "verified live",
+    "result": "Every Baton 5xx (25) produced a request_failed record with code/dispatch/transport class"
+   }
   },
   {
    "id": "ASC-003",
@@ -56,7 +65,11 @@
    "acceptance_test": "internal/controlplane/transportdefaults_test.go; repro502 S3 baton_default arm 0 failures",
    "measured_result": "S3 bursty traffic: idle 90s 185/960 502 (19.3%); idle 4s 0/960; new default 0/960; 90s+stale_only 0/960; plain Go client 169/960 transport errors; P1: mixed hosted/self-hosted keeps 90s; churn confined to 4-5 s pauses (S3 p50 461 vs 464 ms)",
    "remaining_limitation": "a path with >~0.5s one-way delay can still race at 4s; stale_only replay remains opt-in",
-   "decision": "QUALIFIED"
+   "decision": "QUALIFIED",
+   "final_qualification": {
+    "status": "partially verified live",
+    "result": "4s default: 0/240 reuses after idle >= 4s, 240/240 OK. 90s: 12 reuses at 4.99s idle, 0 failures (race not observed live at n=12); mock evidence 19.3% vs 0% stands"
+   }
   },
   {
    "id": "ASC-004",
@@ -91,7 +104,11 @@
    "acceptance_test": "matched live run, interleaved arms, then fresh tasks",
    "measured_result": "P1: shipped rule was unsafe (dev corpus 15/23 false repairs; held-out real code 394 false repairs, 14 real files changed). Narrowed rule: dev 8/8 repairs, 1 false (0 with extension gate); held-out 0/450 real files changed, 10/450 single intentional-escape lines (2.2%), 0 wrong-content; production-path replay A 8/20, C 8/20, D 12/20, E 12/20 with activation exactly on create_001-004",
    "remaining_limitation": "no live run; one-line unquoted prose mention of \\n can still be rewritten without the extension gate",
-   "decision": "EXPERIMENTAL (live confirmation pending authorization)"
+   "decision": "EXPERIMENTAL (live confirmation pending authorization)",
+   "final_qualification": {
+    "status": "qualified opt-in for this model/runtime; off by default",
+    "result": "Phase B D 32/60 vs A 20/60, 12 wins / 0 losses, promotion rule met; E identical. Phase C expanded corpus: 0/418 real files changed, 6/1326 false repairs (single-line prose/comments)"
+   }
   },
   {
    "id": "ASC-006",
@@ -141,7 +158,11 @@
    "acceptance_test": "A/A control shows no order effect",
    "measured_result": "'Baton 9.0 RPS vs Direct 4.2 RPS' and 'warm latency 19.9% lower' are UNQUALIFIED; P1: championship runner never captured response headers (read a nonexistent private SDK attribute); fixed in tools/ascension/harness",
    "remaining_limitation": "",
-   "decision": "BLOCKED (needs harness change before any new paid run)"
+   "decision": "BLOCKED (needs harness change before any new paid run)",
+   "final_qualification": {
+    "status": "addressed for this run",
+    "result": "Response headers captured via with_raw_response; independent bwrap verifier; deferred verification documented"
+   }
   },
   {
    "id": "ASC-009",
@@ -189,7 +210,11 @@
    "acceptance_test": "arm F vs A paired on 20 + fresh tasks",
    "measured_result": "",
    "remaining_limitation": "parallel tasks pay extra turns",
-   "decision": "EXPERIMENTAL"
+   "decision": "EXPERIMENTAL",
+   "final_qualification": {
+    "status": "measured",
+    "result": "F 22/60 vs A 20/60 (2 wins, 0 losses: f3_winpath_005 both reps). S2 through Baton identical to F. sequential_126/127 still fail in all arms (model writes Python-dict syntax)"
+   }
   },
   {
    "id": "ASC-012",
@@ -206,7 +231,11 @@
    "acceptance_test": "live task success on large multi-tool catalogs",
    "measured_result": "all required tools reach the model: 98.2% (20 tools), 95.5% (100), 90.4% (500), 86.4% (1000); multi-tool queries 97.6/91.8/81.6/73.9%; tool-token reduction 51.8-99.0%; k16 at 500 tools 93.6% (multi 88.9%)",
    "remaining_limitation": "recall is necessary, not sufficient, for task success",
-   "decision": "QUALIFIED (mechanics and recall); EXPERIMENTAL (task benefit)"
+   "decision": "QUALIFIED (mechanics and recall); EXPERIMENTAL (task benefit)",
+   "final_qualification": {
+    "status": "experimental (target not met)",
+    "result": "k16 retention 99.7/97.4/93.6/91.1% at 20/100/500/1000; live exact tool choice k16 97/86/86/75% vs full 97/78/0/0% (context overflow at 500+)"
+   }
   },
   {
    "id": "ASC-013",
@@ -223,7 +252,11 @@
    "acceptance_test": "upstream reads request then drops: 502 dispatched_unknown, 1 attempt, 1 execution",
    "measured_result": "pass",
    "remaining_limitation": "",
-   "decision": "QUALIFIED"
+   "decision": "QUALIFIED",
+   "final_qualification": {
+    "status": "verified live",
+    "result": "G2 not_dispatched, G3 dispatched_unknown; no replays"
+   }
   },
   {
    "id": "ASC-014",
@@ -239,7 +272,11 @@
    "acceptance_test": "test above",
    "measured_result": "pass",
    "remaining_limitation": "",
-   "decision": "KEEP"
+   "decision": "KEEP",
+   "final_qualification": {
+    "status": "verified live",
+    "result": "No canary credential in any body or log; upstream URL shown as [upstream]"
+   }
   },
   {
    "id": "ASC-015",
@@ -287,7 +324,11 @@
    "acceptance_test": "interleaved rounds, validated successes",
    "measured_result": "Baton lowest added latency and CPU per request in all 6 scenarios; 1 KiB c=32 req/s Baton 7,340 / Bifrost 1,805 / LiteLLM 61; idle RSS 11 / 321 / 480 MiB",
    "remaining_limitation": "not an inference result; TensorZero and Agentgateway not built; Bifrost auth off vs Baton/LiteLLM auth on; streaming low-confidence",
-   "decision": "QUALIFIED (scoped to this host and mock)"
+   "decision": "QUALIFIED (scoped to this host and mock)",
+   "final_qualification": {
+    "status": "superseded by live benchmark",
+    "result": "Live: Baton = Direct = Bifrost throughput; TTFT +1ms at c=1; LiteLLM -21% throughput at c=32; RSS 20-27 / 289-303 / 550 MiB"
+   }
   },
   {
    "id": "ASC-018",
@@ -295,7 +336,7 @@
    "severity": "medium",
    "title": "Container verification",
    "evidence": [
-    "reports/ascension/05_PERFORMANCE_AND_COMPUTATIONAL_EFFICIENCY.md \u00a76"
+    "reports/ascension/05_PERFORMANCE_AND_COMPUTATIONAL_EFFICIENCY.md §6"
    ],
    "root_cause_status": "runtime stage verified; build stage apk mirror unreachable in sandbox",
    "proposed_intervention": "verify full Dockerfile on the user's machine or CI",
@@ -311,7 +352,7 @@
    "severity": "medium",
    "title": "Cache causality",
    "evidence": [
-    "reports/ascension/08_PRIORITY_ONE_STATUS_AND_AUTHORIZATION.md \u00a74"
+    "reports/ascension/08_PRIORITY_ONE_STATUS_AND_AUTHORIZATION.md §4"
    ],
    "root_cause_status": "previous claim withdrawn",
    "proposed_intervention": "n=30 randomized cold/warm pairs with vLLM metrics",
@@ -319,7 +360,11 @@
    "acceptance_test": "difference outside A/A interval",
    "measured_result": "",
    "remaining_limitation": "",
-   "decision": "BLOCKED (GPU authorization)"
+   "decision": "BLOCKED (GPU authorization)",
+   "final_qualification": {
+    "status": "done",
+    "result": "Identical prefix-cache hits (2432/2477) for Direct/Baton/Bifrost/LiteLLM; Baton warm TTFT +1.0ms (within spread). cache_isolation tenant: other-tenant hits 2432 -> 0"
+   }
   },
   {
    "id": "ASC-020",
@@ -327,7 +372,7 @@
    "severity": "low",
    "title": "Streaming throughput differs 20-30% between two Baton configs that differ only in tool_catalog mode",
    "evidence": [
-    "/tmp bench results_bb/results_swap (summarized in 05 \u00a72)"
+    "/tmp bench results_bb/results_swap (summarized in 05 §2)"
    ],
    "root_cause_status": "unexplained; host core saturated for streaming",
    "proposed_intervention": "re-measure on a host with a dedicated load-generator machine",
@@ -335,7 +380,89 @@
    "acceptance_test": "",
    "measured_result": "",
    "remaining_limitation": "",
-   "decision": "ABSTAIN"
+   "decision": "ABSTAIN",
+   "final_qualification": {
+    "status": "not retested",
+    "result": "Phase D used only the transparent config"
+   }
+  },
+  {
+   "id": "ASC-021",
+   "type": "defect",
+   "severity": "P1",
+   "title": "Strict mode returns HTTP 502 for invalid model tool calls (unknown_tool, schema_invalid); Direct delivers them",
+   "evidence": [
+    "reports/final-qualification/raw/phaseB_rows_verified.jsonl.gz",
+    "reports/final-qualification/raw/phaseE_live_tool_selection.jsonl",
+    "reports/final-qualification/raw/logs/baton_transparent.log.gz"
+   ],
+   "root_cause_status": "confirmed: policy design in reliability validation",
+   "proposed_intervention": "R-1 deliver|reject|regenerate choice; non-502 status when rejecting",
+   "expected_impact": "agent loops can self-correct as with Direct",
+   "implementation_status": "not started",
+   "acceptance_test": "Phase B C/D and Phase E rerun: 0 gateway errors from model output, outcomes >= current",
+   "measured_result": "18 events (B: C 3, D 6; E: 9); no Phase B task lost",
+   "remaining_limitation": "",
+   "decision": "release condition: fix or document"
+  },
+  {
+   "id": "ASC-022",
+   "type": "defect",
+   "severity": "P2",
+   "title": "Backend timeout after dispatch returns 502 instead of 504",
+   "evidence": [
+    "reports/final-qualification/raw/phaseG_abort_isolated.json"
+   ],
+   "root_cause_status": "confirmed",
+   "proposed_intervention": "R-3",
+   "expected_impact": "conventional status",
+   "implementation_status": "not started",
+   "acceptance_test": "G3 returns 504",
+   "measured_result": "upstream generation cancelled within 1.5s",
+   "remaining_limitation": "",
+   "decision": "fix before GA"
+  },
+  {
+   "id": "ASC-023",
+   "type": "defect",
+   "severity": "P3",
+   "title": "Per-tenant concurrency limit returns 503 instead of 429",
+   "evidence": [
+    "reports/final-qualification/raw/phaseG_failure_injection.json"
+   ],
+   "root_cause_status": "confirmed",
+   "proposed_intervention": "R-7",
+   "expected_impact": "clients back off per tenant correctly",
+   "implementation_status": "not started",
+   "acceptance_test": "G6 returns 429",
+   "measured_result": "2x200, 6x503 Retry-After 1",
+   "remaining_limitation": "",
+   "decision": "backlog"
+  },
+  {
+   "id": "ASC-024",
+   "type": "environment",
+   "severity": "P3",
+   "title": "Verifier sandbox needs user namespaces; GPU pod forbids them",
+   "evidence": [
+    "reports/final-qualification/AGENT_CORRECTNESS.md"
+   ],
+   "root_cause_status": "confirmed",
+   "proposed_intervention": "R-8",
+   "expected_impact": "verification on the GPU host",
+   "implementation_status": "worked around (deferred verification off-pod)",
+   "acceptance_test": "sandbox.preflight passes on GPU host",
+   "measured_result": "",
+   "remaining_limitation": "",
+   "decision": "backlog"
   }
- ]
+ ],
+ "final_qualification": {
+  "reports": "reports/final-qualification/",
+  "verdict": "CONDITIONAL GO",
+  "gpu": "RunPod RTX 2000 Ada 16GB",
+  "runtime": "vLLM 0.34.0, Qwen2.5-7B-Instruct-AWQ, hermes",
+  "baton": "0.2.0-ascension-fq (21cfcbb)",
+  "gpu_minutes": 67
+ }
 }

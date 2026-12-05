@@ -1,0 +1,51 @@
+Sat Dec  5 03:26:13 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.112.07             Driver Version: 595.112.07     CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA RTX 2000 Ada Gene...    On  |   00000000:61:00.0 Off |                  Off |
+| 30%   35C    P2             18W /   70W |   13446MiB /  16380MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            1339      C   VLLM::EngineCore                      13436MiB |
++-----------------------------------------------------------------------------------------+
+name, driver_version, memory.total [MiB]
+NVIDIA RTX 2000 Ada Generation, 595.112.07, 16380 MiB
+vllm 0.34.0 torch 2.14.0+cu130 13.0
+ec0c1f5f875ad8bc1f78c5140c22dbdde1b55478442ad358e7a4d9ecf947a327  /workspace/models/qwen2.5-7b-instruct-awq/config.json
+9df8ac8558514924f3481a609f1e5590ab4416efc600b12ad805155d79581c59  /workspace/models/qwen2.5-7b-instruct-awq/generation_config.json
+559b6859f37625080bf49eea80806ecc2f859a13b316b7fae2ff4432b6308e36  /workspace/models/qwen2.5-7b-instruct-awq/model.safetensors.index.json
+c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539  /workspace/models/qwen2.5-7b-instruct-awq/tokenizer.json
+5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583  /workspace/models/qwen2.5-7b-instruct-awq/tokenizer_config.json
+ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910  /workspace/models/qwen2.5-7b-instruct-awq/vocab.json
+4ad6e70f93823a9228931615e04b5e9293854c236fb4bd5f85e27f3b600605ad  /workspace/models/qwen2.5-7b-instruct-awq/model-00001-of-00002.safetensors
+920a8cc9d3c81668f18014a69bb041ab8bab22a31640a713f90f5e7580e2f126  /workspace/models/qwen2.5-7b-instruct-awq/model-00002-of-00002.safetensors
+baton 0.2.0-ascension-fq (21cfcbb, unknown, go1.24.7)
+bash: /workspace/litellm-venv/bin/pip: No such file or directory
+c837594b9318f16630f1994668e39554229f7c4b2a830d52b51f236a9f191a7e  bin/baton
+812b21d8d90cc649387f59203d5ccb41ef4c6dcd48d3f2e03d71627bde7201c5  bin/bifrost
+261f2c119ff6acd78cc1d10e003f63e4cfe2e1a36dda7be8abef2e48ff8c5ca6  bin/escapereplay
+655d125ffe65b0d9fb44b62c1e677d3fd7ed2bbe8bd6ff77524809cfb249c3c3  bin/loadgen
+df39772ef2754fd576568a462ee90322877e74b3f78b5e94fc3a9c6f68d37949  bin/harness/agent_runner.py
+66ffca82eea2d61f5159d6473488e0e3ebb84f42f94382d4af33939b8e916dca  bin/harness/qual2_tools.py
+b07304476a15687c96dd1c9505cb3f139494de27732eae9676e4615864599243  bin/harness/replay_upstream.py
+055a794b00658452d5c21d514125a00ad0c6411d036fed854551687d18280779  bin/harness/sandbox.py
+cb1a8e1b37af62a20644d75a74c4adbaaa09d458db4aa1a22cb2107881d04e96  bin/harness/verifier.py
+70dd90050eb9d0ba5f2c49c5e3bd6a6caf3f4051f539fd55ef765e2f6e6ce3e8  bin/harness/fresh_controls10.json
+57bb19969cfab79a38924730e3dbb8327a1788804856969ad00677bf17cd555e  bin/harness/realwork20.json
+128
+               total        used        free      shared  buff/cache   available
+Mem:             125          47          37           0          37          77
+Swap:              0           0           0
+Linux 19fb54e4f3f4 6.8.0-149-generic #149-Ubuntu SMP PREEMPT_DYNAMIC Fri Oct 23 13:21:10 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+Python 3.12.3
+Sat Dec  5 03:26:18 UTC 2026

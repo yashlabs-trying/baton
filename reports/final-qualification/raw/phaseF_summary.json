@@ -1,0 +1,106 @@
+{
+ "pairs": {
+  "direct": {
+   "n": 30,
+   "cold_ttft_p50": 1025.1390839694068,
+   "warm_ttft_p50": 49.48356607928872,
+   "cold_ttft_p10_p90": [
+    1020.9234898909926,
+    1028.816725872457
+   ],
+   "warm_ttft_p10_p90": [
+    46.74343862570822,
+    52.21869610249996
+   ],
+   "saving_ms_median": 976.2754419352859,
+   "cold_hit_mean": 0.0,
+   "warm_hit_mean": 2432.0,
+   "warm_query_mean": 2477.1,
+   "warm_hit_rate": 0.9817932259496993,
+   "cached_tokens_field": 0,
+   "same_text": 30
+  },
+  "baton": {
+   "n": 30,
+   "cold_ttft_p50": 1025.726787513122,
+   "warm_ttft_p50": 50.471615977585316,
+   "cold_ttft_p10_p90": [
+    1022.2616301150993,
+    1031.657193112187
+   ],
+   "warm_ttft_p10_p90": [
+    49.77062095422298,
+    54.476406588219106
+   ],
+   "saving_ms_median": 975.5319835385308,
+   "cold_hit_mean": 0.0,
+   "warm_hit_mean": 2432.0,
+   "warm_query_mean": 2477.0666666666666,
+   "warm_hit_rate": 0.9818064377220368,
+   "cached_tokens_field": 0,
+   "same_text": 30
+  },
+  "bifrost": {
+   "n": 30,
+   "cold_ttft_p50": 1027.4011560250074,
+   "warm_ttft_p50": 51.816793624311686,
+   "cold_ttft_p10_p90": [
+    1021.1072108475491,
+    1031.342350342311
+   ],
+   "warm_ttft_p10_p90": [
+    49.989335727877915,
+    54.458823637105525
+   ],
+   "saving_ms_median": 975.678593153134,
+   "cold_hit_mean": 0.0,
+   "warm_hit_mean": 2432.0,
+   "warm_query_mean": 2477.633333333333,
+   "warm_hit_rate": 0.9815818859395391,
+   "cached_tokens_field": 0,
+   "same_text": 30
+  },
+  "litellm": {
+   "n": 30,
+   "cold_ttft_p50": 1049.2629846557975,
+   "warm_ttft_p50": 72.65382108744234,
+   "cold_ttft_p10_p90": [
+    1040.871536755003,
+    1056.647357204929
+   ],
+   "warm_ttft_p10_p90": [
+    66.37511365115643,
+    85.7803466031328
+   ],
+   "saving_ms_median": 975.3126715077087,
+   "cold_hit_mean": 0.0,
+   "warm_hit_mean": 2432.0,
+   "warm_query_mean": 2477.8333333333335,
+   "warm_hit_rate": 0.981502656891101,
+   "cached_tokens_field": 0,
+   "same_text": 30
+  }
+ },
+ "tenant": {
+  "baton_no_isolation": {
+   "n": 10,
+   "other_tenant_hit_tokens_mean": 2432.0,
+   "other_tenant_query_tokens_mean": 2476.5,
+   "owner_warm_hit_tokens_mean": 2432.0,
+   "other_tenant_ttft_p50": 50.205880077555776,
+   "owner_cold_ttft_p50": 1026.7140479991212,
+   "owner_warm_ttft_p50": 49.672893015667796,
+   "texts_equal": 10
+  },
+  "baton_cache_isolation_tenant": {
+   "n": 10,
+   "other_tenant_hit_tokens_mean": 0.0,
+   "other_tenant_query_tokens_mean": 2475.6,
+   "owner_warm_hit_tokens_mean": 2432.0,
+   "other_tenant_ttft_p50": 1028.02550944034,
+   "owner_cold_ttft_p50": 1024.8580279294401,
+   "owner_warm_ttft_p50": 49.800787353888154,
+   "texts_equal": 10
+  }
+ }
+}

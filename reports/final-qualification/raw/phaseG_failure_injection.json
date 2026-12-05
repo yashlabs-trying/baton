@@ -1,0 +1,184 @@
+[
+ {
+  "test": "G1_keepalive_race",
+  "label": "baton_idle_90s_previous",
+  "requests": 240,
+  "non200": 0,
+  "statuses": {
+   "200": 240
+  },
+  "dispatch": {},
+  "phys_attempts_gt1": 0
+ },
+ {
+  "test": "G1_keepalive_race",
+  "label": "direct_httpx_pool",
+  "requests": 240,
+  "non200": 3,
+  "statuses": {
+   "200": 237,
+   "EXC:RemoteProtocolError": 1,
+   "EXC:ReadError": 2
+  },
+  "dispatch": {
+   "None": 3
+  },
+  "phys_attempts_gt1": 0
+ },
+ {
+  "test": "G1_keepalive_race",
+  "label": "baton_idle_default_4s",
+  "requests": 240,
+  "non200": 1,
+  "statuses": {
+   "200": 239,
+   "EXC:ReadError": 1
+  },
+  "dispatch": {
+   "None": 1
+  },
+  "phys_attempts_gt1": 0
+ },
+ {
+  "test": "G2_upstream_down",
+  "status": 502,
+  "dispatch": "not_dispatched",
+  "body": "{\"error\":{\"message\":\"Post \\\"[upstream]\\\": dial [upstream] connect: connection refused\",\"type\":\"gateway_error\",\"code\":\"backend_unreachable\"}}\n",
+  "canary_in_body": false
+ },
+ {
+  "test": "G2_upstream_down",
+  "status": 502,
+  "dispatch": "not_dispatched",
+  "body": "{\"error\":{\"message\":\"Post \\\"[upstream]\\\": dial [upstream] connect: connection refused\",\"type\":\"gateway_error\",\"code\":\"backend_unreachable\"}}\n",
+  "canary_in_body": false
+ },
+ {
+  "test": "G2_upstream_down",
+  "status": 502,
+  "dispatch": "not_dispatched",
+  "body": "{\"error\":{\"message\":\"Post \\\"[upstream]\\\": dial [upstream] connect: connection refused\",\"type\":\"gateway_error\",\"code\":\"backend_unreachable\"}}\n",
+  "canary_in_body": false
+ },
+ {
+  "test": "G2_upstream_down",
+  "status": 502,
+  "dispatch": "not_dispatched",
+  "body": "{\"error\":{\"message\":\"Post \\\"[upstream]\\\": dial [upstream] connect: connection refused\",\"type\":\"gateway_error\",\"code\":\"backend_unreachable\"}}\n",
+  "canary_in_body": false
+ },
+ {
+  "test": "G2_upstream_down",
+  "status": 502,
+  "dispatch": "not_dispatched",
+  "body": "{\"error\":{\"message\":\"Post \\\"[upstream]\\\": dial [upstream] connect: connection refused\",\"type\":\"gateway_error\",\"code\":\"backend_unreachable\"}}\n",
+  "canary_in_body": false
+ },
+ {
+  "test": "G3_upstream_timeout",
+  "status": 502,
+  "dispatch": "dispatched_unknown",
+  "body": "{\"error\":{\"message\":\"request deadline exceeded\",\"type\":\"gateway_error\",\"code\":\"timeout\"}}\n",
+  "vllm_running_after_1_5s": 3.0
+ },
+ {
+  "test": "G4_client_disconnect",
+  "via": "baton",
+  "running_during": 5.0,
+  "running_after": 4.0,
+  "abort_latency_s": 5.09
+ },
+ {
+  "test": "G4_client_disconnect",
+  "via": "direct",
+  "running_during": 5.0,
+  "running_after": 4.0,
+  "abort_latency_s": 5.2
+ },
+ {
+  "test": "G5_bad_request",
+  "case": "invalid_json",
+  "status": 400,
+  "body": "{\"error\":{\"message\":\"invalid OpenAI chat request: expected_key at byte 1: 'n'\",\"type\":\"gateway_error\",\"code\":\"invalid_request\"}}\n",
+  "token_echoed": false
+ },
+ {
+  "test": "G5_bad_request",
+  "case": "no_auth",
+  "status": 401,
+  "body": "{\"error\":{\"message\":\"invalid or missing bearer token\",\"type\":\"gateway_error\",\"code\":\"invalid_api_key\"}}\n",
+  "token_echoed": false
+ },
+ {
+  "test": "G5_bad_request",
+  "case": "bad_token",
+  "status": 401,
+  "body": "{\"error\":{\"message\":\"invalid or missing bearer token\",\"type\":\"gateway_error\",\"code\":\"invalid_api_key\"}}\n",
+  "token_echoed": false
+ },
+ {
+  "test": "G5_bad_request",
+  "case": "oversized_17MiB",
+  "status": 413,
+  "body": "{\"error\":{\"message\":\"request body exceeds limit\",\"type\":\"gateway_error\",\"code\":\"request_too_large\"}}\n",
+  "token_echoed": false
+ },
+ {
+  "test": "G5_bad_request",
+  "case": "unknown_model",
+  "status": 400,
+  "body": "{\"error\":{\"message\":\"model \\\"nope\\\" is not available; served models: qwen2.5-7b-instruct-awq\",\"type\":\"gateway_error\",\"code\":\"model_not_found\"}}\n",
+  "token_echoed": false
+ },
+ {
+  "test": "G5_bad_request",
+  "case": "bad_tool_schema",
+  "status": 400,
+  "body": "{\"error\":{\"message\":\"tool \\\"f\\\" schema: $.type: unsupported type \\\"nonsense\\\"\",\"type\":\"gateway_error\",\"code\":\"invalid_tool_schema\"}}\n",
+  "token_echoed": false
+ },
+ {
+  "test": "G5_bad_request",
+  "case": "empty_messages",
+  "status": 400,
+  "body": "{\"error\":{\"message\":\"messages is required\",\"type\":\"gateway_error\",\"code\":\"invalid_request\"}}\n",
+  "token_echoed": false
+ },
+ {
+  "test": "G6_tenant_concurrency_limit",
+  "results": [
+   [
+    503,
+    "1"
+   ],
+   [
+    503,
+    "1"
+   ],
+   [
+    503,
+    "1"
+   ],
+   [
+    503,
+    "1"
+   ],
+   [
+    503,
+    "1"
+   ],
+   [
+    503,
+    "1"
+   ],
+   [
+    200,
+    null
+   ],
+   [
+    200,
+    null
+   ]
+  ]
+ }
+]

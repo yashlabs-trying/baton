@@ -1,0 +1,22 @@
+{
+ "1:baton": 98.2,
+ "1:bifrost": 99.3,
+ "1:direct": 98.0,
+ "1:litellm": 97.3,
+ "4:baton": 99.2,
+ "4:bifrost": 98.9,
+ "4:direct": 97.7,
+ "4:litellm": 97.7,
+ "8:baton": 97.4,
+ "8:bifrost": 99.1,
+ "8:direct": 97.7,
+ "8:litellm": 96.9,
+ "16:baton": 97.2,
+ "16:bifrost": 98.9,
+ "16:direct": 99.3,
+ "16:litellm": 96.9,
+ "32:baton": 96.1,
+ "32:bifrost": 96.1,
+ "32:direct": 96.7,
+ "32:litellm": 97.1
+}

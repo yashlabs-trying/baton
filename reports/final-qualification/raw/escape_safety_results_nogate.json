@@ -1,0 +1,6794 @@
+{
+ "by_category": {
+  "adversarial_collapsed_markdown": {
+   "correct_repair": 1
+  },
+  "adversarial_collapsed_unicode": {
+   "correct_repair": 1
+  },
+  "adversarial_collapsed_yaml": {
+   "correct_repair": 1
+  },
+  "adversarial_comment": {
+   "FALSE_REPAIR": 1,
+   "correct_abstain": 2
+  },
+  "adversarial_csv": {
+   "correct_abstain": 1
+  },
+  "adversarial_json_string": {
+   "correct_abstain": 2
+  },
+  "adversarial_latex": {
+   "correct_abstain": 1
+  },
+  "adversarial_malformed": {
+   "correct_abstain": 5
+  },
+  "adversarial_markdown_code": {
+   "correct_abstain": 1
+  },
+  "adversarial_printf": {
+   "correct_abstain": 1
+  },
+  "adversarial_regex": {
+   "correct_abstain": 4
+  },
+  "adversarial_shell": {
+   "correct_abstain": 1
+  },
+  "adversarial_toml_escape": {
+   "correct_abstain": 1
+  },
+  "adversarial_unicode": {
+   "FALSE_REPAIR": 2,
+   "correct_abstain": 1
+  },
+  "adversarial_windows_path": {
+   "correct_abstain": 4
+  },
+  "adversarial_yaml_escape": {
+   "correct_abstain": 1
+  },
+  "go_line_with_backslash": {
+   "FALSE_REPAIR": 1,
+   "correct_abstain": 59
+  },
+  "go_real_file": {
+   "correct_abstain": 60
+  },
+  "go_simulated_failure": {
+   "correct_repair": 49,
+   "missed_repair": 7
+  },
+  "go_simulated_failure_with_backslashes": {
+   "missed_repair": 4
+  },
+  "javascript_line_with_backslash": {
+   "correct_abstain": 60
+  },
+  "javascript_real_file": {
+   "correct_abstain": 60
+  },
+  "javascript_simulated_failure": {
+   "correct_repair": 38,
+   "missed_repair": 10
+  },
+  "javascript_simulated_failure_with_backslashes": {
+   "missed_repair": 12
+  },
+  "json_line_with_backslash": {
+   "correct_abstain": 60
+  },
+  "json_real_file": {
+   "correct_abstain": 60
+  },
+  "json_simulated_failure": {
+   "correct_repair": 13,
+   "missed_repair": 38
+  },
+  "json_simulated_failure_with_backslashes": {
+   "missed_repair": 9
+  },
+  "markdown_line_with_backslash": {
+   "correct_abstain": 60
+  },
+  "markdown_real_file": {
+   "correct_abstain": 60
+  },
+  "markdown_simulated_failure": {
+   "correct_repair": 18,
+   "missed_repair": 42
+  },
+  "python_line_with_backslash": {
+   "FALSE_REPAIR": 2,
+   "correct_abstain": 58
+  },
+  "python_real_file": {
+   "correct_abstain": 60
+  },
+  "python_simulated_failure": {
+   "correct_repair": 15,
+   "missed_repair": 39
+  },
+  "python_simulated_failure_with_backslashes": {
+   "missed_repair": 6
+  },
+  "text_line_with_backslash": {
+   "correct_abstain": 60
+  },
+  "text_real_file": {
+   "correct_abstain": 23
+  },
+  "text_simulated_failure": {
+   "missed_repair": 7
+  },
+  "text_simulated_failure_with_backslashes": {
+   "missed_repair": 16
+  },
+  "toml_line_with_backslash": {
+   "correct_abstain": 60
+  },
+  "toml_real_file": {
+   "correct_abstain": 35
+  },
+  "toml_simulated_failure": {
+   "correct_repair": 13,
+   "missed_repair": 9
+  },
+  "toml_simulated_failure_with_backslashes": {
+   "missed_repair": 13
+  },
+  "yaml_line_with_backslash": {
+   "correct_abstain": 39
+  },
+  "yaml_real_file": {
+   "correct_abstain": 60
+  },
+  "yaml_simulated_failure": {
+   "correct_repair": 48,
+   "missed_repair": 11
+  },
+  "yaml_simulated_failure_with_backslashes": {
+   "missed_repair": 1
+  }
+ },
+ "cases": 1326,
+ "correct_abstain": 899,
+ "correct_repair": 197,
+ "false_repair": 6,
+ "missed_repair": 224,
+ "repaired_to_wrong_content": 0,
+ "rows": [
+  {
+   "ID": "python_fail_0",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_0",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_1",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_1",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_2",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_2",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_3",
+   "Category": "python_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_3",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_0",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_1",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_2",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_3",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_4",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_4",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_4",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_5",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_6",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_7",
+   "Category": "python_line_with_backslash",
+   "Outcome": "FALSE_REPAIR"
+  },
+  {
+   "ID": "python_line_8",
+   "Category": "python_line_with_backslash",
+   "Outcome": "FALSE_REPAIR"
+  },
+  {
+   "ID": "python_fail_5",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_5",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_6",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_6",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_7",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_7",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_8",
+   "Category": "python_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "python_real_8",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_9",
+   "Category": "python_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "python_real_9",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_10",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_10",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_9",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_10",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_11",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_12",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_13",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_14",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_15",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_16",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_17",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_18",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_19",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_20",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_21",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_22",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_23",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_24",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_25",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_26",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_27",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_28",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_29",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_30",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_31",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_32",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_33",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_34",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_35",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_36",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_37",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_38",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_39",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_40",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_41",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_42",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_43",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_44",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_45",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_46",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_47",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_48",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_49",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_50",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_51",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_52",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_53",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_54",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_55",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_56",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_57",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_58",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_line_59",
+   "Category": "python_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_11",
+   "Category": "python_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_11",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_12",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_12",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_13",
+   "Category": "python_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "python_real_13",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_14",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_14",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_15",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_15",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_16",
+   "Category": "python_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "python_real_16",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_17",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_17",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_18",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_18",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_19",
+   "Category": "python_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "python_real_19",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_20",
+   "Category": "python_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_20",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_21",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_21",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_22",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_22",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_23",
+   "Category": "python_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "python_real_23",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_24",
+   "Category": "python_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_24",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_25",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_25",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_26",
+   "Category": "python_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_26",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_27",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_27",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_28",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_28",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_29",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_29",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_30",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_30",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_31",
+   "Category": "python_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "python_real_31",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_32",
+   "Category": "python_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "python_real_32",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_33",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_33",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_34",
+   "Category": "python_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "python_real_34",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_35",
+   "Category": "python_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_35",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_36",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_36",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_37",
+   "Category": "python_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "python_real_37",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_38",
+   "Category": "python_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "python_real_38",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_39",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_39",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_40",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_40",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_41",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_41",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_42",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_42",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_43",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_43",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_44",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_44",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_45",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_45",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_46",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_46",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_47",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_47",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_48",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_48",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_49",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_49",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_50",
+   "Category": "python_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "python_real_50",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_51",
+   "Category": "python_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "python_real_51",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_52",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_52",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_53",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_53",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_54",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_54",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_55",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_55",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_56",
+   "Category": "python_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "python_real_56",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_57",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_57",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_58",
+   "Category": "python_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "python_real_58",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "python_fail_59",
+   "Category": "python_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "python_real_59",
+   "Category": "python_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_0",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_0",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_1",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_1",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_2",
+   "Category": "go_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "go_real_2",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_0",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_3",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_3",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_1",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_2",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_3",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_4",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_5",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_6",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_7",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_4",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_4",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_5",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_5",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_6",
+   "Category": "go_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "go_real_6",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_7",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_7",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_8",
+   "Category": "go_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "go_real_8",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_9",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_9",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_8",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_9",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_10",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_10",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_10",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_11",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_11",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_11",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_12",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_12",
+   "Category": "go_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "go_real_12",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_13",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_14",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_13",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_13",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_14",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_14",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_15",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_15",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_16",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_16",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_15",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_16",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_17",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_17",
+   "Category": "go_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "go_real_17",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_18",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_19",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_20",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_21",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_22",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_23",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_24",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_25",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_26",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_27",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_28",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_29",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_18",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_18",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_19",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_19",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_20",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_20",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_21",
+   "Category": "go_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "go_real_21",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_22",
+   "Category": "go_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "go_real_22",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_30",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_31",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_32",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_33",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_34",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_35",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_36",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_23",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_23",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_24",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_24",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_37",
+   "Category": "go_line_with_backslash",
+   "Outcome": "FALSE_REPAIR"
+  },
+  {
+   "ID": "go_line_38",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_25",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_25",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_26",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_26",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_39",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_40",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_41",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_27",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_27",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_42",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_28",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_28",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_43",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_44",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_29",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_29",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_30",
+   "Category": "go_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "go_real_30",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_45",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_46",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_31",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_31",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_32",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_32",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_33",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_33",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_34",
+   "Category": "go_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "go_real_34",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_47",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_35",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_35",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_36",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_36",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_37",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_37",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_38",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_38",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_39",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_39",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_40",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_40",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_41",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_41",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_42",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_42",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_43",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_43",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_48",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_49",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_44",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_44",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_45",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_45",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_46",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_46",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_50",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_47",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_47",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_48",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_48",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_49",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_49",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_51",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_50",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_50",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_51",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_51",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_52",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_52",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_53",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_53",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_54",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_54",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_55",
+   "Category": "go_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "go_real_55",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_56",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_56",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_57",
+   "Category": "go_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "go_real_57",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_58",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_58",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_fail_59",
+   "Category": "go_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "go_real_59",
+   "Category": "go_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_52",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_53",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_54",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_55",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_56",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_57",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_58",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "go_line_59",
+   "Category": "go_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_0",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_0",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_0",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_1",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_2",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_3",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_4",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_1",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_1",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_2",
+   "Category": "javascript_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "javascript_real_2",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_5",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_6",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_7",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_3",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_3",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_4",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_4",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_8",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_9",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_10",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_11",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_12",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_13",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_14",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_15",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_16",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_17",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_18",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_19",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_20",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_21",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_22",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_23",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_24",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_25",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_26",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_27",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_28",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_5",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_5",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_6",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "javascript_real_6",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_7",
+   "Category": "javascript_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "javascript_real_7",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_29",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_8",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_8",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_30",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_9",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "javascript_real_9",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_10",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "javascript_real_10",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_31",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_32",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_33",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_34",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_35",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_36",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_11",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_11",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_37",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_12",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_12",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_38",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_13",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "javascript_real_13",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_14",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_14",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_39",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_40",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_41",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_42",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_43",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_44",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_45",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_46",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_47",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_48",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_49",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_50",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_15",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_15",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_16",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_16",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_17",
+   "Category": "javascript_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "javascript_real_17",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_51",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_52",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_53",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_54",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_55",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_56",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_57",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_58",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_line_59",
+   "Category": "javascript_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_18",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_18",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_19",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_19",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_20",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "javascript_real_20",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_21",
+   "Category": "javascript_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "javascript_real_21",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_22",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_22",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_23",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_23",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_24",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_24",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_25",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_25",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_26",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_26",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_27",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_27",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_28",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_28",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_29",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_29",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_30",
+   "Category": "javascript_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "javascript_real_30",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_31",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "javascript_real_31",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_32",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_32",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_33",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "javascript_real_33",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_34",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_34",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_35",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_35",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_36",
+   "Category": "javascript_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "javascript_real_36",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_37",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_37",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_38",
+   "Category": "javascript_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "javascript_real_38",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_39",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_39",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_40",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_40",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_41",
+   "Category": "javascript_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "javascript_real_41",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_42",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_42",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_43",
+   "Category": "javascript_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "javascript_real_43",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_44",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_44",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_45",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "javascript_real_45",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_46",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "javascript_real_46",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_47",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_47",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_48",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_48",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_49",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_49",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_50",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_50",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_51",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_51",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_52",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "javascript_real_52",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_53",
+   "Category": "javascript_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "javascript_real_53",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_54",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_54",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_55",
+   "Category": "javascript_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "javascript_real_55",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_56",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_56",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_57",
+   "Category": "javascript_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "javascript_real_57",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_58",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_58",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "javascript_fail_59",
+   "Category": "javascript_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "javascript_real_59",
+   "Category": "javascript_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_0",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_0",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_1",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_1",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_2",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_2",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_3",
+   "Category": "json_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_3",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_0",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_1",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_2",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_3",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_4",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_5",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_4",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_4",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_5",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_5",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_6",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_6",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_7",
+   "Category": "json_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "json_real_7",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_8",
+   "Category": "json_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_8",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_9",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_9",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_10",
+   "Category": "json_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "json_real_10",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_11",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_11",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_12",
+   "Category": "json_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "json_real_12",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_13",
+   "Category": "json_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "json_real_13",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_14",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_14",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_15",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_15",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_16",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_16",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_17",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_17",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_18",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_18",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_19",
+   "Category": "json_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "json_real_19",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_20",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_20",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_21",
+   "Category": "json_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "json_real_21",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_6",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_7",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_8",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_9",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_10",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_11",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_22",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_22",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_23",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_23",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_24",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_24",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_12",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_13",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_14",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_25",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_25",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_26",
+   "Category": "json_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "json_real_26",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_27",
+   "Category": "json_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "json_real_27",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_28",
+   "Category": "json_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "json_real_28",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_29",
+   "Category": "json_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_29",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_15",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_16",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_17",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_18",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_19",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_20",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_30",
+   "Category": "json_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_30",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_31",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_31",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_32",
+   "Category": "json_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "json_real_32",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_33",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_33",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_34",
+   "Category": "json_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_34",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_21",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_35",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_35",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_36",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_36",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_37",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_37",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_38",
+   "Category": "json_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_38",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_39",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_39",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_40",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_40",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_41",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_41",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_42",
+   "Category": "json_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_42",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_43",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_43",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_44",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_44",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_45",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_45",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_46",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_46",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_47",
+   "Category": "json_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "json_real_47",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_48",
+   "Category": "json_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_48",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_49",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_49",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_50",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_50",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_51",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_51",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_52",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_52",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_53",
+   "Category": "json_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "json_real_53",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_54",
+   "Category": "json_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "json_real_54",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_55",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_55",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_56",
+   "Category": "json_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_56",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_57",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_57",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_58",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_58",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_fail_59",
+   "Category": "json_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "json_real_59",
+   "Category": "json_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_22",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_23",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_24",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_25",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_26",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_27",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_28",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_29",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_30",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_31",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_32",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_33",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_34",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_35",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_36",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_37",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_38",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_39",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_40",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_41",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_42",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_43",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_44",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_45",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_46",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_47",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_48",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_49",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_50",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_51",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_52",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_53",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_54",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_55",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_56",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_57",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_58",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "json_line_59",
+   "Category": "json_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_0",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_0",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_1",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_1",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_2",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_2",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_3",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_3",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_4",
+   "Category": "yaml_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "yaml_real_4",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_0",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_1",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_2",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_5",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_5",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_6",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_6",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_7",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "yaml_real_7",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_8",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_8",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_9",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_9",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_10",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_10",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_11",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_11",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_12",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "yaml_real_12",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_13",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_13",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_14",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "yaml_real_14",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_15",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "yaml_real_15",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_16",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "yaml_real_16",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_17",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_17",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_18",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_18",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_19",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_19",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_20",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_20",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_21",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_21",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_22",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_22",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_23",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_23",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_24",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "yaml_real_24",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_25",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_25",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_26",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_26",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_27",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "yaml_real_27",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_28",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_28",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_29",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_29",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_30",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_30",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_31",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_31",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_32",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "yaml_real_32",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_33",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_33",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_34",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_34",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_35",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_35",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_36",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_36",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_37",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_37",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_38",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_38",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_39",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_39",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_40",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_40",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_41",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_41",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_42",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_42",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_43",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_43",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_44",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_44",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_45",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_45",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_46",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_46",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_47",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_47",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_48",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_48",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_49",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_49",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_50",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_50",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_51",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "yaml_real_51",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_52",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_52",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_53",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "yaml_real_53",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_54",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_54",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_55",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_55",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_56",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_56",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_57",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_57",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_58",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "yaml_real_58",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_fail_59",
+   "Category": "yaml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "yaml_real_59",
+   "Category": "yaml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_3",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_4",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_5",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_6",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_7",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_8",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_9",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_10",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_11",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_12",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_13",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_14",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_15",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_16",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_17",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_18",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_19",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_20",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_21",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_22",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_23",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_24",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_25",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_26",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_27",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_28",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_29",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_30",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_31",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_32",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_33",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_34",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_35",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_36",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_37",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "yaml_line_38",
+   "Category": "yaml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_fail_0",
+   "Category": "toml_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "toml_real_0",
+   "Category": "toml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_0",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_1",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_2",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_3",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_4",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_5",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_6",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_7",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_8",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_9",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_10",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_11",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_12",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_13",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_14",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_15",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_16",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_17",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_18",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_19",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_fail_1",
+   "Category": "toml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "toml_real_1",
+   "Category": "toml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_fail_2",
+   "Category": "toml_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "toml_real_2",
+   "Category": "toml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_20",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_21",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_22",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_23",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_24",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_25",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_26",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_27",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_28",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_29",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_30",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_31",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_fail_3",
+   "Category": "toml_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "toml_real_3",
+   "Category": "toml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_32",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_33",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_34",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_35",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_36",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_37",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_38",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_39",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_40",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_fail_4",
+   "Category": "toml_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "toml_real_4",
+   "Category": "toml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_fail_5",
+   "Category": "toml_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "toml_real_5",
+   "Category": "toml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_41",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_fail_6",
+   "Category": "toml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "toml_real_6",
+   "Category": "toml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_fail_7",
+   "Category": "toml_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "toml_real_7",
+   "Category": "toml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_42",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_43",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_44",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_45",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_fail_8",
+   "Category": "toml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "toml_real_8",
+   "Category": "toml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_fail_9",
+   "Category": "toml_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "toml_real_9",
+   "Category": "toml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_46",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_47",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_48",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_49",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_50",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_51",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_52",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_53",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_54",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_55",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_56",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_57",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_58",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_line_59",
+   "Category": "toml_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_fail_10",
+   "Category": "toml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "toml_real_10",
+   "Category": "toml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_fail_11",
+   "Category": "toml_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "toml_real_11",
+   "Category": "toml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_fail_12",
+   "Category": "toml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "toml_real_12",
+   "Category": "toml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_fail_13",
+   "Category": "toml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "toml_real_13",
+   "Category": "toml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_fail_14",
+   "Category": "toml_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "toml_real_14",
+   "Category": "toml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_fail_15",
+   "Category": "toml_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "toml_real_15",
+   "Category": "toml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_fail_16",
+   "Category": "toml_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "toml_real_16",
+   "Category": "toml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_fail_17",
+   "Category": "toml_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "toml_real_17",
+   "Category": "toml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_fail_18",
+   "Category": "toml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "toml_real_18",
+   "Category": "toml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_fail_19",
+   "Category": "toml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "toml_real_19",
+   "Category": "toml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_fail_20",
+   "Category": "toml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "toml_real_20",
+   "Category": "toml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_fail_21",
+   "Category": "toml_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "toml_real_21",
+   "Category": "toml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_fail_22",
+   "Category": "toml_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "toml_real_22",
+   "Category": "toml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_fail_23",
+   "Category": "toml_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "toml_real_23",
+   "Category": "toml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_fail_24",
+   "Category": "toml_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "toml_real_24",
+   "Category": "toml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_fail_25",
+   "Category": "toml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "toml_real_25",
+   "Category": "toml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_fail_26",
+   "Category": "toml_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "toml_real_26",
+   "Category": "toml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_fail_27",
+   "Category": "toml_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "toml_real_27",
+   "Category": "toml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_fail_28",
+   "Category": "toml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "toml_real_28",
+   "Category": "toml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_fail_29",
+   "Category": "toml_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "toml_real_29",
+   "Category": "toml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_fail_30",
+   "Category": "toml_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "toml_real_30",
+   "Category": "toml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_fail_31",
+   "Category": "toml_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "toml_real_31",
+   "Category": "toml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_fail_32",
+   "Category": "toml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "toml_real_32",
+   "Category": "toml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_fail_33",
+   "Category": "toml_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "toml_real_33",
+   "Category": "toml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "toml_fail_34",
+   "Category": "toml_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "toml_real_34",
+   "Category": "toml_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_0",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "markdown_real_0",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_0",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_1",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_2",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_3",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_4",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_5",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_6",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_7",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_8",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_9",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_10",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_11",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_12",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_13",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_14",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_15",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_16",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_17",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_1",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "markdown_real_1",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_2",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_2",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_3",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "markdown_real_3",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_4",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_4",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_5",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_5",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_6",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_6",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_18",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_7",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_7",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_8",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "markdown_real_8",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_9",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_9",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_10",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_10",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_11",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_11",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_12",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_12",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_13",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_13",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_14",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_14",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_15",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_15",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_16",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "markdown_real_16",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_17",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_17",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_18",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_18",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_19",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_19",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_20",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_20",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_21",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_21",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_22",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_22",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_23",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "markdown_real_23",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_24",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_24",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_25",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "markdown_real_25",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_26",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_26",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_27",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_27",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_28",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "markdown_real_28",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_29",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_29",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_30",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "markdown_real_30",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_31",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_31",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_32",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_32",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_33",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "markdown_real_33",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_34",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_34",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_35",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_35",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_36",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "markdown_real_36",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_19",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_37",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "markdown_real_37",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_38",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_38",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_39",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_39",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_40",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_40",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_41",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "markdown_real_41",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_42",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_42",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_20",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_43",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_43",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_44",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_44",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_45",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_45",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_46",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_46",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_47",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "markdown_real_47",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_48",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_48",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_49",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_49",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_50",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_50",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_51",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_51",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_52",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "markdown_real_52",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_53",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_53",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_54",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "markdown_real_54",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_55",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_55",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_56",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_56",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_57",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "markdown_real_57",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_58",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "markdown_real_58",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_fail_59",
+   "Category": "markdown_simulated_failure",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "markdown_real_59",
+   "Category": "markdown_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_21",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_22",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_23",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_24",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_25",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_26",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_27",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_28",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_29",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_30",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_31",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_32",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_33",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_34",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_35",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_36",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_37",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_38",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_39",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_40",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_41",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_42",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_43",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_44",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_45",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_46",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_47",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_48",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_49",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_50",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_51",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_52",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_53",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_54",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_55",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_56",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_57",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_58",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "markdown_line_59",
+   "Category": "markdown_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_fail_0",
+   "Category": "text_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "text_real_0",
+   "Category": "text_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_0",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_1",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_2",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_3",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_4",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_5",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_6",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_7",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_8",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_9",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_10",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_fail_1",
+   "Category": "text_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "text_real_1",
+   "Category": "text_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_11",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_12",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_13",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_14",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_fail_2",
+   "Category": "text_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "text_real_2",
+   "Category": "text_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_15",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_16",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_17",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_18",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_19",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_20",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_21",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_22",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_23",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_fail_3",
+   "Category": "text_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "text_real_3",
+   "Category": "text_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_24",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_25",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_fail_4",
+   "Category": "text_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "text_real_4",
+   "Category": "text_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_26",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_27",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_28",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_29",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_fail_5",
+   "Category": "text_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "text_real_5",
+   "Category": "text_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_30",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_31",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_32",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_33",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_fail_6",
+   "Category": "text_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "text_real_6",
+   "Category": "text_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_34",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_35",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_36",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_37",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_fail_7",
+   "Category": "text_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "text_real_7",
+   "Category": "text_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_38",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_39",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_40",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_41",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_fail_8",
+   "Category": "text_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "text_real_8",
+   "Category": "text_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_42",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_43",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_44",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_45",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_46",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_47",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_48",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_49",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_50",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_51",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_52",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_53",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_fail_9",
+   "Category": "text_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "text_real_9",
+   "Category": "text_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_54",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_55",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_56",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_57",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_58",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_line_59",
+   "Category": "text_line_with_backslash",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_fail_10",
+   "Category": "text_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "text_real_10",
+   "Category": "text_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_fail_11",
+   "Category": "text_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "text_real_11",
+   "Category": "text_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_fail_12",
+   "Category": "text_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "text_real_12",
+   "Category": "text_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_fail_13",
+   "Category": "text_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "text_real_13",
+   "Category": "text_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_fail_14",
+   "Category": "text_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "text_real_14",
+   "Category": "text_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_fail_15",
+   "Category": "text_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "text_real_15",
+   "Category": "text_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_fail_16",
+   "Category": "text_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "text_real_16",
+   "Category": "text_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_fail_17",
+   "Category": "text_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "text_real_17",
+   "Category": "text_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_fail_18",
+   "Category": "text_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "text_real_18",
+   "Category": "text_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_fail_19",
+   "Category": "text_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "text_real_19",
+   "Category": "text_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_fail_20",
+   "Category": "text_simulated_failure",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "text_real_20",
+   "Category": "text_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_fail_21",
+   "Category": "text_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "text_real_21",
+   "Category": "text_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "text_fail_22",
+   "Category": "text_simulated_failure_with_backslashes",
+   "Outcome": "missed_repair"
+  },
+  {
+   "ID": "text_real_22",
+   "Category": "text_real_file",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "adv_regex_0",
+   "Category": "adversarial_regex",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "adv_regex_1",
+   "Category": "adversarial_regex",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "adv_regex_2",
+   "Category": "adversarial_regex",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "adv_regex_3",
+   "Category": "adversarial_regex",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "adv_windows_path_4",
+   "Category": "adversarial_windows_path",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "adv_windows_path_5",
+   "Category": "adversarial_windows_path",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "adv_windows_path_6",
+   "Category": "adversarial_windows_path",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "adv_windows_path_7",
+   "Category": "adversarial_windows_path",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "adv_unicode_8",
+   "Category": "adversarial_unicode",
+   "Outcome": "FALSE_REPAIR"
+  },
+  {
+   "ID": "adv_unicode_9",
+   "Category": "adversarial_unicode",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "adv_unicode_10",
+   "Category": "adversarial_unicode",
+   "Outcome": "FALSE_REPAIR"
+  },
+  {
+   "ID": "adv_comment_11",
+   "Category": "adversarial_comment",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "adv_comment_12",
+   "Category": "adversarial_comment",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "adv_comment_13",
+   "Category": "adversarial_comment",
+   "Outcome": "FALSE_REPAIR"
+  },
+  {
+   "ID": "adv_json_string_14",
+   "Category": "adversarial_json_string",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "adv_json_string_15",
+   "Category": "adversarial_json_string",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "adv_yaml_escape_16",
+   "Category": "adversarial_yaml_escape",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "adv_toml_escape_17",
+   "Category": "adversarial_toml_escape",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "adv_markdown_code_18",
+   "Category": "adversarial_markdown_code",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "adv_printf_19",
+   "Category": "adversarial_printf",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "adv_malformed_20",
+   "Category": "adversarial_malformed",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "adv_malformed_21",
+   "Category": "adversarial_malformed",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "adv_malformed_22",
+   "Category": "adversarial_malformed",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "adv_malformed_23",
+   "Category": "adversarial_malformed",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "adv_malformed_24",
+   "Category": "adversarial_malformed",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "adv_shell_25",
+   "Category": "adversarial_shell",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "adv_latex_26",
+   "Category": "adversarial_latex",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "adv_csv_27",
+   "Category": "adversarial_csv",
+   "Outcome": "correct_abstain"
+  },
+  {
+   "ID": "pos_yaml_0",
+   "Category": "adversarial_collapsed_yaml",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "pos_markdown_1",
+   "Category": "adversarial_collapsed_markdown",
+   "Outcome": "correct_repair"
+  },
+  {
+   "ID": "pos_unicode_2",
+   "Category": "adversarial_collapsed_unicode",
+   "Outcome": "correct_repair"
+  }
+ ]
+}
