@@ -1,0 +1,56 @@
+{
+  "authentication": "none",
+  "release_page_status": 200,
+  "assets": [
+    {
+      "name": "baton_0.3.0-rc.1_darwin_amd64.tar.gz",
+      "status": 200,
+      "bytes": 6264840,
+      "sha256": "07d2722da7b4adbce809475199a5d0c3618da84f3dd438253ee13d89c0618b4d",
+      "identical_to_verified_draft": true
+    },
+    {
+      "name": "baton_0.3.0-rc.1_darwin_arm64.tar.gz",
+      "status": 200,
+      "bytes": 5780244,
+      "sha256": "2dc3c768fe91198b5bd4357b8970f026c1ad207294f74e4e0f9289d53f4166f9",
+      "identical_to_verified_draft": true
+    },
+    {
+      "name": "baton_0.3.0-rc.1_linux_amd64.tar.gz",
+      "status": 200,
+      "bytes": 6157171,
+      "sha256": "b317ade1dc4e8ae86eb7fd5302a263cb10c9b519bdb8089599d1af31e31afac7",
+      "identical_to_verified_draft": true
+    },
+    {
+      "name": "baton_0.3.0-rc.1_linux_arm64.tar.gz",
+      "status": 200,
+      "bytes": 5563395,
+      "sha256": "ea48c6c9b9d1df934623e1706ee883ed116dd3de5fc6d6332ca6f585eaff8b3c",
+      "identical_to_verified_draft": true
+    },
+    {
+      "name": "baton_0.3.0-rc.1_windows_amd64.zip",
+      "status": 200,
+      "bytes": 6340867,
+      "sha256": "dcf126fdf493c07a09c13561a6d961cce7d9e8586820ab9b40a69e232d82a42c",
+      "identical_to_verified_draft": true
+    },
+    {
+      "name": "BUILD_MANIFEST.txt",
+      "status": 200,
+      "bytes": 129,
+      "sha256": "5c0b3f560a6544477be31df72e7bf363e59de2e66df17344323ec9d1989ca34b",
+      "identical_to_verified_draft": true
+    },
+    {
+      "name": "SHA256SUMS",
+      "status": 200,
+      "bytes": 511,
+      "sha256": "56c3251410938728bd5780545e9b672450ea5a223f2776d6e92369ff30304c7f",
+      "identical_to_verified_draft": true
+    }
+  ],
+  "archive_checksums": "5/5 pass"
+}

@@ -1,0 +1,6 @@
+go: downloading gopkg.in/yaml.v3 v3.0.1
+f2b391bffb45f64fbfb7a7292d582085729c5d793ea747e5e826de76320b44ee  baton_0.3.0-rc.1_darwin_amd64.tar.gz
+7830e318091766e7cd505182e70b0ed12fcd944571bb8bcd062b9761e3f3ef83  baton_0.3.0-rc.1_darwin_arm64.tar.gz
+7dcc9dfda8512bedbfc282a00e159ee4796a70f9de1991b346e8b88ac25af0b5  baton_0.3.0-rc.1_linux_amd64.tar.gz
+408a21b2a427038a5123a88a8e2ac131cf116c212c2ddc820ba43a94ad4f02cb  baton_0.3.0-rc.1_linux_arm64.tar.gz
+fffe5ee066ac2efabb957b8651404c3bd88948387f0793ae9a7da6deecc5ebeb  baton_0.3.0-rc.1_windows_amd64.zip

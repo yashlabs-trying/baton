@@ -1,0 +1,11 @@
+{
+  "platform": "windows/amd64",
+  "command": "baton.exe -version",
+  "result": "blocked",
+  "error_code": 4551,
+  "error": "An Application Control policy has blocked this file",
+  "observed_in_sandbox": true,
+  "observed_outside_sandbox": true,
+  "native_execution_verified": false,
+  "security_policy_changed": false
+}

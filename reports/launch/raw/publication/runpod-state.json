@@ -1,0 +1,8 @@
+{
+  "requested_pod_id": "7x4lzbcn9osx60",
+  "get_pod_status": 404,
+  "list_pods_count": 0,
+  "has_next_page": false,
+  "termination_performed": false,
+  "conclusion": "Named pod absent; connected account contains no pods"
+}

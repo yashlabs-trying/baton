@@ -1,0 +1,2 @@
+baton-1  | {"time":"2026-12-05T10:19:56.961101914Z","level":"INFO","msg":"baton listening","addr":":8080","model":"qwen2.5-0.5b-instruct","backend":"vllm","routes":0,"execution":"auto","mode":"strict","version":"0.3.0-rc.1 (cd5af0d6bfbc2b99e75041523b040b9e2e740a94, unknown, go1.26.11)"}
+baton-1  | {"time":"2026-12-05T10:19:59.336765874Z","level":"INFO","msg":"shutting down"}

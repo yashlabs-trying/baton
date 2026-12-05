@@ -1,0 +1,11 @@
+--- <workspace>/launch-checkout/reports/launch/raw/publication/buildinfo-untagged.txt   2026-12-05 10:29:00.282012100 +0000
++++ <workspace>/launch-checkout/reports/launch/raw/publication/buildinfo-tagged.txt 2026-12-05 10:29:00.535203000 +0000
+@@ -1,6 +1,6 @@
+-<workspace>/repro-unpack/baton_0.3.0-rc.1_linux_amd64/baton: go1.26.11
++<workspace>/linux-install/baton_0.3.0-rc.1_linux_amd64/baton: go1.26.11
+    path    github.com/yashlabs-opensource/baton/cmd/gateway
+-   mod github.com/yashlabs-opensource/baton    v0.0.0-20261205094952-cd5af0d6bfbc
++   mod github.com/yashlabs-opensource/baton    v0.3.0-rc.1
+    dep gopkg.in/yaml.v3    v3.0.1  h1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=
+    build   -buildmode=exe
+    build   -compiler=gc

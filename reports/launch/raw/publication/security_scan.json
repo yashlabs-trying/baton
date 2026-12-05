@@ -1,0 +1,74 @@
+{
+  "blobs_scanned": 3890,
+  "bytes_scanned": 171941284,
+  "findings_without_values": [
+    {
+      "object": "d57413900169f296cd9d3d812a84eff1859d98d5",
+      "path": "reports/apex-closure/evidence/fault_matrix_inprocess_run1.jsonl",
+      "rule": "provider_key",
+      "lines": [
+        13
+      ]
+    },
+    {
+      "object": "63bfa6ce418426391821f59cb7d9be1784f9ac7e",
+      "path": "reports/ascension/evidence/benchconfig_arms.json",
+      "rule": "provider_key",
+      "lines": [
+        11,
+        24,
+        32
+      ]
+    },
+    {
+      "object": "2e5a796760f0b8aa2e45bcaf28fcf2f009a72e06",
+      "path": "reports/ascension/evidence/benchconfig_baton.yaml",
+      "rule": "provider_key",
+      "lines": [
+        7
+      ]
+    },
+    {
+      "object": "253dfae92cce5029d73bedc05000b78caa752c1d",
+      "path": "reports/ascension/evidence/benchconfig_baton_intel.yaml",
+      "rule": "provider_key",
+      "lines": [
+        7
+      ]
+    },
+    {
+      "object": "437bec9eba89f51dfcd2325aabdc57f8892321a3",
+      "path": "reports/ascension/evidence/benchconfig_litellm.yaml",
+      "rule": "provider_key",
+      "lines": [
+        12
+      ]
+    },
+    {
+      "object": "bcc9761c9d4dafd39744c664a72f044b2c7e33de",
+      "path": "tools/apex/faultkit/upstream.go",
+      "rule": "provider_key",
+      "lines": [
+        28
+      ]
+    },
+    {
+      "object": "54155bbbebea6ff675b6a370f44d337640bac5e2",
+      "path": "tools/release/live_catalog_502_specs.jsonl",
+      "rule": "url_credential",
+      "lines": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "object": "f27baf8bc02c27962f5117ee5ee061fe85be8d1f",
+      "path": "tools/apex/faultkit/upstream.go",
+      "rule": "provider_key",
+      "lines": [
+        28
+      ]
+    }
+  ]
+}

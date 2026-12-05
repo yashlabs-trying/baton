@@ -1,0 +1,13 @@
+--- /dev/fd/63	2026-12-05 10:28:57.893777059 +0000
++++ <workspace>/repro-untagged-dist/SHA256SUMS	2026-12-05 10:28:57.592336100 +0000
+@@ -1,5 +1,5 @@
+-5035b8f5f420e19f70187505b3c07288398eb857df975739c49bc46400e4b2b8  baton_0.3.0-rc.1_darwin_amd64.tar.gz
+-d451b892463f6915f2c4235450b2f5eadc5c65b71e8f0708672d4811cb65a9c8  baton_0.3.0-rc.1_darwin_arm64.tar.gz
+-5ac0364780d4d37c820fd85e52b8e26b238044534c8d2b6830b3a19cca3e8c96  baton_0.3.0-rc.1_linux_amd64.tar.gz
+-f2dc9d17d33ad8a8ae918ce2752de9b0bc27dc931cbc587559a240e815842b72  baton_0.3.0-rc.1_linux_arm64.tar.gz
+-94f38e6f279bc4ae5597cd6d6ca218d001870fcc5f6d4e2f232412254a28fa8f  baton_0.3.0-rc.1_windows_amd64.zip
++f2b391bffb45f64fbfb7a7292d582085729c5d793ea747e5e826de76320b44ee  baton_0.3.0-rc.1_darwin_amd64.tar.gz
++7830e318091766e7cd505182e70b0ed12fcd944571bb8bcd062b9761e3f3ef83  baton_0.3.0-rc.1_darwin_arm64.tar.gz
++7dcc9dfda8512bedbfc282a00e159ee4796a70f9de1991b346e8b88ac25af0b5  baton_0.3.0-rc.1_linux_amd64.tar.gz
++408a21b2a427038a5123a88a8e2ac131cf116c212c2ddc820ba43a94ad4f02cb  baton_0.3.0-rc.1_linux_arm64.tar.gz
++fffe5ee066ac2efabb957b8651404c3bd88948387f0793ae9a7da6deecc5ebeb  baton_0.3.0-rc.1_windows_amd64.zip

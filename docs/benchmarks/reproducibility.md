@@ -66,12 +66,19 @@ See [benchmarks/batonbench/README.md](../../benchmarks/batonbench/README.md).
 ## 5. Reproducible release archives
 
 ```bash
+git checkout --detach v0.3.0-rc.1
 make release                                 # dist/ with archives, SHA256SUMS, BUILD_MANIFEST.txt
 ```
 
 The script derives `SOURCE_DATE_EPOCH` from the commit, sorts and normalizes
-archive entries, and refuses a dirty tree. Two builds of the same commit with
-the same Go toolchain produce identical `SHA256SUMS`.
+archive entries, and refuses a dirty tree. Repeated builds require the same
+commit **and tag context**, Go toolchain, file modes, and archive tools. Go
+embeds a tag-derived main-module version; building the commit before its tag
+exists can produce different binary hashes from building the tagged release.
+GNU tar/gzip and Python/zlib versions can also affect archive bytes. The
+release workflow builds twice on the same runner and compares `SHA256SUMS`.
+Use the checksums attached to the release to verify downloaded artifacts;
+historical pre-tag hashes are not a substitute for that manifest.
 
 ## Sharing results
 

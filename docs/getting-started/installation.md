@@ -83,9 +83,13 @@ runs.
 
 ### Verifying a download
 
-`SHA256SUMS` lists every archive. The archives are reproducible: rebuilding
-the release commit with the same Go toolchain gives byte-identical archives
-(`scripts/build_release.sh`, see [reproducibility](../benchmarks/reproducibility.md)).
+`SHA256SUMS` lists every archive. The release workflow checks two builds for
+identical hashes. Rebuilding requires the same release tag context, Go
+toolchain, file modes and archive-tool versions; pre-tag builds may have
+different embedded module versions. See
+[reproducibility](../benchmarks/reproducibility.md) and
+`scripts/build_release.sh`. Verify downloads against the manifest attached
+to that release.
 `BUILD_MANIFEST.txt` in the release records the commit, Go version and build
 time used.
 

@@ -1,0 +1,93 @@
+[
+  {
+    "url": "https://github.com/yashlabs-trying/baton",
+    "status": 200,
+    "bytes": 384170,
+    "content_type": "text/html; charset=utf-8",
+    "release_badge_missing": false
+  },
+  {
+    "url": "https://github.com/yashlabs-trying/baton/blob/main/docs/README.md",
+    "status": 200,
+    "bytes": 214601,
+    "content_type": "text/html; charset=utf-8",
+    "release_badge_missing": false
+  },
+  {
+    "url": "https://github.com/yashlabs-trying/baton/blob/main/docs/getting-started/quickstart.md",
+    "status": 200,
+    "bytes": 274939,
+    "content_type": "text/html; charset=utf-8",
+    "release_badge_missing": false
+  },
+  {
+    "url": "https://github.com/yashlabs-trying/baton/tree/main/docs/benchmarks",
+    "status": 200,
+    "bytes": 210868,
+    "content_type": "text/html; charset=utf-8",
+    "release_badge_missing": false
+  },
+  {
+    "url": "https://github.com/yashlabs-trying/baton/blob/main/docs/architecture/overview.md",
+    "status": 200,
+    "bytes": 249787,
+    "content_type": "text/html; charset=utf-8",
+    "release_badge_missing": false
+  },
+  {
+    "url": "https://github.com/yashlabs-trying/baton/actions/workflows/ci.yml/badge.svg",
+    "status": 200,
+    "bytes": 2263,
+    "content_type": "image/svg+xml; charset=utf-8",
+    "release_badge_missing": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/yashlabs-trying/baton/main/assets/brand/header.svg",
+    "status": 200,
+    "bytes": 1154,
+    "content_type": "image/svg+xml",
+    "release_badge_missing": false
+  },
+  {
+    "url": "https://img.shields.io/github/v/release/yashlabs-trying/baton?include_prereleases&sort=semver&label=release",
+    "status": 200,
+    "bytes": 1318,
+    "content_type": "image/svg+xml;charset=utf-8",
+    "release_badge_missing": false
+  },
+  {
+    "url": "https://img.shields.io/badge/license-Apache--2.0-blue",
+    "status": 200,
+    "bytes": 1313,
+    "content_type": "image/svg+xml;charset=utf-8",
+    "release_badge_missing": false
+  },
+  {
+    "url": "https://img.shields.io/badge/go-1.26-00ADD8",
+    "status": 200,
+    "bytes": 1255,
+    "content_type": "image/svg+xml;charset=utf-8",
+    "release_badge_missing": false
+  },
+  {
+    "url": "https://img.shields.io/badge/platforms-linux%20%7C%20macOS%20%7C%20windows-555",
+    "status": 200,
+    "bytes": 1392,
+    "content_type": "image/svg+xml;charset=utf-8",
+    "release_badge_missing": false
+  },
+  {
+    "url": "https://img.shields.io/badge/container-ghcr.io-555",
+    "status": 200,
+    "bytes": 1305,
+    "content_type": "image/svg+xml;charset=utf-8",
+    "release_badge_missing": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/yashlabs-trying/baton/main/assets/benchmarks/live_ttft_p50.svg",
+    "status": 200,
+    "bytes": 5829,
+    "content_type": "image/svg+xml",
+    "release_badge_missing": false
+  }
+]

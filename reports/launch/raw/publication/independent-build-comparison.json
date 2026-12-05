@@ -1,0 +1,36 @@
+[
+  {
+    "name": "baton_0.3.0-rc.1_darwin_amd64.tar.gz",
+    "archive_identical": true,
+    "content_differences": [],
+    "metadata_differences": [],
+    "uncompressed_tar_identical": true
+  },
+  {
+    "name": "baton_0.3.0-rc.1_darwin_arm64.tar.gz",
+    "archive_identical": true,
+    "content_differences": [],
+    "metadata_differences": [],
+    "uncompressed_tar_identical": true
+  },
+  {
+    "name": "baton_0.3.0-rc.1_linux_amd64.tar.gz",
+    "archive_identical": true,
+    "content_differences": [],
+    "metadata_differences": [],
+    "uncompressed_tar_identical": true
+  },
+  {
+    "name": "baton_0.3.0-rc.1_linux_arm64.tar.gz",
+    "archive_identical": true,
+    "content_differences": [],
+    "metadata_differences": [],
+    "uncompressed_tar_identical": true
+  },
+  {
+    "name": "baton_0.3.0-rc.1_windows_amd64.zip",
+    "archive_identical": true,
+    "content_differences": [],
+    "metadata_differences": []
+  }
+]

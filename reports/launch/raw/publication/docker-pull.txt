@@ -1,0 +1,63 @@
+0.3.0-rc.1: Pulling from yashlabs-trying/baton
+a81736ad6b8b: Pulling fs layer
+dd64bf2dd177: Pulling fs layer
+bf7a4185f015: Pulling fs layer
+2780920e5dbf: Pulling fs layer
+9e53b6b6d022: Pulling fs layer
+52630fc75a18: Pulling fs layer
+39dc083afc39: Pulling fs layer
+3214acf345c0: Pulling fs layer
+dcaa5a89b0cc: Pulling fs layer
+990a9c434e5e: Pulling fs layer
+7c12895b777b: Pulling fs layer
+2d3f920e2c21: Pulling fs layer
+96ed2737ae31: Pulling fs layer
+d5283eed4d1b: Pulling fs layer
+a5789fc40e82: Pulling fs layer
+b839dfae01f6: Pulling fs layer
+7d264da59021: Pulling fs layer
+e5fb767ec06c: Pulling fs layer
+932688c71ea4: Pulling fs layer
+44136fa355b3: Download complete
+bf7a4185f015: Download complete
+f0a7be99d13f: Download complete
+52630fc75a18: Download complete
+7c12895b777b: Download complete
+932688c71ea4: Download complete
+3214acf345c0: Download complete
+dd64bf2dd177: Download complete
+a81736ad6b8b: Download complete
+dcaa5a89b0cc: Download complete
+990a9c434e5e: Download complete
+b839dfae01f6: Download complete
+e5fb767ec06c: Download complete
+96ed2737ae31: Download complete
+2780920e5dbf: Download complete
+2d3f920e2c21: Download complete
+7d264da59021: Download complete
+a5789fc40e82: Download complete
+a5789fc40e82: Pull complete
+39dc083afc39: Download complete
+990a9c434e5e: Pull complete
+39dc083afc39: Pull complete
+bf7a4185f015: Pull complete
+2780920e5dbf: Pull complete
+7c12895b777b: Pull complete
+3214acf345c0: Pull complete
+52630fc75a18: Pull complete
+dd64bf2dd177: Pull complete
+b839dfae01f6: Pull complete
+dcaa5a89b0cc: Pull complete
+96ed2737ae31: Pull complete
+e5fb767ec06c: Pull complete
+9e53b6b6d022: Download complete
+d5283eed4d1b: Download complete
+d5283eed4d1b: Pull complete
+9e53b6b6d022: Pull complete
+2d3f920e2c21: Pull complete
+7d264da59021: Pull complete
+932688c71ea4: Pull complete
+a81736ad6b8b: Pull complete
+Digest: sha256:ddf6e3b801daba41575add79aa9dd81af1ac25d8712322234669133fd75ce106
+Status: Downloaded newer image for ghcr.io/yashlabs-trying/baton:0.3.0-rc.1
+ghcr.io/yashlabs-trying/baton:0.3.0-rc.1
