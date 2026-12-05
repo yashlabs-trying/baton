@@ -87,3 +87,32 @@ These are deliberate, verified limitations, not roadmap promises.
   unreachable from this host.
 - Rust LiteLLM gateway was exercised only on its supported non-stream, no-tools
   slice; streaming and tools returned 501.
+
+## Release candidate 0.3.0-rc.1
+
+- **Verification sandbox needs user namespaces.** The agent-task verifier
+  (`tools/ascension/harness/sandbox.py`) runs model-written code only inside
+  bubblewrap with private mount/PID/IPC/UTS/network namespaces, and fails
+  closed when that is impossible. Unprivileged RunPod GPU pods forbid user
+  namespaces (`bwrap: No permissions to create new namespace`). The final
+  qualification therefore ran the agent loop on the pod with verification
+  deferred, kept every task workspace, and verified the workspaces with the
+  unmodified verifier on a host where `sandbox.preflight()` passes. The
+  sandbox is never disabled to make verification run; no model-written code
+  is executed on a host without it. Options on such hosts: verify off-host as
+  above, run the pod as a privileged container, or add a gVisor/`runsc`
+  backend (not done: no release need).
+- **Invalid-output headers on streams.** With `invalid_output: deliver`, if the
+  model streamed text before its (invalid) tool calls, response headers were
+  already sent; the event is recorded only in the `model_output_invalid` log
+  record and `baton_invalid_output_total`.
+- **Delivered invalid calls are the model's output, not Baton's.** Clients must
+  still validate and authorize calls before executing them (as with any
+  OpenAI-compatible server).
+- **Tool selection** retention is 97.4% (k=16) at 100 tools on BFCL; lexical
+  selection cannot reach 99% there (a third of misses share no word with the
+  request). Experimental and off by default.
+- **Escape repair** is qualified for one model/runtime; it misses some real
+  collapses on purpose (it abstains whenever a `\n` could be intentional).
+- **The twelve championship 502s (ASC-001) are unresolved**: not reproduced on
+  any tunnel-free path; see `reports/release-candidate/REMAINING_LIMITATIONS.md`.

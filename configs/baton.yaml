@@ -57,6 +57,14 @@ reliability:
   regeneration:
     enabled: false
     max_attempts: 0
+  # What to do when the model's tool calls fail validation (undeclared tool,
+  # schema violation, unparseable arguments). deliver (default): return the
+  # model's calls unchanged with X-Baton-Invalid-Output: delivered so the
+  # agent can recover, as it would against vLLM directly. reject: HTTP 422.
+  # regenerate: bounded regeneration (requires regeneration.enabled), then 422.
+  # Calls outside tool_allowlist / a token's tools, and tool_choice or
+  # parallel_tool_calls violations, are never delivered.
+  invalid_output: deliver
   budgets:
     enabled: false
   repair:
@@ -102,7 +110,10 @@ generation:
 tool_catalog:
   mode: off
   min_tools: 20
-  k: 8
+  # k: 16 retains more required tools than 8 at every catalog size measured
+  # (BFCL: 99.7/97.4/93.6/91.1% at 20/100/500/1000 tools vs 98.2/95.5/90.4/
+  # 86.4% for k: 8) and costs ~1.3k more prompt tokens.
+  k: 16
   core: [read_file, write_file, list_files, run_python]
 
 telemetry:

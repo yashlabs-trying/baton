@@ -318,7 +318,7 @@ container_smoke() {
   docker run --rm baton:apex-final -version > "$OUT/c_version.txt" 2>&1 && grep -q "$(sed -n 's/^\tVersion *= "\(.*\)"/\1/p' internal/version/version.go)" "$OUT/c_version.txt" || rc=1
   check healthz 200 "$U/healthz"
   check readyz 200 "$U/readyz"
-  check unauthenticated 401 -X POST "$U/v1/chat/completions" -d '{}'
+  check unauthenticated 401 -H "Content-Type: application/json" -X POST "$U/v1/chat/completions" -d '{}'
   check plain 200 "${A[@]}" -X POST "$U/v1/chat/completions" -d '{"model":"qwen2.5-0.5b-instruct","messages":[{"role":"user","content":"hi"}]}'
   check stream 200 "${A[@]}" -X POST "$U/v1/chat/completions" -d '{"model":"qwen2.5-0.5b-instruct","stream":true,"messages":[{"role":"user","content":"hi"}]}'
   check catalog_pruned 200 "${A[@]}" -X POST "$U/v1/chat/completions" --data-binary @"$OUT/b_catalog.json"
@@ -332,7 +332,7 @@ container_smoke() {
   check unenforceable_schema 422 "${A[@]}" -X POST "$U/v1/chat/completions" -d '{"model":"qwen2.5-0.5b-instruct","messages":[{"role":"user","content":"c"}],"response_format":{"type":"json_schema","json_schema":{"name":"c","schema":{"type":"object","dependentRequired":{"a":["b"]}}}}}'
   local after; after=$(curl -s "127.0.0.1:$mp/__requests" | python3 -I -c 'import json,sys;print(len(json.load(sys.stdin)))')
   [ "$before" = "$after" ] || { echo "unenforceable schema reached upstream"; rc=1; }
-  check cancel 000 "${A[@]}" -m 0.05 -X POST "$U/v1/chat/completions" --data-binary @"$OUT/b_33554432.json"
+  check cancel 000 "${A[@]}" -H "Expect:" -m 0.05 -X POST "$U/v1/chat/completions" --data-binary @"$OUT/b_33554432.json"
   local t0=$(date +%s); docker stop --time 20 apex-smoke > /dev/null
   local code; code=$(docker inspect apex-smoke --format '{{.State.ExitCode}}')
   echo "{\"case\":\"graceful_shutdown\",\"exit_code\":$code,\"seconds\":$(( $(date +%s) - t0 )),\"pass\":$([ "$code" = 0 ] && echo true || echo false)}" >> "$R"

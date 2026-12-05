@@ -5,6 +5,8 @@ base_url: http://127.0.0.1:8080/v1
 auth: bearer
 session_header: X-Baton-Session-Id
 status: live-cpu-verified-single-task
+recommended_gateway_settings:
+  reliability.invalid_output: deliver   # the gateway default since 0.3.0-rc.1; agents see and correct their own invalid calls
 notes:
   - "OpenCode 1.19.0 completed a live task through Baton: created and verified hello.py."
   - "Ran against Qwen2.5-0.5B-Instruct Q4_K_M on CPU with llama.cpp raw completions."

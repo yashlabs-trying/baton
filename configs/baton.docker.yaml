@@ -48,6 +48,14 @@ reliability:
   regeneration:
     enabled: false
     max_attempts: 0
+  # What to do when the model's tool calls fail validation (undeclared tool,
+  # schema violation, unparseable arguments). deliver (default): return the
+  # model's calls unchanged with X-Baton-Invalid-Output: delivered so the
+  # agent can recover, as it would against vLLM directly. reject: HTTP 422.
+  # regenerate: bounded regeneration (requires regeneration.enabled), then 422.
+  # Calls outside tool_allowlist / a token's tools, and tool_choice or
+  # parallel_tool_calls violations, are never delivered.
+  invalid_output: deliver
   budgets:
     enabled: false
   repair:
