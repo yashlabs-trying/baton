@@ -1,0 +1,25 @@
+# Two credentials with separate tenants, tool allowlists and concurrency shares.
+server:
+  addr: "127.0.0.1:8080"
+  profiles_dir: "profiles/models"
+auth:
+  required: true
+  tokens:
+    - token_env: BATON_TOKEN_CODING
+      id: coding-agent
+      tenant: coding
+      tools: [read_file, write_file, list_files]   # requests declaring other tools get 403
+    - token_env: BATON_TOKEN_SUPPORT
+      id: support-bot
+      tenant: support
+      tools: [lookup_order, get_weather]
+model:
+  id: qwen2.5-0.5b-instruct
+backend:
+  type: openai
+  base_url: "http://127.0.0.1:8000"
+  model: qwen2.5-0.5b-instruct
+security:
+  max_concurrent: 64
+  max_concurrent_per_tenant: 8      # 429 for the tenant beyond this, 503 only when the gateway is full
+  allowed_backend_hosts: ["127.0.0.1"]

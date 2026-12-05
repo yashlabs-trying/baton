@@ -1,0 +1,48 @@
+# A production-oriented starting point for one self-hosted upstream (vLLM).
+# Review every value; see docs/deployment/production-checklist.md.
+server:
+  addr: "0.0.0.0:8080"            # put a TLS-terminating proxy in front, or set tls_cert_file/tls_key_file
+  # tls_cert_file: /etc/baton/tls.crt
+  # tls_key_file: /etc/baton/tls.key
+  max_body_bytes: 8388608
+  request_timeout: 15m            # end-to-end bound per request (0 disables)
+  shutdown_timeout: 30s           # drain time for in-flight streams on SIGTERM
+  profiles_dir: "/etc/baton/profiles/models"
+
+auth:
+  required: true
+  tokens:
+    - token_env: BATON_TOKEN_TEAM_A
+      id: team-a
+      tenant: team-a
+
+model:
+  id: qwen2.5-7b-instruct-awq
+  execution: native
+  aliases: [default-model]        # extra client-visible model names
+
+backend:
+  name: vllm
+  type: openai
+  base_url: "http://10.0.0.12:8000"
+  api_key_env: VLLM_API_KEY
+  model: qwen2.5-7b-instruct-awq
+  timeout: 600s                   # upstream response-header wait
+
+reliability:
+  mode: strict
+  invalid_output: deliver         # or reject (HTTP 422)
+
+security:
+  max_concurrent: 64
+  max_concurrent_per_tenant: 16
+  rate_limit_rps: 50
+  rate_limit_burst: 100
+  allowed_backend_hosts: ["10.0.0.12"]   # empty allows any host
+
+sessions:
+  enabled: true
+
+telemetry:
+  log_level: info
+  metrics: true                   # GET /metrics (Prometheus text); restrict at the proxy

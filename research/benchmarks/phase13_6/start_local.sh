@@ -11,9 +11,9 @@ cd "$ROOT"
 pkill -x litellm 2>/dev/null || true
 pkill -f 'baton_p13.6_linux_amd64' 2>/dev/null || true
 sleep 1
-nohup /home/yashs/.local/bin/litellm --config "$ROOT/configs/phase136_litellm.yaml" --host 127.0.0.1 --port 18001 >/tmp/litellm136.log 2>&1 &
-nohup "$ROOT/bin/baton_p13.6_linux_amd64" --config "$ROOT/configs/phase136_baton_masi.yaml" >/tmp/baton136_masi.log 2>&1 &
-nohup "$ROOT/bin/baton_p13.6_linux_amd64" --config "$ROOT/configs/phase136_baton_off.yaml" >/tmp/baton136_off.log 2>&1 &
+nohup /home/yashs/.local/bin/litellm --config "$ROOT/research/lab-configs/phase136_litellm.yaml" --host 127.0.0.1 --port 18001 >/tmp/litellm136.log 2>&1 &
+nohup "$ROOT/bin/baton_p13.6_linux_amd64" --config "$ROOT/research/lab-configs/phase136_baton_masi.yaml" >/tmp/baton136_masi.log 2>&1 &
+nohup "$ROOT/bin/baton_p13.6_linux_amd64" --config "$ROOT/research/lab-configs/phase136_baton_off.yaml" >/tmp/baton136_off.log 2>&1 &
 sleep 5
 python3 - <<'PY'
 import urllib.request, json

@@ -1,4 +1,4 @@
-﻿package conformance
+package conformance
 
 import (
 	"bytes"
@@ -581,7 +581,7 @@ func TestErrorNormalisation(t *testing.T) {
 
 func TestUnsupportedCapabilities(t *testing.T) {
 	type tc struct {
-		provider, body string
+		provider, body  string
 		wantUnsupported bool
 	}
 	msgs := `"messages":[{"role":"user","content":"hi"}]`
@@ -673,4 +673,3 @@ func writeReports() {
 		"providers": ver}, "", " ")
 	_ = os.WriteFile("../../reports/phase7/baton_verification.json", vb, 0o644)
 }
-

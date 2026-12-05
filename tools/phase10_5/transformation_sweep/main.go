@@ -19,10 +19,10 @@ type generationCase struct {
 }
 
 type summary struct {
-	Cases    int            `json:"cases"`
-	Applied  int            `json:"applied"`
-	Abstained int           `json:"abstained"`
-	Failures []string       `json:"failures"`
+	Cases      int            `json:"cases"`
+	Applied    int            `json:"applied"`
+	Abstained  int            `json:"abstained"`
+	Failures   []string       `json:"failures"`
 	ByCategory map[string]int `json:"by_category"`
 }
 

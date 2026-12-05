@@ -11,8 +11,8 @@ import (
 
 type caseFile struct {
 	Cases []struct {
-		Name      string          `json:"name"`
-		Schema    json.RawMessage `json:"schema"`
+		Name      string            `json:"name"`
+		Schema    json.RawMessage   `json:"schema"`
 		Instances []json.RawMessage `json:"instances"`
 	} `json:"cases"`
 }
@@ -24,11 +24,11 @@ type instanceResult struct {
 }
 
 type caseResult struct {
-	Name         string           `json:"name"`
-	CompileErr   string           `json:"compile_error,omitempty"`
-	Warnings     []string         `json:"warnings"`
-	RootRejects  bool             `json:"root_rejects_additional"`
-	Instances    []instanceResult `json:"instances"`
+	Name        string           `json:"name"`
+	CompileErr  string           `json:"compile_error,omitempty"`
+	Warnings    []string         `json:"warnings"`
+	RootRejects bool             `json:"root_rejects_additional"`
+	Instances   []instanceResult `json:"instances"`
 }
 
 func main() {

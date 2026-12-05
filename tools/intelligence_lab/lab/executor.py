@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / "benchmarks/phase13_7"))
+sys.path.insert(0, str(ROOT / "research/benchmarks/phase13_7"))
 import runner as _runner  # noqa: E402
 
 TOOLS = _runner.TOOLS

@@ -1,0 +1,8 @@
+{
+  "name": "baton-example-javascript",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "openai": ">=4.0.0"
+  }
+}

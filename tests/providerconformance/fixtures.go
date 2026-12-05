@@ -1,4 +1,4 @@
-﻿// Package conformance compares three things for every provider:
+// Package conformance compares three things for every provider:
 //
 //	A. the official API contract (spec assertions, spec_test.go)
 //	B. what LiteLLM 1.83.14 actually put on the wire / returned (captured fixtures)
@@ -178,4 +178,3 @@ func jsonEqualStrings(a, b string) bool {
 	}
 	return reflect.DeepEqual(canon(x), canon(y))
 }
-

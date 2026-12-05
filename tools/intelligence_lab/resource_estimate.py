@@ -151,7 +151,7 @@ def main(ev_dir):
 
 
 def _core():
-    sys.path.insert(0, str(ROOT / "benchmarks/phase13_7"))
+    sys.path.insert(0, str(ROOT / "research/benchmarks/phase13_7"))
     import runner
     return runner.TOOLS
 

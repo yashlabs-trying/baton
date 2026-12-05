@@ -35,7 +35,7 @@ differential:
 	python3 benchmarks/differential/run_differential.py --batonctl /tmp/batonctl
 
 live-cpu:
-	bash benchmarks/agent/run_live_eval.sh
+	bash research/benchmarks/agent/run_live_eval.sh
 
 docker:
 	docker build -t baton-gateway:dev .

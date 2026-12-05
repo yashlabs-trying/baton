@@ -45,7 +45,7 @@ for f in tests/live/request_edit.json tests/live/stream_request.json; do
 done
 
 echo "=== agent eval ==="
-BATON_URL=http://127.0.0.1:8090 BATON_TOKEN=testtoken python3 benchmarks/agent/cpu_agent_eval.py
+BATON_URL=http://127.0.0.1:8090 BATON_TOKEN=testtoken python3 research/benchmarks/agent/cpu_agent_eval.py
 RC=$?
 curl -sS http://127.0.0.1:8090/metrics > reports/phase1/live_metrics.txt || true
 kill $BPID $LPID 2>/dev/null || true

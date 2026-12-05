@@ -471,7 +471,11 @@ func main() {
 				var mu sync.Mutex
 				for i := 0; i < 20; i++ {
 					wg.Add(2)
-					go func() { defer wg.Done(); _ = b.Health(context.Background()); _, _ = b.ScrapeMetrics(context.Background(), "/metrics") }()
+					go func() {
+						defer wg.Done()
+						_ = b.Health(context.Background())
+						_, _ = b.ScrapeMetrics(context.Background(), "/metrics")
+					}()
 					go func(i int) {
 						defer wg.Done()
 						var ac backend.AttemptCounter

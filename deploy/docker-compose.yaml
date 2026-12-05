@@ -1,7 +1,13 @@
+# Baton + vLLM on one GPU host:
+#   export BATON_TOKEN=$(openssl rand -hex 16)
+#   docker compose --profile gpu up --build -d
+# Without --profile gpu only the gateway starts; point backend.base_url in
+# configs/baton.docker.yaml at an existing vLLM server.
 services:
   gateway:
-    build: .
-    image: baton-gateway:dev
+    build:
+      context: ..
+    image: ${BATON_IMAGE:-baton:local}
     ports:
       - "8080:8080"
     environment:
@@ -15,14 +21,14 @@ services:
     depends_on:
       vllm:
         condition: service_started
+        required: false   # the vllm service only exists with --profile gpu
     restart: unless-stopped
 
-  # GPU inference reference service. This profile is not runnable without a
-  # CUDA host and an authorized model/GPU allocation. It is provided so the
-  # gateway can be exercised against the pinned vLLM version on suitable
-  # hardware without changing configuration.
+  # vLLM on an NVIDIA GPU (needs the NVIDIA container toolkit). Start with
+  #   docker compose --profile gpu up
+  # vllm/vllm-openai:v0.34.0 is the vLLM version Baton was live-qualified on.
   vllm:
-    image:   # verify tool-parser behavior on the exact pinned digest before live comparison
+    image: vllm/vllm-openai:v0.34.0
     profiles: ["gpu"]
     command:
       - "--model"

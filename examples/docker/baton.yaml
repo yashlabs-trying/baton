@@ -1,0 +1,14 @@
+server:
+  addr: ":8080"                       # inside the container; published on 127.0.0.1:8080
+  profiles_dir: "/app/profiles/models"
+auth:
+  required: true
+  tokens: [{token_env: BATON_TOKEN, id: compose, tenant: compose}]
+model:
+  id: qwen2.5-0.5b-instruct
+backend:
+  type: openai
+  base_url: "http://upstream:8000"
+  model: qwen2.5-0.5b-instruct
+security:
+  allowed_backend_hosts: ["upstream"]

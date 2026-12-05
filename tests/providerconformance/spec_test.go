@@ -1,4 +1,4 @@
-﻿package conformance
+package conformance
 
 import (
 	"encoding/json"
@@ -234,4 +234,3 @@ func safeCheck(a assertion, b map[string]any, h func(string) string) (err error)
 	}()
 	return a.Check(b, h)
 }
-

@@ -1,0 +1,27 @@
+# Baton in a container in front of the quick-start mock upstream (no GPU).
+#
+#   cd examples/docker
+#   export BATON_TOKEN=dev-token
+#   docker compose up --build       # builds the image from the repository root
+#
+# After the image is published you can skip the build:
+#   BATON_IMAGE=ghcr.io/yashlabs-trying/baton:0.3.0-rc.1 docker compose up --no-build
+services:
+  upstream:
+    image: python:3.12-alpine
+    command: ["python", "/app/mock_upstream.py", "--host", "0.0.0.0", "--port", "8000"]
+    volumes:
+      - ../quickstart/mock_upstream.py:/app/mock_upstream.py:ro
+
+  baton:
+    image: ${BATON_IMAGE:-baton:local}
+    build:
+      context: ../..
+    command: ["-config", "/app/configs/compose.yaml"]
+    environment:
+      BATON_TOKEN: "${BATON_TOKEN:?set BATON_TOKEN}"
+    volumes:
+      - ./baton.yaml:/app/configs/compose.yaml:ro
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on: [upstream]

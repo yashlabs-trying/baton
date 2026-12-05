@@ -28,7 +28,7 @@ BLOCK = 16  # vLLM default KV block size; prefix caching reuses whole blocks onl
 
 
 def runner_tools():
-    sys.path.insert(0, str(ROOT / "benchmarks/phase13_7"))
+    sys.path.insert(0, str(ROOT / "research/benchmarks/phase13_7"))
     from runner import TOOLS, drop_root_ap_false  # noqa
     return TOOLS, drop_root_ap_false
 

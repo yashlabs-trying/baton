@@ -15,9 +15,9 @@ type cohereEngine struct{}
 
 func init() { registerEngine(cohereEngine{}); registerEngine(ollamaEngine{}) }
 
-func (cohereEngine) Protocol() Protocol            { return ProtoCohereV2Chat }
+func (cohereEngine) Protocol() Protocol             { return ProtoCohereV2Chat }
 func (cohereEngine) DefaultPath(stream bool) string { return "/v2/chat" }
-func (cohereEngine) ProtocolHeaders() []Header     { return nil }
+func (cohereEngine) ProtocolHeaders() []Header      { return nil }
 
 type cohMsg struct {
 	Role       string     `json:"role"`
@@ -248,9 +248,9 @@ func (s *cohStream) Finish(emit func(*ChatChunk) error) error {
 // which multi-turn agents need.
 type ollamaEngine struct{}
 
-func (ollamaEngine) Protocol() Protocol            { return ProtoOllamaChat }
+func (ollamaEngine) Protocol() Protocol             { return ProtoOllamaChat }
 func (ollamaEngine) DefaultPath(stream bool) string { return "/api/chat" }
-func (ollamaEngine) ProtocolHeaders() []Header     { return nil }
+func (ollamaEngine) ProtocolHeaders() []Header      { return nil }
 
 type olToolCall struct {
 	Function struct {

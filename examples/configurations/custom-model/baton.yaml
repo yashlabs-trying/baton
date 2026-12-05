@@ -1,0 +1,15 @@
+# Serving a model that has no shipped profile. Run from this directory:
+#   BATON_TOKEN=dev-token baton -config baton.yaml
+server:
+  addr: "127.0.0.1:8080"
+  profiles_dir: "profiles/models"     # contains my-llama-3.1-8b/profile.yaml
+auth:
+  required: true
+  tokens: [{token_env: BATON_TOKEN, id: dev, tenant: dev}]
+model:
+  id: my-llama-3.1-8b
+  execution: native
+backend:
+  type: openai
+  base_url: "http://127.0.0.1:8000"
+  model: Llama-3.1-8B-Instruct

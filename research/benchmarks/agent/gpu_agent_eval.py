@@ -6,7 +6,7 @@ sandbox. The same tool schemas, system prompt, turn budget, and sampling are use
 for every condition.
 
 Usage:
-  python3 benchmarks/agent/gpu_agent_eval.py \
+  python3 research/benchmarks/agent/gpu_agent_eval.py \
     --base-url http://127.0.0.1:8000/v1 --model qwen2.5-0.5b-instruct \
     --condition A --out reports/phase1/GPU_A.json
 """

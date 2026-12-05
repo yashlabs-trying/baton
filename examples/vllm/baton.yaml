@@ -1,0 +1,20 @@
+# Baton in front of vLLM serving Qwen2.5-7B-Instruct-AWQ — the configuration
+# family used in the live qualification (reports/final-qualification/).
+server:
+  addr: "127.0.0.1:8080"
+  profiles_dir: "profiles/models"
+auth:
+  required: true
+  tokens: [{token_env: BATON_TOKEN, id: dev, tenant: dev}]
+model:
+  id: qwen2.5-7b-instruct-awq
+  execution: native                # vLLM parses tool calls (--tool-call-parser hermes)
+backend:
+  name: vllm                       # self-hosted: pooled connections close after 4 s idle
+  type: openai
+  base_url: "http://127.0.0.1:8000"
+  api_key_env: VLLM_API_KEY        # only if vLLM was started with --api-key
+  model: qwen2.5-7b-instruct-awq   # must equal vLLM --served-model-name
+  timeout: 600s
+security:
+  allowed_backend_hosts: ["127.0.0.1"]

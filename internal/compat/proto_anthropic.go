@@ -16,7 +16,7 @@ func init() { registerEngine(anthropicEngine{}) }
 
 const anthropicDefaultMaxTokens = 4096
 
-func (anthropicEngine) Protocol() Protocol            { return ProtoAnthropicMessages }
+func (anthropicEngine) Protocol() Protocol             { return ProtoAnthropicMessages }
 func (anthropicEngine) DefaultPath(stream bool) string { return "/v1/messages" }
 func (anthropicEngine) ProtocolHeaders() []Header {
 	return []Header{{"anthropic-version", "2023-06-01"}}

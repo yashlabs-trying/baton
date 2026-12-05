@@ -1,0 +1,23 @@
+# A native-only model profile: enough for vLLM/SGLang serving any model whose
+# tool calls the upstream parses itself (execution: native). No chat template
+# is needed unless you want Baton's raw path (docs/reference/model-profiles.md).
+id: my-llama-3.1-8b
+family: llama
+revision: "meta-llama/Llama-3.1-8B-Instruct"
+tokenizer_revision: "native backend tokenizer"
+context_limit: 131072
+tool_syntax: llama3_json
+parser: native
+backend_model: Llama-3.1-8B-Instruct     # vLLM --served-model-name
+capabilities:
+  native_tool_parsing: true
+  structured_output: true
+  raw_completion: false
+  parallel_tool_calls: true
+  reasoning: false
+  tokenize: false
+recovery:
+  allow_repair: true
+  allow_regeneration: false
+  max_regenerations: 0
+  repair: {escape_control_chars: true, remove_trailing_comma: true, close_containers: true, max_closers: 8}

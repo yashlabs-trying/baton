@@ -1,0 +1,24 @@
+# Minimal Baton configuration for the quick start.
+# Every key not listed here keeps its documented default
+# (docs/configuration/reference.md).
+server:
+  addr: "127.0.0.1:8080"          # listen on loopback only
+  profiles_dir: "profiles/models" # relative to the directory you start baton from
+
+auth:
+  required: true
+  tokens:
+    - token_env: BATON_TOKEN       # clients send: Authorization: Bearer $BATON_TOKEN
+      id: quickstart
+      tenant: quickstart
+
+model:
+  id: qwen2.5-0.5b-instruct        # a model profile shipped in profiles/models
+
+backend:
+  type: openai
+  base_url: "http://127.0.0.1:8000"   # your vLLM / SGLang / mock upstream
+  model: qwen2.5-0.5b-instruct        # the upstream's served model name
+
+security:
+  allowed_backend_hosts: ["127.0.0.1", "localhost"]

@@ -1,0 +1,16 @@
+# Strict delivery: invalid model tool calls are rejected with HTTP 422
+# instead of being delivered with X-Baton-Invalid-Output: delivered.
+server:
+  addr: "127.0.0.1:8080"
+  profiles_dir: "profiles/models"
+auth:
+  required: true
+  tokens: [{token_env: BATON_TOKEN, id: dev, tenant: dev}]
+model:
+  id: qwen2.5-0.5b-instruct
+backend:
+  type: openai
+  base_url: "http://127.0.0.1:8000"
+  model: qwen2.5-0.5b-instruct
+reliability:
+  invalid_output: reject

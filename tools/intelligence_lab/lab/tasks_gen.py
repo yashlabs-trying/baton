@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / "benchmarks/phase13_7"))
+sys.path.insert(0, str(ROOT / "research/benchmarks/phase13_7"))
 import make_holdout as mh  # noqa: E402  (item tables only; the 13.7 holdout was never run)
 
 BUDGET = {"max_tokens": 1200, "max_turns": 7}
@@ -194,7 +194,7 @@ def family_cf(part, rng, n):
 
 
 def mh_tools():
-    sys.path.insert(0, str(ROOT / "benchmarks/phase13_7"))
+    sys.path.insert(0, str(ROOT / "research/benchmarks/phase13_7"))
     import runner
     return json.loads(json.dumps(runner.TOOLS))
 

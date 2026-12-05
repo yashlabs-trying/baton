@@ -7,7 +7,7 @@ verifiers) on a 0.5B CPU model. Failures are expected and attributed to model
 capability, not hidden.
 
 Run with the gateway + llama.cpp server already running:
-  BATON_URL=http://127.0.0.1:8090 BATON_TOKEN=testtoken python3 benchmarks/agent/cpu_agent_eval.py
+  BATON_URL=http://127.0.0.1:8090 BATON_TOKEN=testtoken python3 research/benchmarks/agent/cpu_agent_eval.py
 """
 import json
 import os
