@@ -1,0 +1,5 @@
+   4 | >>> RUN apk add --no-cache ca-certificates git
+   5 |     COPY go.mod go.sum ./
+   6 |     RUN go mod download
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c apk add --no-cache ca-certificates git" did not complete successfully: exit code: 1

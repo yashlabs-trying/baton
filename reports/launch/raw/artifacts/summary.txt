@@ -1,0 +1,11 @@
+commit=cd5af0d6bfbc2b99e75041523b040b9e2e740a94
+build1 exit=0
+build2 exit=0
+reproducible=yes
+sha256sum_check exit=0
+baton 0.3.0-rc.1 (cd5af0d6bfbc2b99e75041523b040b9e2e740a94, 2026-12-05T09:49:52Z, go1.26.11)
+batonctl 0.3.0-rc.1 (cd5af0d6bfbc2b99e75041523b040b9e2e740a94, 2026-12-05T09:49:52Z, go1.26.11)
+leak_lines=0
+govulncheck_binary_amd64 exit=0 No vulnerabilities found.
+govulncheck_binary_arm64 exit=0 No vulnerabilities found.
+archive_quickstart_smoke exit=0

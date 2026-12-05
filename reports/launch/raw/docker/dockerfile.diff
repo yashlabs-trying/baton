@@ -1,0 +1,3 @@
+3a4,5
+> COPY .sandbox-ca.crt /tmp/ca.crt
+> RUN cat /tmp/ca.crt >> /etc/ssl/certs/ca-certificates.crt

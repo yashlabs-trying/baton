@@ -1,0 +1,10 @@
+baton_0.3.0-rc.1_darwin_amd64/baton: Mach-O 64-bit x86_64 executable, flags:<|DYLDLINK|PIE>
+baton_0.3.0-rc.1_darwin_amd64/batonctl: Mach-O 64-bit x86_64 executable, flags:<|DYLDLINK|PIE>
+baton_0.3.0-rc.1_darwin_arm64/baton: Mach-O 64-bit arm64 executable, flags:<|DYLDLINK|PIE>
+baton_0.3.0-rc.1_darwin_arm64/batonctl: Mach-O 64-bit arm64 executable, flags:<|DYLDLINK|PIE>
+baton_0.3.0-rc.1_linux_amd64/baton: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, Go BuildID=WNgOi2N
+baton_0.3.0-rc.1_linux_amd64/batonctl: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, Go BuildID=XjUrMDb
+baton_0.3.0-rc.1_linux_arm64/baton: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, Go BuildID=_v
+baton_0.3.0-rc.1_linux_arm64/batonctl: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, Go BuildID=1t
+baton_0.3.0-rc.1_windows_amd64/baton.exe: PE32+ executable (console) x86-64, for MS Windows, 8 sections
+baton_0.3.0-rc.1_windows_amd64/batonctl.exe: PE32+ executable (console) x86-64, for MS Windows, 8 sections

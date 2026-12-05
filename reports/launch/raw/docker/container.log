@@ -1,0 +1,4 @@
+{"time":"2026-12-05T09:50:52.947910215Z","level":"INFO","msg":"baton listening","addr":"127.0.0.1:8080","model":"qwen2.5-0.5b-instruct","backend":"vllm","routes":0,"execution":"auto","mode":"strict","version":"0.3.0-rc.1 (cd5af0d, unknown, go1.26.11)"}
+{"time":"2026-12-05T09:50:53.434234965Z","level":"WARN","msg":"model_output_invalid","request_id":"req_d1327468f2c766861991828a","policy":"deliver","action":"delivered","code":"schema_invalid","calls":1,"invalid_calls":1,"tool":"get_weather"}
+{"time":"2026-12-05T09:50:53.736795154Z","level":"ERROR","msg":"request_failed","request_id":"req_16995a81997a427218c3cd42","status":502,"code":"backend_unreachable","retryable":true,"physical_attempts":1,"gateway_attempts":1,"elapsed_ms":0.367,"backend":"vllm","upstream_status":0,"dispatch":"not_dispatched","stale_conn":false,"transport_class":"refused"}
+{"time":"2026-12-05T09:50:53.787633518Z","level":"INFO","msg":"shutting down"}

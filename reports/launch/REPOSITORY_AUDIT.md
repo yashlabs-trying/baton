@@ -1,8 +1,8 @@
 # Repository audit — 0.3.0-rc.1
 
 Branch `feature/final-release-candidate`; audited at the release commit
-(see [FINAL_GO_NO_GO](FINAL_GO_NO_GO.md)). 1,060 tracked files, 25 MiB
-working tree, 34 MiB packed history.
+`cd5af0d` (see [FINAL_GO_NO_GO](FINAL_GO_NO_GO.md)). About 1,070 tracked
+files, 25 MiB working tree, 34 MiB packed history.
 
 ## Layout after the launch work
 

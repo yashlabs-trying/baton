@@ -1,0 +1,16 @@
+dockerfile_diff_lines=2
+unmodified_build exit=1
+sandbox_build exit=0
+sha256:b888c135632a2da4b978844852cae527fd177ad7a87d917a36c4430e8eb97d0c size=27729673 user=nonroot:nonroot entrypoint=[/usr/local/bin/baton -config /app/configs/baton.docker.yaml] ports=map[8080/tcp:map[]]
+baton 0.3.0-rc.1 (cd5af0d, unknown, go1.26.11)
+batonctl 0.3.0-rc.1 (cd5af0d, unknown, go1.26.11)
+image_configcheck exit=0
+container_quickstart_smoke exit=0
+graceful_stop exit_code=0 ms=69
+token_in_log=no
+compose_up exit=0
+compose_requests exit=0
+compose_down exit=0
+compose_config deploy/docker-compose.yaml exit=0
+compose_config examples/docker/docker-compose.yaml exit=0
+compose_config deploy --profile gpu exit=0

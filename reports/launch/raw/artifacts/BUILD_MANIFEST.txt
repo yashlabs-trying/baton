@@ -1,0 +1,4 @@
+version=0.3.0-rc.1
+commit=cd5af0d6bfbc2b99e75041523b040b9e2e740a94
+source_date_epoch=1796464192
+go version go1.26.11 linux/amd64

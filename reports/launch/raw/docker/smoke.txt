@@ -1,0 +1,13 @@
+PASS  normal request
+PASS  streaming
+PASS  valid tool call
+PASS  streamed tool call
+PASS  invalid tool call delivered and flagged
+PASS  401 without token
+PASS  400 unknown model
+PASS  readyz
+PASS  metrics
+PASS  models
+PASS  502 upstream down, not dispatched
+PASS  readyz 503 when upstream is down
+quick start smoke: all checks passed

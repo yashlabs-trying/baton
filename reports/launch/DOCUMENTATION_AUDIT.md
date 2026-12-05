@@ -55,6 +55,8 @@ community files, issue and PR templates, launch drafts.
 | 10 | Live keep-alive result overstated in a first draft | corrected (claims audit) |
 | 11 | `scripts/apex_final_verify.sh` references after the rename | updated; old paths mapped in `reports/README.md` |
 | 12 | Go 1.24 toolchain out of support with reachable stdlib vulnerabilities | toolchain go1.26.11; docs updated |
+| 13 | Docs said logs go to standard error; they go to standard output (found by the onboarding test) | metrics reference and production checklist corrected |
+| 14 | `batonctl version` in the container printed `dev` | Dockerfile stamps `batonctl` |
 
 ## Known documentation gaps
 
