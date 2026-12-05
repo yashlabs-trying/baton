@@ -1,8 +1,9 @@
-# Threat Model (Phase 2-6)
+# Threat Model
 
-This model covers a single Baton process in front of one inference backend. Phase 2-6
-adds bounded pre-header retries, terminal-stream detection, opt-in session budgets,
-TLS 1.2 minimum, and startup config validation.
+This model covers a single Baton process in front of one inference backend (or a
+pool of identical replicas). It includes bounded pre-header retries,
+terminal-stream detection, opt-in session budgets, TLS 1.2 minimum, and startup
+config validation. The user-facing summary is in [docs/security.md](../security.md).
 It does not cover the GPU host hardening, model weights integrity beyond hashes,
 or the sandboxing of external tool execution.
 
@@ -35,7 +36,7 @@ or the sandboxing of external tool execution.
 | Tool substitution | model names an undeclared tool | `unknown_tool` error, never substitute/drop silently | client may choose to retry |
 | Post-commit retry | backend resets after tool bytes | transaction gate; `uncertain_delivery`; no regeneration | SSE has no transactional ack |
 | Retry amplification | gateway + client retries | bounded pre-header retries, never after delivery; `Retry-After` capped | client-controlled retries remain |
-| Cross-tenant leakage | shared cache/session keys | tenant from token; session rows carry tenant; prompt HMAC per process key | Phase 4 shared caches must add per-tenant salts |
+| Cross-tenant leakage | shared cache/session keys | tenant from token; session rows carry tenant; prompt HMAC per process key | opt-in `backend.cache_isolation: tenant` adds per-tenant vLLM cache salts; off by default |
 | SSRF | user-supplied backend URL | backend URL is operator config, not request data; optional host allowlist | empty allowlist permits any http(s) host by design |
 | Credential leakage | tokens in logs/errors | constant-time auth, redaction, no prompt logging, secrets from env | process environment is visible to host admins |
 | Prompt injection via tool result | result says “ignore rules” | results are delimited as tool turns; model still may comply | not solvable at the gateway |
@@ -78,5 +79,5 @@ or the sandboxing of external tool execution.
 - Guaranteeing exactly-once side effects.
 - Protecting against a compromised backend returning malicious tool calls; those are
   validated structurally and against the schema only.
-- Multi-tenant isolation of shared KV caches (not implemented in Phase 1).
+- Multi-tenant isolation of shared KV caches unless `backend.cache_isolation.mode: tenant` is set (vLLM only).
 

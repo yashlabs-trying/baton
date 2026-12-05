@@ -42,3 +42,7 @@ reports/qualification3/evidence/perf/raw/*.csv
 
 # Apex: never commit worktree scratch
 /tmp/
+
+# Local verification output and JS dependencies
+.verify/
+node_modules/

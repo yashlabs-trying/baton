@@ -1,7 +1,8 @@
 # Streaming and Delivery Specification
 
-This document defines the only delivery contract Baton implements in Phase 1.
-It applies to OpenAI Chat Completions streaming over SSE.
+This document defines Baton's delivery contract for OpenAI Chat Completions
+streaming over SSE. The Anthropic Messages and Responses front doors encode the
+same canonical events in their own wire formats.
 
 ## 1. Client-visible lifecycle
 
@@ -26,10 +27,8 @@ recorded as uncertain.
 |---|---|---|---|
 | `strict` (default) | streamed as generated | buffered, validated, committed | only before any delivery |
 | `strict_full` | buffered until commit | buffered, validated, committed | only before any delivery |
-| `fast` | streamed | buffered + validated in Phase 1 | same as strict |
 
-`fast` is reserved for future pass-through tuning; Phase 1 still buffers tool calls
-because exposing unvalidated calls is the defect being eliminated.
+There is no mode that streams unvalidated tool-call bytes.
 
 ## 3. Transaction states
 
@@ -49,8 +48,12 @@ with `failed` and `uncertain_delivery` branches.
   then emitted as one argument chunk.
 - Raw path: the Hermes parser extracts a call from `<tool_call>…</tool_call>` with a
   byte-level state machine. Closing tags inside JSON strings cannot terminate a block.
-- If any call in a batch is invalid, no calls are delivered. The failure is typed and
-  includes schema paths.
+- If any call in a batch is invalid, `reliability.invalid_output` decides: `deliver`
+  (default) releases the model's calls unchanged with `X-Baton-Invalid-Output: delivered`
+  and a `model_output_invalid` log record; `reject` delivers none and returns a typed
+  422 with schema paths; `regenerate` re-asks first (R3/R4), then rejects. Calls to a
+  tool outside the credential's allowlist and client-contract violations
+  (`tool_choice`, `parallel_tool_calls`, size limits) are never delivered.
 - A valid call is still **semantically unverified**: schema validity does not prove the
   agent's intended action.
 
@@ -63,7 +66,7 @@ with `failed` and `uncertain_delivery` branches.
 | R2 | alternative parse (double-encoded args, `parameters` synonym) | one decode, revalidate |
 | R3 | regenerate with `tool_choice=required` (native) | only before delivery, bounded |
 | R4 | regenerate with an explicit compatibility instruction (raw) | only before delivery, bounded |
-| R5 | typed failure | HTTP 502 before delivery; SSE error after |
+| R5 | typed failure | HTTP 422 before delivery (502 only when the upstream itself failed); SSE error event after |
 
 R1 repairs: BOM strip, outer whitespace trim, control-character escaping inside JSON
 strings, trailing commas before `}`/`]`, and closing unclosed containers at EOF when no
@@ -82,7 +85,7 @@ arguments, tool substitution, repairing ambiguous intent, accepting duplicate ke
 ## 7. Buffering cost (measured)
 
 `strict` streams text immediately. `strict_full` delays the first visible content until
-tool-call validation completes. In the Phase 1 CPU test with a backend pausing 40 ms
+tool-call validation completes. In a CPU test with a backend pausing 40 ms
 between chunks, mean TTFT was 41.7 ms (`strict`) vs 124.3 ms (`strict_full`). This cost
 must be reported per deployment; it is not hidden.
 

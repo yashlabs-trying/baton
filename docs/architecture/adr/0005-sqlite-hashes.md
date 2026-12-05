@@ -2,7 +2,7 @@
 
 > **Superseded (Operation Apex):** SQLite was removed. Hash-only persistence remains,
 > as an optional append-only JSONL journal (`sessions.journal_path`); runtime state
-> is a bounded in-memory table. See `docs/ARCHITECTURE.md` section 6.
+> is a bounded in-memory table. See [the architecture overview](../overview.md#sessions-and-storage).
 
 Status: accepted (Phase 1)
 

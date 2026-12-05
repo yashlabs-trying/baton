@@ -1,16 +1,18 @@
 #!/usr/bin/env bash
-# Baton final local engineering closure — executable verification on a
+# Baton release gate (formerly apex_final_verify.sh) — executable verification on a
 # network-enabled Linux/WSL2 host. Runs every gate the build sandbox could
-# not: real-dependency suite, matched binaries (baton-apex-rc1 vs HEAD),
+# not: real-dependency suite, matched binaries (BASE_REF, default 4433b7e, vs HEAD),
 # selector differential with verified hash seeds, focused fuzz, binary
 # qualification smoke, binary network fault matrix, executable benchmarks
 # with a preregistered regression gate, container smoke, release build, and
 # (SOAK=1) the in-process soak, a 30-minute representative network soak of
 # the release binary and a separate 10-minute adversarial network soak.
 #
-#   SOAK=1 scripts/apex_final_verify.sh          # full closure (~2.5 h)
-#   scripts/apex_final_verify.sh                 # without soak: INCOMPLETE
-#   OUT=/tmp/ev QUICK=1 scripts/apex_final_verify.sh   # short benchmarks: INCOMPLETE
+#   SOAK=1 scripts/release_gate.sh          # full closure (~2.5 h)
+#   scripts/release_gate.sh                 # without soak: INCOMPLETE
+#   OUT=/tmp/ev QUICK=1 scripts/release_gate.sh   # short benchmarks: INCOMPLETE
+#   BASE_REF=4433b7e scripts/release_gate.sh       # compare against the qualification commit
+#                                                   (the default baseline)
 #
 # Every step runs even if an earlier one failed; exit codes are in
 # $OUT/summary.txt. overall=PASS only if every mandatory step ran and passed;
@@ -106,12 +108,12 @@ fuzz() {
 : > "$OUT/fuzz_results.jsonl"
 if [ "${SKIP_FUZZ:-0}" = 1 ]; then skip fuzz_focused SKIP_FUZZ=1; else step fuzz_focused fuzz; fi
 
-# ---------- Matched binaries: baseline ("rc1" labels; BASE_REF, default baton-apex-rc1) vs HEAD ----------
+# ---------- Matched binaries: baseline ("rc1" labels; BASE_REF, default 4433b7e = live-qualified build) vs HEAD ----------
 build_pair() {
   local flags=(-trimpath -ldflags "-s -w")
   CGO_ENABLED=0 $GO build "${flags[@]}" -o "$BIN/baton-final" ./cmd/gateway || return 1
   CGO_ENABLED=0 $GO build -trimpath -o "$BIN/baton-final-unstripped" ./cmd/gateway || return 1
-  rm -rf "$OUT/rc1-src" && git worktree add -f --detach "$OUT/rc1-src" "${BASE_REF:-baton-apex-rc1}" >/dev/null || return 1
+  rm -rf "$OUT/rc1-src" && git worktree add -f --detach "$OUT/rc1-src" "${BASE_REF:-4433b7e}" >/dev/null || return 1
   (cd "$OUT/rc1-src" && CGO_ENABLED=0 $GO build "${flags[@]}" -o "$BIN/baton-rc1" ./cmd/gateway && CGO_ENABLED=0 $GO build -trimpath -o "$BIN/baton-rc1-unstripped" ./cmd/gateway) || return 1
   git worktree remove --force "$OUT/rc1-src"
   ls -l "$BIN"/baton-*; $GO version -m "$BIN/baton-final" | head -20

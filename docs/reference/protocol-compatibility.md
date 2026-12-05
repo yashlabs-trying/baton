@@ -1,4 +1,4 @@
-# Protocol Compatibility (Phase 2-6)
+# Protocol Compatibility
 
 ## Supported
 
@@ -39,7 +39,8 @@ rejected by a scanner pass before decoding, rather than resolved last-wins.
 
 | Backend | Path | Status |
 |---|---|---|
-| vLLM (OpenAI surface) | native | Live on vLLM 0.34.0, 7B AWQ: 40/50 tasks, 0 gateway errors |
+| vLLM (OpenAI surface) | native | Live-qualified on vLLM 0.34.0 with Qwen2.5-7B-Instruct-AWQ ([benchmarks](../benchmarks/README.md)) |
+| SGLang | native | Adapter and shipped config; tested against mocks, not live-tested |
 | vLLM | raw | Supported by adapter; not live-tested |
 | llama.cpp server | raw | Live CPU protocol/task test completed |
 | Other OpenAI-compatible servers | native/raw | Interface supports; not certified |

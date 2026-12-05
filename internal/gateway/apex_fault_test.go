@@ -103,7 +103,7 @@ func (it *inprocTarget) Close() {
 
 // TestApexFaultMatrix runs the preregistered network fault matrix against
 // in-process gateways over real TCP. The same matrix runs against the
-// release binary in scripts/apex_final_verify.sh (step fault_matrix).
+// release binary in scripts/release_gate.sh (step fault_matrix).
 func TestApexFaultMatrix(t *testing.T) {
 	if testing.Short() {
 		t.Skip("fault matrix takes ~20s")

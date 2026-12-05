@@ -43,7 +43,7 @@ services:
       - "--port"
       - "8000"
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"   # vLLM itself is not exposed beyond this host
     ipc: host
     deploy:
       resources:

@@ -1,9 +1,39 @@
 # Changelog
 
-## 0.3.0-rc.1 — release candidate (not yet published)
+All notable changes to Baton. Versions follow [Semantic Versioning](https://semver.org/);
+before 1.0, minor versions may change behaviour, and such changes are listed
+under **Changed**.
 
-Branch `feature/final-release-candidate`, based on the final-qualification
-commit `4433b7e`. Evidence: `reports/release-candidate/`.
+## 0.3.0-rc.1 — first public release candidate (public beta)
+
+Based on the live-qualified commit `4433b7e`. Evidence:
+`reports/release-candidate/` (engineering) and `reports/launch/` (release
+preparation). Release `0.3.0-rc.1` has not been re-run on a GPU; live results
+belong to the qualification build.
+
+### Upgrade notes
+
+- Clients that relied on Baton to block invalid model tool calls must set
+  `reliability.invalid_output: reject` (now HTTP 422 instead of 502).
+- Code that treated 502 as "model output was invalid" must handle 422; 504
+  now means a deadline and 429 a per-credential limit.
+- Validate existing configs with `batonctl configcheck` before upgrading.
+
+### Added
+
+- Release archives for linux/amd64, linux/arm64, darwin/amd64, darwin/arm64
+  and windows/amd64, each with both binaries, configs, model profiles and the
+  quick-start example; reproducible builds with `SHA256SUMS` and a build manifest.
+- Container image build for linux/amd64 and linux/arm64 (GitHub Container Registry on release).
+- `examples/`: quick start with a standard-library mock upstream, Python,
+  JavaScript, Go and curl clients, an agent tool-calling loop, Docker
+  Compose, vLLM, OpenCode, and configuration examples (production,
+  multi-tenant, reject policy, custom model profile).
+- Documentation tree under `docs/` (getting started, configuration,
+  architecture, integrations, deployment, benchmarks, reference, security,
+  troubleshooting, FAQ, roadmap) and generated benchmark charts.
+- Contribution guide, security policy, code of conduct, issue and pull
+  request templates, CI and release workflows.
 
 ### Changed (behaviour visible to clients)
 
@@ -51,9 +81,21 @@ commit `4433b7e`. Evidence: `reports/release-candidate/`.
   were evaluated (`reports/release-candidate/raw/r6_*`), none reached the
   99% retention target at 100 tools, so the frozen policy is unchanged.
 
+### Repository
+
+- Lab and phase-specific configurations, scripts, research notes and
+  benchmark harnesses moved to `research/` (nothing deleted; evidence in
+  `reports/` unchanged). `configs/phase14-tool-catalog.example.yaml` is now
+  `configs/tool-catalog.example.yaml`; `scripts/apex_final_verify.sh` is now
+  `scripts/release_gate.sh` (default baseline `4433b7e`).
+- `go.mod` pins `toolchain go1.24.13`; formatting-only `gofmt` fixes.
+- `deploy/docker-compose.yaml` pins `vllm/vllm-openai:v0.34.0`, binds vLLM's
+  port to loopback and builds the gateway image locally.
+
 ### Verification
 
-See `reports/release-candidate/REGRESSION_RESULTS.md`.
+See `reports/release-candidate/REGRESSION_RESULTS.md` and
+`reports/launch/FINAL_RELEASE_CHECKLIST.md`.
 
 ## 0.2.0-ascension-fq — final GPU qualification
 

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="64" viewBox="0 0 260 64" role="img" aria-label="Baton">
+  <title>Baton</title>
+  <rect width="64" height="64" rx="14" fill="#191919"/>
+  <rect x="14" y="28" width="36" height="8" rx="4" fill="#ffffff" transform="rotate(-35 32 32)"/>
+  <circle cx="17" cy="42.5" r="5" fill="#257de0"/>
+  <circle cx="47" cy="21.5" r="5" fill="#257de0"/>
+  <text x="84" y="45" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="38" font-weight="650" letter-spacing="-0.5" fill="#191919">baton</text>
+</svg>

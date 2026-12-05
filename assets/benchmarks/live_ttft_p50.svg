@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="396" viewBox="0 0 760 396" role="img" aria-labelledby="t d" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+<title id="t">Time to first token, p50 (live GPU)</title>
+<desc id="d">Direct vLLM: c=1 38, c=4 56, c=8 112, c=16 155, c=32 242; Baton: c=1 39, c=4 71, c=8 110, c=16 173, c=32 280; Bifrost: c=1 40, c=4 72, c=8 113, c=16 166, c=32 256; LiteLLM: c=1 62, c=4 126, c=8 188, c=16 297, c=32 498</desc>
+<rect width="760" height="396" rx="10" fill="#ffffff" stroke="#e6e6e6"/>
+<text x="24.0" y="34.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">Time to first token, p50 (live GPU)</text>
+<text x="24.0" y="56.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="normal">Same model and GPU for every arm; gateways on the same host as vLLM; 2 interleaved rounds</text>
+<line x1="70" y1="326.0" x2="640" y2="326.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="330.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">0</text>
+<line x1="70" y1="280.0" x2="640" y2="280.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="284.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">100</text>
+<line x1="70" y1="234.0" x2="640" y2="234.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="238.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">200</text>
+<line x1="70" y1="188.0" x2="640" y2="188.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="192.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">300</text>
+<line x1="70" y1="142.0" x2="640" y2="142.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="146.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">400</text>
+<line x1="70" y1="96.0" x2="640" y2="96.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="100.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">500</text>
+<text x="70.0" y="346.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">1</text>
+<text x="212.5" y="346.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">4</text>
+<text x="355.0" y="346.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">8</text>
+<text x="497.5" y="346.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">16</text>
+<text x="640.0" y="346.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">32</text>
+<text x="355.0" y="366.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal">concurrent clients</text>
+<text x="24.0" y="82.0" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal">milliseconds</text>
+<polyline points="70.0,308.6 212.5,300.1 355.0,274.5 497.5,254.8 640.0,214.6" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<circle cx="70.0" cy="308.6" r="4" fill="#8a8a8a" stroke="#ffffff" stroke-width="2"/>
+<circle cx="212.5" cy="300.1" r="4" fill="#8a8a8a" stroke="#ffffff" stroke-width="2"/>
+<circle cx="355.0" cy="274.5" r="4" fill="#8a8a8a" stroke="#ffffff" stroke-width="2"/>
+<circle cx="497.5" cy="254.8" r="4" fill="#8a8a8a" stroke="#ffffff" stroke-width="2"/>
+<circle cx="640.0" cy="214.6" r="4" fill="#8a8a8a" stroke="#ffffff" stroke-width="2"/>
+<polyline points="70.0,308.0 212.5,293.4 355.0,275.5 497.5,246.3 640.0,197.2" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="70.0" cy="308.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="212.5" cy="293.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="355.0" cy="275.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="497.5" cy="246.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="640.0" cy="197.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<polyline points="70.0,307.5 212.5,292.7 355.0,273.8 497.5,249.8 640.0,208.3" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="70.0" cy="307.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="212.5" cy="292.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="355.0" cy="273.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="497.5" cy="249.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="640.0" cy="208.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<polyline points="70.0,297.7 212.5,267.9 355.0,239.5 497.5,189.3 640.0,96.8" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="70.0" cy="297.7" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="212.5" cy="267.9" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="355.0" cy="239.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="497.5" cy="189.3" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="640.0" cy="96.8" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<text x="650.0" y="100.8" font-size="12" fill="#191919" text-anchor="start" font-weight="600">LiteLLM 498</text>
+<text x="650.0" y="201.2" font-size="12" fill="#191919" text-anchor="start" font-weight="600">Baton 280</text>
+<text x="650.0" y="216.2" font-size="12" fill="#191919" text-anchor="start" font-weight="600">Bifrost 256</text>
+<text x="650.0" y="231.2" font-size="12" fill="#191919" text-anchor="start" font-weight="600">Direct vLLM 242</text>
+<text x="24.0" y="384.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal">Live: vLLM 0.34.0, Qwen2.5-7B-Instruct-AWQ, 1x RTX 2000 Ada, streaming, 96 output tokens. Baton 4433b7e.</text>
+</svg>

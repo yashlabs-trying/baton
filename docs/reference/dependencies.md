@@ -12,12 +12,13 @@ optional JSONL journal (`sessions.journal_path`).
 
 Everything else is the Go standard library (HTTP, TLS, JSON, crypto, regexp, log/slog).
 
-Toolchain used for authoritative verification: Go 1.27.0 linux/amd64 (WSL2); `go.mod`
-declares 1.24. The Windows host has Go 1.27.0; Application Control intermittently
-blocks freshly built test binaries, so WSL is authoritative for tests/race.
+`go.mod` declares `go 1.24` and pins `toolchain go1.24.13`, the toolchain used for
+the release archives. Development and the qualification runs also used newer Go
+releases; Go 1.24 is an older release line and a toolchain update is on the
+[roadmap](../roadmap.md).
 
-BatonBench uses only the Python standard library (verified on Python 3.13 Windows and
-Python 3.14 WSL).
+BatonBench, the benchmark chart generator and the example mock upstream use only the
+Python standard library.
 
 ## Reference sources (research, not runtime dependencies)
 

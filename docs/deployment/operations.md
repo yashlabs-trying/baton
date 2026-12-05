@@ -1,16 +1,14 @@
-﻿# Operations guide
+# Operations guide
 
-Single-process gateway in front of one OpenAI-compatible inference backend. No
-Kubernetes, Redis, or external queue is required.
+Single-process gateway in front of one OpenAI-compatible inference backend (or
+a pool of identical replicas). No Kubernetes, Redis, or external queue is
+required. Installation: [installation](../getting-started/installation.md).
 
-## 1. Five-minute install
+## 1. Start
 
 ```bash
-# Build (Go 1.24+; CGO not required)
-CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o baton ./cmd/gateway
-
-export BATON_TOKEN=replace-with-a-long-random-token
-export VLLM_API_KEY=local
+export BATON_TOKEN="$(openssl rand -hex 32)"
+export VLLM_API_KEY=...          # only if your upstream needs a key
 ./baton -config configs/baton.yaml
 ```
 
@@ -28,6 +26,7 @@ curl -s http://127.0.0.1:8080/metrics   # Prometheus text
 ## 2. Configuration
 
 Validated at startup; unknown fields and unsafe combinations are rejected.
+Every key with its default: [configuration reference](../configuration/reference.md).
 
 | Section | Key | Meaning |
 |---|---|---|
@@ -37,7 +36,7 @@ Validated at startup; unknown fields and unsafe combinations are rejected.
 | | `request_timeout` | end-to-end client deadline; `0` disables |
 | | `max_header_bytes` | header size cap |
 | | `tls_cert_file` / `tls_key_file` | both or neither; TLS 1.2 minimum |
-| `backend` | `timeout` | upstream response-header wait |
+| `backend` | `timeout` | upstream response-header wait (504 `timeout` when exceeded) |
 | | `max_response_bytes` | non-streaming body cap |
 | | `max_retries` | 0–5, only before response headers; never after delivery |
 | | `retry_backoff` | base backoff; `Retry-After` honored and capped |
@@ -70,7 +69,8 @@ Execution/capability consistency is enforced: `execution=native` requires
 
 ## 4. Metrics that matter
 
-- `baton_inflight_requests`, `baton_requests_total`, `baton_errors_total`
+- `baton_inflight_requests`, `baton_requests_total`, `baton_errors_total`, `baton_invalid_output_total`
+- `baton_overload_total` (503), `baton_tenant_limited_total` / `baton_rate_limited_total` (429)
 - `baton_gateway_prebackend_ms`, `baton_gateway_postbackend_ms`, `baton_upstream_ms`
 - `baton_ttft_ms`, `baton_request_duration_ms`
 - `baton_tool_calls_total`, `baton_schema_violations_total`, `baton_repairs_total`
@@ -78,7 +78,7 @@ Execution/capability consistency is enforced: `execution=native` requires
 - `baton_budget_rejections_total`, `baton_tracked_sessions`
 
 TTFT and request duration include backend latency; pre/post-backend histograms
-isolate gateway work.
+isolate gateway work. Full list: [metrics](../reference/metrics.md).
 
 ## 5. Security assumptions
 
@@ -91,9 +91,10 @@ isolate gateway work.
 
 ## 6. Deployment
 
-- Static Linux binaries: `scripts/build_release.sh` (amd64/arm64).
-- Minimal container: `Dockerfile` (distroless nonroot). Docker was not run on
-  this Windows host; the image is syntax-reviewed only.
+- Release archives for Linux, macOS and Windows: `scripts/build_release.sh`
+  (reproducible; see [installation](../getting-started/installation.md)).
+- Container: `Dockerfile` (distroless, non-root); see [Docker](docker.md).
+- systemd: [Linux service](linux.md); TLS and access logs: [reverse proxy](reverse-proxy.md).
 - `/readyz` returns 503 while draining; SIGTERM triggers `SetDraining` then
   bounded `http.Server.Shutdown`.
 - The optional session journal (`sessions.journal_path`) is local state; keep it on a private volume and rotate it externally.
@@ -104,22 +105,24 @@ isolate gateway work.
 |---|---|
 | 401 | `Authorization: Bearer $BATON_TOKEN`; token env resolved |
 | 413 | `server.max_body_bytes` vs request size |
-| 429/503 | rate limit or concurrency gate; see `baton_overloaded_total` |
-| 502 `backend_unreachable` | backend URL, allowlist, health endpoint |
+| 429 | this credential's rate or concurrency share; `baton_rate_limited_total`, `baton_tenant_limited_total` |
+| 503 `overloaded` | gateway-wide concurrency or memory budget; `baton_overload_total` |
+| 422 `schema_invalid` / `unknown_tool` | model output failed validation under `invalid_output: reject`; see `model_output_invalid` log record |
+| 200 with `X-Baton-Invalid-Output: delivered` | same, under the default `deliver` policy |
+| 502 `backend_unreachable` | backend URL, allowlist, health endpoint; `X-Baton-Dispatch` says whether it was sent |
 | 502 `backend_stream_incomplete` | upstream omitted finish reason and `[DONE]` |
-| 502 `invalid_tool_call` | model output failed schema; inspect evidence, not prompts |
+| 504 `timeout` | `server.request_timeout` or `backend.timeout` |
 | `readyz` 503 | backend unhealthy or process draining |
 | Slow streams | `write_timeout` may cut them; keep it 0 unless required |
+
+More symptoms: [troubleshooting](../troubleshooting.md).
 
 ## 8. BatonBench
 
 ```bash
-go build -o bin/baton ./cmd/gateway
-python -m benchmarks.batonbench --profile local --conditions direct,baton,baton_recovery
+make build
+python3 -m benchmarks.batonbench --profile local --conditions direct,baton,baton_recovery
 ```
 
 See `benchmarks/batonbench/README.md` for profiles, LiteLLM wiring, gates, and
-evidence files.
-
-
-
+evidence files, and [reproducibility](../benchmarks/reproducibility.md).

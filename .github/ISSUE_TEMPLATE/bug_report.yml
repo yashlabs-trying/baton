@@ -1,0 +1,63 @@
+name: Bug report
+description: Something in Baton does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please check [troubleshooting](https://github.com/yashlabs-trying/baton/blob/main/docs/troubleshooting.md) first.
+        **Security issues:** do not file them here — use private vulnerability reporting (see SECURITY.md).
+        Remove tokens, keys, hostnames you consider private, and prompt content before posting.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: The smallest request and config that show the problem. A curl command is ideal.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Baton version
+      description: Output of `baton -version`.
+      placeholder: baton 0.3.0-rc.1 (…)
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: Installation method
+      options: [Release archive, Container image, Built from source, Other]
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: OS and architecture
+      placeholder: Ubuntu 24.04, linux/amd64
+    validations:
+      required: true
+  - type: input
+    id: upstream
+    attributes:
+      label: Inference server, version and model
+      placeholder: vLLM 0.34.0, Qwen2.5-7B-Instruct-AWQ, --tool-call-parser hermes
+  - type: textarea
+    id: config
+    attributes:
+      label: Baton configuration (secrets removed)
+      render: yaml
+  - type: textarea
+    id: logs
+    attributes:
+      label: Response and logs
+      description: HTTP status, `error.code`, relevant `X-Baton-*` headers, `X-Request-Id`, and the matching Baton log records.
+      render: text

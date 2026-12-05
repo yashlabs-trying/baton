@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="200" viewBox="0 0 880 200" role="img" aria-labelledby="t">
+  <title id="t">Baton — the lightweight, agent-native AI inference gateway</title>
+  <rect width="880" height="200" rx="16" fill="#191919"/>
+  <g transform="translate(56 60)">
+    <rect width="80" height="80" rx="18" fill="#262626"/>
+    <rect x="17" y="35" width="46" height="10" rx="5" fill="#ffffff" transform="rotate(-35 40 40)"/>
+    <circle cx="21" cy="53" r="6.5" fill="#338ced"/>
+    <circle cx="59" cy="27" r="6.5" fill="#338ced"/>
+  </g>
+  <text x="168" y="104" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="52" font-weight="650" letter-spacing="-1" fill="#ffffff">baton</text>
+  <text x="170" y="138" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="19" fill="#b8b8b8">The lightweight, agent-native AI inference gateway</text>
+  <text x="824" y="174" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#7a7a7a">agents → baton → vLLM · SGLang · llama.cpp</text>
+</svg>

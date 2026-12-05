@@ -1,4 +1,4 @@
-# AgentIR Specification (v1, Phase 1)
+# AgentIR Specification (v1)
 
 AgentIR is Baton's canonical inference request/response form. It exists so that
 protocol adapters, backends, parsers, and persistence share one semantic model.
@@ -22,7 +22,7 @@ public contract.
 | Field | Type | Notes |
 |---|---|---|
 | `id` | string | Gateway request ID |
-| `protocol` | enum | `openai.chat_completions` in Phase 1 |
+| `protocol` | enum | client protocol, e.g. `openai.chat_completions`, `anthropic.messages`, `openai.responses` |
 | `model` | string | Client-facing model; resolved against configured aliases |
 | `messages` | Message[] | Ordered conversation |
 | `tools` | Tool[] | Ordered; duplicates rejected |
@@ -50,7 +50,7 @@ public contract.
 ### ContentBlock
 
 Types: `text`, `refusal`, `image_url`, `input_audio`, `tool_call`, `tool_result`.
-Phase 1 raw rendering supports only text/refusal; other blocks raise a capability
+Raw-path rendering supports only text/refusal; other blocks raise a capability
 error on that path. The native path can pass multimodal parts through to a backend
 that supports them, but no multimodal evaluation is claimed.
 
@@ -72,7 +72,7 @@ backend reports it; `cache_observed` distinguishes observed zero from unknown.
   and `input_audio`; unknown part types are capability errors.
 - Assistant `tool_calls[].function.arguments` must be valid JSON when supplied as
   history; it is compacted without semantic change.
-- `n > 1` is rejected in Phase 1.
+- `n > 1` is rejected (422 `unsupported_capability`).
 - `store=true`, non-default `service_tier`, and `reasoning_effort` are rejected with
   typed capability errors.
 - Top-level unknown fields are rejected by the decoder. This is deliberate: silently

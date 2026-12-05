@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="t">
+  <title id="t">Baton — the lightweight, agent-native AI inference gateway</title>
+  <rect width="1280" height="640" fill="#191919"/>
+  <g transform="translate(120 200)">
+    <rect width="128" height="128" rx="28" fill="#262626"/>
+    <rect x="27" y="56" width="74" height="16" rx="8" fill="#ffffff" transform="rotate(-35 64 64)"/>
+    <circle cx="34" cy="85" r="10" fill="#338ced"/>
+    <circle cx="94" cy="43" r="10" fill="#338ced"/>
+  </g>
+  <text x="290" y="290" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="96" font-weight="650" letter-spacing="-2" fill="#ffffff">baton</text>
+  <text x="294" y="350" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="32" fill="#b8b8b8">The lightweight, agent-native AI inference gateway</text>
+  <text x="120" y="500" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="24" fill="#9c9c9c">validated tool calls · correct error semantics · ~25 MiB under load · one Go binary</text>
+  <text x="120" y="548" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="22" fill="#6f6f6f">github.com/yashlabs-trying/baton · Apache-2.0</text>
+</svg>

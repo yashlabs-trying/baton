@@ -1,6 +1,6 @@
 # Model-Aware Schema Intelligence (MASI): developer guide
 
-**Status: experimental. Off by default. Not live-verified on Phase 10 code.**
+**Status: experimental. Off by default. Not live-verified on the current code.** See also [experimental features](../reference/experimental-features.md).
 
 ## What it does
 
@@ -90,18 +90,18 @@ error event once text has streamed), with `X-Baton-Schema-*` headers attached.
 
 Set `schema_intelligence.mode: off`, or remove the block. That's the default.
 With it off, the code path is one nil-pointer check, and benchmarks show the
-same allocations as Phase 8.
+same allocations as before MASI existed.
 
 ## Limitations
 
 - Evidence is one 16-task GPU pilot through the LiteLLM path. The direct
   intervention arm (Condition B) has not been run; see
   `tools/gpu_p10/RUNBOOK.md`.
-- Phase 9 did not record the weights revision or the served template digest.
+- The evidence run did not record the weights revision or the served template digest.
 - The transform costs about 28 µs and 392 allocations on a 1 KB request (two
   strict decodes, one of them the self-check).
 - A regenerated native attempt would currently resend the same bytes (a
-  pre-existing defect, see the Phase 10 backlog). That's why MASI requires
+  known limitation). That's why MASI requires
   regeneration off.
 
 ## Reproducing

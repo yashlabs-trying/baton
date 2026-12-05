@@ -2,28 +2,142 @@ name: ci
 
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GO_VERSION: "1.24.13"
+  GOTOOLCHAIN: local
 
 jobs:
-  test:
+  checks:
+    name: format, vet, build, tests, race, vulnerabilities
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version: "1.24"
+          go-version: ${{ env.GO_VERSION }}
           cache: true
+      - name: module integrity
+        run: |
+          go mod verify
+          go mod tidy -diff
+      - name: gofmt
+        run: |
+          files=$(gofmt -l $(git ls-files '*.go' | grep -v '^research/'))
+          if [ -n "$files" ]; then echo "not gofmt-formatted:"; echo "$files"; exit 1; fi
       - name: vet
         run: go vet ./...
-      - name: test
-        run: go test ./... -count=1
-      - name: race
-        run: go test -race -count=1 ./...
       - name: build
         run: go build ./...
-      - name: batonbench selftest
-        run: python3 -m benchmarks.batonbench.selftest
+      - name: unit and integration tests
+        run: go test -count=1 ./...
+      - name: race detector
+        run: go test -race -count=1 ./...
       - name: template fixtures (reference check)
         run: go test ./internal/model -run TestTemplateEquivalence -v
+      - name: batonbench selftest
+        run: python3 -m benchmarks.batonbench.selftest
+      - name: vulnerability scan
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.1.4 ./...
 
+  integration:
+    name: binary smoke, fault matrix, qualification smoke, configs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache: true
+      - name: build binaries
+        run: make build
+      - name: quick start smoke (the README commands)
+        run: bash scripts/smoke_quickstart.sh
+      - name: network fault matrix
+        run: |
+          go build -o bin/faultmatrix ./tools/apex/faultmatrix
+          bin/faultmatrix -prereg > /tmp/expectations.jsonl
+          diff -u reports/release-candidate/fault_matrix_expectations_rc.jsonl /tmp/expectations.jsonl
+          bin/faultmatrix -baton bin/baton -profiles "$PWD/profiles/models" -out /tmp/fault_matrix_results.jsonl
+      - name: qualification smoke
+        run: python3 -I tools/apex/qualsmoke/qualsmoke.py --baton bin/baton --out /tmp/qualification_smoke.jsonl
+      - name: shipped and example configurations
+        run: |
+          for f in configs/*.yaml examples/*/baton.yaml examples/configurations/*.yaml examples/configurations/custom-model/baton.yaml; do
+            echo "== $f"
+            bin/batonctl configcheck -config "$f" > /dev/null
+          done
 
+  release-artifacts:
+    name: release archives, reproducibility, checksums
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache: true
+      - name: build twice
+        run: |
+          OUT=/tmp/dist1 bash scripts/build_release.sh
+          OUT=/tmp/dist2 bash scripts/build_release.sh
+      - name: reproducible
+        run: diff /tmp/dist1/SHA256SUMS /tmp/dist2/SHA256SUMS
+      - name: checksums and contents
+        run: |
+          cd /tmp/dist1
+          sha256sum -c SHA256SUMS
+          for a in baton_*.tar.gz; do
+            tar tzf "$a" > /tmp/contents.txt
+            for want in /baton /batonctl /LICENSE /README.md /CHANGELOG.md /configs/baton.yaml \
+                        /profiles/models/qwen2.5-0.5b-instruct/profile.yaml /examples/quickstart/mock_upstream.py; do
+              grep -q -- "$want\$" /tmp/contents.txt || { echo "missing $want in $a"; exit 1; }
+            done
+          done
+          unzip -l baton_*_windows_amd64.zip > /tmp/zip.txt
+          grep -q 'baton.exe' /tmp/zip.txt
+          grep -q 'batonctl.exe' /tmp/zip.txt
+      - name: extracted archive passes the quick start
+        run: |
+          mkdir -p /tmp/x
+          tar xzf /tmp/dist1/baton_*_linux_amd64.tar.gz -C /tmp/x
+          cd /tmp/x/baton_*_linux_amd64
+          ./baton -version
+          BATON=./baton bash "$GITHUB_WORKSPACE/scripts/smoke_quickstart.sh"
+
+  docker:
+    name: container build and smoke
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: build the Dockerfile
+        run: docker build -t baton:ci --build-arg COMMIT="$(git rev-parse --short HEAD)" .
+      - name: version
+        run: docker run --rm baton:ci -version
+      - name: quick start smoke against the container
+        run: |
+          docker run -d --name baton-ci --network host -e BATON_TOKEN=dev-token \
+            -v "$PWD/examples/quickstart/baton.yaml:/app/configs/quickstart.yaml:ro" \
+            baton:ci -config /app/configs/quickstart.yaml
+          NO_START=1 BATON_TOKEN=dev-token bash scripts/smoke_quickstart.sh
+          docker stop --time 20 baton-ci
+          test "$(docker inspect baton-ci --format '{{.State.ExitCode}}')" = 0
+          docker logs baton-ci > /tmp/container.log 2>&1
+          if grep -q dev-token /tmp/container.log; then echo "token found in container log"; exit 1; fi
+      - name: compose files
+        env:
+          BATON_TOKEN: ci
+        run: |
+          docker compose -f deploy/docker-compose.yaml config -q
+          docker compose -f deploy/docker-compose.yaml --profile gpu config -q
+          docker compose -f examples/docker/docker-compose.yaml config -q

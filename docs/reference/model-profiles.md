@@ -21,11 +21,11 @@ profiles/models/<id>/
 | Field | Required | Meaning |
 |---|---|---|
 | `id` | yes | Stable client-facing profile ID |
-| `family` | yes | Renderer family (`qwen2.5` in Phase 1) |
+| `family` | yes | Renderer family (`qwen2.5` is the only raw-path renderer; any label for native-only profiles) |
 | `revision` | yes | Checkpoint/revision description |
 | `tokenizer_revision` | yes | Tokenizer provenance |
 | `context_limit` | yes | Model max context (not enforced without a tokenizer; see limitations) |
-| `tool_syntax` | yes | `hermes` in Phase 1 |
+| `tool_syntax` | yes | `hermes` for raw-path profiles; informational for native-only profiles |
 | `parser` | yes | `hermes` |
 | `chat_template` | conditional | Template file used by the raw path |
 | `chat_template_sha256` | conditional | Required when a template is set; verified on load |
@@ -35,7 +35,7 @@ profiles/models/<id>/
 
 Unknown YAML keys are rejected (`KnownFields(true)`).
 
-## 3. Pinned Phase 1 profile
+## 3. Pinned raw-path profile
 
 `qwen2.5-0.5b-instruct`:
 
@@ -71,6 +71,6 @@ This prevents silent double-rendering and makes template drift observable.
 
 - The raw path rejects multimodal content and `developer` roles.
 - Token counts are not enforced against `context_limit` because no tokenizer is
-  integrated into the hot path in Phase 1.
+  integrated into the hot path.
 - Template equivalence is validated for the pinned Qwen2.5 template and a structured
   corpus, not universally for arbitrary user-supplied templates.

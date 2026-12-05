@@ -1,0 +1,33 @@
+name: Feature request
+description: Suggest a change or a new capability.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Baton aims to stay small and to back every feature with evidence. Please check the
+        [roadmap](https://github.com/yashlabs-trying/baton/blob/main/docs/roadmap.md) first.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should Baton do? Include config or API shape if you have one in mind.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Including doing it in the client, the inference server, or another tool.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Measurements, logs or examples that show the need (how often it happens, what it costs).

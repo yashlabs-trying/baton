@@ -1,0 +1,51 @@
+name: Benchmark report
+description: Share measurements of Baton — including results where Baton does worse.
+labels: [benchmark]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Results on hardware, models and servers we have not measured are very welcome.
+        See [methodology](https://github.com/yashlabs-trying/baton/blob/main/docs/benchmarks/methodology.md)
+        and [reproducibility](https://github.com/yashlabs-trying/baton/blob/main/docs/benchmarks/reproducibility.md).
+        Please say whether the upstream was a real model (live) or a mock (gateway-only).
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of measurement
+      options: [Live inference (real model), Gateway-only (mock upstream), Agent task correctness, Stress / soak, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Setup
+      description: Hardware (CPU, GPU, memory), OS, where each component ran, network between them.
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions and configuration
+      description: Baton version and config (secrets removed); inference server and version; model and revision; other gateways and their configs.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: workload
+    attributes:
+      label: Workload
+      description: Request shape, prompt and output lengths, streaming, tools, concurrency levels, duration, number of requests and rounds, arm order.
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Results
+      description: Tables with medians and tail percentiles, error counts, and resource use. Link raw data if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: limits
+    attributes:
+      label: Known limitations of this run
