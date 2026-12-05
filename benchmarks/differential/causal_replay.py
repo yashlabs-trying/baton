@@ -23,7 +23,7 @@ OUT = os.path.join(ROOT, 'reports', 'phase15', 'CAUSAL_REPLAY.json')
 sys.path.insert(0, os.path.join(ROOT, 'benchmarks', 'differential'))
 import run_differential as rd  # noqa: E402
 
-VLLM = os.environ.get('VLLM_ROOT', '/home/yashs/vllm')
+VLLM = os.environ.get('VLLM_ROOT', os.path.expanduser('~/vllm'))
 BATONCTL = os.environ.get('BATONCTL', '/tmp/batonctl')
 parser_cls, upstream_path = rd._install_stubs(VLLM)
 

@@ -1,0 +1,1004 @@
+=== Symbol Results ===
+
+Vulnerability #1: GO-2026-6859
+    HTTP/1 server crash due to MaxBytesReader header race in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6859
+  Standard library
+    Found in: net/http@go1.24.13
+    Fixed in: net/http@go1.26.11
+    Example traces found:
+      #1: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which eventually calls http.CanonicalHeaderKey
+      #2: tools/apex/faultkit/matrix.go:635:31: faultkit.Runner.Run calls http.Client.CloseIdleConnections
+      #3: internal/backend/openai.go:110:32: backend.OpenAIBackend.Health calls http.Client.Do
+      #4: tools/apex/faultmatrix/main.go:118:24: faultmatrix.binTarget.launch calls http.Get
+      #5: tools/ascension/perfmock/main.go:25:17: perfmock.main calls http.HandleFunc
+      #6: tools/phase11/masi_binding_replay/main.go:186:14: masi_binding_replay.main calls http.HandlerFunc.ServeHTTP
+      #7: internal/protocol/stream.go:392:15: protocol.WriteOpenAIError calls http.http2responseWriter.WriteHeader, which eventually calls http.Header.Del
+      #8: internal/protocol/stream.go:400:30: protocol.ParseRetryAfter calls http.Header.Get
+      #9: internal/protocol/stream.go:391:16: protocol.WriteOpenAIError calls http.Header.Set
+      #10: tools/ascension/perfmock/main.go:53:21: perfmock.main calls http.ListenAndServe
+      #11: tools/apex/loadgen/main.go:234:30: loadgen.main calls http.NewRequest
+      #12: internal/backend/openai.go:105:41: backend.OpenAIBackend.Health calls http.NewRequestWithContext
+      #13: tools/phase11/masi_binding_replay/main.go:182:29: masi_binding_replay.main calls httptest.NewRequest, which eventually calls http.ReadRequest
+      #14: internal/gateway/gateway.go:190:13: gateway.Gateway.Routes calls http.ServeMux.Handle
+      #15: internal/gateway/gateway.go:177:16: gateway.Gateway.Routes calls http.ServeMux.HandleFunc
+      #16: tools/apex/faultkit/upstream.go:78:12: faultkit.Upstream.Stop calls http.Server.Close
+      #17: tools/phase13/loadharness/main.go:314:30: loadharness.runMock calls http.Server.ListenAndServe
+      #18: cmd/gateway/main.go:171:31: gateway.run calls http.Server.ListenAndServeTLS
+      #19: tools/ascension/repro502/main.go:414:2: repro502.main calls http.Server.Serve
+      #20: tools/apex/faultkit/matrix.go:161:13: faultkit.Runner.Close calls httptest.Server.Close, which calls http.Server.SetKeepAlivesEnabled
+      #21: cmd/gateway/main.go:188:18: gateway.run calls http.Server.Shutdown
+      #22: tools/phase13/loadharness/main.go:179:2: loadharness.driveCell calls http.Transport.CloseIdleConnections
+      #23: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.body.Close
+      #24: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.body.Read
+      #25: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.bodyEOFSignal.Close
+      #26: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.bodyEOFSignal.Read
+      #27: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.bodyLocked.Read
+      #28: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.bufioFlushWriter.Write
+      #29: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.cancelTimerBody.Close
+      #30: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.cancelTimerBody.Read
+      #31: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.checkConnErrorWriter.Write
+      #32: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.chunkWriter.Write
+      #33: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.connReader.Read
+      #34: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.http2transportResponseBody.Close, which eventually calls http.expectContinueReader.Close
+      #35: internal/backend/openai.go:244:24: backend.OpenAIBackend.Chat calls io.ReadAll, which calls http.expectContinueReader.Read
+      #36: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.gzipReader.Close
+      #37: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.gzipReader.Read
+      #38: tools/apex/faultkit/matrix.go:161:13: faultkit.Runner.Close calls httptest.Server.Close, which eventually calls http.loggingConn.Close
+      #39: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.loggingConn.Read
+      #40: tools/apex/faultmatrix/main.go:282:13: faultmatrix.main calls fmt.Fprintf, which calls http.loggingConn.Write
+      #41: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.maxBytesReader.Read
+      #42: internal/controlplane/config.go:956:60: controlplane.Config.Validate calls os.Getenv, which eventually calls http.onceCloseListener.Close
+      #43: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.persistConn.Read
+      #44: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.persistConnWriter.ReadFrom
+      #45: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.persistConnWriter.Write
+      #46: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.http2transportResponseBody.Close, which eventually calls http.readTrackingBody.Close
+      #47: internal/backend/openai.go:244:24: backend.OpenAIBackend.Chat calls io.ReadAll, which calls http.readTrackingBody.Read
+      #48: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.readWriteCloserBody.Read
+      #49: internal/protocol/stream.go:281:18: protocol.OpenAISSEWriter.Finish calls http.response.Flush
+      #50: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.response.ReadFrom
+      #51: internal/protocol/stream.go:276:24: protocol.OpenAISSEWriter.Finish calls http.response.Write
+      #52: internal/protocol/stream.go:392:15: protocol.WriteOpenAIError calls http.response.WriteHeader
+      #53: internal/compat/stream.go:91:30: compat.TranslateStream calls bufio.Writer.WriteString, which calls http.response.WriteString
+      #54: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.transportReadFromServerError.Error
+
+Vulnerability #2: GO-2026-6809
+    Distrust compromised intermediate certificates in crypto/x509
+  More info: https://pkg.go.dev/vuln/GO-2026-6809
+  Standard library
+    Found in: crypto/x509@go1.24.13
+    Fixed in: crypto/x509@go1.26.10
+    Example traces found:
+      #1: tools/ascension/repro502/main.go:414:2: repro502.main calls http.Server.Serve, which eventually calls x509.Certificate.Verify
+
+Vulnerability #3: GO-2026-6617
+    HTTP/2 server crash due to HPACK encoder race in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6617
+  Standard library
+    Found in: net/http@go1.24.13
+    Fixed in: net/http@go1.26.9
+    Example traces found:
+      #1: internal/controlplane/config.go:956:60: controlplane.Config.Validate calls os.Getenv, which eventually calls http.CanonicalHeaderKey
+      #2: internal/controlplane/config.go:956:60: controlplane.Config.Validate calls os.Getenv, which eventually calls http.CanonicalHeaderKey
+      #3: tools/apex/faultkit/matrix.go:635:31: faultkit.Runner.Run calls http.Client.CloseIdleConnections
+      #4: tools/apex/faultkit/matrix.go:635:31: faultkit.Runner.Run calls http.Client.CloseIdleConnections
+      #5: internal/backend/openai.go:110:32: backend.OpenAIBackend.Health calls http.Client.Do
+      #6: internal/backend/openai.go:110:32: backend.OpenAIBackend.Health calls http.Client.Do
+      #7: tools/apex/faultmatrix/main.go:118:24: faultmatrix.binTarget.launch calls http.Get
+      #8: tools/apex/faultmatrix/main.go:118:24: faultmatrix.binTarget.launch calls http.Get
+      #9: tools/ascension/perfmock/main.go:25:17: perfmock.main calls http.HandleFunc
+      #10: tools/ascension/perfmock/main.go:25:17: perfmock.main calls http.HandleFunc
+      #11: tools/phase11/masi_binding_replay/main.go:186:14: masi_binding_replay.main calls http.HandlerFunc.ServeHTTP
+      #12: tools/phase11/masi_binding_replay/main.go:186:14: masi_binding_replay.main calls http.HandlerFunc.ServeHTTP
+      #13: internal/protocol/stream.go:400:30: protocol.ParseRetryAfter calls http.Header.Get
+      #14: internal/protocol/stream.go:400:30: protocol.ParseRetryAfter calls http.Header.Get
+      #15: internal/protocol/stream.go:391:16: protocol.WriteOpenAIError calls http.Header.Set
+      #16: internal/protocol/stream.go:391:16: protocol.WriteOpenAIError calls http.Header.Set
+      #17: tools/ascension/perfmock/main.go:53:21: perfmock.main calls http.ListenAndServe
+      #18: tools/ascension/perfmock/main.go:53:21: perfmock.main calls http.ListenAndServe
+      #19: tools/apex/loadgen/main.go:234:30: loadgen.main calls http.NewRequest
+      #20: tools/apex/loadgen/main.go:234:30: loadgen.main calls http.NewRequest
+      #21: internal/backend/openai.go:105:41: backend.OpenAIBackend.Health calls http.NewRequestWithContext
+      #22: internal/backend/openai.go:105:41: backend.OpenAIBackend.Health calls http.NewRequestWithContext
+      #23: tools/phase11/masi_binding_replay/main.go:182:29: masi_binding_replay.main calls httptest.NewRequest, which eventually calls http.ReadRequest
+      #24: tools/phase11/masi_binding_replay/main.go:182:29: masi_binding_replay.main calls httptest.NewRequest, which eventually calls http.ReadRequest
+      #25: internal/gateway/gateway.go:190:13: gateway.Gateway.Routes calls http.ServeMux.Handle
+      #26: internal/gateway/gateway.go:190:13: gateway.Gateway.Routes calls http.ServeMux.Handle
+      #27: internal/gateway/gateway.go:177:16: gateway.Gateway.Routes calls http.ServeMux.HandleFunc
+      #28: internal/gateway/gateway.go:177:16: gateway.Gateway.Routes calls http.ServeMux.HandleFunc
+      #29: tools/apex/faultkit/upstream.go:78:12: faultkit.Upstream.Stop calls http.Server.Close
+      #30: tools/apex/faultkit/upstream.go:78:12: faultkit.Upstream.Stop calls http.Server.Close
+      #31: tools/phase13/loadharness/main.go:314:30: loadharness.runMock calls http.Server.ListenAndServe
+      #32: tools/phase13/loadharness/main.go:314:30: loadharness.runMock calls http.Server.ListenAndServe
+      #33: cmd/gateway/main.go:171:31: gateway.run calls http.Server.ListenAndServeTLS
+      #34: cmd/gateway/main.go:171:31: gateway.run calls http.Server.ListenAndServeTLS
+      #35: tools/ascension/repro502/main.go:414:2: repro502.main calls http.Server.Serve
+      #36: tools/ascension/repro502/main.go:414:2: repro502.main calls http.Server.Serve
+      #37: tools/apex/faultkit/matrix.go:161:13: faultkit.Runner.Close calls httptest.Server.Close, which calls http.Server.SetKeepAlivesEnabled
+      #38: tools/apex/faultkit/matrix.go:161:13: faultkit.Runner.Close calls httptest.Server.Close, which calls http.Server.SetKeepAlivesEnabled
+      #39: cmd/gateway/main.go:188:18: gateway.run calls http.Server.Shutdown
+      #40: cmd/gateway/main.go:188:18: gateway.run calls http.Server.Shutdown
+      #41: tools/phase13/loadharness/main.go:179:2: loadharness.driveCell calls http.Transport.CloseIdleConnections
+      #42: tools/phase13/loadharness/main.go:179:2: loadharness.driveCell calls http.Transport.CloseIdleConnections
+      #43: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.body.Close
+      #44: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.body.Close
+      #45: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.body.Read
+      #46: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.body.Read
+      #47: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.bodyEOFSignal.Close
+      #48: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.bodyEOFSignal.Close
+      #49: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.bodyEOFSignal.Read
+      #50: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.bodyEOFSignal.Read
+      #51: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.bodyLocked.Read
+      #52: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.bodyLocked.Read
+      #53: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.bufioFlushWriter.Write
+      #54: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.bufioFlushWriter.Write
+      #55: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.cancelTimerBody.Close
+      #56: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.cancelTimerBody.Close
+      #57: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.cancelTimerBody.Read
+      #58: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.cancelTimerBody.Read
+      #59: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.checkConnErrorWriter.Write
+      #60: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.checkConnErrorWriter.Write
+      #61: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.chunkWriter.Write
+      #62: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.chunkWriter.Write
+      #63: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.connReader.Read
+      #64: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.connReader.Read
+      #65: internal/backend/openai.go:244:24: backend.OpenAIBackend.Chat calls io.ReadAll, which calls http.expectContinueReader.Read
+      #66: internal/backend/openai.go:244:24: backend.OpenAIBackend.Chat calls io.ReadAll, which calls http.expectContinueReader.Read
+      #67: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.gzipReader.Close
+      #68: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.gzipReader.Close
+      #69: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.gzipReader.Read
+      #70: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.gzipReader.Read
+      #71: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2ConnectionError.Error
+      #72: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2ConnectionError.Error
+      #73: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2ErrCode.String
+      #74: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2ErrCode.String
+      #75: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2FrameHeader.String
+      #76: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2FrameHeader.String
+      #77: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2FrameType.String
+      #78: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2FrameType.String
+      #79: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2FrameWriteRequest.String
+      #80: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2FrameWriteRequest.String
+      #81: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2GoAwayError.Error
+      #82: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2GoAwayError.Error
+      #83: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2Setting.String
+      #84: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2Setting.String
+      #85: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2SettingID.String
+      #86: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2SettingID.String
+      #87: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2StreamError.Error
+      #88: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2StreamError.Error
+      #89: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.http2bufferedWriterTimeoutWriter.Write
+      #90: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.http2bufferedWriterTimeoutWriter.Write
+      #91: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.http2chunkWriter.Write
+      #92: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.http2chunkWriter.Write
+      #93: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2connError.Error
+      #94: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2connError.Error
+      #95: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2duplicatePseudoHeaderError.Error
+      #96: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2duplicatePseudoHeaderError.Error
+      #97: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.http2gzipReader.Close
+      #98: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.http2gzipReader.Close
+      #99: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.http2gzipReader.Read
+      #100: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.http2gzipReader.Read
+      #101: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2headerFieldNameError.Error
+      #102: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2headerFieldNameError.Error
+      #103: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2headerFieldValueError.Error
+      #104: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2headerFieldValueError.Error
+      #105: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2pseudoHeaderError.Error
+      #106: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2pseudoHeaderError.Error
+      #107: internal/backend/openai.go:244:24: backend.OpenAIBackend.Chat calls io.ReadAll, which calls http.http2requestBody.Read
+      #108: internal/backend/openai.go:244:24: backend.OpenAIBackend.Chat calls io.ReadAll, which calls http.http2requestBody.Read
+      #109: internal/protocol/stream.go:281:18: protocol.OpenAISSEWriter.Finish calls http.http2responseWriter.Flush
+      #110: internal/protocol/stream.go:281:18: protocol.OpenAISSEWriter.Finish calls http.http2responseWriter.Flush
+      #111: internal/protocol/stream.go:276:24: protocol.OpenAISSEWriter.Finish calls http.http2responseWriter.Write
+      #112: internal/protocol/stream.go:276:24: protocol.OpenAISSEWriter.Finish calls http.http2responseWriter.Write
+      #113: internal/protocol/stream.go:392:15: protocol.WriteOpenAIError calls http.http2responseWriter.WriteHeader
+      #114: internal/protocol/stream.go:392:15: protocol.WriteOpenAIError calls http.http2responseWriter.WriteHeader
+      #115: internal/compat/stream.go:91:30: compat.TranslateStream calls bufio.Writer.WriteString, which calls http.http2responseWriter.WriteString
+      #116: internal/compat/stream.go:91:30: compat.TranslateStream calls bufio.Writer.WriteString, which calls http.http2responseWriter.WriteString
+      #117: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.http2stickyErrWriter.Write
+      #118: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.http2stickyErrWriter.Write
+      #119: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.http2transportResponseBody.Close
+      #120: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.http2transportResponseBody.Close
+      #121: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.http2transportResponseBody.Read
+      #122: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.http2transportResponseBody.Read
+      #123: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2writeData.String
+      #124: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2writeData.String
+      #125: tools/apex/faultkit/matrix.go:161:13: faultkit.Runner.Close calls httptest.Server.Close, which eventually calls http.loggingConn.Close
+      #126: tools/apex/faultkit/matrix.go:161:13: faultkit.Runner.Close calls httptest.Server.Close, which eventually calls http.loggingConn.Close
+      #127: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.loggingConn.Read
+      #128: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.loggingConn.Read
+      #129: tools/apex/faultmatrix/main.go:282:13: faultmatrix.main calls fmt.Fprintf, which calls http.loggingConn.Write
+      #130: tools/apex/faultmatrix/main.go:282:13: faultmatrix.main calls fmt.Fprintf, which calls http.loggingConn.Write
+      #131: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.maxBytesReader.Read
+      #132: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.maxBytesReader.Read
+      #133: internal/controlplane/config.go:956:60: controlplane.Config.Validate calls os.Getenv, which eventually calls http.onceCloseListener.Close
+      #134: internal/controlplane/config.go:956:60: controlplane.Config.Validate calls os.Getenv, which eventually calls http.onceCloseListener.Close
+      #135: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.persistConn.Read
+      #136: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.persistConn.Read
+      #137: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.persistConnWriter.ReadFrom
+      #138: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.persistConnWriter.ReadFrom
+      #139: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.persistConnWriter.Write
+      #140: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.persistConnWriter.Write
+      #141: internal/backend/openai.go:244:24: backend.OpenAIBackend.Chat calls io.ReadAll, which calls http.readTrackingBody.Read
+      #142: internal/backend/openai.go:244:24: backend.OpenAIBackend.Chat calls io.ReadAll, which calls http.readTrackingBody.Read
+      #143: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.readWriteCloserBody.Read
+      #144: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.readWriteCloserBody.Read
+      #145: internal/protocol/stream.go:281:18: protocol.OpenAISSEWriter.Finish calls http.response.Flush
+      #146: internal/protocol/stream.go:281:18: protocol.OpenAISSEWriter.Finish calls http.response.Flush
+      #147: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.response.ReadFrom
+      #148: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.response.ReadFrom
+      #149: internal/protocol/stream.go:276:24: protocol.OpenAISSEWriter.Finish calls http.response.Write
+      #150: internal/protocol/stream.go:276:24: protocol.OpenAISSEWriter.Finish calls http.response.Write
+      #151: internal/protocol/stream.go:392:15: protocol.WriteOpenAIError calls http.response.WriteHeader
+      #152: internal/protocol/stream.go:392:15: protocol.WriteOpenAIError calls http.response.WriteHeader
+      #153: internal/compat/stream.go:91:30: compat.TranslateStream calls bufio.Writer.WriteString, which calls http.response.WriteString
+      #154: internal/compat/stream.go:91:30: compat.TranslateStream calls bufio.Writer.WriteString, which calls http.response.WriteString
+      #155: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.transportReadFromServerError.Error
+      #156: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.transportReadFromServerError.Error
+
+Vulnerability #4: GO-2026-6613
+    HTTP/1 server connection desynchronization after 2xx CONNECT response in
+    net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6613
+  Standard library
+    Found in: net/http@go1.24.13
+    Fixed in: net/http@go1.26.9
+    Example traces found:
+      #1: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which eventually calls http.CanonicalHeaderKey
+      #2: tools/apex/faultkit/matrix.go:635:31: faultkit.Runner.Run calls http.Client.CloseIdleConnections
+      #3: internal/backend/openai.go:110:32: backend.OpenAIBackend.Health calls http.Client.Do
+      #4: tools/apex/faultmatrix/main.go:118:24: faultmatrix.binTarget.launch calls http.Get
+      #5: tools/ascension/perfmock/main.go:25:17: perfmock.main calls http.HandleFunc
+      #6: tools/phase11/masi_binding_replay/main.go:186:14: masi_binding_replay.main calls http.HandlerFunc.ServeHTTP
+      #7: internal/protocol/stream.go:392:15: protocol.WriteOpenAIError calls http.http2responseWriter.WriteHeader, which eventually calls http.Header.Del
+      #8: internal/protocol/stream.go:400:30: protocol.ParseRetryAfter calls http.Header.Get
+      #9: internal/protocol/stream.go:391:16: protocol.WriteOpenAIError calls http.Header.Set
+      #10: tools/ascension/perfmock/main.go:53:21: perfmock.main calls http.ListenAndServe
+      #11: tools/apex/loadgen/main.go:234:30: loadgen.main calls http.NewRequest
+      #12: internal/backend/openai.go:105:41: backend.OpenAIBackend.Health calls http.NewRequestWithContext
+      #13: tools/phase11/masi_binding_replay/main.go:182:29: masi_binding_replay.main calls httptest.NewRequest, which eventually calls http.ReadRequest
+      #14: internal/gateway/gateway.go:190:13: gateway.Gateway.Routes calls http.ServeMux.Handle
+      #15: internal/gateway/gateway.go:177:16: gateway.Gateway.Routes calls http.ServeMux.HandleFunc
+      #16: tools/apex/faultkit/upstream.go:78:12: faultkit.Upstream.Stop calls http.Server.Close
+      #17: tools/phase13/loadharness/main.go:314:30: loadharness.runMock calls http.Server.ListenAndServe
+      #18: cmd/gateway/main.go:171:31: gateway.run calls http.Server.ListenAndServeTLS
+      #19: tools/ascension/repro502/main.go:414:2: repro502.main calls http.Server.Serve
+      #20: tools/apex/faultkit/matrix.go:161:13: faultkit.Runner.Close calls httptest.Server.Close, which calls http.Server.SetKeepAlivesEnabled
+      #21: cmd/gateway/main.go:188:18: gateway.run calls http.Server.Shutdown
+      #22: tools/phase13/loadharness/main.go:179:2: loadharness.driveCell calls http.Transport.CloseIdleConnections
+      #23: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.body.Close
+      #24: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.body.Read
+      #25: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.bodyEOFSignal.Close
+      #26: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.bodyEOFSignal.Read
+      #27: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.bodyLocked.Read
+      #28: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.bufioFlushWriter.Write
+      #29: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.cancelTimerBody.Close
+      #30: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.cancelTimerBody.Read
+      #31: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.checkConnErrorWriter.Write
+      #32: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.chunkWriter.Write
+      #33: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.connReader.Read
+      #34: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.http2transportResponseBody.Close, which eventually calls http.expectContinueReader.Close
+      #35: internal/backend/openai.go:244:24: backend.OpenAIBackend.Chat calls io.ReadAll, which calls http.expectContinueReader.Read
+      #36: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.gzipReader.Close
+      #37: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.gzipReader.Read
+      #38: tools/apex/faultkit/matrix.go:161:13: faultkit.Runner.Close calls httptest.Server.Close, which eventually calls http.loggingConn.Close
+      #39: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.loggingConn.Read
+      #40: tools/apex/faultmatrix/main.go:282:13: faultmatrix.main calls fmt.Fprintf, which calls http.loggingConn.Write
+      #41: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.maxBytesReader.Read
+      #42: internal/controlplane/config.go:956:60: controlplane.Config.Validate calls os.Getenv, which eventually calls http.onceCloseListener.Close
+      #43: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.persistConn.Read
+      #44: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.persistConnWriter.ReadFrom
+      #45: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.persistConnWriter.Write
+      #46: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.http2transportResponseBody.Close, which eventually calls http.readTrackingBody.Close
+      #47: internal/backend/openai.go:244:24: backend.OpenAIBackend.Chat calls io.ReadAll, which calls http.readTrackingBody.Read
+      #48: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.readWriteCloserBody.Read
+      #49: internal/protocol/stream.go:281:18: protocol.OpenAISSEWriter.Finish calls http.response.Flush
+      #50: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.response.ReadFrom
+      #51: internal/protocol/stream.go:276:24: protocol.OpenAISSEWriter.Finish calls http.response.Write
+      #52: internal/protocol/stream.go:392:15: protocol.WriteOpenAIError calls http.response.WriteHeader
+      #53: internal/compat/stream.go:91:30: compat.TranslateStream calls bufio.Writer.WriteString, which calls http.response.WriteString
+      #54: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.transportReadFromServerError.Error
+
+Vulnerability #5: GO-2026-6612
+    Double flow control refund on HTTP/2 server streams in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6612
+  Standard library
+    Found in: net/http@go1.24.13
+    Fixed in: net/http@go1.26.9
+    Example traces found:
+      #1: internal/controlplane/config.go:956:60: controlplane.Config.Validate calls os.Getenv, which eventually calls http.CanonicalHeaderKey
+      #2: internal/controlplane/config.go:956:60: controlplane.Config.Validate calls os.Getenv, which eventually calls http.CanonicalHeaderKey
+      #3: tools/apex/faultkit/matrix.go:635:31: faultkit.Runner.Run calls http.Client.CloseIdleConnections
+      #4: tools/apex/faultkit/matrix.go:635:31: faultkit.Runner.Run calls http.Client.CloseIdleConnections
+      #5: internal/backend/openai.go:110:32: backend.OpenAIBackend.Health calls http.Client.Do
+      #6: internal/backend/openai.go:110:32: backend.OpenAIBackend.Health calls http.Client.Do
+      #7: tools/apex/faultmatrix/main.go:118:24: faultmatrix.binTarget.launch calls http.Get
+      #8: tools/apex/faultmatrix/main.go:118:24: faultmatrix.binTarget.launch calls http.Get
+      #9: tools/ascension/perfmock/main.go:25:17: perfmock.main calls http.HandleFunc
+      #10: tools/ascension/perfmock/main.go:25:17: perfmock.main calls http.HandleFunc
+      #11: tools/phase11/masi_binding_replay/main.go:186:14: masi_binding_replay.main calls http.HandlerFunc.ServeHTTP
+      #12: tools/phase11/masi_binding_replay/main.go:186:14: masi_binding_replay.main calls http.HandlerFunc.ServeHTTP
+      #13: internal/protocol/stream.go:400:30: protocol.ParseRetryAfter calls http.Header.Get
+      #14: internal/protocol/stream.go:400:30: protocol.ParseRetryAfter calls http.Header.Get
+      #15: internal/protocol/stream.go:391:16: protocol.WriteOpenAIError calls http.Header.Set
+      #16: internal/protocol/stream.go:391:16: protocol.WriteOpenAIError calls http.Header.Set
+      #17: tools/ascension/perfmock/main.go:53:21: perfmock.main calls http.ListenAndServe
+      #18: tools/ascension/perfmock/main.go:53:21: perfmock.main calls http.ListenAndServe
+      #19: tools/apex/loadgen/main.go:234:30: loadgen.main calls http.NewRequest
+      #20: tools/apex/loadgen/main.go:234:30: loadgen.main calls http.NewRequest
+      #21: internal/backend/openai.go:105:41: backend.OpenAIBackend.Health calls http.NewRequestWithContext
+      #22: internal/backend/openai.go:105:41: backend.OpenAIBackend.Health calls http.NewRequestWithContext
+      #23: tools/phase11/masi_binding_replay/main.go:182:29: masi_binding_replay.main calls httptest.NewRequest, which eventually calls http.ReadRequest
+      #24: tools/phase11/masi_binding_replay/main.go:182:29: masi_binding_replay.main calls httptest.NewRequest, which eventually calls http.ReadRequest
+      #25: internal/gateway/gateway.go:190:13: gateway.Gateway.Routes calls http.ServeMux.Handle
+      #26: internal/gateway/gateway.go:190:13: gateway.Gateway.Routes calls http.ServeMux.Handle
+      #27: internal/gateway/gateway.go:177:16: gateway.Gateway.Routes calls http.ServeMux.HandleFunc
+      #28: internal/gateway/gateway.go:177:16: gateway.Gateway.Routes calls http.ServeMux.HandleFunc
+      #29: tools/apex/faultkit/upstream.go:78:12: faultkit.Upstream.Stop calls http.Server.Close
+      #30: tools/apex/faultkit/upstream.go:78:12: faultkit.Upstream.Stop calls http.Server.Close
+      #31: tools/phase13/loadharness/main.go:314:30: loadharness.runMock calls http.Server.ListenAndServe
+      #32: tools/phase13/loadharness/main.go:314:30: loadharness.runMock calls http.Server.ListenAndServe
+      #33: cmd/gateway/main.go:171:31: gateway.run calls http.Server.ListenAndServeTLS
+      #34: cmd/gateway/main.go:171:31: gateway.run calls http.Server.ListenAndServeTLS
+      #35: tools/ascension/repro502/main.go:414:2: repro502.main calls http.Server.Serve
+      #36: tools/ascension/repro502/main.go:414:2: repro502.main calls http.Server.Serve
+      #37: tools/apex/faultkit/matrix.go:161:13: faultkit.Runner.Close calls httptest.Server.Close, which calls http.Server.SetKeepAlivesEnabled
+      #38: tools/apex/faultkit/matrix.go:161:13: faultkit.Runner.Close calls httptest.Server.Close, which calls http.Server.SetKeepAlivesEnabled
+      #39: cmd/gateway/main.go:188:18: gateway.run calls http.Server.Shutdown
+      #40: cmd/gateway/main.go:188:18: gateway.run calls http.Server.Shutdown
+      #41: tools/phase13/loadharness/main.go:179:2: loadharness.driveCell calls http.Transport.CloseIdleConnections
+      #42: tools/phase13/loadharness/main.go:179:2: loadharness.driveCell calls http.Transport.CloseIdleConnections
+      #43: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.body.Close
+      #44: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.body.Close
+      #45: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.body.Read
+      #46: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.body.Read
+      #47: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.bodyEOFSignal.Close
+      #48: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.bodyEOFSignal.Close
+      #49: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.bodyEOFSignal.Read
+      #50: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.bodyEOFSignal.Read
+      #51: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.bodyLocked.Read
+      #52: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.bodyLocked.Read
+      #53: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.bufioFlushWriter.Write
+      #54: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.bufioFlushWriter.Write
+      #55: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.cancelTimerBody.Close
+      #56: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.cancelTimerBody.Close
+      #57: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.cancelTimerBody.Read
+      #58: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.cancelTimerBody.Read
+      #59: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.checkConnErrorWriter.Write
+      #60: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.checkConnErrorWriter.Write
+      #61: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.chunkWriter.Write
+      #62: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.chunkWriter.Write
+      #63: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.connReader.Read
+      #64: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.connReader.Read
+      #65: internal/backend/openai.go:244:24: backend.OpenAIBackend.Chat calls io.ReadAll, which calls http.expectContinueReader.Read
+      #66: internal/backend/openai.go:244:24: backend.OpenAIBackend.Chat calls io.ReadAll, which calls http.expectContinueReader.Read
+      #67: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.gzipReader.Close
+      #68: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.gzipReader.Close
+      #69: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.gzipReader.Read
+      #70: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.gzipReader.Read
+      #71: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2ConnectionError.Error
+      #72: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2ConnectionError.Error
+      #73: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2ErrCode.String
+      #74: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2ErrCode.String
+      #75: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2FrameHeader.String
+      #76: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2FrameHeader.String
+      #77: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2FrameType.String
+      #78: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2FrameType.String
+      #79: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2FrameWriteRequest.String
+      #80: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2FrameWriteRequest.String
+      #81: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2GoAwayError.Error
+      #82: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2GoAwayError.Error
+      #83: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2Setting.String
+      #84: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2Setting.String
+      #85: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2SettingID.String
+      #86: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2SettingID.String
+      #87: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2StreamError.Error
+      #88: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2StreamError.Error
+      #89: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.http2bufferedWriterTimeoutWriter.Write
+      #90: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.http2bufferedWriterTimeoutWriter.Write
+      #91: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.http2chunkWriter.Write
+      #92: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.http2chunkWriter.Write
+      #93: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2connError.Error
+      #94: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2connError.Error
+      #95: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2duplicatePseudoHeaderError.Error
+      #96: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2duplicatePseudoHeaderError.Error
+      #97: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.http2gzipReader.Close
+      #98: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.http2gzipReader.Close
+      #99: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.http2gzipReader.Read
+      #100: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.http2gzipReader.Read
+      #101: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2headerFieldNameError.Error
+      #102: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2headerFieldNameError.Error
+      #103: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2headerFieldValueError.Error
+      #104: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2headerFieldValueError.Error
+      #105: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2pseudoHeaderError.Error
+      #106: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2pseudoHeaderError.Error
+      #107: internal/backend/openai.go:244:24: backend.OpenAIBackend.Chat calls io.ReadAll, which calls http.http2requestBody.Read
+      #108: internal/backend/openai.go:244:24: backend.OpenAIBackend.Chat calls io.ReadAll, which calls http.http2requestBody.Read
+      #109: internal/protocol/stream.go:281:18: protocol.OpenAISSEWriter.Finish calls http.http2responseWriter.Flush
+      #110: internal/protocol/stream.go:281:18: protocol.OpenAISSEWriter.Finish calls http.http2responseWriter.Flush
+      #111: internal/protocol/stream.go:276:24: protocol.OpenAISSEWriter.Finish calls http.http2responseWriter.Write
+      #112: internal/protocol/stream.go:276:24: protocol.OpenAISSEWriter.Finish calls http.http2responseWriter.Write
+      #113: internal/protocol/stream.go:392:15: protocol.WriteOpenAIError calls http.http2responseWriter.WriteHeader
+      #114: internal/protocol/stream.go:392:15: protocol.WriteOpenAIError calls http.http2responseWriter.WriteHeader
+      #115: internal/compat/stream.go:91:30: compat.TranslateStream calls bufio.Writer.WriteString, which calls http.http2responseWriter.WriteString
+      #116: internal/compat/stream.go:91:30: compat.TranslateStream calls bufio.Writer.WriteString, which calls http.http2responseWriter.WriteString
+      #117: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.http2stickyErrWriter.Write
+      #118: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.http2stickyErrWriter.Write
+      #119: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.http2transportResponseBody.Close
+      #120: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.http2transportResponseBody.Close
+      #121: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.http2transportResponseBody.Read
+      #122: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.http2transportResponseBody.Read
+      #123: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2writeData.String
+      #124: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2writeData.String
+      #125: tools/apex/faultkit/matrix.go:161:13: faultkit.Runner.Close calls httptest.Server.Close, which eventually calls http.loggingConn.Close
+      #126: tools/apex/faultkit/matrix.go:161:13: faultkit.Runner.Close calls httptest.Server.Close, which eventually calls http.loggingConn.Close
+      #127: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.loggingConn.Read
+      #128: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.loggingConn.Read
+      #129: tools/apex/faultmatrix/main.go:282:13: faultmatrix.main calls fmt.Fprintf, which calls http.loggingConn.Write
+      #130: tools/apex/faultmatrix/main.go:282:13: faultmatrix.main calls fmt.Fprintf, which calls http.loggingConn.Write
+      #131: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.maxBytesReader.Read
+      #132: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.maxBytesReader.Read
+      #133: internal/controlplane/config.go:956:60: controlplane.Config.Validate calls os.Getenv, which eventually calls http.onceCloseListener.Close
+      #134: internal/controlplane/config.go:956:60: controlplane.Config.Validate calls os.Getenv, which eventually calls http.onceCloseListener.Close
+      #135: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.persistConn.Read
+      #136: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.persistConn.Read
+      #137: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.persistConnWriter.ReadFrom
+      #138: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.persistConnWriter.ReadFrom
+      #139: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.persistConnWriter.Write
+      #140: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.persistConnWriter.Write
+      #141: internal/backend/openai.go:244:24: backend.OpenAIBackend.Chat calls io.ReadAll, which calls http.readTrackingBody.Read
+      #142: internal/backend/openai.go:244:24: backend.OpenAIBackend.Chat calls io.ReadAll, which calls http.readTrackingBody.Read
+      #143: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.readWriteCloserBody.Read
+      #144: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.readWriteCloserBody.Read
+      #145: internal/protocol/stream.go:281:18: protocol.OpenAISSEWriter.Finish calls http.response.Flush
+      #146: internal/protocol/stream.go:281:18: protocol.OpenAISSEWriter.Finish calls http.response.Flush
+      #147: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.response.ReadFrom
+      #148: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.response.ReadFrom
+      #149: internal/protocol/stream.go:276:24: protocol.OpenAISSEWriter.Finish calls http.response.Write
+      #150: internal/protocol/stream.go:276:24: protocol.OpenAISSEWriter.Finish calls http.response.Write
+      #151: internal/protocol/stream.go:392:15: protocol.WriteOpenAIError calls http.response.WriteHeader
+      #152: internal/protocol/stream.go:392:15: protocol.WriteOpenAIError calls http.response.WriteHeader
+      #153: internal/compat/stream.go:91:30: compat.TranslateStream calls bufio.Writer.WriteString, which calls http.response.WriteString
+      #154: internal/compat/stream.go:91:30: compat.TranslateStream calls bufio.Writer.WriteString, which calls http.response.WriteString
+      #155: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.transportReadFromServerError.Error
+      #156: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.transportReadFromServerError.Error
+
+Vulnerability #6: GO-2026-6611
+    Excessive CPU consumption from repeated initial window changes in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6611
+  Standard library
+    Found in: net/http@go1.24.13
+    Fixed in: net/http@go1.26.9
+    Example traces found:
+      #1: internal/controlplane/config.go:956:60: controlplane.Config.Validate calls os.Getenv, which eventually calls http.CanonicalHeaderKey
+      #2: internal/controlplane/config.go:956:60: controlplane.Config.Validate calls os.Getenv, which eventually calls http.CanonicalHeaderKey
+      #3: tools/apex/faultkit/matrix.go:635:31: faultkit.Runner.Run calls http.Client.CloseIdleConnections
+      #4: tools/apex/faultkit/matrix.go:635:31: faultkit.Runner.Run calls http.Client.CloseIdleConnections
+      #5: internal/backend/openai.go:110:32: backend.OpenAIBackend.Health calls http.Client.Do
+      #6: internal/backend/openai.go:110:32: backend.OpenAIBackend.Health calls http.Client.Do
+      #7: tools/apex/faultmatrix/main.go:118:24: faultmatrix.binTarget.launch calls http.Get
+      #8: tools/apex/faultmatrix/main.go:118:24: faultmatrix.binTarget.launch calls http.Get
+      #9: tools/ascension/perfmock/main.go:25:17: perfmock.main calls http.HandleFunc
+      #10: tools/ascension/perfmock/main.go:25:17: perfmock.main calls http.HandleFunc
+      #11: tools/phase11/masi_binding_replay/main.go:186:14: masi_binding_replay.main calls http.HandlerFunc.ServeHTTP
+      #12: tools/phase11/masi_binding_replay/main.go:186:14: masi_binding_replay.main calls http.HandlerFunc.ServeHTTP
+      #13: internal/protocol/stream.go:400:30: protocol.ParseRetryAfter calls http.Header.Get
+      #14: internal/protocol/stream.go:400:30: protocol.ParseRetryAfter calls http.Header.Get
+      #15: internal/protocol/stream.go:391:16: protocol.WriteOpenAIError calls http.Header.Set
+      #16: internal/protocol/stream.go:391:16: protocol.WriteOpenAIError calls http.Header.Set
+      #17: tools/ascension/perfmock/main.go:53:21: perfmock.main calls http.ListenAndServe
+      #18: tools/ascension/perfmock/main.go:53:21: perfmock.main calls http.ListenAndServe
+      #19: tools/apex/loadgen/main.go:234:30: loadgen.main calls http.NewRequest
+      #20: tools/apex/loadgen/main.go:234:30: loadgen.main calls http.NewRequest
+      #21: internal/backend/openai.go:105:41: backend.OpenAIBackend.Health calls http.NewRequestWithContext
+      #22: internal/backend/openai.go:105:41: backend.OpenAIBackend.Health calls http.NewRequestWithContext
+      #23: tools/phase11/masi_binding_replay/main.go:182:29: masi_binding_replay.main calls httptest.NewRequest, which eventually calls http.ReadRequest
+      #24: tools/phase11/masi_binding_replay/main.go:182:29: masi_binding_replay.main calls httptest.NewRequest, which eventually calls http.ReadRequest
+      #25: internal/gateway/gateway.go:190:13: gateway.Gateway.Routes calls http.ServeMux.Handle
+      #26: internal/gateway/gateway.go:190:13: gateway.Gateway.Routes calls http.ServeMux.Handle
+      #27: internal/gateway/gateway.go:177:16: gateway.Gateway.Routes calls http.ServeMux.HandleFunc
+      #28: internal/gateway/gateway.go:177:16: gateway.Gateway.Routes calls http.ServeMux.HandleFunc
+      #29: tools/apex/faultkit/upstream.go:78:12: faultkit.Upstream.Stop calls http.Server.Close
+      #30: tools/apex/faultkit/upstream.go:78:12: faultkit.Upstream.Stop calls http.Server.Close
+      #31: tools/phase13/loadharness/main.go:314:30: loadharness.runMock calls http.Server.ListenAndServe
+      #32: tools/phase13/loadharness/main.go:314:30: loadharness.runMock calls http.Server.ListenAndServe
+      #33: cmd/gateway/main.go:171:31: gateway.run calls http.Server.ListenAndServeTLS
+      #34: cmd/gateway/main.go:171:31: gateway.run calls http.Server.ListenAndServeTLS
+      #35: tools/ascension/repro502/main.go:414:2: repro502.main calls http.Server.Serve
+      #36: tools/ascension/repro502/main.go:414:2: repro502.main calls http.Server.Serve
+      #37: tools/apex/faultkit/matrix.go:161:13: faultkit.Runner.Close calls httptest.Server.Close, which calls http.Server.SetKeepAlivesEnabled
+      #38: tools/apex/faultkit/matrix.go:161:13: faultkit.Runner.Close calls httptest.Server.Close, which calls http.Server.SetKeepAlivesEnabled
+      #39: cmd/gateway/main.go:188:18: gateway.run calls http.Server.Shutdown
+      #40: cmd/gateway/main.go:188:18: gateway.run calls http.Server.Shutdown
+      #41: tools/phase13/loadharness/main.go:179:2: loadharness.driveCell calls http.Transport.CloseIdleConnections
+      #42: tools/phase13/loadharness/main.go:179:2: loadharness.driveCell calls http.Transport.CloseIdleConnections
+      #43: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.body.Close
+      #44: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.body.Close
+      #45: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.body.Read
+      #46: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.body.Read
+      #47: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.bodyEOFSignal.Close
+      #48: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.bodyEOFSignal.Close
+      #49: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.bodyEOFSignal.Read
+      #50: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.bodyEOFSignal.Read
+      #51: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.bodyLocked.Read
+      #52: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.bodyLocked.Read
+      #53: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.bufioFlushWriter.Write
+      #54: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.bufioFlushWriter.Write
+      #55: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.cancelTimerBody.Close
+      #56: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.cancelTimerBody.Close
+      #57: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.cancelTimerBody.Read
+      #58: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.cancelTimerBody.Read
+      #59: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.checkConnErrorWriter.Write
+      #60: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.checkConnErrorWriter.Write
+      #61: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.chunkWriter.Write
+      #62: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.chunkWriter.Write
+      #63: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.connReader.Read
+      #64: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.connReader.Read
+      #65: internal/backend/openai.go:244:24: backend.OpenAIBackend.Chat calls io.ReadAll, which calls http.expectContinueReader.Read
+      #66: internal/backend/openai.go:244:24: backend.OpenAIBackend.Chat calls io.ReadAll, which calls http.expectContinueReader.Read
+      #67: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.gzipReader.Close
+      #68: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.gzipReader.Close
+      #69: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.gzipReader.Read
+      #70: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.gzipReader.Read
+      #71: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2ConnectionError.Error
+      #72: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2ConnectionError.Error
+      #73: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2ErrCode.String
+      #74: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2ErrCode.String
+      #75: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2FrameHeader.String
+      #76: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2FrameHeader.String
+      #77: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2FrameType.String
+      #78: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2FrameType.String
+      #79: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2FrameWriteRequest.String
+      #80: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2FrameWriteRequest.String
+      #81: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2GoAwayError.Error
+      #82: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2GoAwayError.Error
+      #83: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2Setting.String
+      #84: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2Setting.String
+      #85: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2SettingID.String
+      #86: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2SettingID.String
+      #87: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2StreamError.Error
+      #88: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2StreamError.Error
+      #89: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.http2bufferedWriterTimeoutWriter.Write
+      #90: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.http2bufferedWriterTimeoutWriter.Write
+      #91: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.http2chunkWriter.Write
+      #92: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.http2chunkWriter.Write
+      #93: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2connError.Error
+      #94: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2connError.Error
+      #95: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2duplicatePseudoHeaderError.Error
+      #96: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2duplicatePseudoHeaderError.Error
+      #97: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.http2gzipReader.Close
+      #98: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.http2gzipReader.Close
+      #99: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.http2gzipReader.Read
+      #100: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.http2gzipReader.Read
+      #101: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2headerFieldNameError.Error
+      #102: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2headerFieldNameError.Error
+      #103: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2headerFieldValueError.Error
+      #104: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2headerFieldValueError.Error
+      #105: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2pseudoHeaderError.Error
+      #106: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2pseudoHeaderError.Error
+      #107: internal/backend/openai.go:244:24: backend.OpenAIBackend.Chat calls io.ReadAll, which calls http.http2requestBody.Read
+      #108: internal/backend/openai.go:244:24: backend.OpenAIBackend.Chat calls io.ReadAll, which calls http.http2requestBody.Read
+      #109: internal/protocol/stream.go:281:18: protocol.OpenAISSEWriter.Finish calls http.http2responseWriter.Flush
+      #110: internal/protocol/stream.go:281:18: protocol.OpenAISSEWriter.Finish calls http.http2responseWriter.Flush
+      #111: internal/protocol/stream.go:276:24: protocol.OpenAISSEWriter.Finish calls http.http2responseWriter.Write
+      #112: internal/protocol/stream.go:276:24: protocol.OpenAISSEWriter.Finish calls http.http2responseWriter.Write
+      #113: internal/protocol/stream.go:392:15: protocol.WriteOpenAIError calls http.http2responseWriter.WriteHeader
+      #114: internal/protocol/stream.go:392:15: protocol.WriteOpenAIError calls http.http2responseWriter.WriteHeader
+      #115: internal/compat/stream.go:91:30: compat.TranslateStream calls bufio.Writer.WriteString, which calls http.http2responseWriter.WriteString
+      #116: internal/compat/stream.go:91:30: compat.TranslateStream calls bufio.Writer.WriteString, which calls http.http2responseWriter.WriteString
+      #117: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.http2stickyErrWriter.Write
+      #118: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.http2stickyErrWriter.Write
+      #119: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.http2transportResponseBody.Close
+      #120: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.http2transportResponseBody.Close
+      #121: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.http2transportResponseBody.Read
+      #122: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.http2transportResponseBody.Read
+      #123: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2writeData.String
+      #124: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2writeData.String
+      #125: tools/apex/faultkit/matrix.go:161:13: faultkit.Runner.Close calls httptest.Server.Close, which eventually calls http.loggingConn.Close
+      #126: tools/apex/faultkit/matrix.go:161:13: faultkit.Runner.Close calls httptest.Server.Close, which eventually calls http.loggingConn.Close
+      #127: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.loggingConn.Read
+      #128: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.loggingConn.Read
+      #129: tools/apex/faultmatrix/main.go:282:13: faultmatrix.main calls fmt.Fprintf, which calls http.loggingConn.Write
+      #130: tools/apex/faultmatrix/main.go:282:13: faultmatrix.main calls fmt.Fprintf, which calls http.loggingConn.Write
+      #131: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.maxBytesReader.Read
+      #132: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.maxBytesReader.Read
+      #133: internal/controlplane/config.go:956:60: controlplane.Config.Validate calls os.Getenv, which eventually calls http.onceCloseListener.Close
+      #134: internal/controlplane/config.go:956:60: controlplane.Config.Validate calls os.Getenv, which eventually calls http.onceCloseListener.Close
+      #135: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.persistConn.Read
+      #136: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.persistConn.Read
+      #137: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.persistConnWriter.ReadFrom
+      #138: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.persistConnWriter.ReadFrom
+      #139: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.persistConnWriter.Write
+      #140: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.persistConnWriter.Write
+      #141: internal/backend/openai.go:244:24: backend.OpenAIBackend.Chat calls io.ReadAll, which calls http.readTrackingBody.Read
+      #142: internal/backend/openai.go:244:24: backend.OpenAIBackend.Chat calls io.ReadAll, which calls http.readTrackingBody.Read
+      #143: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.readWriteCloserBody.Read
+      #144: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.readWriteCloserBody.Read
+      #145: internal/protocol/stream.go:281:18: protocol.OpenAISSEWriter.Finish calls http.response.Flush
+      #146: internal/protocol/stream.go:281:18: protocol.OpenAISSEWriter.Finish calls http.response.Flush
+      #147: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.response.ReadFrom
+      #148: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.response.ReadFrom
+      #149: internal/protocol/stream.go:276:24: protocol.OpenAISSEWriter.Finish calls http.response.Write
+      #150: internal/protocol/stream.go:276:24: protocol.OpenAISSEWriter.Finish calls http.response.Write
+      #151: internal/protocol/stream.go:392:15: protocol.WriteOpenAIError calls http.response.WriteHeader
+      #152: internal/protocol/stream.go:392:15: protocol.WriteOpenAIError calls http.response.WriteHeader
+      #153: internal/compat/stream.go:91:30: compat.TranslateStream calls bufio.Writer.WriteString, which calls http.response.WriteString
+      #154: internal/compat/stream.go:91:30: compat.TranslateStream calls bufio.Writer.WriteString, which calls http.response.WriteString
+      #155: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.transportReadFromServerError.Error
+      #156: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.transportReadFromServerError.Error
+
+Vulnerability #7: GO-2026-6610
+    HTTP/2 transport accepts malformed framing-related headers in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6610
+  Standard library
+    Found in: net/http@go1.24.13
+    Fixed in: net/http@go1.26.9
+    Example traces found:
+      #1: tools/apex/faultkit/matrix.go:635:31: faultkit.Runner.Run calls http.Client.CloseIdleConnections
+      #2: tools/apex/faultkit/matrix.go:635:31: faultkit.Runner.Run calls http.Client.CloseIdleConnections
+      #3: internal/backend/openai.go:110:32: backend.OpenAIBackend.Health calls http.Client.Do
+      #4: internal/backend/openai.go:110:32: backend.OpenAIBackend.Health calls http.Client.Do
+      #5: tools/apex/faultmatrix/main.go:118:24: faultmatrix.binTarget.launch calls http.Get
+      #6: tools/apex/faultmatrix/main.go:118:24: faultmatrix.binTarget.launch calls http.Get
+      #7: tools/phase13/loadharness/main.go:179:2: loadharness.driveCell calls http.Transport.CloseIdleConnections
+      #8: tools/phase13/loadharness/main.go:179:2: loadharness.driveCell calls http.Transport.CloseIdleConnections
+
+Vulnerability #8: GO-2026-6608
+    Memory limit bypass when parsing MIME headers in net/textproto,
+    mime/multipart
+  More info: https://pkg.go.dev/vuln/GO-2026-6608
+  Standard library
+    Found in: mime/multipart@go1.24.13
+    Fixed in: mime/multipart@go1.26.9
+    Example traces found:
+      #1: tools/phase11/masi_binding_replay/main.go:186:14: masi_binding_replay.main calls http.HandlerFunc.ServeHTTP, which eventually calls multipart.Reader.ReadForm
+      #2: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.body.Read, which eventually calls textproto.Reader.ReadMIMEHeader
+
+Vulnerability #9: GO-2026-6607
+    Reject malformed ECH outer extension references in crypto/tls
+  More info: https://pkg.go.dev/vuln/GO-2026-6607
+  Standard library
+    Found in: crypto/tls@go1.24.13
+    Fixed in: crypto/tls@go1.26.9
+    Example traces found:
+      #1: tools/ascension/repro502/main.go:414:2: repro502.main calls http.Server.Serve, which eventually calls tls.Conn.HandshakeContext
+      #2: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.readWriteCloserBody.Read, which calls tls.Conn.Read
+      #3: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls tls.Conn.Write
+      #4: internal/backend/openai.go:110:32: backend.OpenAIBackend.Health calls http.Client.Do, which eventually calls tls.Dialer.DialContext
+
+Vulnerability #10: GO-2026-6605
+    HTTP/1 client connection desynchronization after CONNECT rejection in
+    net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6605
+  Standard library
+    Found in: net/http@go1.24.13
+    Fixed in: net/http@go1.26.9
+    Example traces found:
+      #1: tools/apex/faultkit/matrix.go:635:31: faultkit.Runner.Run calls http.Client.CloseIdleConnections
+      #2: internal/backend/openai.go:110:32: backend.OpenAIBackend.Health calls http.Client.Do
+      #3: tools/apex/faultmatrix/main.go:118:24: faultmatrix.binTarget.launch calls http.Get
+      #4: tools/phase13/loadharness/main.go:179:2: loadharness.driveCell calls http.Transport.CloseIdleConnections
+
+Vulnerability #11: GO-2026-6603
+    HTTP/2 server memory exhaustion due to Trailer headers in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6603
+  Standard library
+    Found in: net/http@go1.24.13
+    Fixed in: net/http@go1.26.9
+    Example traces found:
+      #1: internal/controlplane/config.go:956:60: controlplane.Config.Validate calls os.Getenv, which eventually calls http.CanonicalHeaderKey
+      #2: internal/controlplane/config.go:956:60: controlplane.Config.Validate calls os.Getenv, which eventually calls http.CanonicalHeaderKey
+      #3: tools/apex/faultkit/matrix.go:635:31: faultkit.Runner.Run calls http.Client.CloseIdleConnections
+      #4: tools/apex/faultkit/matrix.go:635:31: faultkit.Runner.Run calls http.Client.CloseIdleConnections
+      #5: internal/backend/openai.go:110:32: backend.OpenAIBackend.Health calls http.Client.Do
+      #6: internal/backend/openai.go:110:32: backend.OpenAIBackend.Health calls http.Client.Do
+      #7: tools/apex/faultmatrix/main.go:118:24: faultmatrix.binTarget.launch calls http.Get
+      #8: tools/apex/faultmatrix/main.go:118:24: faultmatrix.binTarget.launch calls http.Get
+      #9: tools/ascension/perfmock/main.go:25:17: perfmock.main calls http.HandleFunc
+      #10: tools/ascension/perfmock/main.go:25:17: perfmock.main calls http.HandleFunc
+      #11: tools/phase11/masi_binding_replay/main.go:186:14: masi_binding_replay.main calls http.HandlerFunc.ServeHTTP
+      #12: tools/phase11/masi_binding_replay/main.go:186:14: masi_binding_replay.main calls http.HandlerFunc.ServeHTTP
+      #13: internal/protocol/stream.go:400:30: protocol.ParseRetryAfter calls http.Header.Get
+      #14: internal/protocol/stream.go:400:30: protocol.ParseRetryAfter calls http.Header.Get
+      #15: internal/protocol/stream.go:391:16: protocol.WriteOpenAIError calls http.Header.Set
+      #16: internal/protocol/stream.go:391:16: protocol.WriteOpenAIError calls http.Header.Set
+      #17: tools/ascension/perfmock/main.go:53:21: perfmock.main calls http.ListenAndServe
+      #18: tools/ascension/perfmock/main.go:53:21: perfmock.main calls http.ListenAndServe
+      #19: tools/apex/loadgen/main.go:234:30: loadgen.main calls http.NewRequest
+      #20: tools/apex/loadgen/main.go:234:30: loadgen.main calls http.NewRequest
+      #21: internal/backend/openai.go:105:41: backend.OpenAIBackend.Health calls http.NewRequestWithContext
+      #22: internal/backend/openai.go:105:41: backend.OpenAIBackend.Health calls http.NewRequestWithContext
+      #23: tools/phase11/masi_binding_replay/main.go:182:29: masi_binding_replay.main calls httptest.NewRequest, which eventually calls http.ReadRequest
+      #24: tools/phase11/masi_binding_replay/main.go:182:29: masi_binding_replay.main calls httptest.NewRequest, which eventually calls http.ReadRequest
+      #25: internal/gateway/gateway.go:190:13: gateway.Gateway.Routes calls http.ServeMux.Handle
+      #26: internal/gateway/gateway.go:190:13: gateway.Gateway.Routes calls http.ServeMux.Handle
+      #27: internal/gateway/gateway.go:177:16: gateway.Gateway.Routes calls http.ServeMux.HandleFunc
+      #28: internal/gateway/gateway.go:177:16: gateway.Gateway.Routes calls http.ServeMux.HandleFunc
+      #29: tools/apex/faultkit/upstream.go:78:12: faultkit.Upstream.Stop calls http.Server.Close
+      #30: tools/apex/faultkit/upstream.go:78:12: faultkit.Upstream.Stop calls http.Server.Close
+      #31: tools/phase13/loadharness/main.go:314:30: loadharness.runMock calls http.Server.ListenAndServe
+      #32: tools/phase13/loadharness/main.go:314:30: loadharness.runMock calls http.Server.ListenAndServe
+      #33: cmd/gateway/main.go:171:31: gateway.run calls http.Server.ListenAndServeTLS
+      #34: cmd/gateway/main.go:171:31: gateway.run calls http.Server.ListenAndServeTLS
+      #35: tools/ascension/repro502/main.go:414:2: repro502.main calls http.Server.Serve
+      #36: tools/ascension/repro502/main.go:414:2: repro502.main calls http.Server.Serve
+      #37: tools/apex/faultkit/matrix.go:161:13: faultkit.Runner.Close calls httptest.Server.Close, which calls http.Server.SetKeepAlivesEnabled
+      #38: tools/apex/faultkit/matrix.go:161:13: faultkit.Runner.Close calls httptest.Server.Close, which calls http.Server.SetKeepAlivesEnabled
+      #39: cmd/gateway/main.go:188:18: gateway.run calls http.Server.Shutdown
+      #40: cmd/gateway/main.go:188:18: gateway.run calls http.Server.Shutdown
+      #41: tools/phase13/loadharness/main.go:179:2: loadharness.driveCell calls http.Transport.CloseIdleConnections
+      #42: tools/phase13/loadharness/main.go:179:2: loadharness.driveCell calls http.Transport.CloseIdleConnections
+      #43: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.body.Close
+      #44: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.body.Close
+      #45: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.body.Read
+      #46: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.body.Read
+      #47: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.bodyEOFSignal.Close
+      #48: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.bodyEOFSignal.Close
+      #49: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.bodyEOFSignal.Read
+      #50: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.bodyEOFSignal.Read
+      #51: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.bodyLocked.Read
+      #52: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.bodyLocked.Read
+      #53: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.bufioFlushWriter.Write
+      #54: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.bufioFlushWriter.Write
+      #55: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.cancelTimerBody.Close
+      #56: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.cancelTimerBody.Close
+      #57: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.cancelTimerBody.Read
+      #58: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.cancelTimerBody.Read
+      #59: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.checkConnErrorWriter.Write
+      #60: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.checkConnErrorWriter.Write
+      #61: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.chunkWriter.Write
+      #62: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.chunkWriter.Write
+      #63: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.connReader.Read
+      #64: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.connReader.Read
+      #65: internal/backend/openai.go:244:24: backend.OpenAIBackend.Chat calls io.ReadAll, which calls http.expectContinueReader.Read
+      #66: internal/backend/openai.go:244:24: backend.OpenAIBackend.Chat calls io.ReadAll, which calls http.expectContinueReader.Read
+      #67: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.gzipReader.Close
+      #68: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.gzipReader.Close
+      #69: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.gzipReader.Read
+      #70: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.gzipReader.Read
+      #71: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2ConnectionError.Error
+      #72: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2ConnectionError.Error
+      #73: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2ErrCode.String
+      #74: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2ErrCode.String
+      #75: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2FrameHeader.String
+      #76: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2FrameHeader.String
+      #77: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2FrameType.String
+      #78: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2FrameType.String
+      #79: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2FrameWriteRequest.String
+      #80: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2FrameWriteRequest.String
+      #81: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2GoAwayError.Error
+      #82: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2GoAwayError.Error
+      #83: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2Setting.String
+      #84: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2Setting.String
+      #85: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2SettingID.String
+      #86: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2SettingID.String
+      #87: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2StreamError.Error
+      #88: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2StreamError.Error
+      #89: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.http2bufferedWriterTimeoutWriter.Write
+      #90: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.http2bufferedWriterTimeoutWriter.Write
+      #91: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.http2chunkWriter.Write
+      #92: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.http2chunkWriter.Write
+      #93: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2connError.Error
+      #94: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2connError.Error
+      #95: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2duplicatePseudoHeaderError.Error
+      #96: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2duplicatePseudoHeaderError.Error
+      #97: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.http2gzipReader.Close
+      #98: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.http2gzipReader.Close
+      #99: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.http2gzipReader.Read
+      #100: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.http2gzipReader.Read
+      #101: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2headerFieldNameError.Error
+      #102: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2headerFieldNameError.Error
+      #103: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2headerFieldValueError.Error
+      #104: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2headerFieldValueError.Error
+      #105: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2pseudoHeaderError.Error
+      #106: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.http2pseudoHeaderError.Error
+      #107: internal/backend/openai.go:244:24: backend.OpenAIBackend.Chat calls io.ReadAll, which calls http.http2requestBody.Read
+      #108: internal/backend/openai.go:244:24: backend.OpenAIBackend.Chat calls io.ReadAll, which calls http.http2requestBody.Read
+      #109: internal/protocol/stream.go:281:18: protocol.OpenAISSEWriter.Finish calls http.http2responseWriter.Flush
+      #110: internal/protocol/stream.go:281:18: protocol.OpenAISSEWriter.Finish calls http.http2responseWriter.Flush
+      #111: internal/protocol/stream.go:276:24: protocol.OpenAISSEWriter.Finish calls http.http2responseWriter.Write
+      #112: internal/protocol/stream.go:276:24: protocol.OpenAISSEWriter.Finish calls http.http2responseWriter.Write
+      #113: internal/protocol/stream.go:392:15: protocol.WriteOpenAIError calls http.http2responseWriter.WriteHeader
+      #114: internal/protocol/stream.go:392:15: protocol.WriteOpenAIError calls http.http2responseWriter.WriteHeader
+      #115: internal/compat/stream.go:91:30: compat.TranslateStream calls bufio.Writer.WriteString, which calls http.http2responseWriter.WriteString
+      #116: internal/compat/stream.go:91:30: compat.TranslateStream calls bufio.Writer.WriteString, which calls http.http2responseWriter.WriteString
+      #117: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.http2stickyErrWriter.Write
+      #118: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.http2stickyErrWriter.Write
+      #119: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.http2transportResponseBody.Close
+      #120: internal/backend/transport.go:469:19: backend.idleBody.Close calls http.http2transportResponseBody.Close
+      #121: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.http2transportResponseBody.Read
+      #122: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.http2transportResponseBody.Read
+      #123: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2writeData.String
+      #124: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls http.http2writeData.String
+      #125: tools/apex/faultkit/matrix.go:161:13: faultkit.Runner.Close calls httptest.Server.Close, which eventually calls http.loggingConn.Close
+      #126: tools/apex/faultkit/matrix.go:161:13: faultkit.Runner.Close calls httptest.Server.Close, which eventually calls http.loggingConn.Close
+      #127: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.loggingConn.Read
+      #128: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.loggingConn.Read
+      #129: tools/apex/faultmatrix/main.go:282:13: faultmatrix.main calls fmt.Fprintf, which calls http.loggingConn.Write
+      #130: tools/apex/faultmatrix/main.go:282:13: faultmatrix.main calls fmt.Fprintf, which calls http.loggingConn.Write
+      #131: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.maxBytesReader.Read
+      #132: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.maxBytesReader.Read
+      #133: internal/controlplane/config.go:956:60: controlplane.Config.Validate calls os.Getenv, which eventually calls http.onceCloseListener.Close
+      #134: internal/controlplane/config.go:956:60: controlplane.Config.Validate calls os.Getenv, which eventually calls http.onceCloseListener.Close
+      #135: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.persistConn.Read
+      #136: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.persistConn.Read
+      #137: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.persistConnWriter.ReadFrom
+      #138: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.persistConnWriter.ReadFrom
+      #139: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.persistConnWriter.Write
+      #140: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls http.persistConnWriter.Write
+      #141: internal/backend/openai.go:244:24: backend.OpenAIBackend.Chat calls io.ReadAll, which calls http.readTrackingBody.Read
+      #142: internal/backend/openai.go:244:24: backend.OpenAIBackend.Chat calls io.ReadAll, which calls http.readTrackingBody.Read
+      #143: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.readWriteCloserBody.Read
+      #144: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.readWriteCloserBody.Read
+      #145: internal/protocol/stream.go:281:18: protocol.OpenAISSEWriter.Finish calls http.response.Flush
+      #146: internal/protocol/stream.go:281:18: protocol.OpenAISSEWriter.Finish calls http.response.Flush
+      #147: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.response.ReadFrom
+      #148: internal/backend/openai.go:114:10: backend.OpenAIBackend.Health calls io.Copy, which eventually calls http.response.ReadFrom
+      #149: internal/protocol/stream.go:276:24: protocol.OpenAISSEWriter.Finish calls http.response.Write
+      #150: internal/protocol/stream.go:276:24: protocol.OpenAISSEWriter.Finish calls http.response.Write
+      #151: internal/protocol/stream.go:392:15: protocol.WriteOpenAIError calls http.response.WriteHeader
+      #152: internal/protocol/stream.go:392:15: protocol.WriteOpenAIError calls http.response.WriteHeader
+      #153: internal/compat/stream.go:91:30: compat.TranslateStream calls bufio.Writer.WriteString, which calls http.response.WriteString
+      #154: internal/compat/stream.go:91:30: compat.TranslateStream calls bufio.Writer.WriteString, which calls http.response.WriteString
+      #155: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.transportReadFromServerError.Error
+      #156: internal/backend/openai.go:402:75: backend.OpenAIBackend.RawCompletionStream calls http.transportReadFromServerError.Error
+
+Vulnerability #12: GO-2026-6218
+    Avoid quadratic complexity in resolvePath in net/url
+  More info: https://pkg.go.dev/vuln/GO-2026-6218
+  Standard library
+    Found in: net/url@go1.24.13
+    Fixed in: net/url@go1.25.13
+    Example traces found:
+      #1: internal/backend/openai.go:110:32: backend.OpenAIBackend.Health calls http.Client.Do, which eventually calls url.URL.Parse
+
+Vulnerability #13: GO-2026-6090
+    Limit handshake messages we are willing to accept post-handshake in
+    crypto/tls
+  More info: https://pkg.go.dev/vuln/GO-2026-6090
+  Standard library
+    Found in: crypto/tls@go1.24.13
+    Fixed in: crypto/tls@go1.25.13
+    Example traces found:
+      #1: tools/ascension/repro502/main.go:414:2: repro502.main calls http.Server.Serve, which eventually calls tls.Conn.HandshakeContext
+      #2: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.readWriteCloserBody.Read, which calls tls.Conn.Read
+      #3: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls tls.Conn.Write
+      #4: internal/backend/openai.go:110:32: backend.OpenAIBackend.Health calls http.Client.Do, which eventually calls tls.Dialer.DialContext
+
+Vulnerability #14: GO-2026-6089
+    Apply ReadHeaderTimeout when doing unencrypted HTTP/2 check in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6089
+  Standard library
+    Found in: net/http@go1.24.13
+    Fixed in: net/http@go1.25.13
+    Example traces found:
+      #1: tools/ascension/perfmock/main.go:53:21: perfmock.main calls http.ListenAndServe
+      #2: tools/phase13/loadharness/main.go:314:30: loadharness.runMock calls http.Server.ListenAndServe
+      #3: cmd/gateway/main.go:171:31: gateway.run calls http.Server.ListenAndServeTLS
+      #4: tools/ascension/repro502/main.go:414:2: repro502.main calls http.Server.Serve
+
+Vulnerability #15: GO-2026-5972
+    Enforce maximum recursion depth in encoding/asn1
+  More info: https://pkg.go.dev/vuln/GO-2026-5972
+  Standard library
+    Found in: encoding/asn1@go1.24.13
+    Fixed in: encoding/asn1@go1.25.13
+    Example traces found:
+      #1: tools/apex/faultkit/matrix.go:126:31: faultkit.NewRunner calls httptest.NewTLSServer, which eventually calls asn1.Unmarshal
+
+Vulnerability #16: GO-2026-5856
+    Invoking Encrypted Client Hello privacy leak in crypto/tls
+  More info: https://pkg.go.dev/vuln/GO-2026-5856
+  Standard library
+    Found in: crypto/tls@go1.24.13
+    Fixed in: crypto/tls@go1.25.12
+    Example traces found:
+      #1: tools/ascension/repro502/main.go:414:2: repro502.main calls http.Server.Serve, which eventually calls tls.Conn.HandshakeContext
+      #2: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.readWriteCloserBody.Read, which calls tls.Conn.Read
+      #3: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls tls.Conn.Write
+      #4: internal/backend/openai.go:110:32: backend.OpenAIBackend.Health calls http.Client.Do, which eventually calls tls.Dialer.DialContext
+
+Vulnerability #17: GO-2026-5039
+    Arbitrary inputs are included in errors without any escaping in
+    net/textproto
+  More info: https://pkg.go.dev/vuln/GO-2026-5039
+  Standard library
+    Found in: net/textproto@go1.24.13
+    Fixed in: net/textproto@go1.25.11
+    Example traces found:
+      #1: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.body.Read, which eventually calls textproto.Reader.ReadMIMEHeader
+
+Vulnerability #18: GO-2026-5037
+    Inefficient candidate hostname parsing in crypto/x509
+  More info: https://pkg.go.dev/vuln/GO-2026-5037
+  Standard library
+    Found in: crypto/x509@go1.24.13
+    Fixed in: crypto/x509@go1.25.11
+    Example traces found:
+      #1: tools/ascension/repro502/main.go:414:2: repro502.main calls http.Server.Serve, which eventually calls x509.Certificate.Verify
+      #2: tools/ascension/repro502/main.go:414:2: repro502.main calls http.Server.Serve, which eventually calls x509.Certificate.VerifyHostname
+      #3: tools/phase13_7/transport/eofrepro/main.go:517:15: eofrepro.main calls fmt.Fprintln, which eventually calls x509.HostnameError.Error
+
+Vulnerability #19: GO-2026-5026
+    Invoking failure to reject ASCII-only Punycode-encoded labels in
+    golang.org/x/net/idna
+  More info: https://pkg.go.dev/vuln/GO-2026-5026
+  Standard library
+    Found in: net/http@go1.24.13
+    Fixed in: net/http@go1.25.13
+    Example traces found:
+      #1: tools/apex/faultkit/matrix.go:635:31: faultkit.Runner.Run calls http.Client.CloseIdleConnections
+      #2: internal/backend/openai.go:110:32: backend.OpenAIBackend.Health calls http.Client.Do
+      #3: tools/apex/faultmatrix/main.go:118:24: faultmatrix.binTarget.launch calls http.Get
+      #4: tools/phase13/loadharness/main.go:179:2: loadharness.driveCell calls http.Transport.CloseIdleConnections
+
+Vulnerability #20: GO-2026-4971
+    Panic in Dial and LookupPort when handling NUL byte on Windows in net
+  More info: https://pkg.go.dev/vuln/GO-2026-4971
+  Standard library
+    Found in: net@go1.24.13
+    Fixed in: net@go1.25.10
+    Example traces found:
+      #1: tools/ascension/repro502/main.go:389:24: repro502.startBaton calls net.Dial
+      #2: tools/phase13/loadharness/main.go:179:2: loadharness.driveCell calls http.Transport.CloseIdleConnections, which eventually calls net.Dialer.DialContext
+      #3: tools/ascension/repro502/main.go:412:22: repro502.main calls net.Listen
+
+Vulnerability #21: GO-2026-4947
+    Unexpected work during chain building in crypto/x509
+  More info: https://pkg.go.dev/vuln/GO-2026-4947
+  Standard library
+    Found in: crypto/x509@go1.24.13
+    Fixed in: crypto/x509@go1.25.9
+    Example traces found:
+      #1: tools/ascension/repro502/main.go:414:2: repro502.main calls http.Server.Serve, which eventually calls x509.Certificate.Verify
+
+Vulnerability #22: GO-2026-4946
+    Inefficient policy validation in crypto/x509
+  More info: https://pkg.go.dev/vuln/GO-2026-4946
+  Standard library
+    Found in: crypto/x509@go1.24.13
+    Fixed in: crypto/x509@go1.25.9
+    Example traces found:
+      #1: tools/ascension/repro502/main.go:414:2: repro502.main calls http.Server.Serve, which eventually calls x509.Certificate.Verify
+
+Vulnerability #23: GO-2026-4918
+    Infinite loop in HTTP/2 transport when given bad SETTINGS_MAX_FRAME_SIZE in
+    net/http/internal/http2 in golang.org/x/net
+  More info: https://pkg.go.dev/vuln/GO-2026-4918
+  Standard library
+    Found in: net/http@go1.24.13
+    Fixed in: net/http@go1.25.10
+    Example traces found:
+      #1: tools/apex/faultkit/matrix.go:635:31: faultkit.Runner.Run calls http.Client.CloseIdleConnections
+      #2: internal/backend/openai.go:110:32: backend.OpenAIBackend.Health calls http.Client.Do
+      #3: tools/apex/faultmatrix/main.go:118:24: faultmatrix.binTarget.launch calls http.Get
+      #4: tools/phase13/loadharness/main.go:179:2: loadharness.driveCell calls http.Transport.CloseIdleConnections
+
+Vulnerability #24: GO-2026-4870
+    Unauthenticated TLS 1.3 KeyUpdate record can cause persistent connection
+    retention and DoS in crypto/tls
+  More info: https://pkg.go.dev/vuln/GO-2026-4870
+  Standard library
+    Found in: crypto/tls@go1.24.13
+    Fixed in: crypto/tls@go1.25.9
+    Example traces found:
+      #1: tools/ascension/repro502/main.go:414:2: repro502.main calls http.Server.Serve, which eventually calls tls.Conn.HandshakeContext
+      #2: internal/backend/transport.go:459:21: backend.idleBody.Read calls http.readWriteCloserBody.Read, which calls tls.Conn.Read
+      #3: internal/storage/store.go:249:24: storage.Store.RecordTurn calls bufio.Writer.Write, which calls tls.Conn.Write
+      #4: internal/backend/openai.go:110:32: backend.OpenAIBackend.Health calls http.Client.Do, which eventually calls tls.Dialer.DialContext
+
+Vulnerability #25: GO-2026-4601
+    Incorrect parsing of IPv6 host literals in net/url
+  More info: https://pkg.go.dev/vuln/GO-2026-4601
+  Standard library
+    Found in: net/url@go1.24.13
+    Fixed in: net/url@go1.25.8
+    Example traces found:
+      #1: internal/controlplane/config.go:725:22: controlplane.Config.Validate calls url.Parse
+      #2: tools/phase11/masi_binding_replay/main.go:182:29: masi_binding_replay.main calls httptest.NewRequest, which eventually calls url.ParseRequestURI
+      #3: internal/backend/openai.go:110:32: backend.OpenAIBackend.Health calls http.Client.Do, which eventually calls url.URL.Parse
+
+Your code is affected by 25 vulnerabilities from the Go standard library.
+This scan also found 7 vulnerabilities in packages you import and 12
+vulnerabilities in modules you require, but your code doesn't appear to call
+these vulnerabilities.
+Use '-show verbose' for more details.

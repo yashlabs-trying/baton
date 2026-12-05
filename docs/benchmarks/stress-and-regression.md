@@ -41,6 +41,30 @@ plus two lines that trust the sandbox CA. The unmodified Dockerfile must be
 built once on a normal host before the image is published; see the release
 checklist.
 
+## Toolchain update (go1.24 → go1.26.11)
+
+After the release-candidate gate, `govulncheck` found 25 reachable
+standard-library vulnerabilities in a go1.24.13 build (Go 1.24 no longer
+receives fixes), so the release is built with go1.26.11; the `go 1.24`
+language line is unchanged. No Go source changed. Re-verification of the
+go1.26.11 build (`reports/launch/raw/toolchain_gate/`):
+
+| Check | Result |
+|---|---|
+| `govulncheck` (source and release binaries) | no vulnerabilities |
+| Build, vet, module integrity, unit and integration tests, race detector | pass |
+| Fuzzing, all 24 targets × 8 s | no crash |
+| Selector differential | 18,000/18,000 |
+| Qualification smoke | 55/55 |
+| Network fault matrix | 27/27 |
+| Gateway-only performance vs the go1.24.13 build of the same code, pre-registered thresholds, 3 interleaved repetitions | 59/60: single-client throughput 0.94× (threshold 0.95×) — one repetition at 2,513 vs 2,718 req/s; the other two at 1.00× and 1.02× |
+| Confirmation of that point, 10 interleaved repetitions | 0.985× (2,649 vs 2,690 req/s median; ranges 2,574–2,787 vs 2,584–2,746); p50 0.339 vs 0.336 ms |
+| Reproducible release archives | identical `SHA256SUMS` across two builds |
+
+The first-run miss is reported as a gate failure, not hidden; the larger
+confirmation run puts the point within the threshold and within run-to-run
+spread.
+
 ## Gate runs and failures
 
 The gate was run four times. Every failure was in the verification harness or

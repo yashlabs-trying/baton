@@ -6,9 +6,9 @@ minimal framework stubs (no torch, no GPU). Both parsers receive identical raw
 model bytes. Expected labels come from the corpus generator, not from either
 parser.
 
-Usage (inside WSL, from repo root):
+Usage (from the repo root; --vllm defaults to $VLLM_ROOT or ~/vllm, a vLLM source checkout):
   python3 benchmarks/differential/run_differential.py \
-    --vllm /home/yashs/vllm \
+    --vllm ~/vllm \
     --fixtures tests/fixtures/parser/generated.jsonl \
     --batonctl /tmp/batonctl \
     --out reports/phase0
@@ -230,7 +230,7 @@ def evaluate(label_kind, expected, actual, complete, emitted_any, errored=False)
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--vllm", default="/home/yashs/vllm")
+    ap.add_argument("--vllm", default=os.environ.get("VLLM_ROOT", os.path.expanduser("~/vllm")))
     ap.add_argument("--fixtures", default="tests/fixtures/parser/generated.jsonl")
     ap.add_argument("--batonctl", default="/tmp/batonctl")
     ap.add_argument("--out", default="reports/phase0")

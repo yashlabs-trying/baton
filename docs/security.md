@@ -74,8 +74,8 @@ error bodies.
 
 - One third-party Go module: `gopkg.in/yaml.v3`. Everything else is the Go
   standard library.
-- `govulncheck` reported no vulnerabilities in the release build
-  ([artifact verification](../reports/launch/ARTIFACT_VERIFICATION.md)).
+- `govulncheck` reports no vulnerabilities in the release build (go1.26.11);
+  it runs in CI on every change. Evidence: `reports/launch/`.
 - Release archives are reproducible and published with `SHA256SUMS`.
 - The Go toolchain is pinned in `go.mod` (`toolchain go1.26.11`, a supported
   Go release with current standard-library security fixes). The `go 1.24`

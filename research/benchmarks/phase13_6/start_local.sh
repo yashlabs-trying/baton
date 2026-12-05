@@ -3,9 +3,10 @@ set -e
 ROOT=/mnt/c/Users/yashs/baton-qual8-real-agent-validation
 pkill -f 'ssh.*18000:127' 2>/dev/null || true
 sleep 1
+# Pod endpoint and key redacted for publication; set them for a rerun.
 nohup ssh -o StrictHostKeyChecking=no -o ExitOnForwardFailure=yes \
-  -i /home/yashs/.ssh/id_ed25519_p136 -p 19503 \
-  -N -L 18000:127.0.0.1:8000 root@157.157.221.29 >/tmp/tunnel136.log 2>&1 &
+  -i "${POD_SSH_KEY:?set POD_SSH_KEY}" -p "${POD_SSH_PORT:?set POD_SSH_PORT}" \
+  -N -L 18000:127.0.0.1:8000 "root@${POD_HOST:?set POD_HOST}" >/tmp/tunnel136.log 2>&1 &
 sleep 3
 cd "$ROOT"
 pkill -x litellm 2>/dev/null || true
