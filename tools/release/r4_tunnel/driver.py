@@ -17,7 +17,7 @@ for a in sys.argv[4:]:
 clients = {n: httpx.Client(timeout=30, limits=httpx.Limits(max_connections=64, max_keepalive_connections=64, keepalive_expiry=90)) for n in ARMS}
 rng = random.Random(20261205)
 out = open(OUT, "w", buffering=1)
-body = {"model": "m", "messages": [{"role": "user", "content": "x" * 1000}], "max_tokens": 4}
+body = {"model": "qwen2.5-0.5b-instruct", "messages": [{"role": "user", "content": "x" * 1000}], "max_tokens": 4}
 def burst(b, arm):
         url, tok = ARMS[arm]
         res = [None] * C

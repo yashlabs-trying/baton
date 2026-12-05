@@ -19,10 +19,10 @@ ssh -vvv -N -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ExitO
 for _ in $(seq 50); do curl -s -o /dev/null http://127.0.0.1:18500/v1/models && break; sleep 0.2; done
 cfg() { # cfg port idle
   cat > baton_$1.yaml <<YAML
-server: {addr: "127.0.0.1:$1", request_timeout: 60s}
+server: {addr: "127.0.0.1:$1", request_timeout: 60s, profiles_dir: "$HERE/../../../profiles/models"}
 auth: {required: true, tokens: [{token: "local", id: q, tenant: q}]}
-model: {id: "m", execution: native}
-backend: {name: vllm, type: openai, base_url: "http://127.0.0.1:18500", model: "m", timeout: 60s, $2
+model: {id: "qwen2.5-0.5b-instruct", execution: native}
+backend: {name: vllm, type: openai, base_url: "http://127.0.0.1:18500", model: "qwen2.5-0.5b-instruct", timeout: 60s, $2
   connection_replay: {mode: off}, capabilities: {native_tool_parsing: true, usage: true, cancellation: true}}
 reliability: {mode: strict}
 security: {rate_limit_rps: 0, max_concurrent: 256, max_concurrent_per_tenant: 256, allowed_backend_hosts: ["127.0.0.1"]}

@@ -3,7 +3,7 @@
  "candidate_base": "70501b6733396d60f402ea920bf24a2cf8088dc7",
  "branch": "feature/operation-ascension",
  "updated": "2026-12-05",
- "checkpoint": "FINAL_QUALIFICATION",
+ "checkpoint": "RELEASE_CANDIDATE_0.3.0-rc.1",
  "issues": [
   {
    "id": "ASC-001",
@@ -26,6 +26,10 @@
     "status": "unresolved",
     "result": "Not reproduced on a tunnel-free live path: 6,776 Baton upstream attempts, 0 transport failures outside 7 injected. Not attributed; not fixed.",
     "next": "R-4 re-run SSH-tunnel topology with transport_trace"
+   },
+   "release_candidate": {
+    "status": "MITIGATED",
+    "result": "Real OpenSSH -L tunnel + uvicorn 5 s keep-alive reproduction: Baton idle 90s 23/960 502 (all on connections reused at 4.98-5.02 s idle, EOF, dispatched_unknown, never reached upstream); direct pooled client 27/960; Baton 4s default 0/960. Historical r3 event still unattributable from records."
    }
   },
   {
@@ -69,6 +73,10 @@
    "final_qualification": {
     "status": "partially verified live",
     "result": "4s default: 0/240 reuses after idle >= 4s, 240/240 OK. 90s: 12 reuses at 4.99s idle, 0 failures (race not observed live at n=12); mock evidence 19.3% vs 0% stands"
+   },
+   "release_candidate": {
+    "status": "verified on tunnel topology",
+    "result": "4s default: 0 reuses after >=4s idle, 0/960 failures through an SSH tunnel"
    }
   },
   {
@@ -108,6 +116,10 @@
    "final_qualification": {
     "status": "qualified opt-in for this model/runtime; off by default",
     "result": "Phase B D 32/60 vs A 20/60, 12 wins / 0 losses, promotion rule met; E identical. Phase C expanded corpus: 0/418 real files changed, 6/1326 false repairs (single-line prose/comments)"
+   },
+   "release_candidate": {
+    "status": "FIXED (opt-in)",
+    "result": "Two abstention rules; frozen acceptance corpus 2,258 cases (sha256 360c7d7a): 0 false repairs, 0 wrong content (previous rule 14+1); 6/6 live wins preserved"
    }
   },
   {
@@ -235,6 +247,10 @@
    "final_qualification": {
     "status": "experimental (target not met)",
     "result": "k16 retention 99.7/97.4/93.6/91.1% at 20/100/500/1000; live exact tool choice k16 97/86/86/75% vs full 97/78/0/0% (context overflow at 500+)"
+   },
+   "release_candidate": {
+    "status": "UNRESOLVED (experimental, off)",
+    "result": "11 lexical variants on 5,894 BFCL requests; best at 100 tools 98.0% (k32+name boost); 10/31 misses share no word with the request; configs recommend k16"
    }
   },
   {
@@ -403,7 +419,11 @@
    "acceptance_test": "Phase B C/D and Phase E rerun: 0 gateway errors from model output, outcomes >= current",
    "measured_result": "18 events (B: C 3, D 6; E: 9); no Phase B task lost",
    "remaining_limitation": "",
-   "decision": "release condition: fix or document"
+   "decision": "release condition: fix or document",
+   "release_candidate": {
+    "status": "FIXED",
+    "result": "invalid_output deliver (default) / reject (422) / regenerate; replay of 18 recorded events: baseline 36/36 x 502, RC 36/36 delivered byte-identical, 0 x 502; allowlists never bypassed"
+   }
   },
   {
    "id": "ASC-022",
@@ -420,7 +440,11 @@
    "acceptance_test": "G3 returns 504",
    "measured_result": "upstream generation cancelled within 1.5s",
    "remaining_limitation": "",
-   "decision": "fix before GA"
+   "decision": "fix before GA",
+   "release_candidate": {
+    "status": "FIXED",
+    "result": "504 for deadlines; fault matrix request_deadline/response_header_timeout pass with upstream cancellation"
+   }
   },
   {
    "id": "ASC-023",
@@ -437,7 +461,11 @@
    "acceptance_test": "G6 returns 429",
    "measured_result": "2x200, 6x503 Retry-After 1",
    "remaining_limitation": "",
-   "decision": "backlog"
+   "decision": "backlog",
+   "release_candidate": {
+    "status": "FIXED",
+    "result": "429 concurrency_limit_exceeded + Retry-After for per-tenant concurrency and admission-queue share; global 503"
+   }
   },
   {
    "id": "ASC-024",
@@ -454,7 +482,62 @@
    "acceptance_test": "sandbox.preflight passes on GPU host",
    "measured_result": "",
    "remaining_limitation": "",
-   "decision": "backlog"
+   "decision": "backlog",
+   "release_candidate": {
+    "status": "MITIGATED",
+    "result": "documented in docs/KNOWN_LIMITATIONS.md; sandbox never disabled"
+   }
+  },
+  {
+   "id": "ASC-025",
+   "type": "defect",
+   "severity": "P3",
+   "title": "X-Request-ID is not forwarded upstream; per-request joins with upstream logs need Baton records",
+   "evidence": [
+    "reports/release-candidate/REMAINING_LIMITATIONS.md"
+   ],
+   "root_cause_status": "confirmed",
+   "proposed_intervention": "",
+   "expected_impact": "",
+   "implementation_status": "not started",
+   "acceptance_test": "",
+   "measured_result": "found in the R-4 investigation",
+   "remaining_limitation": "",
+   "decision": "open"
+  },
+  {
+   "id": "ASC-026",
+   "type": "defect",
+   "severity": "P3",
+   "title": "Unauthenticated request with a non-JSON content type gets 415 before 401",
+   "evidence": [
+    "reports/release-candidate/REMAINING_LIMITATIONS.md"
+   ],
+   "root_cause_status": "confirmed",
+   "proposed_intervention": "",
+   "expected_impact": "",
+   "implementation_status": "not started",
+   "acceptance_test": "",
+   "measured_result": "pre-existing on 4433b7e",
+   "remaining_limitation": "",
+   "decision": "open"
+  },
+  {
+   "id": "ASC-027",
+   "type": "defect",
+   "severity": "P3",
+   "title": "deliver on a stream whose text was already sent cannot add headers (log and metric still record it)",
+   "evidence": [
+    "reports/release-candidate/REMAINING_LIMITATIONS.md"
+   ],
+   "root_cause_status": "confirmed",
+   "proposed_intervention": "",
+   "expected_impact": "",
+   "implementation_status": "not started",
+   "acceptance_test": "",
+   "measured_result": "by design of streaming",
+   "remaining_limitation": "",
+   "decision": "documented"
   }
  ],
  "final_qualification": {
@@ -464,5 +547,13 @@
   "runtime": "vLLM 0.34.0, Qwen2.5-7B-Instruct-AWQ, hermes",
   "baton": "0.2.0-ascension-fq (21cfcbb)",
   "gpu_minutes": 67
+ },
+ "release_candidate": {
+  "reports": "reports/release-candidate/",
+  "branch": "feature/final-release-candidate",
+  "base": "4433b7e",
+  "version": "0.3.0-rc.1",
+  "verdict": "GO for public beta (unmodified Dockerfile build to be confirmed on a normal host)",
+  "live_gpu_rerun": false
  }
 }

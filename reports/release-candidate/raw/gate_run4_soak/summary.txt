@@ -1,0 +1,25 @@
+source_commit=6b20688d035602f29c877ef7dd0e5c2cd7667a12 tree=e8862a1bef5d20eee4f95646b4f2ff186fe0eade dirty=no
+go=go version go1.24.7 linux/amd64 cgo=1 os=Linux 6.18.44-fc-v1252 cpus=2 mem_kb=8216348
+docker=29.9.3
+mod_download exit=0 seconds=0
+mod_verify exit=0 seconds=0
+mod_tidy_unchanged exit=0 seconds=0
+build_all exit=0 seconds=5
+vet_all exit=0 seconds=1
+test_all exit=0 seconds=19
+race_all exit=0 seconds=33
+list_packages exit=0 seconds=1
+selector_differential exit=0 seconds=135
+fuzz_focused SKIPPED (SKIP_FUZZ=1)
+build_binaries exit=0 seconds=1
+qualification_smoke exit=0 seconds=2
+fault_matrix exit=0 seconds=15
+litellm_arm exit=0 seconds=0
+performance SKIPPED (SKIP_PERF=1)
+performance_gate SKIPPED (SKIP_PERF=1)
+container_smoke SKIPPED (SKIP_DOCKER=1)
+release_build exit=1 seconds=0
+soak_inprocess exit=0 seconds=2404
+soak_network exit=0 seconds=1905
+soak_adversarial exit=0 seconds=605
+overall=FAIL
