@@ -1,0 +1,26 @@
+[
+ {
+  "task": "f3_multi_006",
+  "arguments": "{\"path\": \"f3_multi_006.py\", \"content\": \"def helper():\\\\n    return 2\\\\n\\\\ndef f3_multi_006():\\\\n    return 21\"}"
+ },
+ {
+  "task": "f3_plain_010",
+  "arguments": "{\"path\": \"f3_plain_010.py\", \"content\": \"def f3_plain_010():\\\\n    return 310\"}"
+ },
+ {
+  "task": "q2_create_001",
+  "arguments": "{\"path\": \"q2_create_001.py\", \"content\": \"def q2_create_001():\\\\n    return 155\"}"
+ },
+ {
+  "task": "q2_create_002",
+  "arguments": "{\"path\": \"q2_create_002.py\", \"content\": \"def q2_create_002():\\\\n    return 934\"}"
+ },
+ {
+  "task": "q2_create_003",
+  "arguments": "{\"path\": \"q2_create_003.py\", \"content\": \"def q2_create_003():\\\\n    return 265\"}"
+ },
+ {
+  "task": "q2_create_004",
+  "arguments": "{\"path\": \"q2_create_004.py\", \"content\": \"def q2_create_004():\\\\n    return 162\"}"
+ }
+]

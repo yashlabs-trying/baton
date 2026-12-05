@@ -31,6 +31,19 @@ import (
 //   - the value does not look like a Windows path (drive letter, or two
 //     consecutive backslash-separated name segments) or a regular expression
 //     (an escape directly next to / [ ] | ^ * + ?);
+//   - every \n escape sits where a line break plausibly was: not directly
+//     after a space or tab (trailing whitespace before a real line break is
+//     rare; prose that mentions an escape writes " \n") and not directly
+//     before a single space followed by a letter or digit (prose continues
+//     " is …"; indentation is two or more spaces or a tab). Release
+//     candidate R-5: this removes every single-line false repair seen in the
+//     final-qualification and fresh corpora without losing a live task win;
+//   - a value with a single \n escape (a two-line file, the common live
+//     case) is eligible only when that break follows a block opener (: { (
+//     [ , or =>) and is followed by indentation (two or more spaces or a
+//     tab) and a non-space character, as in "def f():\n    return 1".
+//     A lone escape anywhere else is far more often a mention in a comment,
+//     docstring or table than a collapsed file;
 //   - when Extensions is set, the sibling PathField argument ends in one of
 //     them.
 //
@@ -124,7 +137,10 @@ func eligibleDoubleEscaped(s string) bool {
 	if !strings.Contains(s, `\n`) || strings.ContainsAny(s, "\n\r") {
 		return false
 	}
-	if ambiguousEscapes(s) || windowsPathLike.MatchString(s) || escapeNextToRegexSyntax(s) {
+	if ambiguousEscapes(s) || windowsPathLike.MatchString(s) || escapeNextToRegexSyntax(s) || proseAroundBreak(s) {
+		return false
+	}
+	if strings.Count(s, `\n`) == 1 && !blockBoundaryBreak(s) {
 		return false
 	}
 	return !escapeInsideQuotes(s)
@@ -159,6 +175,54 @@ func escapeNextToRegexSyntax(s string) bool {
 		i++
 	}
 	return false
+}
+
+// proseAroundBreak reports a \n escape that reads as a mention in running
+// text rather than a collapsed line break: preceded by a space or tab, or
+// followed by exactly one space and then a letter or digit.
+func proseAroundBreak(s string) bool {
+	for i := 0; i+1 < len(s); i++ {
+		if s[i] != '\\' {
+			continue
+		}
+		if s[i+1] != 'n' {
+			i++
+			continue
+		}
+		if i > 0 && (s[i-1] == ' ' || s[i-1] == '\t') {
+			return true
+		}
+		if i+3 < len(s) && s[i+2] == ' ' && isAlnumOrNonASCII(s[i+3]) {
+			return true
+		}
+		i++
+	}
+	return false
+}
+
+// blockBoundaryBreak reports whether the only \n escape in s separates a
+// block opener from an indented line.
+func blockBoundaryBreak(s string) bool {
+	i := strings.Index(s, `\n`)
+	before := strings.TrimRight(s[:i], " \t")
+	if before == "" {
+		return false
+	}
+	opener := strings.HasSuffix(before, "=>") || strings.ContainsRune(":{([,", rune(before[len(before)-1]))
+	if !opener {
+		return false
+	}
+	after := s[i+2:]
+	if strings.HasPrefix(after, `\t`) {
+		after = strings.TrimLeft(after[2:], " ")
+		return after != "" && after[0] != '\\'
+	}
+	n := len(after) - len(strings.TrimLeft(after, " "))
+	return n >= 2 && n < len(after)
+}
+
+func isAlnumOrNonASCII(c byte) bool {
+	return c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c >= 0x80
 }
 
 // ambiguousEscapes reports a backslash followed by anything other than n, t
