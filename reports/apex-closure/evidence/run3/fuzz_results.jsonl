@@ -1,0 +1,9 @@
+{"target":"FuzzPhase106Compile","package":"internal/schema","exit":0,"fuzztime":"60s","last":"execs: 2429316"}
+{"target":"FuzzUnenforcedSubset","package":"internal/schema","exit":0,"fuzztime":"60s","last":"execs: 2214390"}
+{"target":"FuzzGeminiToolName","package":"internal/compat","exit":0,"fuzztime":"60s","last":"execs: 809997"}
+{"target":"FuzzPrepareSafety","package":"internal/compat","exit":0,"fuzztime":"60s","last":"execs: 882025"}
+{"target":"FuzzScanTopLevel","package":"internal/compat","exit":0,"fuzztime":"60s","last":"execs: 910115"}
+{"target":"FuzzSSEDecoder","package":"internal/protocol","exit":0,"fuzztime":"60s","last":"execs: 1342410"}
+{"target":"FuzzPlan","package":"internal/toolselect","exit":0,"fuzztime":"60s","last":"execs: 177768"}
+{"target":"FuzzPyDumps","package":"internal/toolselect","exit":0,"fuzztime":"60s","last":"execs: 828299"}
+{"target":"FuzzReadBody","package":"internal/gateway","exit":0,"fuzztime":"60s","last":"execs: 628884"}

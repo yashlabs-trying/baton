@@ -1,0 +1,6 @@
+go: downloading gopkg.in/check.v1 v0.0.0-20161208181325-20d25e280405
+go: github.com/yashlabs-opensource/baton/internal/controlplane imports
+	gopkg.in/yaml.v3 tested by
+	gopkg.in/yaml.v3.test imports
+	gopkg.in/check.v1: gopkg.in/check.v1@v0.0.0-20161208181325-20d25e280405: reading file:///home/claude/gomodsrc/gopkg.in/check.v1/@v/v0.0.0-20161208181325-20d25e280405.zip: no such file or directory
+go.mod/go.sum unchanged

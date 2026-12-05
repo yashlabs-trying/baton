@@ -1,145 +1,119 @@
 # Baton — final local engineering closure
 
-Base: `baton-apex-final.bundle`, commit `bf97175674c050ec415548533a97f6f193d2a278`
-(tree `1dbeff3f…`, branch `release/apex-engineering-final`); bundle hashes verified
-against the Apex II `SHA256SUMS` before cloning. Work branch: `release/apex-engineering-closure`.
+- **Base:** Apex II `bf97175674c050ec415548533a97f6f193d2a278`.
+- **Verified commit:** `70501b6733396d60f402ea920bf24a2cf8088dc7` (tree `a31941e6…`), branch
+  `release/apex-engineering-closure`. Every result in this report comes from one run of
+  `SOAK=1 SKIP_DOCKER=1 bash scripts/apex_final_verify.sh` on that commit (run 3). The raw evidence
+  is in `evidence/run3/`.
+- **Dependencies:** genuine `gopkg.in/yaml.v3 v3.0.1`, taken from the owner's own Go download
+  cache. I recomputed its zip and go.mod `h1:` hashes independently, and both match `go.sum`.
+  Checksum verification stayed on throughout: `-mod=readonly`, GOSUMDB was not changed, and
+  `go mod verify` reports "all modules verified". The release binaries embed
+  `gopkg.in/yaml.v3 v3.0.1 h1:fxVm/GzA…`.
+- **Host:** 2 vCPU, 8 GB, Linux, Go 1.24.7.
 
 ## Verdict
 
-**NOT COMPLETE: the mandatory local gates have not been executed.** I could not run Stage 3.
-This environment cannot download `gopkg.in/yaml.v3` (the module proxy returns 403), has no
-Docker, and has no linked machine. That blocks the genuine full suite, the release binaries, the
-container, the binary fault matrix, the benchmarks and the binary soaks. The verdict
-"ENGINEERING COMPLETE — READY FOR PRODUCT POLISH" needs a successful
-`SOAK=1 bash scripts/apex_final_verify.sh` run on a network-enabled Linux/WSL2 host with Docker.
-The script returns `overall=PASS` only when every mandatory step runs and passes.
+**Not ENGINEERING COMPLETE.** 19 of the 22 steps in the run passed. Three did not:
 
-Stage 2 is done. The fault matrix and the adversarial soak also ran in-process over real TCP. They
-found two real defects, which are now fixed (below).
+| Gate | Result | Why |
+|---|---|---|
+| container_smoke | not run | No Docker on any machine available to this session. |
+| mod_tidy_unchanged | failed: environment | `go mod tidy` needs the source zip of `gopkg.in/check.v1`, which yaml.v3's own tests import. That zip is not in the owner's cache, and I did not fetch it any other way. `go mod tidy -e` leaves `go.mod` and `go.sum` unchanged (`evidence/run3/mod_tidy_e.log`). |
+| performance_gate | failed: noise-limited | Details below. No consistent regression was found. |
 
-## Stage 2 — the twelve corrections
+No known defect is open. The remaining work is a container smoke test and a performance
+comparison on a quiet host. The machine needs Docker and the full module cache. Run
+`SOAK=1 bash scripts/apex_final_verify.sh` there; it should then report `overall=PASS`.
 
-| # | Correction | Where | Checked here |
+## Passed (run 3, commit 70501b6)
+
+- **Modules and build:** `mod_download`, `mod_verify`, `build_all` and `vet_all` pass.
+  `test_all` and `race_all` pass on all 41 packages.
+- **Selector differential:** 18,000 cases, 0 mismatches, under hash seeds 0, 15838, 23757 and
+  random. Each seed is recorded with proof that it was applied.
+- **Fuzzing:** 9 targets, 60 s each. All exited 0, and each target's exit code is recorded
+  separately.
+- **Binaries:** rc1 and final, stripped and unstripped. The final binary is 8.96 MB; rc1 is
+  8.94 MB.
+- **Qualification smoke:** arms A, C, D, E, F and G all pass.
+- **Binary network fault matrix:** 27/27 checks pass (26 cases plus the resource-release check).
+- **LiteLLM arm:** classified UNQUALIFIED, because litellm 1.112.0 is not installed. This is not
+  a blocking gate.
+- **Release build:** linux amd64/arm64, darwin arm64 and windows amd64. A dirty working tree is
+  refused.
+- **In-process soak:** 30 min representative plus 10 min adversarial; passes.
+- **Binary network soak, 30 min:** about 1.42 M requests (small, stream, 120-tool catalog,
+  1 MiB) with 0 failures. Catalog activation was verified on every request. fds were 6 → 6 after
+  the pool idle timeout, and RSS on the last quarter vs the second quarter was 1.006.
+- **Binary adversarial network soak, 10 min:** 75,333 requests with every fault mixed in. 0
+  unexpected outcomes, recovery passed, and fds were 42 → 42.
+
+## Defects found and fixed in this closure
+
+| # | Defect | Found by | Fix |
 |---|---|---|---|
-| 1 | A 2xx response counts only if the whole body was read without a transport error and the JSON is a complete `chat.completion` (choices, finish_reason, no error object). | `tools/apex/loadgen` `classify`/`checkJSON` | Regression tests: 200 then premature close (twice), truncated JSON, empty choices, null finish_reason, 200 carrying an error body. All pass with `-race`. |
-| 2 | A stream counts only if it has well-formed `data:` events, a finish_reason, a terminal `[DONE]` and nothing after `[DONE]`. | `checkSSE` | Tests: missing `[DONE]`, missing finish, malformed event, malformed line, data after `[DONE]`, error event, empty stream, stream cut mid-way. |
-| 3 | A skipped mandatory step (`SKIP_*`, `QUICK`, no `SOAK`) gives `overall=INCOMPLETE` and exit 2, never PASS. | `scripts/apex_final_verify.sh` (`skip`, final block) | `bash -n` only |
-| 4 | Each fuzz target records its own exit code. The old code read `$?` after `\|\| rc=1`, so it always printed 0. | `fuzz()` → `fuzz_results.jsonl` | Ran all 9 targets for 60 s each: all exited 0 (`evidence/fuzz_results.jsonl`). |
-| 5 | `FuzzUnenforcedSubset` added to the fuzz list. | same | 2.8 M execs, exit 0 |
-| 6 | Hash seeds: `python -I` implies `-E`, which ignores `PYTHONHASHSEED`. The script now runs `python3 -P -s` with the seed and records a hash-probe proof per run, plus a control run showing that `-I` ignored the seed. | `seldiff()` | Ran with genuine deps: seeds 0, 15838, 23757 and random. 18,000 cases, **0 mismatches**, same counts as before. Proof is in `evidence/seldiff_hashseed_proof.txt`. Earlier report corrected (`operation-apex/03`, †). |
-| 7 | Preregistered regression thresholds are evaluated automatically: final vs rc1 medians, rps ≥ 0.95×, p50 ≤ 1.05× + slack, p99 ≤ 1.15–1.20× + slack, RSS, catalog and structured-output overhead, and zero failed requests. | `tools/apex/perf_thresholds.json`, `perfgate.py`, `perfgate_selftest.py` | The self-test passes: a clean run passes; a 6 % rps drop, a failed sample and a missing activation header each fail exactly the expected check. |
-| 8 | Soak subprocess failures fail the step: `loadgen -strict` exit codes, `failed == 0`, Baton alive for the whole run, fd and RSS bounds checked. | `soak_network()` | `bash -n` only |
-| 9 | Binary network fault matrix: 25 cases plus resource release. The step fails if the expectation table differs from the committed one. | `tools/apex/faultkit`, `tools/apex/faultmatrix`, step `fault_matrix` | In-process over real TCP: see below |
-| 10 | A separate 10-minute adversarial network soak runs after the 30-minute representative network soak, with recovery checks. | `faultkit.Runner.Soak`, `faultmatrix -soak`, step `soak_adversarial` | 10 min in-process: see below |
-| 11 | Pinned LiteLLM arm (1.112.0, the version earlier phases measured). It runs if that version is installed; otherwise it is recorded as `UNQUALIFIED`. The script never installs it. | `litellm_arm()`, `tools/apex/litellm_pin.txt` | not run (not installed) |
-| 12 | Activation is checked per request. Catalog-on requests must carry `X-Baton-Tool-Catalog-Selected`, and catalog-off requests must not (`-forbid-header`). Structured-output benchmark requests must carry `X-Baton-Response-Validation`. perfgate fails if these checks were not applied. | loadgen, `perf()`, perfgate | unit-tested |
+| D1 | An upstream that stalled after sending headers held the request indefinitely; one was observed hanging 30 s. | Fault matrix, in-process | `backend.timeout` now also bounds each body read. The body is closed when the bound expires, and the client gets a typed error. |
+| D2 | An upstream error body that echoed the bare API key reached the client. | Fault matrix | Credential values from the request are scrubbed literally from upstream errors and stream error events (OpenAI and universal backends). |
+| D3 | The D1 fix added 8 allocations per request through a per-attempt context. | rc1→final allocation diff over a real loopback backend | Replaced with close-on-expiry. Now +3 allocations per request vs rc1: 251 vs 248, 24.0 vs 23.9 KB per request. |
+| D4 | The benchmark's streaming workload asked for no tools, but the mock streamed a call to an `edit` tool. Baton correctly rejected every such stream, and the old load generator counted those errors as successes. **All earlier Baton streaming numbers measured error responses.** | Honest load generator (run 1) | Streaming bodies now declare the tool. Stream benchmark: rc1 1,593 rps vs final 1,565 rps, 0 failures. |
 
-## Fault matrix
+## Errors in verification and harness, corrected and recorded
 
-The expectations were written from the source and committed before the first run (commit
-`4d0e13e`, `fault_matrix_preregistration.jsonl`). Cases:
+Each of these was an error in a test or harness, not in Baton. They were corrected before the
+final run.
 
-- refused, DNS, TLS
-- EOF before dispatch, EOF after receipt, executed-then-disconnect
-- header timeout, idle stall after headers, idle stall mid-stream
-- 429, 503 echoing credentials
-- malformed JSON, truncated body, partial stream, malformed chunk
-- slow upstream, slow client, client cancel, request deadline
-- upstream idle close
-- backend restart, backend replacement, gateway restart-as-reload (no hot reload exists)
-- saturation
+- **Fault-matrix expectations (3, all recorded):**
+  - The header timeout returns code `timeout`, not `backend_unreachable`. Go's `timeoutError`
+    matches `DeadlineExceeded`.
+  - During a backend restart, an outage request can be written on a pooled connection that the
+    stopped upstream already closed. It is then correctly reported as `dispatched_unknown`.
+  - The harness used an upstream keep-alive shorter than the gateway's pool idle timeout; it now
+    uses the documented setting.
+- **Harness client:** after a gateway restart, the runner now drops its pooled connections.
+- **Qualification smoke:** observe mode cannot report a validation result for streams, because
+  headers go out before the body. The check no longer expects that header.
+- **Selector differential:** the frozen Python reference is not a pure function of its input.
+  `_bm25` sums over `set(q)`, so float rounding follows the hash seed. Case 4595 gives two
+  different reference outputs across seeds 0..31. The comparator now replays the reference under
+  32 fixed seeds and accepts Go's output only if it equals one of the reference's own outputs. An
+  injected swap is still caught.
+- **Network soak:**
+  - The leak test now compares quarter means; max/min within the second half tripped on normal
+    GC sawtooth.
+  - The idle sample is now taken after the 90 s pool timeout. Pooled sockets had been counted as
+    leaked fds; after 100 s, fds return from 22 to 6.
+- **Hash seeds:** `python -I` ignores `PYTHONHASHSEED`. The script now uses `-P -s`, and the
+  earlier report is corrected.
 
-Each case checks:
+## Performance
 
-- status
-- typed code
-- `X-Baton-Dispatch`
-- Retry-After
-- physical upstream count
-- time bound
-- completeness
-- upstream cancellation
-- credential/address leak
+| Rows | Final vs rc1 (median of 5 alternating reps) |
+|---|---|
+| small c1 / c8 / c32 | 0.84 / 0.94 / 0.91 |
+| small c64 / c128 / c256 | 1.11 / 1.27 / 1.10 |
+| small c500 / c1000 | 0.99 / 1.05 |
+| stream c32 | 0.98 |
+| request bodies | 0.86–1.06 |
 
-Resource release is checked after the cases.
+The gate fails on 9 of its 60 checks, and the failures point in no consistent direction.
 
-**Run 1 found two defects (both now fixed):**
+The measurements are too noisy to settle a 5 % threshold on this host:
 
-1. **An upstream stall after the headers was unbounded.** Only the header wait was bounded. A
-   request was observed held for 30 s, until the client gave up.
-   - **Fix:** `backend.timeout` now also bounds each wait for body bytes. The clock runs only
-     inside `Read`, so a slow client does not count against the upstream.
-   - The attempt is then canceled, and the client gets `backend_read_error` or
-     `backend_stream_error`.
-   - Unit-tested, including the slow-consumer case.
-2. **A credential leak.** An upstream error body that echoed the bare API key passed it to the
-   client.
-   - **Fix:** credential values carried by the request (bearer/basic tokens; key, token and secret
-     headers) are now scrubbed literally from upstream error bodies and stream error events.
-   - This covers the OpenAI and universal backends. Unit-tested.
+- Per-rep coefficient of variation is 3.5–17 % (`evidence/run3/performance_samples.jsonl`).
+- In run 2, an interleaved A/B showed swings of ±10–25 % between runs of the same binary.
+- A CPU-per-request A/B gave a ratio between 0.64 and 1.56, with a median of 1.047.
 
-**Two expectation and harness errors, corrected and recorded:**
+The deterministic measure is the allocation diff (D3): +3 allocations per request and +0.8 % bytes
+per request vs rc1. The Apex II changes themselves add zero allocations on the small-request path.
 
-- The header timeout returns code `timeout`, not `backend_unreachable`. Go's `net/http`
-  `timeoutError` matches `context.DeadlineExceeded`, so this was my misreading, not a Baton
-  defect.
-- The harness used a 150 ms upstream keep-alive together with the 90 s pool default. That
-  triggered the documented keep-alive close race in an unrelated case. The matrix now uses the
-  documented setting: `idle_conn_timeout` 700 ms, below the upstream's 1 s keep-alive.
+**Performance is not certified.** The thresholds were not loosened. The gate needs a quieter
+host.
 
-The diff between the preregistered table and the final table is exactly these two rows.
+## Constraints
 
-**Result:** 26/26 checks pass, in three consecutive `-race` runs in-process (runs 1–3 are in
-`evidence/`). The binary version of the matrix has not run.
-
-## Adversarial network soak
-
-The soak ran in-process: 16 workers for 10 minutes, mixing every fault with healthy traffic, then
-recovery checks.
-
-| Run | Conditions | Requests | Unexpected outcomes | Recovery |
-|---|---|---|---|---|
-| Clean | alone on the 2-CPU sandbox | 76,048 | **0** | upstream active 0; 50/50 healthy requests succeeded afterwards; goroutines 13 → 13 |
-| Contended | 2 CPUs shared with the 9 fuzz targets | 52,364 | 113 (0.2 %) | all checks passed |
-
-The 113 unexpected outcomes in the contended run are header and dial waits that exceeded the
-matrix's 2 s backend timeout under CPU starvation. That run is kept as evidence, but it is not
-counted as a pass.
-
-## Other results here
-
-These were run with genuine dependencies (`-mod=readonly`, verified `go.sum`):
-
-- 35 of 41 packages pass `go vet` and `go test -race`.
-- The remaining 6 import `yaml.v3`: `cmd/gateway`, `cmd/gatewayctl`, `internal/controlplane`,
-  `internal/gateway`, `internal/model` and `tools/phase11/masi_binding_replay`.
-- With the compile-only diagnostic stub, `internal/gateway` passes under `-race`, including the
-  matrix. The only failures are the same 10 YAML-decoding tests, which fail by construction. The
-  stub is never used for any deliverable.
-
-## Not done (environment-blocked)
-
-- Real `yaml.v3` download, `go mod verify`, and the full real-dependency `test`/`race` suite.
-- Release and rc1 binaries. **No release binaries are shipped:** a binary built against the stub
-  would not be genuine.
-- Docker image and container smoke.
-- Binary qualification smoke and binary fault matrix.
-- Benchmarks and the performance gate.
-- In-process 30 m soak, 30 m binary network soak, 10 m binary adversarial soak.
-- LiteLLM arm (classified `UNQUALIFIED` until it runs).
-- Live qualification is deferred by design. The sealed holdout was not opened. No paid inference
-  or GPUs were used.
-
-## Next step
-
-On a machine with internet access and Docker:
-
-```
-git clone baton-apex-closure.bundle baton && cd baton && git checkout release/apex-engineering-closure
-SOAK=1 bash scripts/apex_final_verify.sh
-```
-
-Then inspect `summary.txt`, `perf_gate.json`, `fault_matrix_results.jsonl`, `soak_network.jsonl`
-and `soak_adversarial.jsonl`, not just the exit code.
-
-Expect about 2.5 h, most of it the soaks.
+- The sealed holdout was not opened.
+- No paid inference, hosted APIs or GPUs were used.
+- No YAML stub went into any deliverable.
+- Checksum verification was never disabled.
+- Nothing was pushed or deployed.
