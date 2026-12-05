@@ -1,0 +1,36 @@
+goos: linux
+goarch: amd64
+pkg: github.com/yashlabs-opensource/baton/internal/toolselect
+cpu: Intel(R) Xeon(R) Processor @ 2.10GHz
+BenchmarkPlan/tools=20-2         	    4740	    241655 ns/op	  179484 B/op	    3004 allocs/op
+BenchmarkPlan/tools=20-2         	    4737	    261864 ns/op	  179483 B/op	    3004 allocs/op
+BenchmarkPlan/tools=20-2         	    4514	    276436 ns/op	  179483 B/op	    3004 allocs/op
+BenchmarkPlan/tools=100-2        	    1036	   1158786 ns/op	  827189 B/op	   14091 allocs/op
+BenchmarkPlan/tools=100-2        	    1027	   1180331 ns/op	  827189 B/op	   14091 allocs/op
+BenchmarkPlan/tools=100-2        	     962	   1212892 ns/op	  827189 B/op	   14091 allocs/op
+BenchmarkPlan/tools=500-2        	     195	   6038736 ns/op	 4028605 B/op	   68640 allocs/op
+BenchmarkPlan/tools=500-2        	     205	   5933166 ns/op	 4028605 B/op	   68640 allocs/op
+BenchmarkPlan/tools=500-2        	     194	   6098564 ns/op	 4028605 B/op	   68640 allocs/op
+BenchmarkPlan/tools=1000-2       	      99	  12367183 ns/op	 8426332 B/op	  136677 allocs/op
+BenchmarkPlan/tools=1000-2       	     100	  12252358 ns/op	 8426335 B/op	  136677 allocs/op
+BenchmarkPlan/tools=1000-2       	     100	  12394850 ns/op	 8426332 B/op	  136677 allocs/op
+BenchmarkPlan/tools=5000-2       	      18	  63272364 ns/op	42097371 B/op	  680035 allocs/op
+BenchmarkPlan/tools=5000-2       	      18	  64081905 ns/op	42097400 B/op	  680035 allocs/op
+BenchmarkPlan/tools=5000-2       	      19	  62639210 ns/op	42097403 B/op	  680035 allocs/op
+BenchmarkPlanCached/tools=20-2   	  161166	      6568 ns/op	    2024 B/op	      29 allocs/op
+BenchmarkPlanCached/tools=20-2   	  179880	      6780 ns/op	    2024 B/op	      29 allocs/op
+BenchmarkPlanCached/tools=20-2   	  184707	      6763 ns/op	    2024 B/op	      29 allocs/op
+BenchmarkPlanCached/tools=100-2  	   49300	     25606 ns/op	    3528 B/op	      31 allocs/op
+BenchmarkPlanCached/tools=100-2  	   50314	     24224 ns/op	    3528 B/op	      31 allocs/op
+BenchmarkPlanCached/tools=100-2  	   50152	     24829 ns/op	    3528 B/op	      31 allocs/op
+BenchmarkPlanCached/tools=500-2  	    8107	    142579 ns/op	    9800 B/op	      33 allocs/op
+BenchmarkPlanCached/tools=500-2  	    8817	    132926 ns/op	    9800 B/op	      33 allocs/op
+BenchmarkPlanCached/tools=500-2  	    8486	    130934 ns/op	    9800 B/op	      33 allocs/op
+BenchmarkPlanCached/tools=1000-2 	    4089	    295501 ns/op	   22728 B/op	      35 allocs/op
+BenchmarkPlanCached/tools=1000-2 	    4202	    300364 ns/op	   22728 B/op	      35 allocs/op
+BenchmarkPlanCached/tools=1000-2 	    4130	    305543 ns/op	   22728 B/op	      35 allocs/op
+BenchmarkPlanCached/tools=5000-2 	     546	   1965994 ns/op	  114137 B/op	      39 allocs/op
+BenchmarkPlanCached/tools=5000-2 	     640	   1899633 ns/op	  114137 B/op	      39 allocs/op
+BenchmarkPlanCached/tools=5000-2 	     622	   1851840 ns/op	  114137 B/op	      39 allocs/op
+PASS
+ok  	github.com/yashlabs-opensource/baton/internal/toolselect	44.664s

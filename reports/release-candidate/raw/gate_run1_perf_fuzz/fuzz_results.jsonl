@@ -1,0 +1,11 @@
+{"target":"FuzzPhase106Compile","package":"internal/schema","exit":0,"fuzztime":"30s","last":"execs: 1248635"}
+{"target":"FuzzUnenforcedSubset","package":"internal/schema","exit":0,"fuzztime":"30s","last":"execs: 1224136"}
+{"target":"FuzzGeminiToolName","package":"internal/compat","exit":0,"fuzztime":"30s","last":"execs: 493941"}
+{"target":"FuzzPrepareSafety","package":"internal/compat","exit":0,"fuzztime":"30s","last":"execs: 426634"}
+{"target":"FuzzScanTopLevel","package":"internal/compat","exit":0,"fuzztime":"30s","last":"execs: 448293"}
+{"target":"FuzzSSEDecoder","package":"internal/protocol","exit":0,"fuzztime":"30s","last":"execs: 762341"}
+{"target":"FuzzPlan","package":"internal/toolselect","exit":0,"fuzztime":"30s","last":"execs: 18677"}
+{"target":"FuzzPyDumps","package":"internal/toolselect","exit":0,"fuzztime":"30s","last":"execs: 822198"}
+{"target":"FuzzReadBody","package":"internal/gateway","exit":0,"fuzztime":"30s","last":"execs: 269869"}
+{"target":"FuzzInvalidOutputNeverBadGateway","package":"internal/gateway","exit":0,"fuzztime":"30s","last":"execs: 115254"}
+{"target":"FuzzDoubleEscapeSafety","package":"internal/reliability","exit":0,"fuzztime":"30s","last":"execs: 333758"}

@@ -1,0 +1,11 @@
+{"case":"healthz","want":"200","status":"200","pass":true}
+{"case":"readyz","want":"200","status":"200","pass":true}
+{"case":"unauthenticated","want":"401","status":"401","pass":true}
+{"case":"plain","want":"200","status":"200","pass":true}
+{"case":"stream","want":"200","status":"200","pass":true}
+{"case":"catalog_pruned","want":"200","status":"200","pass":true}
+{"case":"structured_valid","want":"200","status":"200","pass":true}
+{"case":"structured_violation","want":"422","status":"422","pass":true}
+{"case":"unenforceable_schema","want":"422","status":"422","pass":true}
+{"case":"cancel","want":"000","status":"000","pass":true}
+{"case":"graceful_shutdown","exit_code":0,"seconds":1,"pass":true}
