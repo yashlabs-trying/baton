@@ -5,7 +5,7 @@ RUN apk add --no-cache ca-certificates git
 COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
-ARG VERSION=0.2.0-apex-final
+ARG VERSION=0.3.0-rc.1
 ARG COMMIT=unknown
 RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags "-s -w \
       -X github.com/yashlabs-opensource/baton/internal/version.Version=${VERSION} \

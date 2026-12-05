@@ -31,11 +31,17 @@ func invalidCallsBackend(text string, calls ...protocol.ToolCall) *mockBackend {
 	}
 	mb.streamFn = func(ctx context.Context, req *protocol.Request, emit func(protocol.StreamEvent) error) (*protocol.Usage, protocol.FinishReason, error) {
 		if text != "" {
-			emit(protocol.StreamEvent{Type: protocol.EventContentDelta, Content: text})
+			if err := emit(protocol.StreamEvent{Type: protocol.EventContentDelta, Content: text}); err != nil {
+				return nil, "", err
+			}
 		}
 		for i, c := range calls {
-			emit(protocol.StreamEvent{Type: protocol.EventToolCallStart, ToolCall: &protocol.ToolCallStream{Index: i, ID: c.ID, Name: c.Name}})
-			emit(protocol.StreamEvent{Type: protocol.EventToolCallArgs, ToolCall: &protocol.ToolCallStream{Index: i, ArgumentsDelta: string(c.Arguments)}})
+			if err := emit(protocol.StreamEvent{Type: protocol.EventToolCallStart, ToolCall: &protocol.ToolCallStream{Index: i, ID: c.ID, Name: c.Name}}); err != nil {
+				return nil, "", err
+			}
+			if err := emit(protocol.StreamEvent{Type: protocol.EventToolCallArgs, ToolCall: &protocol.ToolCallStream{Index: i, ArgumentsDelta: string(c.Arguments)}}); err != nil {
+				return nil, "", err
+			}
 		}
 		return &protocol.Usage{PromptTokens: 3, CompletionTokens: 2}, protocol.FinishToolCalls, nil
 	}
@@ -347,4 +353,69 @@ func waitInflight(t *testing.T, c *atomic.Int32, n int) {
 		time.Sleep(2 * time.Millisecond)
 	}
 	t.Fatalf("backend never reached %d in-flight requests", n)
+}
+
+// Whatever tool call the model emits, model-output validation never produces
+// a 5xx, and a delivered invalid call is byte-identical to what the model sent.
+func FuzzInvalidOutputNeverBadGateway(f *testing.F) {
+	for _, tc := range recordedInvalid {
+		f.Add(tc.call.Name, string(tc.call.Arguments), false)
+	}
+	f.Add("edit", `{"path":"a.go","line":3}`, true)
+	f.Add("", `{}`, false)
+	f.Add("edit", "", true)
+	var cur struct {
+		sync.Mutex
+		call protocol.ToolCall
+	}
+	mb := &mockBackend{name: "mock", noRecord: true, caps: backend.Capabilities{NativeToolParsing: true}}
+	mb.chatFn = func(ctx context.Context, req *protocol.Request) (*protocol.Response, error) {
+		cur.Lock()
+		c := cur.call
+		cur.Unlock()
+		return &protocol.Response{ID: req.ID, Model: req.Model, Finish: protocol.FinishToolCalls,
+			Message: protocol.Message{Role: protocol.RoleAssistant, ToolCalls: []protocol.ToolCall{c}}}, nil
+	}
+	mb.streamFn = func(ctx context.Context, req *protocol.Request, emit func(protocol.StreamEvent) error) (*protocol.Usage, protocol.FinishReason, error) {
+		cur.Lock()
+		c := cur.call
+		cur.Unlock()
+		if err := emit(protocol.StreamEvent{Type: protocol.EventToolCallStart, ToolCall: &protocol.ToolCallStream{Index: 0, ID: c.ID, Name: c.Name}}); err != nil {
+			return nil, "", err
+		}
+		if err := emit(protocol.StreamEvent{Type: protocol.EventToolCallArgs, ToolCall: &protocol.ToolCallStream{Index: 0, ArgumentsDelta: string(c.Arguments)}}); err != nil {
+			return nil, "", err
+		}
+		return &protocol.Usage{}, protocol.FinishToolCalls, nil
+	}
+	g := testGateway(f, mb, nil)
+	srv := httptest.NewServer(g.Routes())
+	defer srv.Close()
+	f.Fuzz(func(t *testing.T, name, args string, stream bool) {
+		if len(name) > 256 || len(args) > 4096 {
+			return
+		}
+		cur.Lock()
+		cur.call = protocol.ToolCall{ID: "c1", Name: name, Arguments: []byte(args)}
+		cur.Unlock()
+		resp, body := post(t, srv, chatBody(stream, editTools), nil)
+		if resp.StatusCode >= 500 {
+			t.Fatalf("model output produced %d: %s", resp.StatusCode, body)
+		}
+		if resp.StatusCode == 200 && resp.Header.Get("X-Baton-Invalid-Output") == "delivered" && !stream {
+			calls := nonStreamCalls(t, body)
+			// JSON cannot carry invalid UTF-8; compare with what any JSON
+			// encoder (including the backend's) would have produced.
+			if len(calls) != 1 || calls[0].Function.Name != jsonString(name) || calls[0].Function.Arguments != jsonString(args) {
+				t.Fatalf("delivered call changed: %+v", calls)
+			}
+		}
+	})
+}
+
+func jsonString(s string) string {
+	b, _ := json.Marshal(s)
+	var out string
+	_ = json.Unmarshal(b, &out)
+	return out
 }

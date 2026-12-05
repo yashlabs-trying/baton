@@ -80,7 +80,7 @@ func (m *mockBackend) RawCompletionStream(ctx context.Context, prompt string, s 
 	return m.rawFn(ctx, prompt, s, emit)
 }
 
-func testGateway(t *testing.T, mb *mockBackend, mutate func(*controlplane.Config)) *Gateway {
+func testGateway(t testing.TB, mb *mockBackend, mutate func(*controlplane.Config)) *Gateway {
 	t.Helper()
 	cfg := controlplane.Default()
 	cfg.Model.ID = "qwen2.5-0.5b-instruct"

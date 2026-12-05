@@ -44,7 +44,9 @@ func TestReleaseEscapeRepairKeepsLiveWins(t *testing.T) {
 	for _, w := range wins {
 		o := ValidateCalls([]Candidate{{Name: "write_file", Arguments: []byte(w.Arguments)}}, ts, pol)
 		var got struct{ Content string }
-		json.Unmarshal(o.Calls[0].Arguments, &got)
+		if err := json.Unmarshal(o.Calls[0].Arguments, &got); err != nil {
+			t.Fatal(err)
+		}
 		if !o.AllValid || !o.Repaired || strings.Contains(got.Content, `\n`) || !strings.Contains(got.Content, "\n    return ") {
 			t.Fatalf("%s: live win lost: repaired=%v content=%q", w.Task, o.Repaired, got.Content)
 		}

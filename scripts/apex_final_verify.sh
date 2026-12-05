@@ -93,7 +93,8 @@ fuzz() {
   local ft="${FUZZTIME:-60s}" rc=0 t trc
   for t in "internal/schema FuzzPhase106Compile" "internal/schema FuzzUnenforcedSubset" "internal/compat FuzzGeminiToolName" \
            "internal/compat FuzzPrepareSafety" "internal/compat FuzzScanTopLevel" "internal/protocol FuzzSSEDecoder" \
-           "internal/toolselect FuzzPlan" "internal/toolselect FuzzPyDumps" "internal/gateway FuzzReadBody"; do
+           "internal/toolselect FuzzPlan" "internal/toolselect FuzzPyDumps" "internal/gateway FuzzReadBody" \
+           "internal/gateway FuzzInvalidOutputNeverBadGateway" "internal/reliability FuzzDoubleEscapeSafety"; do
     set -- $t
     $GO test -run '^$' -fuzz "^$2\$" -fuzztime "$ft" ./$1 > "$OUT/fuzz_$2.log" 2>&1
     trc=$?
@@ -105,12 +106,12 @@ fuzz() {
 : > "$OUT/fuzz_results.jsonl"
 if [ "${SKIP_FUZZ:-0}" = 1 ]; then skip fuzz_focused SKIP_FUZZ=1; else step fuzz_focused fuzz; fi
 
-# ---------- Matched binaries: rc1 vs HEAD ----------
+# ---------- Matched binaries: baseline ("rc1" labels; BASE_REF, default baton-apex-rc1) vs HEAD ----------
 build_pair() {
   local flags=(-trimpath -ldflags "-s -w")
   CGO_ENABLED=0 $GO build "${flags[@]}" -o "$BIN/baton-final" ./cmd/gateway || return 1
   CGO_ENABLED=0 $GO build -trimpath -o "$BIN/baton-final-unstripped" ./cmd/gateway || return 1
-  rm -rf "$OUT/rc1-src" && git worktree add -f --detach "$OUT/rc1-src" baton-apex-rc1 >/dev/null || return 1
+  rm -rf "$OUT/rc1-src" && git worktree add -f --detach "$OUT/rc1-src" "${BASE_REF:-baton-apex-rc1}" >/dev/null || return 1
   (cd "$OUT/rc1-src" && CGO_ENABLED=0 $GO build "${flags[@]}" -o "$BIN/baton-rc1" ./cmd/gateway && CGO_ENABLED=0 $GO build -trimpath -o "$BIN/baton-rc1-unstripped" ./cmd/gateway) || return 1
   git worktree remove --force "$OUT/rc1-src"
   ls -l "$BIN"/baton-*; $GO version -m "$BIN/baton-final" | head -20
@@ -125,7 +126,7 @@ fault_matrix() {
   $GO build -o "$BIN/faultmatrix" ./tools/apex/faultmatrix || return 1
   # The expectation table must be the committed one (no silent edits).
   "$BIN/faultmatrix" -prereg > "$OUT/fault_matrix_expectations.jsonl" || return 1
-  diff -u reports/apex-closure/fault_matrix_expectations_final.jsonl "$OUT/fault_matrix_expectations.jsonl" || { echo "expectations differ from the committed table"; return 1; }
+  diff -u "${FAULT_EXPECT:-reports/release-candidate/fault_matrix_expectations_rc.jsonl}" "$OUT/fault_matrix_expectations.jsonl" || { echo "expectations differ from the committed table"; return 1; }
   "$BIN/faultmatrix" -baton "$BIN/baton-final" -profiles "$ROOT/profiles/models" -out "$OUT/fault_matrix_results.jsonl"
 }
 step fault_matrix fault_matrix
@@ -296,7 +297,7 @@ container_smoke() {
   docker version >/dev/null 2>&1 || { echo "docker unavailable"; return 1; }
   [ -f "$OUT/b_catalog.json" ] || mkcatalog "$OUT/b_catalog.json"
   [ -f "$OUT/b_33554432.json" ] || mkbody 33554432 0 "$OUT/b_33554432.json"
-  docker build -t baton:apex-final --build-arg COMMIT="$(git rev-parse HEAD)" . || return 1
+  docker build -t baton:apex-final -f "${DOCKERFILE:-Dockerfile}" ${DOCKER_BUILD_ARGS:-} --build-arg COMMIT="$(git rev-parse HEAD)" . || return 1
   docker image inspect baton:apex-final --format '{{.Id}} {{.Size}}' | tee "$OUT/container_identity.txt"
   local mp=19400 port=19410 R="$OUT/container_smoke_results.jsonl"; : > "$R"
   python3 -I tools/apex/qualsmoke/qualsmoke.py --mock-only $mp > "$OUT/container_mock.log" 2>&1 & local mpid=$!; PIDS="$PIDS $mpid"
@@ -314,7 +315,7 @@ container_smoke() {
     echo "{\"case\":\"$name\",\"want\":\"$want\",\"status\":\"$got\",\"pass\":$ok}" >> "$R"; $ok || rc=1
   }
   local U="http://127.0.0.1:$port"
-  docker run --rm baton:apex-final -version > "$OUT/c_version.txt" 2>&1 && grep -q apex "$OUT/c_version.txt" || rc=1
+  docker run --rm baton:apex-final -version > "$OUT/c_version.txt" 2>&1 && grep -q "$(sed -n 's/^\tVersion *= "\(.*\)"/\1/p' internal/version/version.go)" "$OUT/c_version.txt" || rc=1
   check healthz 200 "$U/healthz"
   check readyz 200 "$U/readyz"
   check unauthenticated 401 -X POST "$U/v1/chat/completions" -d '{}'
@@ -325,7 +326,7 @@ container_smoke() {
   local sch='{"type":"object","properties":{"name":{"type":"string"},"port":{"type":"integer","minimum":1},"tags":{"type":"array","items":{"type":"string"}}},"required":["name","port","tags"],"additionalProperties":false}'
   check structured_valid 200 "${A[@]}" -X POST "$U/v1/chat/completions" -d "{\"model\":\"qwen2.5-0.5b-instruct\",\"messages\":[{\"role\":\"user\",\"content\":\"c\"}],\"response_format\":{\"type\":\"json_schema\",\"json_schema\":{\"name\":\"c\",\"schema\":$sch}}}"
   curl -s "127.0.0.1:$mp/__bad_structured" > /dev/null
-  check structured_violation 502 "${A[@]}" -X POST "$U/v1/chat/completions" -d "{\"model\":\"qwen2.5-0.5b-instruct\",\"messages\":[{\"role\":\"user\",\"content\":\"c\"}],\"response_format\":{\"type\":\"json_schema\",\"json_schema\":{\"name\":\"c\",\"schema\":$sch}}}"
+  check structured_violation 422 "${A[@]}" -X POST "$U/v1/chat/completions" -d "{\"model\":\"qwen2.5-0.5b-instruct\",\"messages\":[{\"role\":\"user\",\"content\":\"c\"}],\"response_format\":{\"type\":\"json_schema\",\"json_schema\":{\"name\":\"c\",\"schema\":$sch}}}"
   curl -s "127.0.0.1:$mp/__good_structured" > /dev/null
   local before; before=$(curl -s "127.0.0.1:$mp/__requests" | python3 -I -c 'import json,sys;print(len(json.load(sys.stdin)))')
   check unenforceable_schema 422 "${A[@]}" -X POST "$U/v1/chat/completions" -d '{"model":"qwen2.5-0.5b-instruct","messages":[{"role":"user","content":"c"}],"response_format":{"type":"json_schema","json_schema":{"name":"c","schema":{"type":"object","dependentRequired":{"a":["b"]}}}}}'

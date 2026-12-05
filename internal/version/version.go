@@ -3,7 +3,7 @@ package version
 import "runtime"
 
 var (
-	Version   = "0.2.0-apex-final"
+	Version   = "0.3.0-rc.1"
 	Commit    = "dev"
 	BuildDate = "unknown"
 )

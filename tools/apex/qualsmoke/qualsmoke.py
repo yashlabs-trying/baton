@@ -306,7 +306,7 @@ def run_arm(arm, rec, mock_port, baton, prof_dir, out):
             n0 = len(rec.requests)
             status, hdr, data = post(port, next(b for c, b, e in workload() if c == "structured"), auth=True)
             rec.bad_structured = False
-            good = status == 502 and b"response_format_violation" in data and len(rec.requests) - n0 == 1
+            good = status == 422 and b"response_format_violation" in data and len(rec.requests) - n0 == 1
             ok &= good
             out.write(json.dumps({"arm": arm, "case": "structured_violation_enforced", "status": status,
                                   "physical_calls": len(rec.requests) - n0, "pass": good}) + "\n")
