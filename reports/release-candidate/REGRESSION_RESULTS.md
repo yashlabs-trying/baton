@@ -38,6 +38,8 @@ frozen qualification commit). Host: 2 vCPU, 8 GB, Linux, go1.24.7, Docker
 | 3 | afaedd3 | all but performance/fuzz | container smoke PASS 11/11; release build refused (evidence files written into the tree during the run) |
 | 4 | 6b20688 | all but performance/fuzz/docker, with SOAK=1 | every step PASS except the release build, refused because the R-4 tool scripts were edited during the run; release build re-run on the final commit (below) |
 
+Final release build: `scripts/build_release.sh` on a clean tree at `a41847c` (version 0.3.0-rc.1), 8 binaries; built twice, **identical SHA256SUMS** (reproducible). `raw/release_build/`.
+
 Every failure above was in the verification harness or caused by editing the
 tree during a run; none was a product defect. The fixes to the harness are in
 commit `afaedd3`.
